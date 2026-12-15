@@ -32,6 +32,8 @@ python3 -I tools/gen_dossier.py core/build-assets/core.sqlite /home/claude/archi
 [ -f /home/claude/archive/owner_media/prayers/daily_archangel_prayers.txt ] && { python3 -I tools/gen_archangel_prayers.py /home/claude/archive/owner_media/prayers/daily_archangel_prayers.txt magus/src/main/assets/archangel_prayers.json core/build-assets/archangel_prayers.json >> $LOG/gen_dossier.log 2>&1 || exit 1; }
 python3 -I tools/gen_media_index.py core/build-assets/media.json magus/src/main/assets/media.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_pd_texts.py /home/claude/archive/corpus.db core/build-assets/core.sqlite magus/src/main/assets/pd_texts.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+# Book readings of the extended natal placements (table placement_reading; owner request 13-15 Dec 2026): read by core/PlacementLore.kt
+python3 -I tools/gen_placement_readings.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_squares.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-PLM-0024.json core/build-assets/core.sqlite magus/src/main/assets/planet_squares.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_scrying.py core/build-assets/core.sqlite core/build-assets/scrying.json magus/src/main/assets/scrying.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_amulets.py /home/claude/archive/mining/records/agent/ARCHIVE-UPLD-2026C-08.json core/build-assets/core.sqlite core/build-assets/amulets.json magus/src/main/assets/amulets.json > $LOG/gen_amulets.log 2>&1 || { echo "GEN_AMULETS FAILED"; exit 1; }

@@ -196,7 +196,7 @@ object ArDiag {
     @Volatile var closing = false; @Volatile var settings = "not read"; @Volatile var jumps = 0; @Volatile var stalls = 0; @Volatile var camFrames = 0
     /** The camera's own account of recent pictures: exposure (ms), sensitivity (ISO), focus distance (dioptres) and autofocus state, newest last. Long exposures mean blur; a changing focus distance means the lens is moving. */
     val shots = ArrayDeque<String>()
-    @Volatile var light = -1f; @Volatile var torch = false; @Volatile var speed = 0f; @Volatile var placedBy = "nothing placed"
+    @Volatile var light = -1f; @Volatile var torch = false; @Volatile var torchNote = "not asked"; @Volatile var torchWanted = false; @Volatile var planes = 0; @Volatile var speed = 0f; @Volatile var placedBy = "nothing placed"
     @Volatile var opened = 0L; @Volatile var frames = 0; @Volatile var tracking = "not started"; @Volatile var problem = "none"; @Volatile var firstTracked = 0L
     fun reset() { drawn = 0; workMs = 0f; jumps = 0; stalls = 0; camFrames = 0; settings = "not read"; synchronized(shots) { shots.clear() }; light = -1f; speed = 0f; placedBy = "nothing placed"; opened = System.currentTimeMillis(); frames = 0; tracking = "not started"; problem = "none"; firstTracked = 0L }
     fun readSettings(s: Session) { settings = runCatching { val c = s.config; val cc = s.cameraConfig
@@ -218,7 +218,7 @@ object ArDiag {
             appendLine("AR fault report · Hyparxis $v · ${java.time.ZonedDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm xxx"))}")
             appendLine("Showing: $crumb")
             appendLine("Session: ${(now - opened) / 1000.0} s after opening, $frames frames, tracking $tracking" + (if (firstTracked > 0) ", first tracked after ${(firstTracked - opened) / 1000.0} s" else ", never tracked") + ", last tracking problem $problem")
-            appendLine("Light: " + (if (light < 0) "not measured" else "%.2f of 1 (below about 0.20 is too dim for steady tracking)".format(light)) + ", torch " + (if (torch) "on" else "off") + " · camera speed by ARCore %.2f m/s · placed by $placedBy · drawing ${1_000_000_000L / (minFrameNanos + 1_200_000L)} per second".format(speed))
+            appendLine("Light: " + (if (light < 0) "not measured" else "%.2f of 1 (below about 0.20 is too dim for steady tracking)".format(light)) + ", torch: $torchNote · floors found: $planes · camera speed by ARCore %.2f m/s · placed by $placedBy · drawing ${1_000_000_000L / (minFrameNanos + 1_200_000L)} per second".format(speed))
             appendLine("Session settings as ARCore reports them: $settings")
             appendLine("Engine: SceneView 2.3.0 over Filament · focus asked for $focusPref (device default $deviceFocus) · draw rate $ratePref a second · camera set-up $cameraPref · drawn $drawn frames, last frame's work %.1f ms".format(workMs))
             appendLine("Camera pictures $camFrames · world jumps over 5 cm: $jumps · main-thread stalls over 50 ms: $stalls")
@@ -295,7 +295,7 @@ private class SafeARSceneView(context: Context, activity: androidx.activity.Comp
         .setDepthSensorUsage(java.util.EnumSet.of(com.google.ar.core.CameraConfig.DepthSensorUsage.DO_NOT_USE)).setStereoCameraUsage(java.util.EnumSet.of(com.google.ar.core.CameraConfig.StereoCameraUsage.DO_NOT_USE))).first() }.getOrElse { s.cameraConfig } },
     sessionConfiguration, null, null,
     // SceneView 2.3.0 switches autofocus back on every time the session resumes; this runs after it and puts the chosen focus back (and the torch, if wanted)
-    { s: Session -> runCatching { s.configure(s.config.apply { focusMode = ArDiag.focus(); flashMode = if (ArDiag.torch) Config.FlashMode.TORCH else Config.FlashMode.OFF }) }; ArDiag.readSettings(s) },
+    { s: Session -> runCatching { s.configure(s.config.apply { focusMode = ArDiag.focus(); flashMode = if (ArDiag.torchWanted) Config.FlashMode.TORCH else Config.FlashMode.OFF }) }; ArDiag.readSettings(s) },
     null, onSessionFailed, null, onGestureListener, null, null) {
     private var dead = false; private var last = 0L; private var prev = 0L
     init {
@@ -352,7 +352,7 @@ private fun ArGate(tenths: Int, content: @Composable () -> Unit) {
 private fun ArHud() { var t by remember { mutableStateOf("readings start in a second") }
     LaunchedEffect(Unit) { var d0 = ArDiag.drawn; var c0 = ArDiag.camFrames; var t0 = System.nanoTime()
         while (true) { delay(1000); val now = System.nanoTime(); val sec = (now - t0) / 1e9f
-            t = "drawn %.0f/s · camera %.0f/s · work %.1f ms · stalls %d · jumps %d · %s%s · light %s · focus %s".format((ArDiag.drawn - d0) / sec, (ArDiag.camFrames - c0) / sec, ArDiag.workMs, ArDiag.stalls, ArDiag.jumps,
+            t = "drawn %.0f/s · camera %.0f/s · work %.1f ms · stalls %d · jumps %d · floors %d · %s%s · light %s · focus %s".format((ArDiag.drawn - d0) / sec, (ArDiag.camFrames - c0) / sec, ArDiag.workMs, ArDiag.stalls, ArDiag.jumps, ArDiag.planes,
                 ArDiag.tracking, if (ArDiag.problem != "none") " (${ArDiag.problem})" else "", if (ArDiag.light < 0f) "?" else "%.2f".format(ArDiag.light), ArDiag.focusPref)
             d0 = ArDiag.drawn; c0 = ArDiag.camFrames; t0 = now } }
     Text(t, color = Color(0xFF9BE8A0), fontSize = 11.sp, lineHeight = 14.sp) }
@@ -360,14 +360,14 @@ private fun ArHud() { var t by remember { mutableStateOf("readings start in a se
 @Composable
 private fun SafeARScene(modifier: Modifier, engine: com.google.android.filament.Engine, materialLoader: io.github.sceneview.loaders.MaterialLoader, childNodes: List<Node>, planeRenderer: Boolean,
     sessionConfiguration: (Session, Config) -> Unit, onSessionFailed: (Exception) -> Unit, onTrackingFailureChanged: (TrackingFailureReason?) -> Unit, onSessionUpdated: (Session, Frame) -> Unit,
-    onTouchEvent: (MotionEvent, io.github.sceneview.collision.HitResult?) -> Boolean, onFault: (Throwable) -> Unit) {
+    onTouchEvent: (MotionEvent, io.github.sceneview.collision.HitResult?) -> Boolean, onView: (android.view.SurfaceView) -> Unit, onFault: (Throwable) -> Unit) {
     val modelLoader = rememberModelLoader(engine); val environmentLoader = rememberEnvironmentLoader(engine); val cameraStream = rememberARCameraStream(materialLoader)
     val view = rememberView(engine) { io.github.sceneview.SceneView.createView(engine).apply { antiAliasing = com.google.android.filament.View.AntiAliasing.NONE; dithering = com.google.android.filament.View.Dithering.NONE } }; val renderer = rememberRenderer(engine); val scene = rememberScene(engine); val environment = rememberAREnvironment(engine)
     val mainLightNode = rememberMainLightNode(engine); val cameraNode = rememberARCameraNode(engine); val collisionSystem = rememberCollisionSystem(view); val gestures = rememberOnGestureListener()
     val activity = LocalContext.current as? androidx.activity.ComponentActivity; val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     val made = remember { arrayOfNulls<SafeARSceneView>(1) }
     AndroidView(modifier = modifier, factory = { c -> SafeARSceneView(c, activity, lifecycle, engine, modelLoader, materialLoader, environmentLoader, scene, view, renderer, cameraNode, mainLightNode, environment,
-            collisionSystem, cameraStream, sessionConfiguration, onSessionFailed, gestures, onFault).also { made[0] = it } },
+            collisionSystem, cameraStream, sessionConfiguration, onSessionFailed, gestures, onFault).also { made[0] = it; onView(it) } },
         update = { v -> v.childNodes = childNodes; v.planeRenderer.isEnabled = planeRenderer; v.onTrackingFailureChanged = onTrackingFailureChanged; v.onSessionUpdated = onSessionUpdated; v.onTouchEvent = onTouchEvent },
         onReset = {}, onRelease = { v -> v.destroy() })
     // declared last so it is undone first: the view (and its ARCore session) stops before the loaders, camera stream and scene it draws with are destroyed
@@ -418,6 +418,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
     LaunchedEffect(circle, feet, quarters, rite, invoking, element, planet, reach, names, triangle) { sp.edit().putString("circle", circle).putFloat("feet", feet).putString("quarters", quarters).putString("rite", rite).putBoolean("invoking", invoking)
         .putString("element", element).putString("planet", planet).putFloat("reach", reach).putBoolean("names", names).putInt("triangle", triangle).apply() }
     var tree by remember { mutableStateOf<ArSpace.Tree?>(null) }; var treeMode by remember { mutableStateOf("none") }; var treeScale by remember { mutableFloatStateOf(1f) }
+    var doorSize by remember { mutableFloatStateOf(ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).getFloat("door_size", 0f)) }; var doorTitles by remember { mutableStateOf(ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).getBoolean("door_titles", true)) }
     var doors by remember { mutableStateOf(true) }; var walkPath by remember { mutableIntStateOf(32) }; var walkFrom by remember { mutableIntStateOf(10) }
     var zoneSeph by remember { mutableStateOf<Int?>(null) }; var zonePath by remember { mutableStateOf<Int?>(null) }
     var thing by remember { mutableStateOf<Thing?>(null) }; var thingCm by remember { mutableFloatStateOf(15f) }; var standUp by remember { mutableStateOf(false) }
@@ -496,7 +497,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         setLayer("quarters", p, out) }
     LaunchedEffect(pivot, east) { pivot?.rotation = Rotation(y = ArSpace.floorYaw(east)) }
     // ---- the Tree ----
-    LaunchedEffect(placed, tree, doors, treeMode, deck) { val a = placed ?: return@LaunchedEffect; val t = tree; ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).edit().putString("deck", deck).apply(); crumb[0] = "tree $treeMode" + (if (treeMode == "walk") " path $walkPath" else "") + (if (doors) " with doors" else "")
+    LaunchedEffect(placed, tree, doors, treeMode, deck, doorSize, doorTitles) { val a = placed ?: return@LaunchedEffect; val t = tree; ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).edit().putString("deck", deck).apply(); crumb[0] = "tree $treeMode" + (if (treeMode == "walk") " path $walkPath" else "") + (if (doors) " with doors" else "")
         if (t == null || treeMode == "none") { setLayer("tree", null, emptyList()); setLayer("doors", null, emptyList()); return@LaunchedEffect }
         val floor = withContext(Dispatchers.Default) { art("tree") { ArArt.treeFloor(sephColours, pathColours, 2048) } } ?: return@LaunchedEffect
         val shown = if (treeMode == "walk") listOf(walkPath) else TreeOfLife.PATHS.keys.toList()
@@ -509,12 +510,15 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
             val c = t.world((x0 + x1) / 2, (y0 + y1) / 2); flat(crop, (x1 - x0) * t.scale, (y1 - y0) * t.scale, c.first, c.second, t.bearing, 0.022f, 3) }
         else t.centre.let { c -> flat(floor, ArSpace.FLOOR_W * t.scale, ArSpace.FLOOR_H * t.scale, c.first, c.second, t.bearing, 0.022f, 3) }
         setLayer("tree", a, listOf(floorNode))
-        val dh = if (treeMode == "walk") 2.0f else (1.25f * t.scale).coerceIn(0.5f, 2.1f)
+        val dh = if (doorSize > 0f) doorSize else if (treeMode == "walk") 2.0f else (1.25f * t.scale).coerceIn(0.5f, 2.1f)
         val made = if (!doors) emptyList() else withContext(Dispatchers.Default) { shown.map { p -> p to art("d:$p:$treeMode:$deck") { (if (deck == "plain") null else tarot.bitmap(deck, tarot.trump(p), if (treeMode == "walk") 1104 else 552))
                 ?: ArArt.trumpDoor(p, trump(p), listOf(cell(p, "II"), cell(p, "CLXXVII")).filter { it.isNotBlank() }.joinToString(" · "), pathColours[p] ?: 0xFF808080, if (treeMode == "walk") 1024 else 512) } } }
-        setLayer("doors", a, made.flatMap { (p, b) -> b ?: return@flatMap emptyList(); val d = t.door(p); val w = dh * b.width / b.height; val (ox, oz) = ArSpace.dir(d.third)
+        // a card from a deck carries no name of its own, so its title and attribution stand on a strip under it (the drawn doors already have them)
+        val caps = if (!doors || !doorTitles || deck == "plain") emptyMap() else withContext(Dispatchers.Default) { shown.associateWith { p -> art("dc:$p") { ArArt.banner(trump(p), listOf(listOf("Path $p", cell(p, "II"), cell(p, "CLXXVII")).filter { it.isNotBlank() }.joinToString(" · ")), pathColours[p] ?: 0xFF808080, 640, 220) } } }
+        setLayer("doors", a, made.flatMap { (p, b) -> b ?: return@flatMap emptyList(); val d = t.door(p); val w = dh * b.width / b.height; val (ox, oz) = ArSpace.dir(d.third); val cap = caps[p]; val ch = if (cap != null) w * cap.height / cap.width else 0f
             // on the whole Tree each door has one face, towards the walker coming up from the higher-numbered Sephirah; a single walked path gets both faces
-            listOfNotNull(upright(b, w, dh, d.first - ox * 0.01f, d.second - oz * 0.01f, dh / 2, d.third + 180.0), if (treeMode == "walk") upright(b, w, dh, d.first + ox * 0.01f, d.second + oz * 0.01f, dh / 2, d.third) else null) }) }
+            listOfNotNull(upright(b, w, dh, d.first - ox * 0.01f, d.second - oz * 0.01f, ch + dh / 2, d.third + 180.0), if (treeMode == "walk") upright(b, w, dh, d.first + ox * 0.01f, d.second + oz * 0.01f, ch + dh / 2, d.third) else null,
+                cap?.let { upright(it, w, ch, d.first - ox * 0.01f, d.second - oz * 0.01f, ch / 2, d.third + 180.0) }, if (treeMode == "walk") cap?.let { upright(it, w, ch, d.first + ox * 0.01f, d.second + oz * 0.01f, ch / 2, d.third) } else null) }) }
     // ---- inside a Sephirah: the names stand round you ----
     LaunchedEffect(placed, zoneSeph, tree) { val a = placed; val t = tree; val n = zoneSeph
         if (a == null || t == null || n == null) { setLayer("inside", null, emptyList()); return@LaunchedEffect }
@@ -547,14 +551,21 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         clearLayer("tarot"); val w = tarotHeight * b.width / b.height; val (dx, dz) = ArSpace.dir(at.third); val dist = maxOf(1.2f, tarotHeight * 0.9f)
         setLayer("tarot", a, listOf(upright(b, w, tarotHeight, at.first + dx * dist, at.second + dz * dist, tarotHeight / 2 + (if (tarotHeight < 1f) 0.9f else 0.02f), at.third + 180.0))) }
     // ---- slow loop: compass read-out and where the operator stands on the Tree ----
+    var sessionUp by remember { mutableStateOf(false) }; val lastTs = remember { longArrayOf(0L) }; var planeCount by remember { mutableIntStateOf(0) }; val beat = remember { intArrayOf(0) }; val arView = remember { arrayOfNulls<android.view.SurfaceView>(1) }
     val tried = remember { booleanArrayOf(false) }; val feetFn = remember { arrayOfNulls<() -> Boolean>(1) }
-    LaunchedEffect(torch) { ArDiag.torch = torch; sessionRef[0]?.let { s -> runCatching { s.configure(s.config.apply { flashMode = if (torch) Config.FlashMode.TORCH else Config.FlashMode.OFF; focusMode = ArDiag.focus() }) }.onFailure { status = "The torch could not be switched from AR on this phone." }; ArDiag.readSettings(s) } }
+    LaunchedEffect(torch, sessionUp) { ArDiag.torchWanted = torch; val s = sessionRef[0]; if (s == null) { ArDiag.torchNote = if (torch) "asked for, session not ready" else "off"; return@LaunchedEffect }
+        val err = runCatching { s.configure(s.config.apply { flashMode = if (torch) Config.FlashMode.TORCH else Config.FlashMode.OFF; focusMode = ArDiag.focus() }) }.exceptionOrNull()
+        val got = runCatching { s.config.flashMode.name }.getOrDefault("?")
+        val unit = runCatching { (ctx.getSystemService(Context.CAMERA_SERVICE) as android.hardware.camera2.CameraManager).getCameraCharacteristics(s.cameraConfig.cameraId).get(android.hardware.camera2.CameraCharacteristics.FLASH_INFO_AVAILABLE) }.getOrNull()
+        ArDiag.torch = got == "TORCH"; ArDiag.torchNote = (if (torch) "asked on" else "asked off") + ", ARCore reports $got" + (if (unit == false) ", this camera has no flash unit" else "") + (err?.let { ", error ${it.javaClass.simpleName}" } ?: "")
+        if (torch && got != "TORCH") status = "ARCore did not switch the torch on (it reports $got). For now the fix for a dim room is a lamp; Compass AR needs no light."
+        ArDiag.readSettings(s) }
     LaunchedEffect(Unit) { while (true) { delay(300)
         headingText = when { !compass.available -> "No compass in this phone: face East and press \"I am facing East\"."
             north.count < 30 -> "Reading the compass…"
             else -> { val h = ArSpace.norm(cam[3] - north.value); "Facing %.0f° %s · compass %s".format(h, cardinal(h), if (north.steadiness > 0.9 && compass.accuracy >= SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM) "steady" else "unsteady: move the phone in a figure of eight, away from metal") } }
         // light, torch, heat, and setting the layout back after a restart
-        ArDiag.light = live[0]; ArDiag.speed = live[5]; ArDiag.torch = torch
+        ArDiag.light = live[0]; ArDiag.speed = live[5]
         // Light on Auto: two seconds of dimness turns the torch on, and it stays on (switching it off again would only make it dim again)
         if (torchMode == "auto" && !torch) { if (live[0] in 0f..0.2f) { if (dimSince[0] == 0L) dimSince[0] = System.currentTimeMillis() else if (System.currentTimeMillis() - dimSince[0] > 2000) { torch = true; status = "The room is dim for AR, so the torch is on (Light: Auto). Tap Light to change it." } } else dimSince[0] = 0L }
         hint = when { ArDiag.tracking != "TRACKING" && ArDiag.frames > 60 -> "AR is finding its footing: move the phone slowly; point at things with detail, not a blank wall."
@@ -564,6 +575,15 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         runCatching { val th = if (android.os.Build.VERSION.SDK_INT >= 29) (ctx.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).currentThermalStatus else 0
             if (th >= 3 && hint.isBlank()) hint = "The phone is hot (thermal status $th): AR may stumble. Rest it a minute, or use Compass AR, which is far lighter." }
         if (recover && placed == null && !tried[0] && ArDiag.tracking == "TRACKING" && ArDiag.frames > 45) { tried[0] = true; feetFn[0]?.invoke() }
+        if (beat[0]++ % 3 == 0) runCatching { val s = sessionRef[0] ?: return@runCatching
+            val floors = s.getAllTrackables(Plane::class.java).filter { it.trackingState == TrackingState.TRACKING && it.subsumedBy == null && it.type == Plane.Type.HORIZONTAL_UPWARD_FACING }
+            ArDiag.planes = floors.size; if (planeCount != floors.size) planeCount = floors.size
+            val pn = placed
+            if (pn != null && ArDiag.placedBy == "the phone's height" && ArDiag.tracking == "TRACKING") { val wp = pn.worldPosition
+                val under = floors.filter { abs(it.centerPose.ty() - wp.y) < 0.5f && it.isPoseInPolygon(Pose.makeTranslation(wp.x, it.centerPose.ty(), wp.z)) }.minByOrNull { abs(it.centerPose.ty() - wp.y) }
+                if (under != null) { val y = under.centerPose.ty(); val old = pn.anchor; pn.anchor = under.createAnchor(Pose.makeTranslation(wp.x, y, wp.z)); runCatching { old.detach() }
+                    ArDiag.placedBy = "the phone's height, then settled on a found floor"; crumb[0] = "settled on a found floor"
+                    status = "ARCore found the floor under your layout, so it now sits on it (%s by %.0f cm).".format(if (y > wp.y) "raised" else "lowered", abs(y - wp.y) * 100) } } }
         val t = tree; val lc = localCam()
         if (t != null && lc != null && treeMode != "none") { val s = t.sephirahAt(lc.first, lc.second); zoneSeph = s
             zonePath = if (s != null) null else t.pathAt(lc.first, lc.second, 0.35f)?.takeIf { treeMode != "walk" || it == walkPath } } else { zoneSeph = null; zonePath = null } } }
@@ -607,7 +627,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
 
     val down = remember { FloatArray(3) }   // x at touch down, last x, dragging flag
     Box(Modifier.fillMaxSize()) {
-        SafeARScene(modifier = Modifier.fillMaxSize(), engine = engine, materialLoader = materialLoader, childNodes = nodes, planeRenderer = placed == null || tab == "Table" || tab == "Candle",
+        SafeARScene(modifier = Modifier.fillMaxSize(), engine = engine, materialLoader = materialLoader, childNodes = nodes, planeRenderer = planeCount > 0 && (placed == null || tab == "Table" || tab == "Candle"),
             // The lightest session that does the job: floors and tables only, no depth map, plain light estimate. Our pictures are unlit, and
             // nothing uses depth yet, so the heavier modes only cost memory and battery.
             sessionConfiguration = { _, config ->
@@ -618,13 +638,13 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
                 config.instantPlacementMode = Config.InstantPlacementMode.LOCAL_Y_UP       // lets a tap be placed along its line of sight when no surface is found
                 config.updateMode = Config.UpdateMode.LATEST_CAMERA_IMAGE },
             onSessionFailed = { e -> status = "AR could not start: ${e.message ?: e.javaClass.simpleName}. Check that Google Play Services for AR is installed and up to date." },
-            onFault = { e -> onFault(e, crumb[0]) },
+            onFault = { e -> onFault(e, crumb[0]) }, onView = { arView[0] = it },
             onTrackingFailureChanged = { r: TrackingFailureReason? -> ArDiag.problem = r?.name ?: "none"; if (r != null && r != TrackingFailureReason.NONE) status = when (r) {
                 TrackingFailureReason.INSUFFICIENT_LIGHT -> "Too dark to see the room: add light."
                 TrackingFailureReason.EXCESSIVE_MOTION -> "Move more slowly."
                 TrackingFailureReason.INSUFFICIENT_FEATURES -> "The surface is too plain to track: a rug or a few objects help."
                 else -> "Tracking lost: hold still a moment." } },
-            onSessionUpdated = { session: Session, f: Frame -> frameRef[0] = f; sessionRef[0] = session; ArDiag.frames++; ArDiag.tracking = f.camera.trackingState.name
+            onSessionUpdated = { session: Session, f: Frame -> frameRef[0] = f; sessionRef[0] = session; if (!sessionUp) sessionUp = true; ArDiag.frames++; ArDiag.tracking = f.camera.trackingState.name
                 if (ArDiag.firstTracked == 0L && f.camera.trackingState == TrackingState.TRACKING) ArDiag.firstTracked = System.currentTimeMillis()
                 if (f.camera.trackingState == TrackingState.TRACKING) { val p = f.camera.displayOrientedPose; val x = p.xAxis; val y = p.yAxis; val z = p.zAxis
                     val look = -z[0] to -z[2]
@@ -632,9 +652,9 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
                     val facing = if (hypot(look.first, look.second) >= 0.5f) look else top
                     cam[0] = p.tx(); cam[1] = p.ty(); cam[2] = p.tz(); cam[3] = ArSpace.bearing(facing.first, facing.second).toFloat()
                     if (compass.has) north.add(ArSpace.northBearing(look, top, ArSpace.heading(compass.matrix), declination))
-                    val ts = f.timestamp / 1e9f; val dt = ts - live[4]
+                    val dt = if (lastTs[0] == 0L) 0f else (f.timestamp - lastTs[0]) / 1e9f      // whole nanoseconds: as Float seconds the stamps were too coarse, which miscounted pictures and blurred the speed
                     if (dt > 0.02f && dt < 0.5f) { val v = hypot(hypot(p.tx() - live[1], p.ty() - live[2]), p.tz() - live[3]) / dt; live[5] = live[5] * 0.8f + v * 0.2f }
-                    live[1] = p.tx(); live[2] = p.ty(); live[3] = p.tz(); live[4] = ts
+                    live[1] = p.tx(); live[2] = p.ty(); live[3] = p.tz(); lastTs[0] = f.timestamp
                     if (dt > 0.001f) { ArDiag.camFrames++
                         if (ArDiag.camFrames % 10 == 0) runCatching { val le = f.lightEstimate; if (le.state == com.google.ar.core.LightEstimate.State.VALID) live[0] = le.pixelIntensity }
                         if (ArDiag.camFrames % 15 == 0) runCatching { val md = f.imageMetadata
@@ -655,6 +675,15 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
             Text(status, color = Color.White, fontSize = 13.sp); if (headingText.isNotBlank()) Text(headingText, color = Color(0xFFBFD4FF), fontSize = 12.sp)
             if (hint.isNotBlank()) Text(hint, color = Color(0xFFFFD27A), fontSize = 13.sp)
             if (hud) ArHud()
+            if (placed != null) TextButton({ val v = arView[0]; if (v == null || v.width == 0) { status = "The picture is not ready yet." } else runCatching {
+                    val bmp = Bitmap.createBitmap(v.width, v.height, Bitmap.Config.ARGB_8888)
+                    android.view.PixelCopy.request(v, bmp, { r -> if (r != android.view.PixelCopy.SUCCESS) status = "The photo could not be taken (code $r)." else labScope.launch { status = withContext(Dispatchers.IO) { runCatching {
+                        val name = "Hyparxis-AR-" + java.time.LocalDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + ".jpg"
+                        val values = android.content.ContentValues().apply { put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, name); put(android.provider.MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+                            if (android.os.Build.VERSION.SDK_INT >= 29) put(android.provider.MediaStore.Images.Media.RELATIVE_PATH, "Pictures/Hyparxis") }
+                        val uri = ctx.contentResolver.insert(android.provider.MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: error("the gallery refused the file")
+                        ctx.contentResolver.openOutputStream(uri)!!.use { bmp.compress(Bitmap.CompressFormat.JPEG, 93, it) }; "Photo saved to your gallery, in Pictures/Hyparxis: $name" }.getOrElse { "The photo could not be saved: ${it.message}" } } } },
+                        android.os.Handler(android.os.Looper.getMainLooper())) }.onFailure { status = "The photo could not be taken: ${it.message}" } }, contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp)) { Text("Save a photo of the scene", fontSize = 13.sp) }
             val zs = zoneSeph; val zp = zonePath
             if (!showPanel) Unit else if (zs != null) ZoneCard("${zs}. ${TreeOfLife.SEPHIROTH[zs - 1]} · ${cell(zs, "II")}", listOf("Meaning" to cell(zs, "III"), "Sphere" to cell(zs, "VII"), "Divine name" to cell(zs, "V"), "Archangel" to cell(zs, "XCIX"),
                 "Angels" to listOf(cell(zs, "C"), cell(zs, "CI")).filter { it.isNotBlank() }.joinToString(", "), "Egyptian gods" to cell(zs, "XIX"), "Greek gods" to cell(zs, "XXXIV"), "Roman gods" to cell(zs, "XXXV"),
@@ -699,7 +728,9 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
                         Row(Modifier.horizontalScroll(rememberScrollState())) { TreeOfLife.PATHS.filter { it.value.first == here || it.value.second == here }.forEach { (p, ends) -> val to = if (ends.first == here) ends.second else ends.first
                             FilterChip(p == walkPath && here == walkFrom, { layWalk(p, here) }, { Text("$p ${TreeOfLife.letter(p)} ${trump(p)} → ${TreeOfLife.SEPHIROTH[to - 1]}") }, Modifier.padding(2.dp)) } } }
                     if (treeMode != "none") { Chips(listOf(true to "Doors", false to "No doors"), doors) { doors = it }
-                        if (doors) Chips(tarot.decks.map { it.first to "${it.second} cards" } + ("plain" to "Plain doors"), deck) { deck = it } } }
+                        if (doors) Chips(tarot.decks.map { it.first to "${it.second} cards" } + ("plain" to "Plain doors"), deck) { deck = it }
+                        if (doors) Chips(listOf(0f to "Door size: as fits", 1f to "1 m", 1.5f to "1.5 m", 2f to "2 m"), doorSize) { doorSize = it; ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).edit().putFloat("door_size", it).apply() }
+                        if (doors && deck != "plain") Chips(listOf(true to "Titles under the cards", false to "Cards alone"), doorTitles) { doorTitles = it; ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE).edit().putBoolean("door_titles", it).apply() } } }
                 "Tarot" -> TarotPicker(tarot, if (deck == "plain") "gs" else deck, tarotCard, tarotHeight, { deck = it }, { tarotCard = it }, { tarotHeight = it },
                     { if (placed == null && !placeAtFeet()) Unit else { tarotAt = localCam()?.let { Triple(it.first, it.second, cam[3].toDouble()) }; status = "$tarotCard stands before you." } },
                     if (tarotAt != null) ({ tarotAt = null }) else null)

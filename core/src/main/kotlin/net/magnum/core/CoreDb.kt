@@ -296,6 +296,16 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
         WHERE m.section='correspondences' AND m.body LIKE ?""", "%\"entity\": \"" + entity + "%").use { cur ->
         buildList { while (cur.moveToNext()) runCatching { val o = org.json.JSONObject(cur.getString(1)); val e = o.optString("entity")
             if (e == entity || e.startsWith("$entity ") || e.startsWith("$entity(") || e.startsWith("$entity:")) add(listOf(cur.getString(0), o.optString("key"), o.optString("value"), o.optString("page"))) } } }
+    /** Whether this build's database carries the book readings of the extended placements (tools/gen_placement_readings.py). */
+    fun hasPlacementReadings(): Boolean = q("SELECT name FROM sqlite_master WHERE type='table' AND name='placement_reading'").use { it.moveToFirst() }
+    /** Book statements for the given placement keys (see PlacementLore), in book and page order. */
+    fun placementStatements(keys: Collection<String>): List<PlacementLore.Statement> = if (keys.isEmpty() || !hasPlacementReadings()) emptyList() else
+        keys.distinct().chunked(400).flatMap { part ->
+            q("""SELECT key,kind,context,label,statement,rights,archive_id,work,book_title,author,page,page_basis,pdf_page,tradition,facet,value,deg_from,deg_to
+                 FROM placement_reading WHERE key IN (${part.joinToString(",") { "?" }}) ORDER BY book_title, rowid""", *part.toTypedArray()).use { c ->
+                fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+                buildList { while (c.moveToNext()) add(PlacementLore.Statement(s(0), s(1), s(2), s(3), s(4), s(5), s(6), s(7), s(8), s(9), s(10), s(11), s(12), s(13), s(14), s(15),
+                    if (c.isNull(16)) null else c.getInt(16), if (c.isNull(17)) null else c.getInt(17))) } } }
     /** File name and size of the owner's own PDF for each source (to find it on the phone). */
     fun sourceFiles(): List<Triple<String, String, Long>> = runCatching { q("SELECT f.archive_id, f.filename, COALESCE(f.bytes,0) FROM source_file f").use { c -> buildList { while (c.moveToNext()) add(Triple(c.getString(0), c.getString(1), c.getLong(2))) } } }.getOrDefault(emptyList())
     fun sourceTitle(archiveId: String): String = runCatching { q("SELECT title FROM source WHERE archive_id=?", archiveId).use { c -> if (c.moveToNext()) c.getString(0) else archiveId } }.getOrDefault(archiveId)
