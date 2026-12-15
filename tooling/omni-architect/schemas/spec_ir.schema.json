@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermetic-codex/schemas/spec_ir.schema.json",
+  "title": "HermeticCompiledSpecIR",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "spec_id",
+    "intent",
+    "product_domains",
+    "target_platforms",
+    "constraints",
+    "source_ids",
+    "modules",
+    "success_metrics",
+    "risk_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "spec_id": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "product_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metaphorical_framework": {
+      "type": "string"
+    },
+    "target_platforms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "depends_on",
+          "owner",
+          "acceptance_tests"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "owner": {
+            "type": "string"
+          },
+          "acceptance_tests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "licenses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "security": {
+      "type": "object"
+    },
+    "success_metrics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risk_review": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

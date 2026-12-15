@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermetic-codex/schemas/visual_asset.schema.json",
+  "title": "VisualAsset",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "representation_of",
+    "authenticity",
+    "asset_kind",
+    "license_state",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "representation_of": {
+      "type": "string"
+    },
+    "authenticity": {
+      "enum": [
+        "original",
+        "historical_source",
+        "authorized_reproduction",
+        "artistic_reconstruction",
+        "generated_simulation"
+      ]
+    },
+    "asset_kind": {
+      "enum": [
+        "svg",
+        "png",
+        "jpg",
+        "webp",
+        "glb",
+        "gltf",
+        "shader",
+        "lottie",
+        "other"
+      ]
+    },
+    "license_state": {
+      "enum": [
+        "original_owned",
+        "public_domain_confirmed",
+        "license_cleared",
+        "private_reference_only",
+        "needs_review"
+      ]
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallback_asset_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "theme_variants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accessible_description": {
+      "type": "string"
+    },
+    "symbolic_source_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

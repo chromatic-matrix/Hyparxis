@@ -1,0 +1,44 @@
+{
+"variants": [
+{
+"book": "PLM-0016",
+"claim": "(a) The authors gave Uriel the Venus data in Thomas Rudd's conjuration (Nine Celestial Keys).",
+"verified": "true",
+"pages": "PDF pp. 49, 111, 112 (Ch. 5 Elemental Archangels; Ch. 14 Invocation of the Archangels)",
+"version_a": "Source form as reported by the authors (Rudd MSS, unverified locally): Uriel's invocation identical to Michael's - Salamia, Virtues, Fourth Heaven, Sol, Eloah/Eloha, Tiphereth, Phaa, Sunday.",
+"version_b": "Authors' version: Uriel given Hanael/Anael's Venus data - Dagael, Principalities, Third Heaven, Venus, Jahveh Tzavaot, Netzach, Shaddai. In the Heptameron and Agrippa (via Barrett) these Venus attributions belong to Anael/Haniel, never to Uriel; but Barrett's crystal section (PD, 1801) names Uriel among the angels 'ruling over the Sun, Moon, Venus and Mercury', a PD precedent for Uriel-Venus.",
+"witness": "Barrett, The Magus (1801) Book II [ARCHIVE-BOOK-CHA-0014, corpus pp. 30, 50, 110, 116, 117, 124] incl. Heptameron and Agrippa extracts; Barrett Book I Agrippa scale of four [ARCHIVE-BOOK-CHA-0013 p98]; Book of the Magi verbatim reprint of Barrett [ARCHIVE-BOOK-UNC-0040 p261]. No local copy of Rudd's Nine Celestial Keys (Sloane 3825 / Harley 6482) or of Skinner & Rankine's Keys to the Gateway of Magic exists in corpus.db; Goetia of Dr Rudd [SOL-0065, in copyright] has only the Heptameron directory (Uriel among Sunday south angels and Saturday angels).",
+"recommendation": "Claim confirmed from the book's own words; record's disagreement 'Uriel in Rudd's Keys' (p111) and 'Uriel's planet' (p49) are accurate. Keep both versions in the app: label the Venus set as 'Rankine & d'Este 2008 adaptation (Hanael's attributions)', and the Michael-identical set as 'Rudd MSS per authors, unverified'. Cite Barrett 1801 as PD precedent for Uriel=Venus and Heptameron/Agrippa (Anael/Haniel=Venus) as the dominant PD attribution. Flag the unadapted 'first Day of the Week' clause. Verify Rudd form when a copy of Sloane 3825/Harley 6482 is available."
+},
+{
+"book": "PLM-0016",
+"claim": "(b) The book's metals tables contradict each other.",
+"verified": "true",
+"pages": "PDF pp. 18 (Air table), 22 (Fire), 28 (Water), 32 (Earth), 137-138 (Appendix 4); context p29",
+"version_a": "Chapter 2 tables (pp18, 28): Air = silver, tin; Water = mercury.",
+"version_b": "Appendix 4 (p138): Air = mercury, tin; Water = silver. Fire (gold, iron) and Earth (lead, copper) agree in both; Appendix 4 adds brass to Fire.",
+"witness": "Internal comparison within the book (no external witness needed); Agrippa list as quoted by the authors on p137.",
+"recommendation": "Contradiction confirmed, limited to the silver/mercury swap between Air and Water. Prefer Appendix 4 as the authors' stated, planet-consistent list (Mercury->Air, Moon->Water) and show Ch.2 values as a variant note; keep Agrippa's list as a separate PD-sourced row."
+},
+{
+"book": "PLM-0016",
+"claim": "(c-1) The authors altered the Levi text (Dealing with Vexatious Elementals).",
+"verified": "partly",
+"pages": "PDF p153 (Appendix 13); related p57-59",
+"version_a": "Levi/Waite 1896 original wording (not available locally).",
+"version_b": "Rankine & d'Este 2008 adapted wording (p153), explicitly declared as adapted.",
+"witness": "None available locally: no copy of Waite's 1896 Transcendental Magic (or the conjuration text) exists in corpus.db (FTS searches for 'votive serpent', 'chained eagle', 'Caput mortuum' + 'Kadmon' hit only this book).",
+"recommendation": "Alteration is confirmed by the authors' own statement, but the specific changes cannot be verified here. Do not treat p153 text as public-domain Levi. Obtain Waite 1896 (Transcendental Magic, Ritual ch. IV) and diff before use; mark the book's version as an in-copyright adaptation."
+},
+{
+"book": "PLM-0016",
+"claim": "(c-2) The authors altered the Orphic hymn texts (Taylor 1792).",
+"verified": "true",
+"pages": "PDF pp. 127-128 (Zeus), 129 (Hades), 130 (Persephone), 131 (Hera); p154 (definition of Hymn); p159 (bibliography: Taylor 1792)",
+"version_a": "Taylor 1792 PD text: To Thundring Jove, To Pluto, To Proserpine, To Juno (full, Latin names).",
+"version_b": "Rankine & d'Este 2008 abridged/modernised versions with Greek names and added Fire/Earth-oriented lines (Hades 'fiery roots'; Hera 'enlivening power', 'families and homes').",
+"witness": "Thomas Taylor, The Hymns of Orpheus (1792), as reprinted in Dunn 2018 Appendix II [ARCHIVE-BOOK-PGM-0026, corpus pp. 290-294, 299-300; note: Dunn says corrected from a facsimile].",
+"recommendation": "Confirmed; record's 'Hymn texts' disagreement (pp127-131) is accurate, and the alteration is author-disclosed (p154). Use Taylor's PD text from PGM-0026 as the canonical version; store the book's versions only as paraphrased/attributed in-copyright adaptations. Note Hera's hymn still carries Taylor's air imagery ('cærulean air', winds) despite Hera being assigned to Earth."
+}
+]
+}

@@ -1,0 +1,704 @@
+{
+"source": "Unicode character names (Unicode Standard); glyphs drawn with Noto Sans Symbols (OFL) and the phone font",
+"alchemical": [
+{
+"cp": "U+1F700",
+"ch": "🜀",
+"name": "Quintessence"
+},
+{
+"cp": "U+1F701",
+"ch": "🜁",
+"name": "Air"
+},
+{
+"cp": "U+1F702",
+"ch": "🜂",
+"name": "Fire"
+},
+{
+"cp": "U+1F703",
+"ch": "🜃",
+"name": "Earth"
+},
+{
+"cp": "U+1F704",
+"ch": "🜄",
+"name": "Water"
+},
+{
+"cp": "U+1F705",
+"ch": "🜅",
+"name": "Aquafortis"
+},
+{
+"cp": "U+1F706",
+"ch": "🜆",
+"name": "Aqua Regia"
+},
+{
+"cp": "U+1F707",
+"ch": "🜇",
+"name": "Aqua Regia-2"
+},
+{
+"cp": "U+1F708",
+"ch": "🜈",
+"name": "Aqua Vitae"
+},
+{
+"cp": "U+1F709",
+"ch": "🜉",
+"name": "Aqua Vitae-2"
+},
+{
+"cp": "U+1F70A",
+"ch": "🜊",
+"name": "Vinegar"
+},
+{
+"cp": "U+1F70B",
+"ch": "🜋",
+"name": "Vinegar-2"
+},
+{
+"cp": "U+1F70C",
+"ch": "🜌",
+"name": "Vinegar-3"
+},
+{
+"cp": "U+1F70D",
+"ch": "🜍",
+"name": "Sulfur"
+},
+{
+"cp": "U+1F70E",
+"ch": "🜎",
+"name": "Philosophers Sulfur"
+},
+{
+"cp": "U+1F70F",
+"ch": "🜏",
+"name": "Black Sulfur"
+},
+{
+"cp": "U+1F710",
+"ch": "🜐",
+"name": "Mercury Sublimate"
+},
+{
+"cp": "U+1F711",
+"ch": "🜑",
+"name": "Mercury Sublimate-2"
+},
+{
+"cp": "U+1F712",
+"ch": "🜒",
+"name": "Mercury Sublimate-3"
+},
+{
+"cp": "U+1F713",
+"ch": "🜓",
+"name": "Cinnabar"
+},
+{
+"cp": "U+1F714",
+"ch": "🜔",
+"name": "Salt"
+},
+{
+"cp": "U+1F715",
+"ch": "🜕",
+"name": "Nitre"
+},
+{
+"cp": "U+1F716",
+"ch": "🜖",
+"name": "Vitriol"
+},
+{
+"cp": "U+1F717",
+"ch": "🜗",
+"name": "Vitriol-2"
+},
+{
+"cp": "U+1F718",
+"ch": "🜘",
+"name": "Rock Salt"
+},
+{
+"cp": "U+1F719",
+"ch": "🜙",
+"name": "Rock Salt-2"
+},
+{
+"cp": "U+1F71A",
+"ch": "🜚",
+"name": "Gold"
+},
+{
+"cp": "U+1F71B",
+"ch": "🜛",
+"name": "Silver"
+},
+{
+"cp": "U+1F71C",
+"ch": "🜜",
+"name": "Iron Ore"
+},
+{
+"cp": "U+1F71D",
+"ch": "🜝",
+"name": "Iron Ore-2"
+},
+{
+"cp": "U+1F71E",
+"ch": "🜞",
+"name": "Crocus Of Iron"
+},
+{
+"cp": "U+1F71F",
+"ch": "🜟",
+"name": "Regulus Of Iron"
+},
+{
+"cp": "U+1F720",
+"ch": "🜠",
+"name": "Copper Ore"
+},
+{
+"cp": "U+1F721",
+"ch": "🜡",
+"name": "Iron-Copper Ore"
+},
+{
+"cp": "U+1F722",
+"ch": "🜢",
+"name": "Sublimate Of Copper"
+},
+{
+"cp": "U+1F723",
+"ch": "🜣",
+"name": "Crocus Of Copper"
+},
+{
+"cp": "U+1F724",
+"ch": "🜤",
+"name": "Crocus Of Copper-2"
+},
+{
+"cp": "U+1F725",
+"ch": "🜥",
+"name": "Copper Antimoniate"
+},
+{
+"cp": "U+1F726",
+"ch": "🜦",
+"name": "Salt Of Copper Antimoniate"
+},
+{
+"cp": "U+1F727",
+"ch": "🜧",
+"name": "Sublimate Of Salt Of Copper"
+},
+{
+"cp": "U+1F728",
+"ch": "🜨",
+"name": "Verdigris"
+},
+{
+"cp": "U+1F729",
+"ch": "🜩",
+"name": "Tin Ore"
+},
+{
+"cp": "U+1F72A",
+"ch": "🜪",
+"name": "Lead Ore"
+},
+{
+"cp": "U+1F72B",
+"ch": "🜫",
+"name": "Antimony Ore"
+},
+{
+"cp": "U+1F72C",
+"ch": "🜬",
+"name": "Sublimate Of Antimony"
+},
+{
+"cp": "U+1F72D",
+"ch": "🜭",
+"name": "Salt Of Antimony"
+},
+{
+"cp": "U+1F72E",
+"ch": "🜮",
+"name": "Sublimate Of Salt Of Antimony"
+},
+{
+"cp": "U+1F72F",
+"ch": "🜯",
+"name": "Vinegar Of Antimony"
+},
+{
+"cp": "U+1F730",
+"ch": "🜰",
+"name": "Regulus Of Antimony"
+},
+{
+"cp": "U+1F731",
+"ch": "🜱",
+"name": "Regulus Of Antimony-2"
+},
+{
+"cp": "U+1F732",
+"ch": "🜲",
+"name": "Regulus"
+},
+{
+"cp": "U+1F733",
+"ch": "🜳",
+"name": "Regulus-2"
+},
+{
+"cp": "U+1F734",
+"ch": "🜴",
+"name": "Regulus-3"
+},
+{
+"cp": "U+1F735",
+"ch": "🜵",
+"name": "Regulus-4"
+},
+{
+"cp": "U+1F736",
+"ch": "🜶",
+"name": "Alkali"
+},
+{
+"cp": "U+1F737",
+"ch": "🜷",
+"name": "Alkali-2"
+},
+{
+"cp": "U+1F738",
+"ch": "🜸",
+"name": "Marcasite"
+},
+{
+"cp": "U+1F739",
+"ch": "🜹",
+"name": "Sal-Ammoniac"
+},
+{
+"cp": "U+1F73A",
+"ch": "🜺",
+"name": "Arsenic"
+},
+{
+"cp": "U+1F73B",
+"ch": "🜻",
+"name": "Realgar"
+},
+{
+"cp": "U+1F73C",
+"ch": "🜼",
+"name": "Realgar-2"
+},
+{
+"cp": "U+1F73D",
+"ch": "🜽",
+"name": "Auripigment"
+},
+{
+"cp": "U+1F73E",
+"ch": "🜾",
+"name": "Bismuth Ore"
+},
+{
+"cp": "U+1F73F",
+"ch": "🜿",
+"name": "Tartar"
+},
+{
+"cp": "U+1F740",
+"ch": "🝀",
+"name": "Tartar-2"
+},
+{
+"cp": "U+1F741",
+"ch": "🝁",
+"name": "Quick Lime"
+},
+{
+"cp": "U+1F742",
+"ch": "🝂",
+"name": "Borax"
+},
+{
+"cp": "U+1F743",
+"ch": "🝃",
+"name": "Borax-2"
+},
+{
+"cp": "U+1F744",
+"ch": "🝄",
+"name": "Borax-3"
+},
+{
+"cp": "U+1F745",
+"ch": "🝅",
+"name": "Alum"
+},
+{
+"cp": "U+1F746",
+"ch": "🝆",
+"name": "Oil"
+},
+{
+"cp": "U+1F747",
+"ch": "🝇",
+"name": "Spirit"
+},
+{
+"cp": "U+1F748",
+"ch": "🝈",
+"name": "Tincture"
+},
+{
+"cp": "U+1F749",
+"ch": "🝉",
+"name": "Gum"
+},
+{
+"cp": "U+1F74A",
+"ch": "🝊",
+"name": "Wax"
+},
+{
+"cp": "U+1F74B",
+"ch": "🝋",
+"name": "Powder"
+},
+{
+"cp": "U+1F74C",
+"ch": "🝌",
+"name": "Calx"
+},
+{
+"cp": "U+1F74D",
+"ch": "🝍",
+"name": "Tutty"
+},
+{
+"cp": "U+1F74E",
+"ch": "🝎",
+"name": "Caput Mortuum"
+},
+{
+"cp": "U+1F74F",
+"ch": "🝏",
+"name": "Scepter Of Jove"
+},
+{
+"cp": "U+1F750",
+"ch": "🝐",
+"name": "Caduceus"
+},
+{
+"cp": "U+1F751",
+"ch": "🝑",
+"name": "Trident"
+},
+{
+"cp": "U+1F752",
+"ch": "🝒",
+"name": "Starred Trident"
+},
+{
+"cp": "U+1F753",
+"ch": "🝓",
+"name": "Lodestone"
+},
+{
+"cp": "U+1F754",
+"ch": "🝔",
+"name": "Soap"
+},
+{
+"cp": "U+1F755",
+"ch": "🝕",
+"name": "Urine"
+},
+{
+"cp": "U+1F756",
+"ch": "🝖",
+"name": "Horse Dung"
+},
+{
+"cp": "U+1F757",
+"ch": "🝗",
+"name": "Ashes"
+},
+{
+"cp": "U+1F758",
+"ch": "🝘",
+"name": "Pot Ashes"
+},
+{
+"cp": "U+1F759",
+"ch": "🝙",
+"name": "Brick"
+},
+{
+"cp": "U+1F75A",
+"ch": "🝚",
+"name": "Powdered Brick"
+},
+{
+"cp": "U+1F75B",
+"ch": "🝛",
+"name": "Amalgam"
+},
+{
+"cp": "U+1F75C",
+"ch": "🝜",
+"name": "Stratum Super Stratum"
+},
+{
+"cp": "U+1F75D",
+"ch": "🝝",
+"name": "Stratum Super Stratum-2"
+},
+{
+"cp": "U+1F75E",
+"ch": "🝞",
+"name": "Sublimation"
+},
+{
+"cp": "U+1F75F",
+"ch": "🝟",
+"name": "Precipitate"
+},
+{
+"cp": "U+1F760",
+"ch": "🝠",
+"name": "Distill"
+},
+{
+"cp": "U+1F761",
+"ch": "🝡",
+"name": "Dissolve"
+},
+{
+"cp": "U+1F762",
+"ch": "🝢",
+"name": "Dissolve-2"
+},
+{
+"cp": "U+1F763",
+"ch": "🝣",
+"name": "Purify"
+},
+{
+"cp": "U+1F764",
+"ch": "🝤",
+"name": "Putrefaction"
+},
+{
+"cp": "U+1F765",
+"ch": "🝥",
+"name": "Crucible"
+},
+{
+"cp": "U+1F766",
+"ch": "🝦",
+"name": "Crucible-2"
+},
+{
+"cp": "U+1F767",
+"ch": "🝧",
+"name": "Crucible-3"
+},
+{
+"cp": "U+1F768",
+"ch": "🝨",
+"name": "Crucible-4"
+},
+{
+"cp": "U+1F769",
+"ch": "🝩",
+"name": "Crucible-5"
+},
+{
+"cp": "U+1F76A",
+"ch": "🝪",
+"name": "Alembic"
+},
+{
+"cp": "U+1F76B",
+"ch": "🝫",
+"name": "Bath Of Mary"
+},
+{
+"cp": "U+1F76C",
+"ch": "🝬",
+"name": "Bath Of Vapours"
+},
+{
+"cp": "U+1F76D",
+"ch": "🝭",
+"name": "Retort"
+},
+{
+"cp": "U+1F76E",
+"ch": "🝮",
+"name": "Hour"
+},
+{
+"cp": "U+1F76F",
+"ch": "🝯",
+"name": "Night"
+},
+{
+"cp": "U+1F770",
+"ch": "🝰",
+"name": "Day-Night"
+},
+{
+"cp": "U+1F771",
+"ch": "🝱",
+"name": "Month"
+},
+{
+"cp": "U+1F772",
+"ch": "🝲",
+"name": "Half Dram"
+},
+{
+"cp": "U+1F773",
+"ch": "🝳",
+"name": "Half Ounce"
+}
+],
+"planets": [
+{
+"name": "Sun",
+"ch": "☉",
+"cp": "U+2609"
+},
+{
+"name": "Moon",
+"ch": "☽",
+"cp": "U+263D"
+},
+{
+"name": "Mercury",
+"ch": "☿",
+"cp": "U+263F"
+},
+{
+"name": "Venus",
+"ch": "♀",
+"cp": "U+2640"
+},
+{
+"name": "Earth",
+"ch": "♁",
+"cp": "U+2641"
+},
+{
+"name": "Mars",
+"ch": "♂",
+"cp": "U+2642"
+},
+{
+"name": "Jupiter",
+"ch": "♃",
+"cp": "U+2643"
+},
+{
+"name": "Saturn",
+"ch": "♄",
+"cp": "U+2644"
+},
+{
+"name": "Uranus",
+"ch": "♅",
+"cp": "U+2645"
+},
+{
+"name": "Neptune",
+"ch": "♆",
+"cp": "U+2646"
+},
+{
+"name": "Pluto",
+"ch": "♇",
+"cp": "U+2647"
+}
+],
+"zodiac": [
+{
+"name": "Aries",
+"ch": "♈",
+"cp": "U+2648"
+},
+{
+"name": "Taurus",
+"ch": "♉",
+"cp": "U+2649"
+},
+{
+"name": "Gemini",
+"ch": "♊",
+"cp": "U+264A"
+},
+{
+"name": "Cancer",
+"ch": "♋",
+"cp": "U+264B"
+},
+{
+"name": "Leo",
+"ch": "♌",
+"cp": "U+264C"
+},
+{
+"name": "Virgo",
+"ch": "♍",
+"cp": "U+264D"
+},
+{
+"name": "Libra",
+"ch": "♎",
+"cp": "U+264E"
+},
+{
+"name": "Scorpius",
+"ch": "♏",
+"cp": "U+264F"
+},
+{
+"name": "Sagittarius",
+"ch": "♐",
+"cp": "U+2650"
+},
+{
+"name": "Capricorn",
+"ch": "♑",
+"cp": "U+2651"
+},
+{
+"name": "Aquarius",
+"ch": "♒",
+"cp": "U+2652"
+},
+{
+"name": "Pisces",
+"ch": "♓",
+"cp": "U+2653"
+}
+]
+}

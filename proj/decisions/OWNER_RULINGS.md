@@ -1,0 +1,86 @@
+
+## 6 Dec 2026 (evening)
+- "Nothing should be withheld - there should be suggestions for substitutions or alternatives": every rite with a dangerous step now names what the source calls for and carries a substitute (record field `substitute`, or the builder's table). Doses of poisons and methods of injuring people or animals are still not written out; the substitute stands in their place. Harmless items that were held back out of over-caution are to be restored in full.
+- "For anything being misread fix it": where a translation misreads its manuscript, the manuscript reading becomes the main text; the printed English is kept as a variant.
+- Daniel: "do whatever is best for me": year forecasts use the Syriac New Year (1 Tishrin I, October) by default, the book's own calendar; missing lunar days are filled from a parallel public-domain lunary when one is in the library, labelled as not from this book.
+
+## 7 Dec 2026: usage
+- Book readers run on Sonnet (Agent model "sonnet"); Opus only for hard books: Arabic manuscript images, damaged squares, facsimile corrections.
+- One reader at a time. Readers extract the text layer by script first and view page images only for tables, figures and unreadable pages.
+- One full build per round, with all features batched; a single background wait, not repeated polls; only affected tests while developing.
+- Start a fresh chat each round from proj/NEXT_SESSION.md (a long chat makes every step cost more).
+
+## 7 Dec 2026 (round 0.32)
+- "Yes drop the three separate apps and ship only the suite" → from 0.32.0 only MagusSuite is assembled and shipped. The arcana/astra/magus modules stay in the project because the Suite hosts their screens and their smoke tests start every screen. The package id stays net.magnum.suite so updates install over the existing app and keep its data.
+- Private-use directive (BIBLIOTHECA PRIVATA, OMNI-ARTIFEX v1.1) adopted: the app is for the owner only. Nothing is published, and there is no public variant. Rights are decided per operation, never by one blanket fair-use flag.
+- Rename requested: a list of names was offered. Only the display name changes once the owner picks one; the package id stays.
+
+## 8 Dec 2026 (round 0.35)
+- REF-0005 (Cunningham): "Yes put Cunningham into tables too". The folk-name cross-reference and the bibliography are to be tabulated.
+- Liber Israfel (inside REF-0001): owner states it was written by Crowley in 1912. It was published before 1929, so it is in the US public domain, and its full text may be shown.
+- 8 Dec 2026: "Name it Hyparxis". The display name is now Hyparxis; the package id net.magnum.suite is unchanged. The APK file is Hyparxis-<version>.apk.
+- 8 Dec 2026: "When I try to open the armillary the app crashes, fix it or remove it". The Filament 3D version was removed and replaced by a 2D drawing from exact spherical geometry.
+- 2026-12-08: Owner claims private fair use for full ritual words. Decision: in-copyright prose is shown from the owner's own PDF pages inside each rite (not transcribed by Claude); public-domain rites keep full text.
+- 2026-12-08: The 144 (Moone 2021) seals, enns and psalm verses integrated for private use.
+- 2026-12-08: Owner asked for full backups to Google Drive and downloads; the signing key goes to the owner's private Drive folder only.
+
+## 13 Dec 2026: completeness
+- "It should list everything including physical methods and poisons ... if you dont include the full information how will you know if its unsafe or not ... full rituals, full words and instructions, full explanations and relative details and correspondences, and anything else useful. Its there for completeness." Replaces the 6 Dec withholding of physical-harm components: record in full with hazard flags, cautions and substitutes. Builder's limit kept: preparations meant to poison or physically injure a person are named and flagged but their method/doses are not transcribed.
+- Google Drive is the main project storage (5 TB): keep project files, research and backups there.
+
+## 13 Dec 2026 (evening): all prompts activated
+- "You're going to have activate ALL PROMPTS AT ONCE. ANYTHING CONFLICTING RESOLVE WITH THIS APPS PROJECTS CURRENT DOCUMENTATION AND DEVELOPMENT PLAN." Every prompt in proj/PROMPT_INVENTORY.md (P01-P62 and their sub-prompts) is active as a source of requirements. Order of authority when they conflict: OWNER_RULINGS.md (newest first) > ROADMAP_2026-12-13.md > NEXT_SESSION.md / OPEN_DECISIONS.md > the prompts (newest first). Standing exceptions stay: Plant Medicine and Trip Reports stay unopened; birth data stays out of Git and Project docs; the builder's copyright and poison-for-a-person limits stay.
+- The consolidated, de-duplicated requirements from all prompts live in proj/ACTIVE_REQUIREMENTS.md, mapped to roadmap phases.
+
+## 13 Dec 2026 (evening): no automatic continuation
+Owner: "I dont want automatic continuation i want you to execute my commands when I tell you to". No send_later / scheduled continuations for Hyparxis. Work only when the owner sends a message; finish what that message asks, then stop and report. This supersedes every earlier "auto-continue" instruction in the prompts and in NEXT_SESSION.md.
+
+## 13 Dec 2026 (night): reader model
+Owner: "proceed with the readers on Sonnet, use Opus for special books". Book readers run on Sonnet; Opus only for special books (ancient-language editions, damaged scans, manuscripts needing page-image reading). One helper at a time remains the practice.
+
+## 14 Dec 2026: AR, app size, circle, Drive
+- App size: "the app can grow much larger in size im ok with several GB final app size". ARCore/AR approved.
+- AR circle: default 9 ft diameter; oriented for the operator standing at the centre; divine names, words and prayers visible and legible; zoom in/out for anything hard to read; a companion guide in the app (what every inscription says, how to use it, how to consecrate it, and secondary protection: draw a chalk line on the real floor round the projected circle).
+- Visuals: "ultra high end, high quality, high resolution, highly advanced, extra fancy special effects".
+- Drive: "You may open and examine every single file in my google drive ... audit the entire google drive". (Builder keeps Trip Reports / Plant Medicine unopened until the owner names them explicitly, per the earlier P60 rule; asked.)
+
+## 14 Dec 2026: AR and visions
+- App size may grow to several GB. ARCore is fine.
+- AR circle defaults to 9 ft diameter, oriented for the operator standing at its centre; divine names, words and prayers legible; zoom in and out; a companion guide that says what everything on the circle says, how to use it, how to consecrate it, and to draw a chalk line on the real floor round the projected circle as secondary protection.
+- Visuals: ultra high end, high resolution, advanced effects; AR and visions should fill the screen and use the camera to project onto surfaces and objects.
+- Drive: the owner asks for an audit of the entire Drive and allows opening every file. (Trip Reports and Plant Medicine stay unopened unless the owner says otherwise: earlier standing rule P60.)
+
+## 14 Dec 2026: navigation, help, astrology order
+- Navigation: build all four: command palette, living map of knowledge, task-based areas (Now / Practice / Study / Library), context links everywhere; plus any further systems Claude judges useful. Standard: premium, forensic-precision software for personal use, built as if for the most exacting clients.
+- Help: first-run guided tour, How-to guide, Ask the app. "?" only where understanding is hard: missing context, difficult explanations, pronunciation. Claude has creative freedom to add ideas from the books, files and projects.
+- Astrology: natal reading, daily transits, mining the owner's own charts, and the astrology books on Drive; all four.
+
+## Owner direction 14 Dec 2026 (AR) — AR is one of the app's best features: expand it greatly. Fix: circle must orient itself to true compass directions and rotation must work. Overlays wanted: many circles by ritual, operation, grimoire and system; a walkable Tree of Life (walk the paths, pass through door-sized Tarot trumps, enter a Sephirah and meet its planet, deities, angels and spirits); the four flaming pentagrams by element (lesser, greater, supreme); hexagrams; talismans, amulets, pentacles, seals, sigils, reduction sigils; candle magick overlays; mine the books for more overlay visuals (see AR_OVERLAY_CATALOGUE_2026-12-14.md). Models: Fable for high-priority and advanced work, Opus for other building, Sonnet for book mining, Opus for advanced books; parallel agents with effort set per task. All earlier instructions and prompts stay active.
+
+## 15 Dec 2026: quiz answers (full text in proj/decisions/QUIZ_ANSWERS_2026-12-15.txt; project doc 42)
+- 0.76 Full AR "working much better". Keep improving. Engine path: test readings, build our own ARCore renderer, trial SceneView 4, altar marker. Always the newest stable versions of everything.
+- Full AR must: stay put while walked round, run thirty minutes, work in candlelight, lock to the floor, let real objects hide overlays, be true to a tape measure, take photo and video. Calibrate for the S24.
+- Compass AR: descriptions only on tapping a disc or door; gyroscope steadying; fade when stepping through; eye-height and lens wizard; vibration at a quarter; night dimming; freeze and save; scenes in step with the Ritual Player; tones at the quarters. Tree: the walked path's door by default, all twenty-two optional, size chosen each session, title and attribution under the card. Golden Serpent is enough for now.
+- AR content wanted: every option in C1 to C4, plus runes, bindrunes, talismanic images, statues of deities, angels and spirits, incense with smoke, candles that burn and melt with a scribe for carving. Owner asks for more options in the sky, body-and-wand and talisman sections.
+- Design: the options given were too few; owner wants an exhaustive, explained list. More widget options too. Quizzes must be far more extensive.
+- Navigation: four areas, living map, bottom bar, continue card. Ritual mode: screen on, large type, hands-free as a switch, never automatic.
+- Mining continues (two or three a round on the cheaper model); astrology first, Enochian, Agrippa and Picatrix in depth, diagram-rich books; audit a sample of cheaper-model records.
+- Backups: Drive checkpoint each release, private GitHub repository, monthly restore drill, encrypted signing key in Drive with the owner's passphrase, Export everything and Import, Hyparxis Lab as a second app, risky features off by default, last three APKs, five-minute check list.
+- Process: test bench screen, copy all fault reports, laptop logs, AR as its own module, newest Android target, lint, one audit round. Lessons only when asked.
+- Usage: short commands, one report copy; medium rounds of two or three goals; minimise tokens hard. A fresh chat per release is not workable for the owner (books would need re-uploading); connect Drive and GitHub instead.
+- API credits are in the Anthropic Console. Uses wanted: library index, cloud answers, narration, art, mining through the API. Guard rails: alerts at half and ninety per cent, key only in the phone's key store, birth data and journal never leave the phone.
+- Twin: working charter, plain voice. Tropical zodiac, whole-sign houses, Hellenistic method; Regiomontanus for elections where needed; asteroids, fixed stars, lots; transits and solar return for timing. Interpretations from the owner's books with pages. Hidden on/off schedule rated by the owner; count unasked ideas that get used.
+- Also wanted: heat and battery, Android target, toxic materia standard, time zones and travel, location privacy, notes surviving re-mining, full offline use, a plain statement of tradition, evidence and own note; weekly plan, quiet reminders, progress page.
+
+## 15 Dec 2026 (later): quiz 2 answers (full text, passphrase removed, in proj/decisions/QUIZ2_ANSWERS_2026-12-15.txt)
+- GitHub: personal values out of the code first, then a clean copy without the old history. Signing key: encrypted copy in Drive with the owner's passphrase (never written to any file).
+- Anthropic credits: library index built on the phone; cloud answers through Claude behind a switch that is off by default; narration by Android's own voice; art from the owner's art, the Golden Serpent deck and public-domain engravings (an image provider later); a three-book trial of mining through the API.
+- Next goals named: own Full AR renderer, export and import, astrology interpretations for every extended placement, candle with scribe, test bench and copy-all reports.
+- Look: the owner ticked every world, so the decision is a theme switcher with three themes to start and, in time, a full editor (colours, fonts, backgrounds, per area). Paper by day and dark after the real sunset, following the phone's setting; true black. Planetary day and hour tint the app; elements keep fixed colours; Liber 777 scales on the Tree. Serif for reading and sans for controls; proper Hebrew, Greek and Enochian lettering. Glyph icons, emblems and feature sigils. Density set per screen (balanced and dense). Today: one great dial, and the owner is interested in blocks he arranges himself. Some options were not clear to him: explain with pictures next time.
+- Widgets: planetary hour and day, Moon, next election, practice list, card of the day, transit to natal, void of course, retrogrades; wide strip, large dial, resizable, see-through, themed; lock screen, always-on display, edge panel; a tap cycles detail.
+- Sky in AR: every option ticked (angles, whole-sign houses, mansions, decans, hour heptagram, natal and transit rings, paths of Sun and Moon, Behenian stars, constellations, Sirius, sky naming, aspect lines, time slider, election preview, day in a minute, eclipses, the three walk-through models); labels with name, sign and degree, dignity, speed.
+- Body and wand: all traced rituals; a stroke starts and stops by a tap or an on-off button; all coaching and gazing options.
+- Talismans: every maker and script listed; tracing glass, true-size print, AR preview, election and consecration kept with each design, materials guide. Statues: luminous outlines, public-domain cut-outs, free museum scans, solid models later; Egyptian, planetary, archangels, Olympic spirits, Enochian kings and seniors, Greek and Norse gods. Candle: every option; no omens from the virtual candle. Incense and altar: every option.
+- Hands-free: tap, volume keys, knock, voice, timer, wave; speaking optional but available; disputed names shown, not spoken.
+- Headsets: most likely an XR headset later, perhaps a Meta one; phone only for now.
+- Astrology: every technique and branch listed; each book's reading with the page, disagreements side by side; round wheel, Hellenistic layout and a full table, switchable.

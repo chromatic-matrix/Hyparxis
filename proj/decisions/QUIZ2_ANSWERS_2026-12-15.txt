@@ -1,0 +1,290 @@
+Quiz 2 answers (Hyparxis deep dive, 15 Dec 2026)
+
+## Four things I need from you first
+N1 GitHub: I stopped before pushing
+  - Move those values out of the code first, then push a clean copy without the old history
+N2 Signing key passphrase
+  note: [a passphrase was given here; it is not kept in any file]
+N3 Anthropic credits: what they can and cannot buy
+  - Library index: build it on the phone, free and private
+  - Cloud answers in Ask your books, through Claude, behind a switch that is off by default
+  - Narration: use Android's built-in voice
+  - Art: use only your own art, the Golden Serpent deck and public-domain engravings
+  - Art: find an image provider later
+  - Mining through the API: try three books and compare the cost with chat
+N4 Pick three goals for the next round
+  - Our own Full AR renderer
+  - Export everything and Import
+  - Astrology interpretations for every extended placement
+  - Candle with scribe
+  - Test bench screen and copy-all-reports
+
+## Look: the visual world
+V1 The overall world. Pick up to three to see as mock-ups
+  - Obsidian and gold, refined
+  - Illuminated manuscript
+  - Woodcut and letterpress
+  - Brass instrument
+  - Celestial atlas
+  - Stained glass
+  - Alchemical laboratory
+  - Temple stone
+  - Rosicrucian vault
+  - Hermetic minimal
+  - Chromatic dreamscape
+  - Living nebula
+  - Old library
+  - Art nouveau
+  - Frosted glass
+  - A different world for each area
+  - A look that follows the sky
+V2 Light and dark
+  - Follow the phone's setting
+  - Paper by day, dark after sunset, changed by the real sunset
+  - True black backgrounds
+V3 What colour should mean
+  - The planetary day and hour tint the whole app
+  - Elements have fixed colours everywhere
+  - Sephiroth and paths use the scales from Liber 777
+V4 Lettering
+  - Renaissance book serif for headings
+  - Engraved Roman capitals for headings
+  - Blackletter for titles only
+  - Modern geometric sans
+  - Serif for reading, sans for controls
+  - Better Hebrew, Greek and Enochian lettering
+V5 Icons
+  - Astrological and alchemical glyphs as the icons
+  - Small engraved pictures, one emblem for each feature
+  - A sigil made for each feature
+V6 Movement
+  - Subtle: soft fades only
+  - Mechanical: dials turn, pages turn, rings rotate to the hour
+  - Living: slow glows and drifting stars
+  - Cinematic moves between areas
+  - A small vibration with important moves
+V7 Surface
+  - Flat colour
+  - Paper grain
+  - Engraved metal
+  - Frosted glass
+  - Stone
+  - Woven cloth, like an altar cloth
+V8 How much on one screen
+  - Let me set it for each screen
+  note: Balanced and Dense
+V9 Shapes of panels and frames
+  - Sharp rectangles
+  - Soft rounded corners
+  - Arches and vesicas
+  - Circles and rings, like dials
+  - Seven-sided and other geometric frames
+V10 Pictures in the app
+  - Golden Serpent art as headers
+  - Engravings pulled from your public-domain books
+  - My own designs from Drive
+  - Drawn by the app itself: diagrams, seals, charts
+V11 Sound
+  - Silent
+  - A bell or bowl for cues
+  - Tones for the planets
+  - Quiet ambient sound in ritual mode
+V12 The Today screen
+  - One great dial: hour, day, Sun, Moon, with details on tap
+  note: Im interested in the blocks I arrange myself option, some of these options I dont really understand.
+V13 How should we decide?
+  - Build a theme switcher and three themes, so I can change my mind any time
+V14 How far should I be able to customise?
+  - A full editor: colours, fonts, backgrounds, per area
+
+## Widgets and other surfaces
+W1 Which widgets?
+  - Planetary hour and day
+  - Moon: phase, sign and mansion
+  - Next election window, counting down
+  - Today's practice list, with ticks
+  - Card of the day
+  - Today's transit to my chart
+  - Moon void of course
+  - Which planets are retrograde
+W2 Size and style
+  - Wide strip
+  - Large dial
+  - Resizable
+  - See-through, to sit over my wallpaper
+  - Matches the app's theme
+W3 Other places the app could show
+  - Lock-screen widget
+  - Always-on display line
+  - Samsung's edge panel
+W4 Tapping a widget
+  - Cycles through more detail
+
+## The sky in the room: more options
+S1 Rings and posts
+  - The four angles as posts at their true directions: rising, culminating, setting, anti-culminating
+  - Whole-sign houses as twelve wedges on the floor round you
+  - The twenty-eight lunar mansions as a ring, the Moon standing in hers
+  - The thirty-six decans as a ring, with their images
+  - Planetary hours as a heptagram on the floor, showing the order
+  - My natal ring fixed, the moving sky as a second ring round it
+S2 Lights overhead
+  - The Sun's path across the room for today, rise to set
+  - The Moon's path for tonight
+  - Behenian fixed stars at their true places, each with its sigil
+  - Constellation figures
+  - Sirius marked, with its rising for the Egyptian year
+  - Point the phone at the sky and it names what is there
+S3 Relations and time
+  - Aspect lines drawn across the floor between planets
+  - A time slider: drag the sky forward to find an election, and watch it change
+  - An election preview: 'at 21:14 Jupiter rises over there'
+  - Play a whole day in a minute
+  - Eclipses and occultations
+S4 Models to walk through
+  - The spheres of the old cosmos, Earth at the centre, as shells you walk out through
+  - The heavens of Assiah from the Qabalah, as nested spheres
+  - The Tree of Life set against the sky, each Sephirah toward its planet tonight
+S5 Labels on planets
+  - Glyph and name
+  - Sign and degree
+  - Dignity: domicile, exaltation, detriment, fall
+  - Speed and retrograde
+
+## The body and the wand: more options
+B1 Rituals traced in the room
+  - LBRP with a ghost line to follow at each quarter
+  - Hexagram rituals the same way
+  - Rose Cross ritual: the crosses placed at the room's corners
+  - Star Ruby and Star Sapphire
+  - Qabalistic Cross as lines of light on your body
+  - Circumambulation counter: counts your circuits by compass
+B2 How a stroke begins and ends
+  - Tap the screen to start and stop
+  note: A button to toggle on and off might be useful
+B3 Coaching
+  - Breath pacer: a ring that swells and sinks for the fourfold breath
+  - Vibration meter: the microphone shows how long and steady you hold a name
+  - Posture check with the front camera: compares your stance with the sign
+  - Stillness timer: the phone on your body counts every movement in asana
+  - God-form outline, life-size, to step into
+  - Grade signs and postures as life-size cards
+B4 Gazing
+  - Tattva cards with a timer for the after-image
+  - Black mirror: the screen as a dark glass, dimmed
+  - A candle flame alone on a black screen, for steady gazing
+  - The aura or sphere of sensation drawn round you in mirror view
+
+## Talismans, images, candles and incense
+T1 Kinds of talisman and amulet to build makers for
+  - Planetary talismans with kamea, seal and intelligence
+  - Image talismans from the Picatrix: planets, decans, mansions
+  - Pentacles of the Key of Solomon
+  - Abramelin squares
+  - Seals of the Arbatel
+  - Lunar mansion talismans, all twenty-eight
+  - Fixed-star talismans with stone and herb
+  - Papyri-style amulets: names written as wings, hearts and triangles
+  - Hebrew amulets with names and angelic letters
+  - Lamen designer
+  - Ring engraving plans
+T2 Scripts and signs
+  - Elder Futhark runes
+  - Younger Futhark and Anglo-Saxon runes
+  - Bindrune builder: join runes on one stave
+  - Icelandic staves, shown with the manuscript each comes from
+  - Theban, Celestial, Malachim and Passing the River
+  - Enochian letters
+  - Word sigils by the letter-reduction method
+  - Sigils on a kamea or the rose cross
+T3 From screen to the real thing
+  - Tracing glass: see the design over your paper through the camera and draw along it
+  - Print at true size
+  - Life-size preview on the altar in AR
+  - The election chart and consecration script kept with each design
+  - Materials guide: metal, colour, ink, incense for the planet, with hazard flags
+T4 Statues and figures in the room
+  - Luminous outlines we draw ourselves
+  - Cut-out figures from public-domain art, standing upright
+  - Solid scans from museums that publish them freely
+  - Solid models, once our own renderer exists
+T5 Which beings first?
+  - Egyptian gods
+  - The seven planetary gods
+  - Archangels of the quarters
+  - Olympic spirits
+  - Enochian kings and seniors, by name and sigil
+  note: Greek Gods, Norse Gods
+T6 The candle
+  - Burns in real time for a length I set, from minutes to days
+  - Any colour
+  - Shapes: taper, pillar, seven-knob, figure, glass seven-day
+  - Scribe: carve words, names, sigils, runes and glyphs into the wax
+  - Dressing shown: oil and herbs, drawn toward or away
+  - Several candles laid out by the working
+  - Each burn written to the journal
+  - A companion for a real candle: timer, scribe design to copy, safety reminders
+  - Full-screen candle for gazing
+T7 Reading a candle's burn
+  - No omens from the virtual candle. Say so plainly in the app
+T8 Incense
+  - A censer on the altar with rising smoke
+  - Recipes by planet from your books, with hazard flags and substitutes
+  - Burn timer, and when to add more
+  - Inventory of what I own
+  - Smoke colour and thickness to taste
+T9 The altar
+  - Altar layouts by tradition: Golden Dawn, Thelemic, Solomonic, papyri, my own
+  - Where each tool goes, shown in AR
+  - Outlines of the elemental weapons
+  - A check list before starting
+
+## Hands-free working
+R1 How should a step advance?
+  - A tap anywhere on the screen
+  - Volume keys
+  - A knock on the table, felt by the phone
+  - Voice: next, back, repeat, pause
+  - A timer for each step
+  - A wave over the phone
+R2 Should it speak?
+  - Read each step aloud in Android's built-in voice
+  note: Speaking is optional, but i do want the option
+R3 Names the sources disagree on
+  - Do not speak them. Show them
+
+## Headsets: what each would take
+X1 Which should I plan toward?
+  - An Android XR headset, such as Samsung's
+  - A Meta Quest
+  - None. Phone only
+  note: I will most likely get an XR headset, potentially a Meta but that will not be for a while
+
+## Astrology: how deep, and in what order
+Z1 Techniques to build, beyond what exists
+  - Sect, and which planets help or harm in my chart
+  - Lots: Fortune, Spirit, Eros and the rest, each explained
+  - Annual profections with the lord of the year
+  - Zodiacal releasing from Spirit and Fortune
+  - Bounds, decans and triplicity lords for every placement
+  - Time lords: decennials, firdaria
+  - Primary directions
+  - Antiscia
+  - Fixed stars by conjunction and by paran
+  - Lunar mansions
+  - Solar and lunar returns
+  - Secondary progressions
+Z2 Other branches
+  - Electional rules, with the source for each rule
+  - Horary, after Lilly
+  - Synastry
+  - Rectification helper
+  - Mundane: ingresses and eclipses
+Z3 How an interpretation should read
+  - What each book says, quoted briefly or restated, with the page
+  - Where the books disagree, shown side by side
+Z4 Chart drawing
+  - Round wheel
+  - Hellenistic layout with whole signs
+  - A table of every placement with dignities
+  - Let me switch between them

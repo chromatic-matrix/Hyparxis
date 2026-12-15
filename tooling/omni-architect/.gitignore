@@ -1,0 +1,14 @@
+.local/
+.private/
+*.keystore
+*.jks
+*.apk
+*.aab
+*.pdf
+*.epub
+*.mobi
+*.zip
+*.ics
+*.env
+__pycache__/
+.venv/

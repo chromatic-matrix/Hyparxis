@@ -1,0 +1,35 @@
+{
+ "release_id": "arcana-0.30.1",
+ "app": "arcana_magnum",
+ "artifact_type": "built_apk",
+ "changed_files": [
+  "core/src/main/kotlin/net/magnum/core/DeckMapper.kt",
+  "core/src/test/kotlin/net/magnum/core/DeckMapperTest.kt",
+  "arcana/src/main/kotlin/net/magnum/arcana/Decks.kt",
+  "arcana/src/main/kotlin/net/magnum/arcana/Tarot.kt",
+  "arcana/src/main/kotlin/net/magnum/arcana/Tree.kt",
+  "arcana/src/main/kotlin/net/magnum/arcana/Skinner.kt",
+  "arcana/src/main/kotlin/net/magnum/arcana/MainActivity.kt",
+  "core/src/main/kotlin/net/magnum/core/CoreDb.kt",
+  "/home/claude/core/build_core.py (xsource)",
+  "tools/hpc/*",
+  "build_three.sh"
+ ],
+ "tests_passed": [
+  "64 Kotlin unit tests (core + magus), incl. DeckMapperTest 7",
+  "6 HPC compiler tests",
+  "core/test_core.py content checks",
+  "verify_outputs + static APK checks"
+ ],
+ "tests_failed": [],
+ "source_revision": null,
+ "artifact_sha256": "be1daba1d59536692328521a31894b3d391571988dfed3ab9bd5bcc694df157a",
+ "build_log_path": "/home/claude/ship/logs/build_three.log",
+ "device_test_record_path": null,
+ "signing_compatibility_evidence": "signed with the same debug keystore (~/.android/debug.keystore, copy in backup sign/) as all earlier builds",
+ "known_limitations": [
+  "Not yet run on the phone: deck import, chooser and fallback are manual checks TEST-002/004/005 in tools/hpc/out/deck_importer",
+  "Unmatched cards cannot yet be assigned by hand",
+  "Skinner/777 comparison covers only cells where both have the same row and a mapped 777 column"
+ ]
+}

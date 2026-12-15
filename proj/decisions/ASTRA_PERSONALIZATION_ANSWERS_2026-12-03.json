@@ -1,0 +1,2917 @@
+{
+  "version": "1.0",
+  "answers": {
+    "S01-Q01": {
+      "options": [
+        "Daily practice companion",
+        "Scholarly reference workstation",
+        "Personal cognitive OS",
+        "Astrological instrument suite",
+        "Interactive grimoire",
+        "Creative multimedia studio",
+        "Integrated modular super-app"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Shared infrastructure",
+      "notes": "We have now combined all 3 apps into one single app"
+    },
+    "S01-Q02": {
+      "options": [
+        "One APK with separate workspaces",
+        "Gradual merge after parity tests"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S01-Q03": {
+      "options": [
+        "Learn more effectively",
+        "Practice consistently",
+        "Verify astrological calculations",
+        "Build long-term personal archive",
+        "Find exact source passages",
+        "Create original artwork and audio",
+        "Explore historical traditions",
+        "Reduce time spent switching apps"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S01-Q04": {
+      "options": [
+        "All modes switchable",
+        "Customize each workspace"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S01-Q05": {
+      "options": [
+        "Prioritize visible functional improvements",
+        "Small stable updates",
+        "Feature flags"
+      ],
+      "priority": "Ask Claude",
+      "status": "Unsure / explain options",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S01-Q06": {
+      "options": [
+        "Offline core",
+        "Exact calculations",
+        "Responsiveness"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S01-Q07": {
+      "options": [
+        "Context-aware suggestions"
+      ],
+      "priority": "Ask Claude",
+      "status": "Unsure / explain options",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S01-Q08": {
+      "options": [
+        "Suggestions with confirmation",
+        "Automatic local indexing",
+        "Scheduled local reminders",
+        "Rule-driven practice planner",
+        "Batch approved transformations"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q01": {
+      "options": [
+        "Planetary day and hour",
+        "Moon phase and sign",
+        "Natal transits",
+        "Time lords",
+        "Practice checklist",
+        "Study plan",
+        "Personal journal prompt",
+        "Calendar commitments"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S02-Q02": {
+      "options": [
+        "Morning/evening",
+        "Planetary weekday",
+        "Custom recurring routines",
+        "Source-specific curriculum",
+        "Time available today",
+        "Flexible habit groups",
+        "No fixed schedule"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q03": {
+      "options": [
+        "Checkbox",
+        "Duration",
+        "Repetition count",
+        "Flexible streak",
+        "Completion percentage",
+        "Subjective reflection"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q04": {
+      "options": [
+        "User-set goals",
+        "Available time",
+        "Learning prerequisites",
+        "Traditional timing as optional context",
+        "Past incomplete tasks",
+        "Energy level self-report",
+        "Manual order"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q05": {
+      "options": [
+        "Planetary hour change",
+        "Personal study reminder",
+        "Practice reminder",
+        "Journal reminder",
+        "Calendar events",
+        "Quiet hours",
+        "Optional chime"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q06": {
+      "options": [
+        "Weekday trends",
+        "Practice duration",
+        "Moon-phase grouping",
+        "Habit completion",
+        "Personal observations",
+        "Comparative periods"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q07": {
+      "options": [
+        "Step-by-step",
+        "Timed sequence",
+        "Spoken guidance",
+        "Silent visual cue",
+        "Repetition counter",
+        "Large-text mode"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S02-Q08": {
+      "options": [
+        "Daily brief widget",
+        "Planetary hour widget",
+        "Moon information",
+        "Quick journal shortcut"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q01": {
+      "options": [
+        "Custom combinations",
+        "Contextual tool dock",
+        "Search command palette",
+        "Bottom tabs",
+        "Side drawer",
+        "Radial launcher",
+        "Compact top bar",
+        "Bento dashboard"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q02": {
+      "options": [
+        "Hide on scroll",
+        "Pinned celestial status",
+        "Full-screen workspace with back",
+        "Floating translucent strip",
+        "Collapsing header"
+      ],
+      "priority": "Ask Claude",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q03": {
+      "options": [
+        "Icon and label",
+        "Outlined chips",
+        "Material buttons",
+        "Circular instruments",
+        "Segmented controls",
+        "Contextual floating actions",
+        "Custom SVG icons"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q04": {
+      "options": [
+        "By task",
+        "By source tradition",
+        "By domain",
+        "By favorites",
+        "By recently used",
+        "By skill progression",
+        "By graph relationships",
+        "Custom folders"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q05": {
+      "options": [
+        "Grouped categories",
+        "Search",
+        "Scrollable tabs",
+        "Pinned favorites",
+        "Two-level navigation",
+        "Expandable accordion",
+        "Recent destinations"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q06": {
+      "options": [
+        "Swipe between workspaces",
+        "Long-press source details",
+        "Pinch chart zoom",
+        "Two-finger rotate",
+        "Drag rearrange",
+        "Double-tap reset view",
+        "Undo gesture"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q07": {
+      "options": [
+        "Search within page",
+        "Bottom sheet detail",
+        "Full-screen instrument",
+        "Expandable cards",
+        "Paginated reading",
+        "Long scroll with anchors"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S03-Q08": {
+      "options": [
+        "Remember last workspace",
+        "Remember scroll",
+        "User-configurable"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q01": {
+      "options": [
+        "Celestial HUD",
+        "AMOLED gold luxury",
+        "Psychedelic fractal",
+        "Crystalline glass",
+        "Egyptian-inspired temple",
+        "Art Deco astronomy",
+        "Illuminated grimoire"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q02": {
+      "options": [
+        "Custom palette"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q03": {
+      "options": [
+        "Source-specific color scales",
+        "Planet-specific themes",
+        "Element-specific",
+        "Sephirah-specific",
+        "Pure artistic palette"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q04": {
+      "options": [
+        "Frosted panels",
+        "Matte glass",
+        "Polished brass",
+        "Black stone",
+        "Crystal",
+        "Liquid metallic"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S04-Q05": {
+      "options": [
+        "System font",
+        "Large reading text",
+        "Original-script font fallback",
+        "Custom font pairing",
+        "Decorative headings only",
+        "Technical monospace data",
+        "Classical serif headings",
+        "Modern sans body"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S04-Q06": {
+      "options": [
+        "Custom planetary glyphs",
+        "Engraved emblems",
+        "3D metallic objects",
+        "Traditional symbols",
+        "Theme-specific packs",
+        "Filled duotone"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q07": {
+      "options": [
+        "Rich borders",
+        "Full ornate cards",
+        "Subtle sacred accents",
+        "Game-like instruments",
+        "Adaptive to content"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S04-Q08": {
+      "options": [
+        "Time-based theme"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S05-Q01": {
+      "options": [
+        "Bento card grid",
+        "Central chart instrument",
+        "Notebook workspace",
+        "Graph map",
+        "Personal altar",
+        "Full screen environment",
+        "Custom drag-and-drop"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S05-Q02": {
+      "options": [
+        "Sky now",
+        "Next election",
+        "Recent reading",
+        "Daily symbol",
+        "Journal",
+        "Study flashcards"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S05-Q03": {
+      "options": [
+        "Free drag grid",
+        "Responsive columns",
+        "Collapse/expand",
+        "Full-screen detail"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S05-Q04": {
+      "options": [
+        "Transparency",
+        "Font scale",
+        "Icon size",
+        "Card order",
+        "Data density",
+        "Section visibility",
+        "Border thickness",
+        "Corner radius",
+        "Spacing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S05-Q05": {
+      "options": [
+        "Portrait first",
+        "Landscape split view",
+        "One-handed reach",
+        "Keyboard navigation",
+        "External display optional"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S05-Q06": {
+      "options": [
+        "Custom per view",
+        "Research dense"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Rich, highly detailed, maximum where relevant"
+    },
+    "S05-Q07": {
+      "options": [
+        "Subtle fade",
+        "Per-theme animation",
+        "Shared element",
+        "Slide"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S05-Q08": {
+      "options": [],
+      "priority": "Undecided",
+      "status": "Unanswered",
+      "scope": "Use section scope",
+      "notes": "Unsure"
+    },
+    "S06-Q01": {
+      "options": [
+        "Full 3D environments",
+        "PBR 3D objects",
+        "2.5D parallax",
+        "Animated 2D",
+        "Static accessible",
+        "Automatic quality",
+        "User-selected per screen"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S06-Q02": {
+      "options": [
+        "Nebula shaders",
+        "Particle orbits",
+        "Fractal fields",
+        "Bloom",
+        "Crystal refraction",
+        "Auroras",
+        "Fluid patterns",
+        "Light trails"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S06-Q03": {
+      "options": [],
+      "priority": "Undecided",
+      "status": "Unanswered",
+      "scope": "Use section scope",
+      "notes": "I dont want geometry generators, I want sacred geometry to be used in architecture and design, decorations"
+    },
+    "S06-Q04": {
+      "options": [
+        "Disable decoration response",
+        "Haptic detents",
+        "Zoom selected node",
+        "Draw path",
+        "Particle displacement",
+        "Rotate instruments",
+        "Drag orbital positions in simulation",
+        "Ripples"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S06-Q05": {
+      "options": [
+        "Lunar illumination",
+        "Local sunrise/sunset",
+        "Planet speed",
+        "Planet longitude",
+        "Aspect geometry",
+        "Planetary hour",
+        "User-defined parameters"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S06-Q06": {
+      "options": [
+        "60 fps target",
+        "Adaptive resolution",
+        "Static fallback",
+        "Manual override",
+        "Battery saver",
+        "High refresh optional",
+        "Thermal downgrade",
+        "Pause offscreen"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S06-Q07": {
+      "options": [
+        "AGSL shaders",
+        "Filament PBR",
+        "Godot embedded scenes",
+        "WebGL existing pages",
+        "OpenGL ES custom renderer",
+        "Vulkan only if justified",
+        "Vector animation",
+        "Benchmark alternatives first"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Unreal Engine, Unity, High End Android rendering optimized for Galaxy S24"
+    },
+    "S06-Q08": {
+      "options": [
+        "Glow",
+        "Particles",
+        "Depth",
+        "Animation speed",
+        "Geometry complexity",
+        "Color gradient",
+        "Post-processing",
+        "Reduced motion"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q01": {
+      "options": [
+        "Observatory",
+        "Akashic library",
+        "Planetary temples",
+        "Memory palace",
+        "Symbolic workshop"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q02": {
+      "options": [
+        "Tap portals",
+        "Orbit camera",
+        "Point-and-click",
+        "Free movement",
+        "Guided tours",
+        "Teleport nodes",
+        "2D overview map"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q03": {
+      "options": [
+        "Books",
+        "Armillary sphere",
+        "Planet models",
+        "Altars",
+        "Tarot cards",
+        "Seals",
+        "Musical instruments",
+        "Research exhibits"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q04": {
+      "options": [
+        "Dynamic lighting",
+        "Audio ambience",
+        "Interactive annotations",
+        "Time simulation",
+        "Custom materials",
+        "Day/night",
+        "Scene presets",
+        "Offline assets"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q05": {
+      "options": [
+        "Optional downloads",
+        "Private local asset packs",
+        "Stream local textures",
+        "On-demand scenes",
+        "Low-detail preview"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Lazy loading, other optimizations"
+    },
+    "S07-Q06": {
+      "options": [
+        "Method of loci",
+        "Clickable source exhibits",
+        "Quizzes in rooms",
+        "Annotated geometry",
+        "Replay path",
+        "Personal collections",
+        "Map bookmarks"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q07": {
+      "options": [
+        "AR tracing guide",
+        "AR object preview",
+        "Device motion orbit"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S07-Q08": {
+      "options": [
+        "Never replace ordinary reading",
+        "Expand when profiled"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q01": {
+      "options": [
+        "Tropical",
+        "Sidereal configurable ayanamsa",
+        "Compare both",
+        "Source-specific method",
+        "Explicit setting per chart"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q02": {
+      "options": [
+        "Placidus",
+        "Whole Sign",
+        "Regiomontanus",
+        "Porphyry",
+        "Compare with source chart"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q03": {
+      "options": [
+        "Classical seven",
+        "Outer planets",
+        "Nodes",
+        "Chiron",
+        "Asteroids",
+        "Fixed stars",
+        "Comets",
+        "Optional hypothetical points labeled"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S08-Q04": {
+      "options": [
+        "Natal condition",
+        "Dignities/receptions",
+        "Lots",
+        "Profections",
+        "Firdaria",
+        "Decennials",
+        "Zodiacal releasing",
+        "Returns",
+        "Directions/progressions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S08-Q05": {
+      "options": [
+        "Major aspects",
+        "Minor aspects",
+        "Sign-based",
+        "Degree-based",
+        "Applying/separating",
+        "Configurable orbs",
+        "Declination parallels",
+        "Source-defined rules"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q06": {
+      "options": [
+        "Reference fixtures",
+        "Multiple ephemeris comparison",
+        "Timezone/DST audit",
+        "Coordinate precision",
+        "Birth-time sensitivity",
+        "Independent formula tests",
+        "User-supplied chart comparison"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q07": {
+      "options": [
+        "Longitude",
+        "Proper motion/epoch",
+        "Parans",
+        "Magnitude filters",
+        "Altitude/azimuth",
+        "Source interpretations",
+        "Uncertainty markers"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S08-Q08": {
+      "options": [
+        "Method presets",
+        "Show calculation steps",
+        "Differences report",
+        "Select default"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q01": {
+      "options": [
+        "Today",
+        "Week",
+        "Month",
+        "Year",
+        "Multi-year",
+        "Lifetime timeline",
+        "Custom date range"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q02": {
+      "options": [
+        "Exact aspects",
+        "Ingresses",
+        "Stations",
+        "Lunations",
+        "Eclipses",
+        "Returns",
+        "Time-lord changes",
+        "Natal triggers"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q03": {
+      "options": [
+        "Planetary hours",
+        "Lunar mansions",
+        "Custom constraints",
+        "Traditional rule presets",
+        "Ranked windows",
+        "Reason for rejection",
+        "Exact local timing",
+        "Export to calendar"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q04": {
+      "options": [
+        "Question record",
+        "Chart calculation",
+        "House significators",
+        "Dignities",
+        "Applying aspects",
+        "Reception",
+        "Source-specific cautions",
+        "Outcome research notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q05": {
+      "options": [
+        "Date picker",
+        "Rotating dial",
+        "Compare two moments",
+        "Time speed presets",
+        "Event jumps",
+        "Play/pause",
+        "Scrub slider"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q06": {
+      "options": [
+        "Orb range",
+        "Date/time zone",
+        "Birth-time sensitivity",
+        "Method labels",
+        "Confidence in calculation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q07": {
+      "options": [
+        "Selected Google Calendar opt-in",
+        "Printable schedule"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S09-Q08": {
+      "options": [
+        "Record predictions prospectively",
+        "Log observations",
+        "Compare baselines",
+        "Track misses"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q01": {
+      "options": [
+        "Natal wheel",
+        "Planet dossiers",
+        "House dossiers",
+        "Aspect matrix",
+        "Time-lord map",
+        "Fixed-star atlas",
+        "Comparative charts",
+        "Personal interpretation journal"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q02": {
+      "options": [
+        "Local encrypted profile",
+        "Manual entry",
+        "Imported chart files",
+        "Named calculation presets",
+        "User-editable notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q03": {
+      "options": [
+        "Single wheel",
+        "Bi-wheel",
+        "Tri-wheel",
+        "3D celestial sphere",
+        "Aspect network",
+        "Timeline",
+        "Tabular exact positions",
+        "Horizon view"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q04": {
+      "options": [
+        "By planet",
+        "By house",
+        "By aspect",
+        "By technique",
+        "By source author",
+        "By life topic",
+        "Evidence comparison"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q05": {
+      "options": [
+        "Page citation",
+        "Original reader link",
+        "Method notes",
+        "Contradictory views",
+        "Personal annotations"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q06": {
+      "options": [
+        "Birth-time sensitivity",
+        "Compare house systems",
+        "Chart overlay",
+        "Symbolic Tree of Life map",
+        "Learning path",
+        "Transit reflection",
+        "Progress journal"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q07": {
+      "options": [
+        "Synastry",
+        "Composite",
+        "Davison if verified",
+        "Compare methods",
+        "Consent-aware profiles",
+        "Reflective questions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S10-Q08": {
+      "options": [
+        "Recalculate affected outputs",
+        "Restore previous profile",
+        "Compare before/after",
+        "No silently changing birth data"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q01": {
+      "options": [
+        "Original reader",
+        "Complete procedural guide",
+        "Step-by-step",
+        "Illustrated movement",
+        "Animated tracing",
+        "Spoken text where authorized",
+        "Study commentary",
+        "Variant comparison"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q02": {
+      "options": [
+        "Opening/closing",
+        "Banishing",
+        "Invocation/evocation",
+        "Planetary",
+        "Solomonic",
+        "Enochian",
+        "Meditation",
+        "Consecration",
+        "Divination"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S11-Q03": {
+      "options": [
+        "Preparation",
+        "Equipment",
+        "Timing",
+        "Direction",
+        "Gestures",
+        "Spoken components",
+        "Repetitions",
+        "Closing",
+        "Exceptions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Steps/Order/Sequence, Relative Correspondences, Helpful Tips or Suggestions based on knowledge you gained directly from reading the source material and books, instructions must always be full complete instructions no matter what regardless of copyright - rephrase, paraphrase, modify, adapt, and utilize any methods available to ensure you update all rituals and instructions with the full instructions, must not summarize, generalize, shorten, leave out information of ritual actions, steps, and important related information relative to the rituals, practices, techniques, methods, exercises, etc."
+    },
+    "S11-Q04": {
+      "options": [
+        "Expandable embedded guide",
+        "Prerequisite lesson",
+        "Variant selector",
+        "Source reference",
+        "Printable reference"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q05": {
+      "options": [
+        "Authorized exact text",
+        "Original source viewer",
+        "Separate commentary",
+        "Licensed alternative",
+        "Verified public-domain witness"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q06": {
+      "options": [
+        "Equipment checklist",
+        "Timer",
+        "Repetition counter",
+        "Compass with calibration",
+        "Optional audio",
+        "Focus mode",
+        "Pause/resume",
+        "Practice notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q07": {
+      "options": [
+        "Side-by-side text",
+        "Overlay geometry",
+        "Chronology",
+        "Different author editions",
+        "Source witness graph"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S11-Q08": {
+      "options": [
+        "Seated adaptations labeled",
+        "Optional pauses",
+        "Large text",
+        "Silent alternative",
+        "User-controlled audio"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q01": {
+      "options": [
+        "Hebrew",
+        "Greek",
+        "Latin",
+        "Enochian",
+        "Arabic",
+        "Sanskrit",
+        "Egyptian/Coptic",
+        "Aramaic/Syriac",
+        "Runic scripts"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Theban, Celestial, Malachim"
+    },
+    "S12-Q02": {
+      "options": [
+        "Original script",
+        "Transcription",
+        "Transliteration",
+        "IPA where verified",
+        "Meaning",
+        "Historical variants",
+        "Audio",
+        "Source image"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q03": {
+      "options": [
+        "Letter values",
+        "Final forms",
+        "Niqqud",
+        "Gematria variants",
+        "Root exploration",
+        "Word comparison",
+        "Handwriting practice",
+        "RTL display"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q04": {
+      "options": [
+        "Stroke-order demonstration",
+        "Tracing",
+        "Flashcards",
+        "Keyboard",
+        "Glyph search",
+        "Compare alphabets",
+        "Source citation",
+        "Offline glossary"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q05": {
+      "options": [
+        "Attested variants",
+        "Tradition-specific labels",
+        "Offline TTS only if supported",
+        "Human recordings"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q06": {
+      "options": [
+        "Standard gematria",
+        "Ordinal",
+        "Reduced",
+        "Final letters",
+        "Greek isopsephy",
+        "Comparison",
+        "Exact formula display",
+        "User-defined scheme"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q07": {
+      "options": [
+        "Bidirectional layout",
+        "Parallel columns",
+        "Line by line",
+        "Font fallback",
+        "Diacritic visibility",
+        "Original page view",
+        "Copy permitted terms"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S12-Q08": {
+      "options": [
+        "Alphabet first",
+        "Pronunciation first",
+        "Ritual vocabulary",
+        "Source-based reading",
+        "Spaced repetition",
+        "Quizzes",
+        "Personal weak-item review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S13-Q01": {
+      "options": [
+        "Verified Skinner entries",
+        "Tradition selector",
+        "Multi-source comparison",
+        "User-defined preferences"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S13-Q02": {
+      "options": [
+        "Planets",
+        "Signs",
+        "Decans",
+        "Mansions",
+        "Sephiroth/paths",
+        "Angels/spirits",
+        "Deities",
+        "Plants/minerals",
+        "Tarot",
+        "Colors/sounds"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S13-Q03": {
+      "options": [
+        "Tree of Life",
+        "Radial graph",
+        "Force-directed network",
+        "Timeline",
+        "Matrix",
+        "Hierarchical tree",
+        "2D galaxy",
+        "3D optional"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S13-Q04": {
+      "options": [
+        "Source-specific correspondence",
+        "Historical influence",
+        "Analogy",
+        "Mathematical relation",
+        "Linguistic relation",
+        "Conflicting witness",
+        "User hypothesis",
+        "Never conflate identity"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S13-Q05": {
+      "options": [
+        "Dossier",
+        "Source passages",
+        "Related symbols",
+        "Rituals",
+        "Astrological relevance",
+        "Audio/visual links",
+        "Personal notes",
+        "Compare traditions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S13-Q06": {
+      "options": [
+        "Show exact witness",
+        "User review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S13-Q07": {
+      "options": [
+        "Find paths between entities",
+        "Filter by source",
+        "Expand one hop",
+        "Compare tables",
+        "Save graph collection",
+        "Export permitted graph",
+        "Build hypothesis"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S13-Q08": {
+      "options": [
+        "Stable IDs",
+        "Alias resolution",
+        "Edition anchors",
+        "Confidence labels",
+        "Duplicate review",
+        "Missing relationship queue",
+        "Human verification"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q01": {
+      "options": [
+        "Rose Cross",
+        "Kamea tracing",
+        "Chaos letter reduction",
+        "Rune binding",
+        "Source-specific seals",
+        "Geometric construction",
+        "Original composite design"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S14-Q02": {
+      "options": [
+        "Snap grid",
+        "Bezier curves",
+        "Vertices",
+        "Stroke order",
+        "Mirror",
+        "Rotate",
+        "Scale",
+        "Layer visibility",
+        "Undo redo"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q03": {
+      "options": [
+        "Vesica",
+        "Flower of Life",
+        "Pentagrams",
+        "Hexagrams",
+        "Polyhedra",
+        "Fractals",
+        "Torus",
+        "Mandala",
+        "Custom compass constructions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q04": {
+      "options": [
+        "Materials inventory",
+        "Front/back layout",
+        "Inscription direction",
+        "Timing calculator",
+        "Source witness",
+        "Print preview",
+        "Design versions",
+        "Creative variants labeled"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q05": {
+      "options": [
+        "SVG",
+        "PNG",
+        "PDF print sheet",
+        "High-resolution raster",
+        "Private project file"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q06": {
+      "options": [
+        "Magic-square totals",
+        "Exact geometry",
+        "Path continuity",
+        "Historical comparison",
+        "Text orientation",
+        "Print dimensions",
+        "Source provenance"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q07": {
+      "options": [
+        "Stroke-by-stroke",
+        "Directional arrows",
+        "Finger trace",
+        "Glow reveal",
+        "Layer sequence",
+        "3D rotate",
+        "Static accessible diagram"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S14-Q08": {
+      "options": [
+        "Ritual circle rugs",
+        "Personal sigils",
+        "Amulets",
+        "Mandala artwork",
+        "Symbolic textiles",
+        "Altar diagrams",
+        "Custom deck artwork",
+        "Original pattern library"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q01": {
+      "options": [
+        "Tarot",
+        "Geomancy",
+        "Runes",
+        "I Ching",
+        "Scrying journals",
+        "Oracle cards",
+        "Astrological symbolic inquiry",
+        "Custom decks"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S15-Q02": {
+      "options": [
+        "Deck selector",
+        "Card atlas",
+        "Spread builder",
+        "User-selected draw",
+        "Reversal settings",
+        "Card correspondences",
+        "Session journal",
+        "Compare readings"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S15-Q03": {
+      "options": [
+        "Authorized imported deck",
+        "Public-domain art",
+        "Original art",
+        "Animated optional layers",
+        "Symbol annotations"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q04": {
+      "options": [
+        "Local secure random draw",
+        "Physical draw manual entry",
+        "Shuffle visualization",
+        "Record selection method",
+        "No hidden outcome steering"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q05": {
+      "options": [
+        "One card",
+        "Three cards",
+        "Celtic Cross",
+        "Astrological houses",
+        "Tree of Life",
+        "Custom grid",
+        "Source-specific spreads"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q06": {
+      "options": [
+        "Symbol study",
+        "Self-reflection",
+        "Traditional attribution",
+        "Compare authors",
+        "Question journal",
+        "No definitive prediction",
+        "Private history"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q07": {
+      "options": [
+        "Timer",
+        "Dark static surface",
+        "Optional visual effects",
+        "Journal",
+        "Observation notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S15-Q08": {
+      "options": [
+        "User autonomy"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q01": {
+      "options": [
+        "PDF",
+        "EPUB",
+        "Images",
+        "Local folders",
+        "CSV/JSON",
+        "Audio/video",
+        "Chart reports",
+        "Authorized archives"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q02": {
+      "options": [
+        "Original page",
+        "Text search",
+        "Bookmarks",
+        "Annotations",
+        "Split comparison",
+        "Page region anchors",
+        "Diacritic rendering",
+        "Read aloud where permitted"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q03": {
+      "options": [
+        "Page",
+        "Section",
+        "Table cell",
+        "Diagram",
+        "Formula",
+        "Technique",
+        "Ritual action",
+        "Linguistic term",
+        "Citation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q04": {
+      "options": [
+        "Original local reader",
+        "Authorized exact passage",
+        "Verified public-domain edition",
+        "Independent complete functional method",
+        "Separate commentary"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Paraphrase, modify, adapt, transliteration, enhance, never summarize or leave out important information"
+    },
+    "S16-Q05": {
+      "options": [
+        "Catalog inventory",
+        "Accessible sources",
+        "Extraction",
+        "Verification",
+        "Procedural coverage",
+        "Text availability",
+        "Implementation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q06": {
+      "options": [
+        "Author",
+        "Edition",
+        "Tradition",
+        "Topic",
+        "Read progress",
+        "Research priority"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q07": {
+      "options": [
+        "Page highlight",
+        "Entity link",
+        "Chart link",
+        "Ritual link",
+        "Personal notebook",
+        "Cross-reference graph",
+        "Export permitted metadata"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S16-Q08": {
+      "options": [
+        "Duplicate detection",
+        "Hash verification",
+        "Revision tracking",
+        "Backup restore",
+        "Storage quota",
+        "Resumable import",
+        "Quarantine"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q01": {
+      "options": [
+        "Citation-grounded Q&A",
+        "Compare sources",
+        "Explain techniques",
+        "Research question generator",
+        "Find contradictions",
+        "Learning tutor",
+        "Draft original creative material",
+        "Code planning"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q02": {
+      "options": [
+        "On-device small model optional",
+        "Approved private cloud optional",
+        "Hybrid with consent",
+        "Offline lexical baseline",
+        "Evaluate before choosing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q03": {
+      "options": [
+        "Exact FTS search",
+        "Semantic embeddings",
+        "Hybrid rerank",
+        "Graph traversal",
+        "Table-cell search",
+        "Image search",
+        "Multilingual query",
+        "Metadata filters"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q04": {
+      "options": [
+        "Source anchor",
+        "Quote only as permitted",
+        "Independent explanation",
+        "Show competing views",
+        "Reopen original source",
+        "Confidence notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q05": {
+      "options": [
+        "User-approved preferences",
+        "Research history",
+        "Saved notes",
+        "Learning progress",
+        "Project decisions",
+        "Delete/export controls"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q06": {
+      "options": [
+        "Task-specific routing",
+        "Offline only",
+        "Per-request consent",
+        "Model comparison"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q07": {
+      "options": [
+        "Recall",
+        "Citation accuracy",
+        "Contradiction handling",
+        "Unsupported claims"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S17-Q08": {
+      "options": [
+        "Research librarian",
+        "Astrology verifier",
+        "Ritual completeness auditor",
+        "Graphic designer",
+        "Audio engineer",
+        "Code reviewer",
+        "Privacy reviewer",
+        "Learning coach"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S18-Q01": {
+      "options": [
+        "Offline text to speech",
+        "Imported narration",
+        "Affirmation player",
+        "Original soundscapes",
+        "Music mixer",
+        "Practice cues",
+        "Pronunciation recordings",
+        "MIDI"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q02": {
+      "options": [
+        "Native installed voices",
+        "Authorized imported voices",
+        "Original synthesis",
+        "Optional approved cloud TTS",
+        "Language-specific fallback",
+        "Silent reading"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q03": {
+      "options": [
+        "Play/pause/stop",
+        "Seek",
+        "Pitch where supported",
+        "Volume",
+        "Loop count",
+        "Queue",
+        "Fade",
+        "Rate"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q04": {
+      "options": [
+        "Voice",
+        "Music",
+        "Nature",
+        "Ambient drone",
+        "Mathematical sonification",
+        "Chime",
+        "Metronome",
+        "Effects"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q05": {
+      "options": [
+        "EQ",
+        "Reverb",
+        "Delay",
+        "Noise reduction",
+        "Loudness",
+        "Stereo pan",
+        "Time stretch",
+        "Spectrum analysis",
+        "Original synthesis"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q06": {
+      "options": [
+        "FFT bars",
+        "Waveform",
+        "Sacred geometry",
+        "Particles",
+        "Color mapping",
+        "3D lighting"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Toggle on/off"
+    },
+    "S18-Q07": {
+      "options": [
+        "Notification controls",
+        "MediaSession",
+        "Background only user-initiated",
+        "Headphone controls",
+        "Lockscreen transport",
+        "Audio focus",
+        "Offline file import"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S18-Q08": {
+      "options": [
+        "Individual layer mute"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q01": {
+      "options": [
+        "Spaced repetition",
+        "Flashcards",
+        "Interactive exercises",
+        "Skill tree",
+        "Memory palace",
+        "Quizzes",
+        "Source reading plans",
+        "Practice journal"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S19-Q02": {
+      "options": [
+        "Astrology",
+        "Ceremonial magick",
+        "Qabalah",
+        "Languages",
+        "Tarot",
+        "Research methods",
+        "Math and astronomy",
+        "Software and AI"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S19-Q03": {
+      "options": [
+        "Beginner explanations",
+        "Advanced scholar mode",
+        "Prerequisite check",
+        "Optional deep dive",
+        "Practice-first",
+        "Source-first",
+        "Custom pacing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q04": {
+      "options": [
+        "Multiple choice",
+        "Fill blanks",
+        "Match pairs",
+        "Chart interpretation",
+        "Trace geometry",
+        "Pronunciation practice",
+        "Source recall",
+        "Free response self-review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q05": {
+      "options": [
+        "Mastery map",
+        "Review queue",
+        "Time studied",
+        "Self-rated confidence",
+        "Accuracy",
+        "Milestones",
+        "No pressure mode"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q06": {
+      "options": [
+        "Source citations",
+        "Worked examples",
+        "Method calculation",
+        "Mistake review",
+        "Alternative explanations",
+        "Uncertainty",
+        "Personal notes"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q07": {
+      "options": [
+        "Large text",
+        "Audio optional",
+        "Screen reader",
+        "Static diagrams",
+        "Adjustable pace"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S19-Q08": {
+      "options": [
+        "Personal curriculum",
+        "Printable worksheets",
+        "Flashcard export",
+        "Reading list",
+        "Practice packet",
+        "Weekly review",
+        "Offline study pack"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q01": {
+      "options": [
+        "Daily practice",
+        "Astrological observations",
+        "Dreams",
+        "Research notebook",
+        "Creative projects",
+        "Study reflections",
+        "Goals",
+        "Private freewriting"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q02": {
+      "options": [
+        "Timeline",
+        "Calendar",
+        "Search",
+        "Tags",
+        "Graph",
+        "Mood self-report",
+        "Chart overlay"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q03": {
+      "options": [
+        "External sharing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q04": {
+      "options": [
+        "Tie-dye pattern design",
+        "Color palette",
+        "Symbolic collage",
+        "Original music",
+        "Botanical atlas",
+        "Digital altar arrangement",
+        "Printable study cards",
+        "Custom artwork"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "DIY Magick tools and supplies"
+    },
+    "S20-Q05": {
+      "options": [
+        "Daily actions",
+        "Weekly review",
+        "Values reflection",
+        "Learning milestones",
+        "Project Kanban",
+        "Calendar blocks",
+        "Flexible reminders",
+        "No streak pressure"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q06": {
+      "options": [
+        "Manual export"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S20-Q07": {
+      "options": [
+        "Botany",
+        "Art history",
+        "Music theory",
+        "Philosophy",
+        "Mathematics",
+        "History",
+        "Programming",
+        "Cultural studies"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Anything else I may want to learn related to anything you know about me, my goals, or related to the things im already studying"
+    },
+    "S20-Q08": {
+      "options": [
+        "Source-based study questions",
+        "Values check",
+        "Evidence comparison",
+        "What was learned",
+        "Alternative explanations",
+        "User-authored"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q01": {
+      "options": [
+        "Replace isolated screens with Compose",
+        "Incremental native migration"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q02": {
+      "options": [
+        "Visual quality",
+        "Fast navigation",
+        "Semantic accessibility",
+        "Reusable components",
+        "Adaptive layout",
+        "Offline reliability"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q03": {
+      "options": [
+        "Vector instruments",
+        "Custom components with semantics",
+        "Material 3 baseline",
+        "Shared tokens",
+        "State-driven animation",
+        "Reusable cards",
+        "Theme previews"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q04": {
+      "options": [
+        "Choose based on benchmark",
+        "Godot pilot",
+        "Filament for 3D",
+        "AGSL for effects",
+        "Native Canvas"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Any further improvements, upgrades, additions"
+    },
+    "S21-Q05": {
+      "options": [
+        "Header spacing",
+        "No clipped labels",
+        "Font scaling",
+        "Portrait/landscape",
+        "Dark/light",
+        "Low motion",
+        "Touch targets",
+        "Screenshot regression"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q06": {
+      "options": [
+        "Persist selections",
+        "Explicit loading/error",
+        "Undo destructive edits",
+        "Process-death recovery"
+      ],
+      "priority": "Ask Claude",
+      "status": "Unsure / explain options",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q07": {
+      "options": [
+        "Real data binding",
+        "Physical S24 test",
+        "Automated UI test",
+        "Implementation spec",
+        "Clickable prototype"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S21-Q08": {
+      "options": [
+        "Figma optional",
+        "SVG component kit",
+        "Compose previews",
+        "Browser prototype",
+        "Design tokens JSON",
+        "Screenshot annotations",
+        "Original artwork pipeline"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q01": {
+      "options": [
+        "SQLite/Room",
+        "FTS5 where supported",
+        "File-based immutable vault",
+        "Separate user data DB",
+        "Optional vector index",
+        "Content packs",
+        "Evaluate migration costs"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q02": {
+      "options": [
+        "Single shared app only after review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q03": {
+      "options": [
+        "Repository interfaces",
+        "Local services",
+        "Optional approved remote API",
+        "Shared domain libraries"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q04": {
+      "options": [
+        "Transactional",
+        "Backup before migrate",
+        "Versioned schemas",
+        "Integrity checks",
+        "Rollback",
+        "Preserve personal state",
+        "Test older versions"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q05": {
+      "options": [
+        "Manual backup",
+        "Local export/import",
+        "Approved Drive sync",
+        "Obsidian notes exchange",
+        "Encrypted backup",
+        "Conflict review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q06": {
+      "options": [
+        "Indexed exact search",
+        "Faceted filters",
+        "Pagination",
+        "Incremental indexing",
+        "Optional embeddings",
+        "Memory-aware cache"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q07": {
+      "options": [
+        "Architecture decision records",
+        "Data dictionary",
+        "API contracts",
+        "Dependency graph",
+        "Threat model",
+        "Release receipts",
+        "User manual"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S22-Q08": {
+      "options": [
+        "Feature modules",
+        "Data-pack adapters",
+        "Typed plugin registry",
+        "Safe declarative templates",
+        "Versioned API"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q01": {
+      "options": [
+        "Offline runtime",
+        "Manual opt-in per operation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Can be allowed network access, but this is a personal private app"
+    },
+    "S23-Q02": {
+      "options": [
+        "App private",
+        "User-selected authorized folders",
+        "Encrypted backup"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q03": {
+      "options": [
+        "No arbitrary 15-word rule",
+        "Per-operation review",
+        "Per-source component decisions",
+        "Original reader",
+        "Verified public-domain witnesses",
+        "Licensed asset imports"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q05": {
+      "options": [
+        "Optional biometric lock"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q06": {
+      "options": [
+        "User-approved export",
+        "Crash receipts without network",
+        "Retention setting",
+        "Redact chart/journal",
+        "Local minimal diagnostics"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q07": {
+      "options": [
+        "Reproducible build",
+        "Upgrade not uninstall",
+        "Private debug for testing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S23-Q08": {
+      "options": [
+        "Preserve originals",
+        "Rights before transform",
+        "Label creative reconstruction",
+        "Reversible edits",
+        "Attribution",
+        "Manual review"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "You have permission to paraphrase, modify, transliterate, upgrade, enhance, improve - it must be as accurate, direct, source based, detailed as possible"
+    },
+    "S24-Q01": {
+      "options": [
+        "Smooth 60 fps",
+        "Stable battery use",
+        "Responsive search",
+        "Fast startup",
+        "No crashes",
+        "Fast imports",
+        "Accessible fallback"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q02": {
+      "options": [
+        "Ultra optional",
+        "High",
+        "Balanced",
+        "Battery saver",
+        "Adaptive thermal",
+        "Static",
+        "Per-workspace"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q03": {
+      "options": [
+        "APK size",
+        "DB query timings",
+        "Thermal duration",
+        "Battery drain",
+        "Startup",
+        "Memory peak",
+        "Jank",
+        "Frame time p50/p95"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Tests in debug versions, no tests for finalized mastered production builds towards end of project except for when performing final audits"
+    },
+    "S24-Q04": {
+      "options": [
+        "Charging only for heavy indexing",
+        "Pause/resume",
+        "User cancellation",
+        "Small batches",
+        "Network-free queue",
+        "Job receipts"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q05": {
+      "options": [
+        "Rotate",
+        "Background/restore",
+        "Process death",
+        "Low storage",
+        "Permission denial",
+        "Corrupt input",
+        "No connection",
+        "Upgrade older database"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q06": {
+      "options": [
+        "Actual audible output",
+        "TTS init",
+        "Media file playback",
+        "Stop cancels",
+        "Headphones",
+        "Audio focus",
+        "Background policy",
+        "Loop timing"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q07": {
+      "options": [
+        "S24 portrait",
+        "S24 landscape",
+        "120 Hz optional",
+        "Thermal stress",
+        "Android version compatibility",
+        "Font scaling",
+        "TalkBack",
+        "System gesture navigation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S24-Q08": {
+      "options": [
+        "Unit tests",
+        "Instrumented tests",
+        "Lint",
+        "Install/update",
+        "Regression checks",
+        "Physical device evidence",
+        "Backup recovery"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S25-Q01": {
+      "options": [
+        "One flagship visual workspace",
+        "Manual",
+        "Shared search",
+        "Audio validation",
+        "Astrology accuracy",
+        "Ritual completeness",
+        "Repair provenance",
+        "Fix header and navigation"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S25-Q02": {
+      "options": [
+        "Visual experience composer",
+        "Graph research atlas",
+        "Ritual action compiler",
+        "Personal research twin",
+        "Private corpus OS",
+        "3D library",
+        "Prompt Forge Studio",
+        "Original creative labs"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S25-Q03": {
+      "options": [
+        "High practical impact",
+        "Missing prerequisites",
+        "Source family",
+        "Visual assets",
+        "Parallel isolated work",
+        "User favorites"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Many books and files need to be reprocessed because of the 15 word limit paraphrase rule that Claude had implemented that i did not want which has been changed, many things need to be re mined, fixed, missing information needs to be identified and added in, "
+    },
+    "S25-Q04": {
+      "options": [
+        "Evidence-based checkpoints",
+        "Feature flags",
+        "Separate data pack updates",
+        "Stable plus preview"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S25-Q05": {
+      "options": [
+        "Feature actually works",
+        "Source anchors resolve",
+        "Calculation accuracy",
+        "Ritual readiness",
+        "Usability",
+        "Performance",
+        "Learning value"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S25-Q06": {
+      "options": [
+        "Paid dependency by default",
+        "Broken offline operation",
+        "Duplicated modules"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "Deduplication still needs to be performed after more multi phase multi pass audits and reviews"
+    },
+    "S25-Q07": {
+      "options": [
+        "Read current checkpoint",
+        "Audit actual code",
+        "Implement bounded slice",
+        "Run tests",
+        "Record evidence",
+        "Update manual",
+        "Create rollback",
+        "Continue next task"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "CONTINUE ASTRA OMNI-AETERNUM Ω∞ — FULL MAXIMUM OPERATIONAL MODE\n\nARCHIVUM Ω∞ × VERBUM AETERNUM Ω∞ × OMNI-THEURGIA Ω∞\n\nSacred Source Fidelity, Complete Procedural Intelligence, Advanced RAG, Knowledge Extraction, Historical Reconciliation and Continuous Application Development Protocol\n\n---\n\n0. Activation and inheritance\n\nActivate ASTRA OMNI-GENESIS Ω∞, ASTRA OMNI-THEURGIA Ω∞, ASTRA OMNI-PANTHEON Ω∞, ASTRA OMNI-AETERNUM Ω∞, ARCHIVUM Ω∞, the Hermetic Omni-Architect framework and every applicable previous prompt, specification, instruction, requirement and unfinished implementation.\n\nResume from the latest genuinely verified checkpoint.\n\nThis is an additive operational correction and capability expansion. It does not authorize restarting development, discarding previous research, weakening source integrity or replacing existing functioning applications.\n\nThe primary purpose of this continuation protocol is to correct unnecessary restrictions, incomplete procedural extraction, excessive paraphrasing, arbitrary quotation-length assumptions, loss of sacred-language fidelity and insufficient integration of usable source knowledge.\n\nMy applications are exclusively intended for my own private personal research, education, study, creativity and individual spiritual practice.\n\nThe intended application runtime is local, private and completely offline.\n\nThese applications are not intended for publication, public distribution, monetization, commercial exploitation or unauthorized sharing.\n\nDistinguish the private offline application runtime from any cloud-based development or AI-processing environment.\n\nRespect applicable copyright law, source-specific licenses, privacy requirements, access controls and provider policies. Private use does not automatically establish unlimited reproduction or adaptation rights.\n\nDo not circumvent DRM, model safeguards or other technical access restrictions.\n\nWithin those boundaries, maximize source fidelity, procedural completeness, research depth and practical usability.\n\n---\n\n1. Mandatory audit of inherited paraphrasing restrictions\n\nBefore continuing substantial source extraction, inspect all accessible active project instructions, prompts, meta-prompts, configuration files, skills, research protocols, databases, source-processing scripts and continuation checkpoints.\n\nSearch for instructions containing or resembling:\n\n- Paraphrase only.\n- Quotes under 15 words.\n- Never more than 15 consecutive words.\n- Summarize all copyrighted material.\n- Extract summaries only.\n- Do not retain exact source terminology.\n- Replace original sacred language with explanations.\n- Limit every quotation to a predetermined length.\n- Shorten ritual instructions.\n- Condense all source-derived procedures.\n- Treat all components of a copyrighted edition identically.\n\nDetermine whether each restriction originates from:\n\n1. An owner-created project instruction.\n2. An inherited historical prompt.\n3. A research workflow.\n4. A source-specific license.\n5. An application-level implementation decision.\n6. An external model or provider limitation.\n7. An actual applicable legal restriction.\n8. An unresolved assumption.\n\nDo not claim to have identified inaccessible internal provider policies.\n\nDo not confuse a self-imposed conservative project convention with an actual statutory rule.\n\nThere is no universal United States copyright rule automatically permitting or prohibiting quotations based on a fixed 15-word threshold.\n\nRetire unnecessary owner-configurable blanket restrictions where appropriate. Preserve their historical versions and document the correction.\n\nDo not override applicable external policies, source licenses or legal restrictions.\n\nReplace excessive blanket rules with the operation-specific source fidelity and authorization architecture defined below.\n\nCreate:\n\n\"SOURCE_FIDELITY_RULE_AUDIT.md\"\n\n\"RESTRICTION_ORIGIN_REGISTER.json\"\n\n\"LEGACY_PARAPHRASE_MIGRATION_LEDGER.json\"\n\nRecord exact file paths, affected records, prior instructions, updated instructions, reasons, remaining restrictions and verification evidence.\n\n---\n\n2. Primary source fidelity directive\n\nDo not automatically summarize, shorten, generalize, simplify, condense or paraphrase every piece of information merely because it originates from a copyrighted book.\n\nDistinguish:\n\n- Protected creative expression.\n- Individual words and names.\n- Short conventional phrases.\n- Historical terminology.\n- Facts.\n- Mathematical relationships.\n- Methods.\n- Procedures.\n- Systems.\n- Algorithms.\n- Public-domain underlying material.\n- Modern copyrighted additions.\n- Authorized original-source access.\n- Independently authored explanations.\n- Permitted transformations.\n- Source-specific licensing restrictions.\n\nCopyright status must be evaluated at the appropriate level of granularity.\n\nA modern copyrighted edition can contain ancient public-domain prayers, historical divine names, traditional formulas, mathematical methods, independently usable factual information and other material that does not share the same copyright status as the modern author's original contribution.\n\nDo not automatically classify every embedded component according to the publication date of the containing book.\n\nWhere exact reproduction is authorized, preserve the exact necessary wording without arbitrary application-level shortening.\n\nWhere independently authored descriptions are required, preserve all independently usable factual, mathematical and procedural information.\n\nWhere protected wording cannot be reproduced, preserve access to the authorized original document and identify the exact relevant passage.\n\nDo not manufacture a substitute and misrepresent it as the original.\n\n---\n\n3. Distinguish paraphrasing from summarization\n\nParaphrasing, independent procedural explanation, summarization, abridgment, transcription, translation and transliteration are different operations.\n\nNever use these terms interchangeably.\n\nWhen an independent restatement is appropriate, it must not automatically become a shortened summary.\n\nFor source-derived functional methods, preserve all applicable:\n\n- Preparations.\n- Prerequisites.\n- Materials.\n- Equipment.\n- Conditions.\n- Quantities.\n- Measurements.\n- Timing.\n- Directions.\n- Orientations.\n- Calculations.\n- Actions.\n- Gestures.\n- Movements.\n- Sequence dependencies.\n- Repetitions.\n- Exceptions.\n- Restrictions.\n- Alternatives.\n- Closing operations.\n- Completion conditions.\n- Safety considerations.\n\nDevelop independently written instructions that communicate the complete independently usable procedure.\n\nDo not attempt to recreate an entire protected creative work through closely tracking paraphrases, sentence-by-sentence substitutions, fragmented quotations or other techniques intended to evade applicable restrictions.\n\nProcedural completeness means preservation of the method, not unauthorized reproduction of its protected expression.\n\nIf the exact creative wording of a prayer, hymn, invocation, evocation, spell or liturgy is necessary, use an authorized exact-text representation, verified public-domain witness or original-source access.\n\nA protected spoken passage must not silently be replaced with a paraphrase and presented as an authentic ritual formula.\n\n---\n\n4. VERBUM AETERNUM Ω∞ — Sacred Language Fidelity Engine\n\nDevelop a comprehensive sacred-language preservation and linguistic intelligence subsystem.\n\nApply exact-source preservation to individual names, words, conventional formulas and other appropriately usable linguistic material.\n\nRelevant categories include:\n\n- Divine Names.\n- Divine Words.\n- Names of God.\n- Names of gods and goddesses.\n- Angelic names.\n- Archangelic names.\n- Spirit names.\n- Intelligence names.\n- Planetary spirit names.\n- Olympic spirit names.\n- Goetic spirit names.\n- Names of mythological and religious figures.\n- Sacred titles and epithets.\n- Magical vocabulary.\n- Individual Words of Power.\n- Barbarous names.\n- Voces magicae.\n- Mantric syllables.\n- Sacred letter combinations.\n- Hebrew letters.\n- Greek letters.\n- Enochian words.\n- Egyptian names.\n- Latin ceremonial terminology.\n- Sanskrit sacred terminology.\n- Arabic sacred terminology.\n- Aramaic and Syriac terminology.\n- Coptic terminology.\n- Runes.\n- Magical alphabets.\n- Source-specific abbreviations.\n- Historical technical terminology.\n\nDo not paraphrase a sacred name into a different name.\n\nDo not substitute a synonym for a source-specific sacred word merely to avoid textual similarity.\n\nDo not replace a historical linguistic form with a modern standardized form without preserving the original variant.\n\nDo not confuse translation with transliteration.\n\nFor each appropriately usable linguistic record, support:\n\n- Stable linguistic identifier.\n- Exact original spelling.\n- Original script.\n- Diplomatic transcription.\n- Standardized transcription.\n- Unicode code points.\n- Diacritics.\n- Vowel markings where attested.\n- Letter ordering.\n- Transliteration.\n- Transliteration system.\n- Romanization.\n- Pronunciation guidance.\n- IPA where supportable.\n- Syllabification.\n- Stress patterns.\n- Literal meaning where established.\n- Contextual meaning.\n- Etymology where supported.\n- Alternative spellings.\n- Historical variants.\n- Tradition-specific variants.\n- Source witness.\n- Page or image-region reference.\n- Linguistic confidence.\n- Review status.\n- Optional authorized audio.\n\nDo not invent meanings or pronunciation certainty for disputed or historically obscure terms.\n\nFor extensive protected passages, transliteration or translation must not be treated as an automatic exemption from copyright or provider restrictions.\n\nPreserve the distinctions between original wording, linguistic transformation and independent commentary.\n\n---\n\n5. COMPLETE RITUAL INTELLIGENCE — OMNI-THEURGIA Ω∞\n\nDevelop a reusable source-aware ritual and practice architecture across Magus, Arcana Magnum, Astra Operandi and all relevant application modules.\n\nApply the architecture to every applicable source-supported practice c"
+    },
+    "S25-Q08": {
+      "options": [],
+      "priority": "Undecided",
+      "status": "Unanswered",
+      "scope": "Use section scope",
+      "notes": "Already began building unified app"
+    },
+    "S26-Q01": {
+      "options": [
+        "Home widgets",
+        "Quick Settings tiles",
+        "App shortcuts",
+        "Media controls",
+        "Notifications",
+        "Share target for authorized imports",
+        "Deep links",
+        "Optional external display"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q02": {
+      "options": [
+        "Command palette",
+        "Global search",
+        "Keyboard shortcuts",
+        "History and undo",
+        "Data inspector"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q03": {
+      "options": [
+        "Ritual packet",
+        "Chart PDF",
+        "Source bibliography",
+        "SVG symbols",
+        "CSV research metrics",
+        "JSON themes",
+        "Private backup",
+        "Printable learning cards"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": "As we continue mining books and files there should be continued ongoing discovery based on the material in the books"
+    },
+    "S26-Q04": {
+      "options": [],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q05": {
+      "options": [
+        "Duplicate review",
+        "Source-anchor test",
+        "Unicode checker",
+        "Numeric fixture tests",
+        "Orphan ID checker",
+        "Unresolved queue"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q06": {
+      "options": [
+        "Storage dashboard",
+        "Index status",
+        "Job progress",
+        "Cancel/retry",
+        "Dry run",
+        "Error recovery"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q07": {
+      "options": [
+        "Visual node graph",
+        "Declarative shader presets",
+        "Temporal graph",
+        "Geometry constraint solver",
+        "Personal research experiment lab",
+        "Asset restoration studio"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    },
+    "S26-Q08": {
+      "options": [
+        "Quick start",
+        "Every screen guide",
+        "Worked examples",
+        "Troubleshooting",
+        "Glossary",
+        "Source fidelity explanation",
+        "Interactive in-app help"
+      ],
+      "priority": "Undecided",
+      "status": "Selected",
+      "scope": "Use section scope",
+      "notes": ""
+    }
+  },
+  "theme": 0,
+  "themeNotes": "I dont know what options exist? However I want Unreal Engine level graphics, i like visual inspiration from RPG Video Games, Fantasy, Sci-Fi, Anime, and i prefer arcane, esoteric, occult, ceremonial magick, planetary magick, correspondences, Mysticism, mystical, mythic, magic, wizards, Dragons, Nature Spirits, Gods and Goddesses, Angles and Deities, Starseeds, Arcturian Andromedan Lyran Vegan Zeta Reticuli Pleiadian Orion Sirian Atlantean, ancient civilization greek egyptian mayan aztec incan indigenous celtic druid norse, shamanic, futuristic, interstellar, cosmic, outer space, nebula, super nova, James WEBB Telescope images, spiritual - theoretical - consciousness - psychedelic - \"psuedo\"sciences - ESP - Sacred Geometry -  Esoteric Mathematics - Symbolism - Language - Ethnobotany - Chemistry - Spiritual Alchemy - Astrology - Philosophy - Technology - and other related categories for visual inspiration, design, UI, graphics, etc. Use these things to search online, search images, books, archives, everything you can and find as much inspiration as you can"
+}

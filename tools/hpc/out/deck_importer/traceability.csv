@@ -1,0 +1,6 @@
+requirement,status,tasks,tests,artifacts
+REQ-001,built,TASK-001 TASK-004,TEST-001-1 TEST-001-2,core/src/main/kotlin/net/magnum/core/DeckMapper.kt core/src/test/kotlin/net/magnum/core/DeckMapperTest.kt ship/RELEASE_MANIFEST.md tools/hpc/out/deck_importer/release_receipt.json
+REQ-002,built,TASK-002 TASK-004,TEST-002-1 TEST-002-2,arcana/src/main/kotlin/net/magnum/arcana/Decks.kt ship/RELEASE_MANIFEST.md tools/hpc/out/deck_importer/release_receipt.json
+REQ-003,built,TASK-001 TASK-003 TASK-004,TEST-003-1 TEST-003-2,core/src/main/kotlin/net/magnum/core/DeckMapper.kt core/src/test/kotlin/net/magnum/core/DeckMapperTest.kt arcana/src/main/kotlin/net/magnum/arcana/Tarot.kt arcana/src/main/kotlin/net/magnum/arcana/Tree.kt ship/RELEASE_MANIFEST.md tools/hpc/out/deck_importer/release_receipt.json
+REQ-004,built,TASK-003 TASK-004,TEST-004-1 TEST-004-2,arcana/src/main/kotlin/net/magnum/arcana/Tarot.kt arcana/src/main/kotlin/net/magnum/arcana/Tree.kt ship/RELEASE_MANIFEST.md tools/hpc/out/deck_importer/release_receipt.json
+REQ-005,built,TASK-002 TASK-004,TEST-005-1,arcana/src/main/kotlin/net/magnum/arcana/Decks.kt ship/RELEASE_MANIFEST.md tools/hpc/out/deck_importer/release_receipt.json

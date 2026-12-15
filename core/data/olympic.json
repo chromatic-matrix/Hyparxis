@@ -1,0 +1,75 @@
+{
+ "source": "Arbatel of Magic (Basel 1575; Turner tr. 1655). Both public domain. Characters from the 1575 printing; text from Turner. Each spirit rules on its planet's day and in the first hour of that day (Aphorism 17). Province counts from Turner's list (Aratron 49 ... Phul 7).",
+ "spirits": [
+  {
+   "name": "Aratron",
+   "planet": "Saturn",
+   "provinces": 49,
+   "file": "olympic/aratron.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 62, printed p. 32",
+   "text": "The governor Aratron hath in his power those things which he doth naturally, that is, after the same manner and subject as those things which in Astronomy are ascribed to the power of Saturn. Those things which he doth of his own free will, are, 1. That he can convert any thing into a stone in a moment, either animal or plant, retaining the same object to the sight. 2. He converteth treasures into coles, and coles into treasure. 3. He giveth familiars with a definite power. 4. He teacheth Alchymy, Magick, and Physick. 5. He reconcileth the subterranean spirits to men; maketh hairy men. 6. He causeth one to bee invisible. 7. The barren he maketh fruitful, and giveth long life. [character] He hath under him 49 Kings, 42 Princes, 35 Presidents, 28 Dukes, 21 Ministers, standing before him; 14 familiars, seven messengers: he commandeth 36000 legions of spirits; the number of a legion is 490.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": ""
+  },
+  {
+   "name": "Bethor",
+   "planet": "Jupiter",
+   "provinces": 42,
+   "file": "olympic/bethor.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 62, printed p. 32",
+   "text": "Bethor governeth those things which are ascribed to Jupiter: he soon cometh being called. He that is dignified with his character, he raiseth to very great dignities, to cast open treasures: he reconcileth the spirits of the aire, that they give true answers: they transport precious stones from place to place, and they make medicines to work miraculously in their effects: he giveth also familiars of the firmament, and prolongeth life to 700 yeares if God will. [character] He hath under him 42 Kings, 35 Princes, 28 Dukes, 21 Counsellors, 14 Ministers, 7 Messengers, 29000 legions of Spirits.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": "Rowe's 1999 redraw adds two dots where the inner lines meet; the 1575 facsimile has none."
+  },
+  {
+   "name": "Phaleg",
+   "planet": "Mars",
+   "provinces": 35,
+   "file": "olympic/phaleg.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 64, printed p. 34",
+   "text": "Phaleg ruleth those things which are attributed to Mars, the Prince of peace. He that hath his character he raiseth to great honours in warlike affaires. [character]",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": "The small mark inside (an A over a hooked stroke) is the same in all three printings."
+  },
+  {
+   "name": "Och",
+   "planet": "Sun",
+   "provinces": 28,
+   "file": "olympic/och.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 64, printed p. 34",
+   "text": "Och governeth solar things; he giveth 600 yeares, with perfect health; he bestoweth great wisdom, giveth the most excellent Spirits, teacheth perfect Medicines: he converteth all things into most pure gold and precious stones: he giveth gold, and a purse springing with gold. He that is dignified with his Character, he maketh him to be worshipped as a Deity, by the Kings of the whole world. [character] He hath under him 36536 Legions: he administreth all things alone: and all his spirits serve him by centuries.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": "The 1575 facsimile ends the stem in a filled blot; Peterson's English page and Rowe's 1999 redraw show a small open circle."
+  },
+  {
+   "name": "Hagith",
+   "planet": "Venus",
+   "provinces": 21,
+   "file": "olympic/hagith.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 66, printed p. 36",
+   "text": "Hagith governeth Venereous things. He that is dignified with his Character, he maketh very fair, and to be adorned with all beauty. He converteth copper into gold, in a moment, and gold into copper: he giveth Spirits which do faithfully serve those to whom they are addicted. [character] He hath 4000 Legions of Spirits and over every thousand he ordaineth Kings for their appointed seasons.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": ""
+  },
+  {
+   "name": "Ophiel",
+   "planet": "Mercury",
+   "provinces": 14,
+   "file": "olympic/ophiel.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 66, printed p. 36",
+   "text": "Ophiel is the governour of such things as are attributed to Mercury: his Character is this. His Spirits are 100000 Legions: he easily giveth Familiar Spirits: he teacheth all Arts: and he that is dignified with his Character, he maketh him to be able in a moment to convert Quicksilver into the Philosophers stone.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": ""
+  },
+  {
+   "name": "Phul",
+   "planet": "Moon",
+   "provinces": 7,
+   "file": "olympic/phul.webp",
+   "char_source": "Arbatel 1575 (facsimile in Peterson ed., PLM-0008), pdf p. 68, printed p. 38",
+   "text": "Phul hath this Character. He changeth all metals into silver, in word and deed; governeth Lunary things; healeth the dropsie: he giveth spirits of the water, who do serve men in a corporeal and visible form; and maketh men to live 300 yeers.",
+   "text_source": "Turner 1655 tr. (Rowe ed., PLM-0041), pdf pp. 16-19, printed pp. 12-15",
+   "variant_note": "Rowe's 1999 redraw adds dots at two crossings of the base curve; the 1575 facsimile has none."
+  }
+ ]
+}

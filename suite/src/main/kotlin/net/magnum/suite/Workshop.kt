@@ -1,0 +1,181 @@
+package net.magnum.suite
+
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.magnum.ui.*
+
+/** The drawn emblem of each destination in the bar. Plain geometry, no sacred script; a halo marks the selected one. */
+@Composable
+fun NavEmblem(a: Area, selected: Boolean, hour: Pair<Float, Color>? = null) {
+    val col = if (selected) Gold else Soft
+    Canvas(Modifier.size(30.dp)) {
+        val c = center; val r = size.minDimension / 2; val w = 1.6.dp.toPx()
+        if (selected) drawCircle(Brush.radialGradient(listOf(Gold.copy(alpha = 0.35f), Color.Transparent), c, r), r, c)
+        when (a) {
+            Area.TODAY -> { hour?.let { (f, hc) -> drawCircle(hc.copy(alpha = 0.25f), r * 0.95f, c, style = Stroke(w * 1.4f))
+                    drawArc(hc, -90f, 360f * f, false, Offset(c.x - r * 0.95f, c.y - r * 0.95f), Size(r * 1.9f, r * 1.9f), style = Stroke(w * 1.6f)) }
+                drawCircle(if (hour != null) hour.second else col, r * 0.32f, c, style = Stroke(w)); drawCircle(col, r * 0.1f, c)
+                for (i in 0 until 8) { val t = Math.toRadians(i * 45.0); val a1 = Offset(c.x + (r * 0.48f) * Math.cos(t).toFloat(), c.y + (r * 0.48f) * Math.sin(t).toFloat())
+                    val a2 = Offset(c.x + (r * (if (i % 2 == 0) 0.85f else 0.68f)) * Math.cos(t).toFloat(), c.y + (r * (if (i % 2 == 0) 0.85f else 0.68f)) * Math.sin(t).toFloat()); drawLine(col, a1, a2, w) } }
+            Area.COSMOS -> { drawCircle(col, r * 0.78f, c, style = Stroke(w)); drawOval(col, Offset(c.x - r * 0.78f, c.y - r * 0.3f), Size(r * 1.56f, r * 0.6f), style = Stroke(w * 0.8f))
+                drawLine(col, Offset(c.x, c.y - r * 0.92f), Offset(c.x, c.y + r * 0.92f), w * 0.8f); drawCircle(col, r * 0.14f, Offset(c.x + r * 0.5f, c.y - r * 0.2f)) }
+            Area.GRIMOIRE -> { val p = Path(); p.moveTo(c.x, c.y - r * 0.45f); p.lineTo(c.x - r * 0.85f, c.y - r * 0.6f); p.lineTo(c.x - r * 0.85f, c.y + r * 0.5f); p.lineTo(c.x, c.y + r * 0.65f)
+                p.lineTo(c.x + r * 0.85f, c.y + r * 0.5f); p.lineTo(c.x + r * 0.85f, c.y - r * 0.6f); p.close(); drawPath(p, col, style = Stroke(w))
+                drawLine(col, Offset(c.x, c.y - r * 0.45f), Offset(c.x, c.y + r * 0.65f), w)
+                for (i in 0 until 3) { val y = c.y - r * 0.2f + i * r * 0.22f; drawLine(col.copy(alpha = 0.6f), Offset(c.x - r * 0.65f, y - r * 0.04f), Offset(c.x - r * 0.15f, y + r * 0.02f), w * 0.6f)
+                    drawLine(col.copy(alpha = 0.6f), Offset(c.x + r * 0.15f, y + r * 0.02f), Offset(c.x + r * 0.65f, y - r * 0.04f), w * 0.6f) } }
+            Area.WORKSHOP -> { drawCircle(col, r * 0.8f, c, style = Stroke(w))
+                val pts = (0 until 5).map { val t = Math.toRadians(-90.0 + it * 72.0); Offset(c.x + r * 0.8f * Math.cos(t).toFloat(), c.y + r * 0.8f * Math.sin(t).toFloat()) }
+                val p = Path(); listOf(0, 2, 4, 1, 3, 0).forEachIndexed { i, k -> if (i == 0) p.moveTo(pts[k].x, pts[k].y) else p.lineTo(pts[k].x, pts[k].y) }; drawPath(p, col, style = Stroke(w * 0.9f)) }
+            Area.ARCHIVE -> { val p = Path(); p.moveTo(c.x - r * 0.85f, c.y - r * 0.35f); p.lineTo(c.x, c.y - r * 0.85f); p.lineTo(c.x + r * 0.85f, c.y - r * 0.35f); p.close(); drawPath(p, col, style = Stroke(w))
+                for (i in 0 until 4) { val x = c.x - r * 0.6f + i * r * 0.4f; drawLine(col, Offset(x, c.y - r * 0.25f), Offset(x, c.y + r * 0.55f), w) }
+                drawLine(col, Offset(c.x - r * 0.9f, c.y + r * 0.7f), Offset(c.x + r * 0.9f, c.y + r * 0.7f), w * 1.3f) }
+        }
+    }
+}
+
+/** A big hall header shared by the Workshop and the Archive: title, motto, guilloche band. */
+@Composable
+fun HallHero(title: String, motto: String, n: Int) {
+    Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Lapis, Night))).damask(Gold).statusBarsPadding().padding(top = 14.dp, bottom = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        ToolEmblem(n, Gold, 64.dp)
+        Text(title, color = Ink, fontSize = 26.sp, fontFamily = TitleFont, modifier = Modifier.padding(top = 8.dp))
+        Text(motto, color = Soft, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp))
+        GuillocheBand(Gold, Modifier.padding(horizontal = 24.dp, vertical = 6.dp), height = 8.dp)
+    }
+}
+
+/** A square tile with an emblem: used in two-column grids in the Workshop and the Archive. */
+@Composable
+fun EmblemTile(title: String, line: String, n: Int, mark: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    // Each room is a lancet doorway (Portals.kt): its star of n points, its mark, a walking light and a gold flash on entry
+    val walk by portalMotion()
+    PortalDoor(Portal(title, line, mark, n.coerceAtLeast(3), onClick = onClick), Gold, walk, ((title.hashCode() and 0xffff) % 997) / 997f, modifier.padding(5.dp))
+}
+
+data class Tool(val id: String, val title: String, val line: String, val n: Int, val mark: String)
+
+object WorkshopState { val tool = mutableStateOf<String?>(null); val planet = mutableStateOf("Sun"); fun reset() { tool.value = null } }
+
+/** The Workshop: the making tools gathered from the three old apps, each opening in place with Back to the hall. */
+val WORKSHOP_TOOLS = listOf(
+    Tool("talisman", "Talisman designer", "Planetary talismans: square, seal, character and the time to make it", 6, "☉"),
+    Tool("circle", "Heptameron circle", "The circle for today: day, season, angels, winds and hour", 7, "✠"),
+    Tool("telesmatic", "Telesmatic images", "Angelic figures built letter by letter from a Hebrew name", 5, "א"),
+    Tool("amulets", "Amulets", "Planetary amulets and phylacteries from the books", 8, "♀"),
+    Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
+    Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
+    Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
+    Tool("scrying", "Scrying", "Mirror, crystal and flame, with a session log", 3, "◉"),
+    Tool("armillary", "Armillary sphere", "The heavenly circles in three dimensions", 6, "⊕"),
+    Tool("astrotools", "Astrological tools", "Lots, dignities, returns and other calculators", 8, "♃"),
+    Tool("practice", "Original practice pages", "The old web pages, kept until every feature is native", 9, "☿"),
+)
+
+/** The practice tools moved from the old web pages into the app (habits, counter, palace, hours, timeline, planets). */
+val PRACTICE_TOOLS = listOf(
+    Tool("regna", "Septem Regna", "The seven planetary realms: throne, gems, garden, beasts, metal, music, hours", 7, "♔"),
+    Tool("spellbook", "Formularium", "The spellbook: Illes' spells by need, material and tradition, each scored for this hour", 8, "✶"),
+    Tool("praesidium", "Praesidium", "Protection, warding and cleansing from Shippey's handbook, each scored for this hour", 5, "✠"),
+    Tool("portae", "Portae Angelicae", "The four quarters: archangels, names, elements, Kerubs; align to the room", 4, "✚"),
+    Tool("habits", "Habits", "The thirteen daily practices, streaks, 90-day map and analytics", 9, "✓"),
+    Tool("counter", "Counter", "Mantras, names and affirmations, with a goal and haptic rounds", 8, "◎"),
+    Tool("palace", "Memory palace", "The method of loci: rooms, items, images and a recall walk", 4, "⌂"),
+    Tool("findhour", "Find an hour", "The next hours of any planet, and a study timer", 7, "⌛"),
+    Tool("timeline", "Timeline", "Elections, lunations, ingresses and stations ahead", 6, "⟿"),
+    Tool("graph", "Correspondence graph", "Where the planets' tables share a word; copy as outline or mind map", 7, "✶"),
+    Tool("florilegium", "Florilegium", "Prayers, hymns and rites by purpose: consecration to closing", 9, "✝"),
+    Tool("herbal", "Herbal", "Cunningham's herbs by planet, element, gender and power, with cautions", 7, "✿"),
+    Tool("seven", "The seven planets", "Theme, intent, prayer, mantra, mudra and practices for each day", 7, "☉"),
+)
+
+@Composable
+fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
+    var tool by WorkshopState.tool
+    val back = { tool = null }
+    tool?.let { id ->
+        BackHandler { tool = null }
+        when (id) {
+            "talisman" -> TalismanScreen(Gold, back)
+            "circle" -> HeptameronCircleScreen(Gold, back)
+            "telesmatic" -> TelesmaticScreen(Gold, back)
+            "amulets" -> AmuletsScreen(Gold, back)
+            "cube" -> CubeOfSpaceScreen(Gold, back)
+            "recite" -> RecitationScreen(Gold, back)
+            "audio" -> AudioStudioScreen(Gold, back)
+            "scrying" -> ScryingScreen(Gold, back) { SuiteNav.library("arcana://ritual/$it") }
+            "armillary" -> ArmillaryScreen(Gold, back)
+            "astrotools" -> AstroToolsScreen(Gold, back)
+            "regna" -> SeptemRegnaScreen(net.magnum.core.CoreDb.get(act), Gold, WorkshopState.planet.value, back)
+            "portae" -> PortaeScreen(net.magnum.core.CoreDb.get(act), Gold, back)
+            "habits" -> HabitsScreen(Gold, back)
+            "counter" -> CounterScreen(Gold, back)
+            "palace" -> PalaceScreen(net.magnum.core.CoreDb.get(act), Gold, back)
+            "findhour" -> HourFinderScreen(Gold, back)
+            "timeline" -> TimelineScreen(Gold, back)
+            "seven" -> SevenPlanetsScreen(Gold, back)
+            "florilegium" -> FlorilegiumScreen(net.magnum.core.CoreDb.get(act), Gold, back) { WorkshopState.tool.value = "praesidium" }
+            "spellbook" -> SpellbookScreen(onBack = back)
+            "praesidium" -> PraesidiumScreen(onMesopotamia = { WorkshopState.tool.value = null; SuiteNav.library("arcana://mesopotamia") }, onBack = back)
+            "herbal" -> HerbalScreen(net.magnum.core.CoreDb.get(act), Gold, back)
+            "graph" -> CorrespondenceGraphScreen(net.magnum.core.CoreDb.get(act), Gold, back)
+            "practice" -> Column(Modifier.fillMaxSize()) {
+                TopBar("Practice observatory", "Magus practice pages", Gold, back)
+                TextButton({ act.startActivity(android.content.Intent(act, net.magus.app.MainActivity::class.java)) }, Modifier.padding(horizontal = 8.dp)) {
+                    Text("Open the full practice pages: habits, mantra counter, cycles, analytics, results ledger →", color = Gold, fontSize = 13.sp) }
+                Box(Modifier.weight(1f)) { net.magus.app.Observatory(act, refresh) } }
+            else -> { tool = null }
+        }
+        return
+    }
+    LazyColumn(Modifier.fillMaxSize()) {
+        item { HallHero("Workshop", "Make, trace, sound and consecrate. Every tool keeps its sources.", 7) }
+        item { Text("PRACTICE", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 6.dp)) }
+        PRACTICE_TOOLS.chunked(2).forEach { row ->
+            item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { tool = t.id } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            } }
+        }
+        item { Text("MAKING", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
+        WORKSHOP_TOOLS.chunked(2).forEach { row ->
+            item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { tool = t.id } }
+                if (row.size == 1) Spacer(Modifier.weight(1f))
+            } }
+        }
+        item { EngravedDivider(Gold, Modifier.padding(horizontal = 40.dp, vertical = 10.dp)) }
+        item { Text("In the Grimoire", color = Gold, fontSize = 13.sp, fontFamily = TitleFont, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
+        item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+            EmblemTile("Kameas and sigils", "The seven squares, traced sigils and the Rose Cross", 4, "♄", Modifier.weight(1f)) { SuiteNav.library("arcana://kamea") }
+            EmblemTile("Scripts and runes", "Magical alphabets, Hebrew, Greek, runes", 9, "ᚠ", Modifier.weight(1f)) { SuiteNav.library("arcana://lang") }
+        } }
+        item { Spacer(Modifier.height(24.dp)) }
+    }
+}

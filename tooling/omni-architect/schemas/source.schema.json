@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermetic-codex/schemas/source.schema.json",
+  "title": "SourceEntry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "sha256",
+    "media_type",
+    "ingestion_state",
+    "private"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "name": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "media_type": {
+      "type": "string"
+    },
+    "size_bytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "container_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "archive_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pdf_pages": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "page_status": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "physical_page",
+          "text_chars",
+          "page_status"
+        ],
+        "properties": {
+          "physical_page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "printed_page_label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text_chars": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page_status": {
+            "enum": [
+              "metadata_only",
+              "text_inspected",
+              "rendered_reviewed",
+              "manually_verified"
+            ]
+          }
+        }
+      }
+    },
+    "ingestion_state": {
+      "enum": [
+        "cataloged",
+        "partially_extracted",
+        "extracted",
+        "reviewed"
+      ]
+    },
+    "private": {
+      "type": "boolean"
+    },
+    "rights_notes": {
+      "type": "string"
+    },
+    "edition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

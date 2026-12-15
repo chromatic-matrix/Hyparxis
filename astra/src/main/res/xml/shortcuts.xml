@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="hours" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_hours">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.astra" android:targetClass="net.magnum.astra.MainActivity" android:data="astra://hours"/>
+  </shortcut>
+  <shortcut android:shortcutId="moon" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_moon">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.astra" android:targetClass="net.magnum.astra.MainActivity" android:data="astra://moon"/>
+  </shortcut>
+  <shortcut android:shortcutId="elect" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_elect">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.astra" android:targetClass="net.magnum.astra.MainActivity" android:data="astra://elect"/>
+  </shortcut>
+</shortcuts>

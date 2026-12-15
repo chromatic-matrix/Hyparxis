@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "SRC-002",
+  "owner": "source-miner",
+  "allowed_paths": [
+    ".local/extracted/**",
+    "data/coverage_report.json",
+    "missions/STATUS.jsonl"
+  ],
+  "inputs": [
+    "data/corpus_inventory.json",
+    "private source folder mounted by user"
+  ],
+  "output_artifacts": [
+    ".local/extracted/skinner/table_batches.jsonl",
+    "data/coverage_report.json"
+  ],
+  "acceptance_tests": [
+    "Each reviewed table cell maps to source hash, PDF physical page and bbox",
+    "Human-checked sample confirms grid/headers/footnotes",
+    "Original files and repo history preserved"
+  ],
+  "rollback": "Revert only newly generated .local outputs; do not alter private raw media.",
+  "status": "proposed",
+  "branch": null,
+  "dependencies": [
+    "SRC-001"
+  ],
+  "tested_commands": [],
+  "provenance_hash": null
+}

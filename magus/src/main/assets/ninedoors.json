@@ -1,0 +1,694 @@
+{
+ "source": "Edred Thorsson, The Nine Doors of Midgard (5th ed. 2016), paraphrased; Thorsson's own Rune-Gild curriculum",
+ "note": "Door I length is implied by its schedule (9 days x 12 runes; p.52). Door IX: p.205 says no limit, p.125 says 72 days. Fellow eligibility differs between p.26 and p.212.",
+ "grades": [
+  {
+   "id": "Door 1",
+   "title": "The First Door of Midgard",
+   "days": 108,
+   "duration": "108 days",
+   "duration_page": "31-45",
+   "months": null,
+   "items": [
+    {
+     "name": "The First Door of Midgard",
+     "kind": "lesson",
+     "pages": "31-45",
+     "timing": "Duration ~108 days (9 days x 12 runes); accelerated options 36 days (advanced: 3 days/rune at 10 min) or 72 days (intermediate: 6 days/rune at 6-7-8-9-10-10 min) (p42-43). Start near full or new Moon (p33).",
+     "steps": [
+      "Prerequisite: be familiar with Runelore and at least one basic introduction to Germanic religion/myth (p32).",
+      "Begin on a personally or traditionally significant day of new beginnings; nights just before a full Moon or just after a new Moon are ideal; non-members make a simple inner affirmation to begin and stay true (p33).",
+      "Daily session order: (1) Hammer Hallowing (taught in Door II), (2) Daily Rite of Dedication, (3) Vocalic Breathing, (4) Concentration-Visualization, (5) Staða exercise, (6) Closing Formula, (7) PAD work; formal meditative PAD work goes between staða and closing (p32).",
+      "Keep the whole daily programme to no more than about thirty minutes at its longest stage; choose a regular time and a private vé (p32).",
+      "Keep a Galdor-Book (GB): copy every exercise/rite by hand, record all work, results and progress daily, and evaluate each part of the programme every day with notes on improvement (p32-33).",
+      "Required reading: Futhark, Runelore, Rune-Song (Thorsson); articles 'Rune-Work - And Its Method' and 'How to Be a Heathen' (p33).",
+      "PAD I: at least 2 weeks (not much more) of who/where-am-I introspection, optionally with 1-2 minutes singing Wodanaz-Wiljon-Wihaz; then at least 3 and at most 5 weeks building the bright list and murk list; PAD is kept strictly private (p36-37).",
+      "Vocalic Breathing I: 10-15 breath cycles to set rhythm, then vowel cycles; start ~2 minutes, add 30 seconds a day up to ~10 minutes (p37-38).",
+      "Concentration-Visualization I: object-memory exercise (max 30 min), thought-watching (~10 min/day for a few days, then 3 up to ~10 min), stead of stillness / thought-vacuum (start under 1 min, work up to 5 min); exercise 2 must be satisfactorily completed before exercise 3 (p39-41).",
+      "Rune-Thinking I (the 'tide-clock' of this Door): 9 days per rune for runes 1-12 = 108 days, minutes per day 5-6-6-7-8-8-9-10-10; learn each rune's stanza in the three Rune-Poems (p42-43).",
+      "Staða-Work I: hold a posture (ideally standing, isa) with 5-5-5-5 breath; start ~2 min, add 30 seconds every two days to 10 min, then hold and refine (p44-45).",
+      "Tools: gand and sax (members), string of 24 wooden beads on a leather thong for counting lapses, silent timer, black cloth ~9x9 in, Galdor-Book, candles or oil lamp (p45)."
+     ]
+    },
+    {
+     "name": "Daily Rite of Dedication (Daily Work of Self-Giving)",
+     "kind": "rite",
+     "pages": "34-35",
+     "timing": "Daily, before the exercise programme",
+     "steps": [
+      "Stand facing North and recite Havamal sts. 138-39 (the Odin-on-the-tree stanzas) in English or Old Norse.",
+      "With arms raised overhead at 45 degrees (elhaz-staða), recite a short dedication giving yourself to yourself and to Hroptr for the day, vowing to do rune-work and work your will.",
+      "Gild members only: right hand on gand and sax on the harrow, swear to stay true to Gild oaths.",
+      "Conclude: 'So shall it be!'"
+     ]
+    },
+    {
+     "name": "Closing Formula (End Work)",
+     "kind": "rite",
+     "pages": "35-36",
+     "timing": "End of each daily session",
+     "steps": [
+      "Stand facing North with arms straight out in the cross-position; recite Havamal st. 164 in English or Old Norse.",
+      "Turn to the four quarters (or airts) and draw the arms in, fingertips to the solar plexus, balancing all forces in the centre."
+     ]
+    },
+    {
+     "name": "Vocalic Breathing I",
+     "kind": "practice",
+     "pages": "37-38",
+     "timing": "",
+     "steps": [
+      "Four-part breath filling lungs bottom to top; unbalanced rhythm e.g. 5-3-7-3 seconds favoured for galdor.",
+      "After 10-15 cycles vibrate one vowel per breath from the diaphragm (orders A-U-E-I-O or U-A-I-E-O), keeping vowels pure; hear the echo in the final hold."
+     ]
+    },
+    {
+     "name": "Concentration-Visualization I: object memory",
+     "kind": "practice",
+     "pages": "39",
+     "timing": "",
+     "steps": [
+      "Study 3 objects under cloth 3-4 min, rebuild in mind at least as long, compare, repeat; add objects one at a time."
+     ]
+    },
+    {
+     "name": "Thought-watching",
+     "kind": "practice",
+     "pages": "40",
+     "timing": "",
+     "steps": [
+      "Few days free observation ~10 min; then follow one thought without control."
+     ]
+    },
+    {
+     "name": "Stead of Stillness / Thought-vacuum",
+     "kind": "practice",
+     "pages": "40-41",
+     "timing": "",
+     "steps": [
+      "Fix on a bright point (candle, reflection, sax edge, Pole Star) with a silent vowel (o or i); or empty mind-space, eagle snatching any arising image; count lapses with bead string."
+     ]
+    },
+    {
+     "name": "Rune-Thinking I",
+     "kind": "practice",
+     "pages": "42-43",
+     "timing": "",
+     "steps": [
+      "Dwell on one rune's name, sound, shape, concepts or stanza."
+     ]
+    },
+    {
+     "name": "Staða-Work I",
+     "kind": "practice",
+     "pages": "44-45",
+     "timing": "",
+     "steps": [
+      "Hold seated or standing (isa) posture motionless with 5-5-5-5 breath, scanning the body."
+     ]
+    },
+    {
+     "name": "Personal Analysis Diary (PAD) phases I-III",
+     "kind": "practice",
+     "pages": "36-37, 58-59, 74-75",
+     "timing": "",
+     "steps": [
+      "I: introspection on present and desired states (>=2 weeks), optional Wodanaz-Wiljon-Wihaz chant 1-2 min.",
+      "I: bright and murk lists (3-5 weeks), private.",
+      "II: assign runes/bind-runes to traits; seek true will.",
+      "III: use runes to strengthen/rebalance traits."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Establish the daily discipline: dedication rite, vocalic breathing, concentration-visualization, first staða, Rune-thinking of runes 1-12, Personal Analysis Diary.",
+     "page": "31-45"
+    }
+   ]
+  },
+  {
+   "id": "Door 2",
+   "title": "The Other Door of Midgard",
+   "days": 108,
+   "duration": "108 days",
+   "duration_page": "46-65",
+   "months": null,
+   "items": [
+    {
+     "name": "The Other Door of Midgard",
+     "kind": "lesson",
+     "pages": "46-65",
+     "timing": "About 108 days (p52).",
+     "steps": [
+      "Keep the Door I daily plan; add one form of hammer-signing to the opening (All-Gods or Odian form) and optionally the Hammer-Working (p51-57).",
+      "Begin supplementing Gild-work with personal magical experiments and theoretical study of divination (p52).",
+      "Required reading: Barnes, Runes: A Handbook; Page, Runes; a Poetic Edda translation; Faulkes, The Edda; Flowers, 'A Semiotic Theory of Rune-Magic' (p52).",
+      "PAD II: assign each bright/murk trait to a rune-stave (or bind-rune) using Futhark, then investigate your true will by meditation and divination as an ongoing project (p58-59).",
+      "Vocalic Breathing II: one vowel per day for 5-10 min, five rounds of the five vowels = 25 days; then wave pattern (A-U-E-I-O / U-A-I-E-O) 25 days; then 18 consonants x 5 vowels, 2 days each, F and D 3 days each = 38 days; final 20 days are Yew-Working preliminaries (p59).",
+      "Staða-Work II: (A) standing isa posture 10 min daily for 68 days thinking of 'ice'; (B) true eihwaz-type standing balance posture on right foot, 20 days, 3 to 10 min; (C) return to the relaxed posture adding the ei-galdor (p60).",
+      "Concentration-Visualization II: red rune cards, one rune for 54 days (hold in mind's eye 10 min), then triads of related runes for 54 days (p61).",
+      "Rune-Thinking II: same plan as Door I for runes 13-24 over 108 days (p61).",
+      "Study the theory of rune-galdor (p61-65)."
+     ]
+    },
+    {
+     "name": "All-Gods Form of Hammer-Signing",
+     "kind": "rite",
+     "pages": "52-55",
+     "timing": "none stated",
+     "steps": [
+      "Stand facing North, settle breath; visualise a swirling golden-white mass with a triskelion at arm's length above the head.",
+      "Grasp its centre with the right fist and draw a column of light down to the forehead; touch between the eyes with thumb knuckle and say Tyr (Tiw/Tiwaz); a fifth of the force fills the head.",
+      "Bring the fist to the top of the sternum: Odinn (Woden/Wodanaz); force fills chest and throat.",
+      "Bring it to the solar plexus: Thorr (Thunor/Thunaraz); force moves to the core.",
+      "Touch left shoulder: Freyja (Freo/Fraujon); draw a line across the heart to the right shoulder: Freyr (Frea/Fraujaz).",
+      "Drop the arm and concentrate on the hammer-pattern in the body."
+     ]
+    },
+    {
+     "name": "The Hammer-Working",
+     "kind": "rite",
+     "pages": "55-57",
+     "timing": "none stated",
+     "steps": [
+      "Face North.",
+      "Trace the 24 runes from fehu to othala in a ring around you at solar-plexus level, 3-4 ft away, ending in the North.",
+      "In the cross-position visualise a horizontal equal-armed cross in the ring, a shimmering blue sphere with the red rune-ring as equator, and a vertical axis through you.",
+      "Feel force flowing in from six directions to build a sphere of glowing red might (colour may vary with intention).",
+      "Touch the gand's butt to the breast and thrust forward, projecting force to the inner face of the sphere; sign the hammer there while intoning the Old Norse formula for the North.",
+      "Turn right 90 degrees and repeat for East, South and West, then above and below, each with its formula.",
+      "In the cross-position say the general formula and repeat it to the other directions and the vertical axis, seeing six red hammers linked to your centre in blue light within the red rune-band.",
+      "Fold arms to touch the solar plexus and say the centring formula."
+     ]
+    },
+    {
+     "name": "The Washing Stave",
+     "kind": "rite",
+     "pages": "57-58",
+     "timing": "none stated",
+     "steps": [
+      "Fill a sink or bowl with cold water.",
+      "Wash face, neck and chest while reciting a stave calling on the might of Gaut to wash away ill will inside and out and invoking the helm of awe between the eyes."
+     ]
+    },
+    {
+     "name": "The Meal Stave",
+     "kind": "rite",
+     "pages": "58",
+     "timing": "none stated",
+     "steps": [
+      "Hold both hands over the food/drink forming a rune hand-posture (glyph missing in text) with fingertips and thumbs.",
+      "For food: call on the might of Yngvi-Freyr to give energy for the day's will; for drink: call the drink of power to fill you with boundless energy."
+     ]
+    },
+    {
+     "name": "Vocalic Breathing II schedule",
+     "kind": "practice",
+     "pages": "59",
+     "timing": "",
+     "steps": [
+      "Single vowel per day 25 days; wave pattern 25 days; consonant-vowel combinations 38 days; 20 days Yew-Working prelims."
+     ]
+    },
+    {
+     "name": "Concentration-Visualization II: rune cards",
+     "kind": "practice",
+     "pages": "61",
+     "timing": "",
+     "steps": [
+      "Red rune on white/blue/green card at eye level, distance 5x its height; gaze then hold in mind's eye.",
+      "Next 54 days use triads of related runes."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Add the Hammer-Signing/Hammer-Working, washing and meal staves; deepen PAD, vocalic breathing, staða and visualization; Rune-thinking of runes 13-24; theory of galdor.",
+     "page": "46-65"
+    }
+   ]
+  },
+  {
+   "id": "Door 3",
+   "title": "The Third Door of Midgard",
+   "days": 240,
+   "duration": "240 days",
+   "duration_page": "66-96",
+   "months": null,
+   "items": [
+    {
+     "name": "The Third Door of Midgard",
+     "kind": "lesson",
+     "pages": "66-96",
+     "timing": "240 days (p67, p83).",
+     "steps": [
+      "Optional: write a summary progress report to accompany an application to the Rune-Gild (p67).",
+      "Required reading: Gronbech, Culture of the Teutons; Dumezil, Gods of the Ancient Northmen; Abram, Myths of the Pagan North; Thorsson, Northern Magic and Runecaster's Handbook; Flowers, Runarmal I (p67).",
+      "Study the nine worlds of Yggdrasill (five vertical, four horizontal) (p68-72).",
+      "Continue Daily Workings with a Hammer form; add Yew-Work I (the Yew-Working), separately or within the routine (p72-74).",
+      "PAD III: use runes that strengthen bright traits or rebalance weaknesses; study psychosynthesis (Assagioli) and optionally dream-work (p74-75).",
+      "Vocalic Breathing III: cultivate intuitive feel for the Germanic elements (p75-79).",
+      "Galdor I: 10 days per stave across the 240 days, singing consonant+a formulas (e.g. fa, ka-ka-ka) one exhalation each, 5 rising to 10 minutes minimum (p79).",
+      "Signing and Sending I: trace staves in the air from the heart-centre through hand or gand (p79-83).",
+      "Staða-Work III: isa 24 days (10 to 20 min), then fehu and the rest of runes 1-12 at 18 days each (5 to 10 min): 24 + 18x12 = 240 days (p83).",
+      "Rune-Thinking III: 10 days per stave on all 24, silently loading shape/name/sound with meaning (p84).",
+      "Learn basic carving techniques and memorise the Rune-Poems (p84-96)."
+     ]
+    },
+    {
+     "name": "Yew-Working (Yew-Work I)",
+     "kind": "rite",
+     "pages": "72-74",
+     "timing": "Daily from Door III (prelims last 20 days of Door II)",
+     "steps": [
+      "Preferably barefoot on the earth; stand facing North, arms at sides.",
+      "Settle with deep breaths (or do vocalic breathing).",
+      "Draw pitch-black force up from Earth's centre intoning uuu...; form a 6-inch black sphere at the feet.",
+      "Draw white force from the infinite above intoning aaa...; form a white sphere at the crown; feel the polarity.",
+      "Raise a column from the black sphere turning deep blue to the genitals with iii...; form a deep blue sphere.",
+      "Lower a column from the crown turning pink then bright red to the upper chest with eee...; form a red sphere; feel the attraction.",
+      "Let both meet at the solar plexus as a bright green sphere radiating gold, intoning ooo...",
+      "Circulate force up and down the column with a lax neutral vowel, intensifying at each wheel.",
+      "Gather energy in the centre, let it rebalance, finish with deep breaths."
+     ]
+    },
+    {
+     "name": "Galdor I (consonant + a)",
+     "kind": "practice",
+     "pages": "79",
+     "timing": "",
+     "steps": [
+      "Each rune 10 days: sing consonant+a on one exhalation, repeat."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Consolidation: lore of Yggdrasill, Yew-Working, Germanic elements, first galdor, signing and sending, staða through runes 1-12, loading runes with meaning, Rune-Poems, carving techniques.",
+     "page": "66-96"
+    }
+   ]
+  },
+  {
+   "id": "Door 4",
+   "title": "The Fourth Door of Midgard",
+   "days": 240,
+   "duration": "240 days",
+   "duration_page": "97-123",
+   "months": null,
+   "items": [
+    {
+     "name": "The Fourth Door of Midgard",
+     "kind": "lesson",
+     "pages": "97-123",
+     "timing": "240 days (p107, p110); Yew-Work II 120 days + Yew-Work III 120 days.",
+     "steps": [
+      "Required reading: Thorsson, Green Runa; The Sagas of Icelanders (Penguin); Saga of the Volsungs (Byock); Flowers, Runarmal II; Jochens, Women in Old Norse Society (p98).",
+      "Before the Yew-Work, perform the Loading Staða-Work (p98-99).",
+      "Yew-Work II: 120 days adding rune significances to the columns between the five spheres (p99-103).",
+      "Yew-Work III: 120 days extending to the four outer spheres (p103).",
+      "Galdor II: intone the rune-name nine times then with the five vowels; 10 days per stave over 240 days (p107).",
+      "Signing and Sending II: perform the Hail-Work after the Yew-Working (p107-109).",
+      "Staða-Work IV: runes 13-24 at 18 days each, ending with 24 days of isa = 240 days (p109-110).",
+      "Rune-Thinking IV: 4 days per stanza of the Old English (28), Old Norwegian (16) and Old Icelandic (16) Rune-Poems = 240 days; write results after each session (p110).",
+      "Taufr I: carve one rune-tine per day (24 total) for a divination set; begin skaldcraft (word-hoard lists, alliterative formalar) (p111-114).",
+      "Runecasting II: learn the Ritual of Runecasting and keep a casting record (p114-123)."
+     ]
+    },
+    {
+     "name": "Loading Staða-Work",
+     "kind": "rite",
+     "pages": "98-99",
+     "timing": "none stated",
+     "steps": [
+      "Face North with regular breath.",
+      "Perform three rune-stöður in sequence singing each rune-name, one staða per breath (or all three in one breath); repeat several times.",
+      "Feel might from a centred ego, telluric force from below and divine force from above along Bifrost."
+     ]
+    },
+    {
+     "name": "Yew-Work II and III (rune columns and outer spheres)",
+     "kind": "rite",
+     "pages": "99-103",
+     "timing": "120 days each (p99, p103)",
+     "steps": [
+      "Yew-Work II (120 days): perform the Yew-Working but attend to the columns between spheres, intoning the relevant rune (e.g. n / nauthiz in the column from feet to genitals, felt as kindling need-fire).",
+      "Yew-Work III (120 days): as the columns meet, send lightning to four points 3-4 ft around you and form the spheres of Niflheimr (front), Muspellsheimr (behind), Jotunheimr and Vanaheimr (right/left).",
+      "After about nine breaths activate the central wheel with the o-sound, fed from all sides; circulate vertical and clockwise horizontal flows for at least five minutes."
+     ]
+    },
+    {
+     "name": "Hail-Work",
+     "kind": "rite",
+     "pages": "107-109",
+     "timing": "none stated",
+     "steps": [
+      "Face the North Star.",
+      "Sign and send the 24 runes sunwise in red light, ~1 ft tall, 4-5 ft away at solar-plexus level, intoning names, closing the ring in the North.",
+      "In cross-staða visualise the horizontal cross, blue band and vertical axis.",
+      "Feel force flowing to the centre from six directions in blue beams.",
+      "Sign and send a 2-ft shining blue hagalaz over the North rune and intone the hagala formula; turning widdershins repeat West, South, East, then below and above, seeing a web of blue beams.",
+      "In cross-staða intone the formula again, visualising red runes and the blue hagalaz web."
+     ]
+    },
+    {
+     "name": "Rune-tine carving (Taufr I exercise)",
+     "kind": "rite",
+     "pages": "111-112",
+     "timing": "one per day",
+     "steps": [
+      "One tine per day. Build the rune-ring/sphere if not in regular session.",
+      "Point the raw tine to all eight directions.",
+      "Facing North, sit and carve the rune while singing its name or galdor, pouring its meaning from the heart.",
+      "Colour it red (pigment or blood) with the same concentration.",
+      "When all 24 are done, store them wrapped in black cloth in a box."
+     ]
+    },
+    {
+     "name": "The Work of Runecasting",
+     "kind": "rite",
+     "pages": "114-116",
+     "timing": "none stated",
+     "steps": [
+      "Raise the rune-hall (sphere).",
+      "Facing North lay a white cloth (3x3 ft minimum) with a declaration that you will read the runes aright.",
+      "In elhaz-staða, eyes up (Pole Star outdoors), call the three Norns Urdr, Verdandi, Skuld to strew/lay the staves.",
+      "Hold the staves, concentrate on the question, optionally sing the Norn names; close with the formula.",
+      "Either cast them blindly (A) or lay chosen staves in a pattern (B), singing the Norn names.",
+      "(A) Kneel and pick up the needed number of staves by feel with the left hand into the right, placing each in its stead; then read. (B) read the layout.",
+      "Record the layout in a casting notebook; return staves solemnly and perform the closing.",
+      "Optionally write a fuller interpretation; note any omens (heilar) afterward."
+     ]
+    },
+    {
+     "name": "Galdor II (rune-name + vowels)",
+     "kind": "practice",
+     "pages": "107",
+     "timing": "",
+     "steps": [
+      "Name nine times slowly in three breaths, then consonant with five vowels, focusing on the matching body wheels."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Complete the preparatory work: Loading staða, Yew-Work II-III, Rune-name galdor, Hail-Work, staða runes 13-24, Rune-Poem contemplation, first taufr (rune-tines) and runecasting.",
+     "page": "97-123"
+    }
+   ]
+  },
+  {
+   "id": "Door 5",
+   "title": "The Fifth Door of Midgard",
+   "days": 72,
+   "duration": "72 days",
+   "duration_page": "124-148",
+   "months": null,
+   "items": [
+    {
+     "name": "The Fifth Door of Midgard",
+     "kind": "lesson",
+     "pages": "124-148",
+     "timing": "72 days (each of Doors V-IX, p125). Doors V-IX are no longer paced by Rune-thinking repetitions.",
+     "steps": [
+      "Required reading: Thorsson, ALU; Flowers, Runes and Magic and Icelandic Magic; Mallory, In Search of the Indo-Europeans; Beowulf (Chickering) (p125).",
+      "Daily: practise every day even if only the Daily Work of Self-Offering; work may be split across the day (p125-126).",
+      "Yew-Work IV: Mill-Work (spin the four outer spheres sunwise to feed the centre, then rest and circulate with ~9 breaths) and Road-work (establish the 24 roadways between the nine worlds) (p126-128).",
+      "Galdor III: unite the red rune-stave visualised in the Midgard-wheel and outside you with its sung name; daily, in futhark order (p128-129).",
+      "Staða-Work V: leek-skin energy fields, runic physiology and the 24 hand-postures (p129-142).",
+      "Rune-Thinking V: one rune per day, free contemplation, about 3 days per rune on average; record faithfully (p142-143).",
+      "Taufr II: stave-song-rune; ideally draw or carve one loaded stave daily; burn poor ones in the fire-pot (p143-144).",
+      "Runecasting III: read castings using only Rune-Poem stanzas for a while (p144-148)."
+     ]
+    },
+    {
+     "name": "Mill-Work",
+     "kind": "practice",
+     "pages": "126-128",
+     "timing": "",
+     "steps": [
+      "Activate nine spheres, spin outer four sunwise (experiment widdershins) to feed Midgard centre; stop and circulate with ~9 breaths."
+     ]
+    },
+    {
+     "name": "Road-work",
+     "kind": "practice",
+     "pages": "128",
+     "timing": "",
+     "steps": [
+      "Establish the 24 roadways among nine worlds in stages."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Turn the work practical: Mill-Work and Road-work, sign-sound galdor, advanced staða and hand postures (hondstodur), free Rune-thinking, Taufr II, poetic runecasting.",
+     "page": "124-148"
+    }
+   ]
+  },
+  {
+   "id": "Door 6",
+   "title": "The Sixth Door of Midgard",
+   "days": 72,
+   "duration": "72 days",
+   "duration_page": "149-165",
+   "months": null,
+   "items": [
+    {
+     "name": "The Sixth Door of Midgard",
+     "kind": "lesson",
+     "pages": "149-165",
+     "timing": "About 72 days (rule for Doors V-IX, p125).",
+     "steps": [
+      "Exercise: devise contemporary 'rune-names' for each runic principle (e.g. automobile for ehwaz) (p150).",
+      "Required reading: Grettir's Saga; Enright, Lady with a Mead Cup; Saga of King Hrolf Kraki; Kvideland & Sehmsdorf, Scandinavian Folk Belief and Legend; Simpson, Icelandic Folktales and Legends (p150).",
+      "Daily: for this and the next Door perform some ritual invocation daily or near-daily (p151).",
+      "Yew-Work V: contemplate one roadway per day in a set order (Yew-column, Midgard-to-outer, outer-to-elf worlds, outer-to-Asgard/Hel) (p151).",
+      "Rune-Thinking VI: combinations / bind-runes (p152-155).",
+      "Staða-Work VI: operative staðagaldr using traditional formulas (alu, laukaz, ehwaz, luwatuwa), a different one each day, recorded (p155-156).",
+      "Taufr III: ten-step talisman ritual (p156-157).",
+      "Blessing-Work I: nine-part blessing to dwarves, elves or etins (example: Alviss) (p159-165)."
+     ]
+    },
+    {
+     "name": "Taufr talisman ritual (ten steps)",
+     "kind": "rite",
+     "pages": "156-157",
+     "timing": "none stated",
+     "steps": [
+      "Opening: Hammer-, Hail- or Elhaz-Working.",
+      "Galdor: sing the relevant rune-song before carving.",
+      "Risting: carve/draw the stave, row or bind-rune while singing its name.",
+      "Reddening: colour with red pigment or red ink.",
+      "Hiding: cover with black cloth, bind nine times with string; feel the powers descend into darkness; optional formula.",
+      "Birth: unbind and uncover, feel the outrush of power; speak of its birth.",
+      "Naming (optional): pass over flame three times, sprinkle with water, give a name.",
+      "Loading: state its mission clearly, visualise results as done, verbs in past tense.",
+      "Fastening: trace a ring around it three times, seeing a holding sphere.",
+      "Closing: close as opened."
+     ]
+    },
+    {
+     "name": "Ritual Blessing (nine-part blót formula) - example to Alviss",
+     "kind": "rite",
+     "pages": "159-165",
+     "timing": "none stated",
+     "steps": [
+      "Optionally first empower with Hammer- and Yew-Workings.",
+      "1 Hallowing: Hammer-, Hail- or Elhaz-Working, then hallow the harrow to the wight.",
+      "2 Reading: read the relevant lore (for Alviss, Alvissmal) and meditate.",
+      "3 Rede: link the myth to the purpose.",
+      "4 Call: invoke the wight.",
+      "5 Loading: pour drink into the horn, hold aloft in right hand and charge it.",
+      "6 Drinking: form hand-postures spelling the wight's name over the rim, rown the name into it; drink half in three swallows.",
+      "7 Blessing: pour the rest into the bowl, stir nine times with the evergreen sprig, sprinkle harrow and self.",
+      "8 Giving: pour from the bowl onto the ground north of the harrow (indoors: auxiliary bowl to the west), dedicating it.",
+      "9 Leaving: in a staða declare the work done."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Contemporary rune-names, Yew-Work V (one roadway per day), bind-rune thinking, operative staðagaldr, Taufr III (full talisman rite), Blessing-Work I (calls to lesser wights).",
+     "page": "149-165"
+    }
+   ]
+  },
+  {
+   "id": "Door 7",
+   "title": "The Seventh Door of Midgard",
+   "days": 72,
+   "duration": "72 days",
+   "duration_page": "166-182",
+   "months": null,
+   "items": [
+    {
+     "name": "The Seventh Door of Midgard",
+     "kind": "lesson",
+     "pages": "166-182",
+     "timing": "Approximately 72 days (p168).",
+     "steps": [
+      "Required reading: History of the Rune-Gild vol. III; Hasenfratz, Barbarian Rites; Lee, Bright from the Well; Flowers, 'The First Northern Renaissance'; Cleary, 'Summoning the Gods' (p167).",
+      "Continue the Sixth Door pattern; invocations of Woden or Freyja no more than twice a week (p168).",
+      "Blessing-Work II: blessings to Woden and to Freyja (p168-172).",
+      "Work of the Wode-Self: find or build a unique magical name; build an alternate physical image (mirror/photo visualisation, then movement, other senses) and an ideal mental persona from the PAD lists (p172-176).",
+      "Yew-Work VI, Galdor V, Staða-Work VII, Rune-Thinking VII, Taufr IV (p176-182)."
+     ]
+    },
+    {
+     "name": "Blessings to Woden and Freyja",
+     "kind": "rite",
+     "pages": "168-172",
+     "timing": "No more than twice a week (p168)",
+     "steps": [
+      "Follow the nine-part blessing formula.",
+      "For Woden, hallow with Hail- or Elhaz-Working and read the Runatals thattr Odins (Havamal 138-65).",
+      "For Freyja, the giving honours her as Queen of Heaven and the leaving sends her back to Folkvangr."
+     ]
+    },
+    {
+     "name": "Building the Wode-Self",
+     "kind": "practice",
+     "pages": "172-176, 186-188",
+     "timing": "",
+     "steps": [
+      "Unique magical name; mirror/photo body image with movement and senses; ideal persona from PAD lists; later unify with everyday self."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Blessings to Woden and Freyja and construction of the Wode-Self (magical persona); Yew-Work VI, Galdor V, Staða-Work VII, Rune-Thinking VII, Taufr IV.",
+     "page": "166-182"
+    }
+   ]
+  },
+  {
+   "id": "Door 8",
+   "title": "The Eighth Door of Midgard",
+   "days": 72,
+   "duration": "72 days",
+   "duration_page": "183-202",
+   "months": null,
+   "items": [
+    {
+     "name": "The Eighth Door of Midgard",
+     "kind": "lesson",
+     "pages": "183-202",
+     "timing": "About 72 days (p186).",
+     "steps": [
+      "Required reading: Russell, Germanization of Early Medieval Christianity; Karlsdottir, Norse Goddess Magic; Ellis, The Road to Hel; Flowers & Chisholm, A Source-Book of Seið; Tolley, Shamanism in Norse Myth and Magic (required only for serious seið students) (p185-186).",
+      "Daily work centres on basic seið technique balanced by entering the Wode-Self state at least every three days or so (p186).",
+      "Building of the Wode-Self: unify everyday self with the created images (p186-188).",
+      "Road-Wending I step 1: meditate on two worlds, synthesise, provisionally assign a rune to the road; several days (p189).",
+      "Road-Wending I step 2: one rune and roadway per day, listening rather than speaking; not complete until each roadway is experienced at least three times (p189-190).",
+      "Seið-Work I: receptive state, melding with three mineral and three vegetable objects, directional faring to elf/dwarf/etin homes, speaking with an entity, water-and-yarrow bowl scrying (p190-197).",
+      "Love-seið: optional, may be forgone (p197-201)."
+     ]
+    },
+    {
+     "name": "Road-Wending I",
+     "kind": "practice",
+     "pages": "188-190",
+     "timing": "",
+     "steps": [
+      "Synthesise two worlds, assign a rune; then one rune-road per day, receptive."
+     ]
+    },
+    {
+     "name": "Seið soothsaying exercises",
+     "kind": "practice",
+     "pages": "193-197",
+     "timing": "",
+     "steps": [
+      "Receptive state; meld with 3 mineral and 3 vegetable objects; face directions to Elf/Dwarf/Etin homes and fare forth; speak with an entity and report back; ash bowl ~2in deep, 6-7in wide with water and yarrow for scrying."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Unify everyday self with the Wode-Self; Road-Wending I; Seið-Work I (soothsaying, faring forth, optional love-seið).",
+     "page": "183-202"
+    }
+   ]
+  },
+  {
+   "id": "Door 9",
+   "title": "The Ninth Door of Midgard",
+   "days": null,
+   "duration": "no time limit",
+   "duration_page": "203-214",
+   "months": null,
+   "items": [
+    {
+     "name": "The Ninth Door of Midgard",
+     "kind": "lesson",
+     "pages": "203-214",
+     "timing": "No recommended time limit; only the Runer decides when it is finished (p205).",
+     "steps": [
+      "Ideally contact the Rune-Gild and work this Door within a Gild Hall with a Rune-Master (p204).",
+      "Required reading: Littleton, New Comparative Mythology; Bauschatz, The Well and the Tree; Kershaw, The One-Eyed God; Flowers, Sigurdr; Flowers, two articles (p204-205).",
+      "Decide on a Masterwork topic (p205).",
+      "Road-Wending II: journey the roads subjectively from Midgard, noting flow directions; record each journey (p205-208).",
+      "Seið-Work II: Útiseta-Working, then within 24 hours a blessing in the fetch's name (p208-212).",
+      "Masterwork of Lore: proposal (title, outline, synopsis) approved by the High Rede; finished work judged worthy by three Masters; also personal acquaintance with two or more Masters (p213-214)."
+     ]
+    },
+    {
+     "name": "Útiseta-Working (Sitting Out)",
+     "kind": "rite",
+     "pages": "208-212",
+     "timing": "Waxing or full Moon; begin at dusk; 9-hour silence beforehand",
+     "steps": [
+      "Dress in clothes dedicated to runecraft (cloak and hood).",
+      "Nine hours before: don the garments ritually, keep silence for nine hours, meditate hourly on the rite's aims, at or within sight of the site.",
+      "Site: outdoors, isolated and secure, a hilltop or rural crossroads (work in the northwest quadrant).",
+      "At dusk go to the site, hallow it, sit facing North with mead and horn; meditate ~30 minutes on your past, family and clan with love; lapse into trance.",
+      "Sing an evocatory galdor calling the fetch.",
+      "Pour mead, raise it and recite a toast (full) to the fetch; drink half in one draught, pour the rest on the ground, set horn to the right.",
+      "Chant a short final invocation repeatedly while visualising the fetch; then fall silent.",
+      "Binding: in semi-trance ask her name, lineage, your rune-name and a gift of power.",
+      "Return: call her back to just in front of the chest.",
+      "Closing: simple version of normal closing; leave.",
+      "Within 24 hours perform a blessing in the fetch's name."
+     ]
+    },
+    {
+     "name": "Road-Wending II",
+     "kind": "practice",
+     "pages": "205-208",
+     "timing": "",
+     "steps": [
+      "From inside Midgard enter a road, imagine landscape and mode of travel, note flow patterns; record."
+     ]
+    }
+   ],
+   "facts": [
+    {
+     "key": "purpose",
+     "value": "Synthesis and its communicable expression: Road-Wending II (from inside the Tree), Útiseta to contact the fetch, choice of Masterwork.",
+     "page": "203-214"
+    }
+   ]
+  }
+ ],
+ "safety": [
+  "Seið should not be engaged too early or too deeply; foundational work is needed to tell subjective thought from objective information (p184).",
+  "Útiseta: drink mead only within personal capacity; aim is inspiration, not stupor or hallucination (p211). Site should be secure and isolated.",
+  "Love-seið is optional and may be forgone; Thorsson notes ethical and psychological issues; partner work only with conscious cooperation (p197-201). Not elaborated in this record.",
+  "Some valkyrie-names listed are for stopping/overcoming enemies (p165) - omitted from names list here as not suited to the app.",
+  "Pacing: if concentration fails, repeat the same duration next day rather than advancing (p41-42); accelerate only with rigorous self-honesty (p43).",
+  "Keep the PAD strictly private (p37). Outside counsel only to corroborate inner findings (p59).",
+  "The Odian form of hammer-signing is for oneself only (p55)."
+ ]
+}

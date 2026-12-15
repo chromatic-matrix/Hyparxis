@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>export</title>
+<script>
+/* One-time copy of the old Magus pages' stored data (practice "mp.*", cosmos "cosmos.*", clock "magus") to the native app.
+   Read-only: nothing is removed from this storage. */
+(function () { var o = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(mp\.|cosmos\.|magus)/.test(k)) o[k] = localStorage.getItem(k); } } catch (e) {}
+  try { MagusExport.done(JSON.stringify(o)); } catch (e) {} })();
+</script>

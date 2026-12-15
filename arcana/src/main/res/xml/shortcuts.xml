@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="today" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_today">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.arcana" android:targetClass="net.magnum.arcana.MainActivity" android:data="arcana://today"/>
+  </shortcut>
+  <shortcut android:shortcutId="rituals" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_rituals">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.arcana" android:targetClass="net.magnum.arcana.MainActivity" android:data="arcana://rituals"/>
+  </shortcut>
+  <shortcut android:shortcutId="library" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/sc_library">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.arcana" android:targetClass="net.magnum.arcana.MainActivity" android:data="arcana://library"/>
+  </shortcut>
+</shortcuts>

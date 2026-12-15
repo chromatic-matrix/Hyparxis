@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut android:shortcutId="today" android:enabled="true" android:icon="@drawable/suite_icon_hexagram" android:shortcutShortLabel="@string/sc_today">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.suite" android:targetClass="net.magnum.suite.SuiteActivity">
+      <extra android:name="area" android:value="TODAY"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="search" android:enabled="true" android:icon="@drawable/suite_icon_hexagram" android:shortcutShortLabel="@string/sc_search">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.suite" android:targetClass="net.magnum.suite.SuiteActivity">
+      <extra android:name="area" android:value="SEARCH"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="journal" android:enabled="true" android:icon="@drawable/suite_icon_hexagram" android:shortcutShortLabel="@string/sc_journal">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.suite" android:targetClass="net.magnum.suite.SuiteActivity">
+      <extra android:name="area" android:value="JOURNAL"/>
+    </intent>
+  </shortcut>
+  <shortcut android:shortcutId="sky" android:enabled="true" android:icon="@drawable/suite_icon_hexagram" android:shortcutShortLabel="@string/sc_sky">
+    <intent android:action="android.intent.action.VIEW" android:targetPackage="net.magnum.suite" android:targetClass="net.magnum.suite.SuiteActivity">
+      <extra android:name="area" android:value="SKY"/>
+    </intent>
+  </shortcut>
+</shortcuts>

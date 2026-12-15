@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/h_root"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal"
+    android:background="@drawable/widget_bg" android:padding="12dp" android:gravity="center_vertical">
+    <TextView android:id="@+id/h_glyph" android:layout_width="56dp" android:layout_height="wrap_content" android:gravity="center"
+        android:textSize="40sp" android:textColor="#E3C169" android:text="☉" android:contentDescription="planetary hour ruler" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="8dp">
+        <TextView android:id="@+id/h_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#ECE9F5" android:textSize="16sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:text="@string/widget_loading" />
+        <TextView android:id="@+id/h_line" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#CFCBE3" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" />
+        <ProgressBar android:id="@+id/h_bar" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="6dp"
+            android:layout_marginTop="4dp" android:layout_marginBottom="4dp" android:max="1000" android:progress="0" />
+        <TextView android:id="@+id/h_day" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#A19FB8" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" />
+        <TextView android:id="@+id/h_receipt" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#6F6D85" android:textSize="9sp" android:maxLines="2" android:ellipsize="end" />
+    </LinearLayout>
+</LinearLayout>

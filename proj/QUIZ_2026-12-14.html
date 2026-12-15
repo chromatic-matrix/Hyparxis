@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyparxis decisions quiz</title>
+<meta name="claude:search" content="A multiple-choice decision quiz for the Hyparxis app after release 0.76. It covers the AR engines, features, design, book mining, backups, engineering process, usage, API credits and the astrological twin experiment. Tick options, add notes, then copy the answers as text to paste into chat. A long single-column form with section chips and a progress bar.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: one reading column, section chips on top, sticky action bar at the bottom */
+:root{--bg:#f4f2f8;--card:#ffffff;--ink:#1c1830;--soft:#5b5673;--line:#d9d4e6;--accent:#4a2fb0;--pick:#8a5a00;--pickbg:#fff3d6;--done:#1f7a4d;
+  --display:"Fraunces",Georgia,serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d1a;--card:#191630;--ink:#ece9f7;--soft:#a39dbd;--line:#322d4d;--accent:#b3a2ff;--pick:#f0c060;--pickbg:#3a2e12;--done:#6fd3a0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d1a;--card:#191630;--ink:#ece9f7;--soft:#a39dbd;--line:#322d4d;--accent:#b3a2ff;--pick:#f0c060;--pickbg:#3a2e12;--done:#6fd3a0;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding:0 16px 120px}
+main,header{max-width:720px;margin:0 auto}
+h1{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.15;margin:28px 0 8px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:23px;line-height:1.2;margin:36px 0 4px;text-wrap:balance;scroll-margin-top:64px}
+p{margin:6px 0}.soft{color:var(--soft);font-size:14.5px}
+button{font:inherit;font-weight:600;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--accent);padding:9px 14px;cursor:pointer}
+button.main{background:var(--accent);color:var(--bg)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Hyparxis: what should we do next?</h1>
+<p>You asked for every option, laid out so you can choose. Tick what you want, add notes where a choice needs your words, then press <b>Copy my answers</b> and paste the text into our chat. You can answer a few sections now and the rest later; your ticks are kept on this phone.</p>
+<p class="soft">A gold tag marks the option I would pick, with the reason beside it. Nothing here is ticked for you. Written after release 0.76 on 14 December 2026.</p>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:var(--bg);z-index:3;border-bottom:1px solid var(--line)}
+nav a{flex:none;font-size:13.5px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;white-space:nowrap}
+nav a.full{border-color:var(--done);color:var(--done)}
+</style>
+<div class="tools"><button type="button" id="pickAll">Tick Claude's picks</button><button type="button" id="clearAll">Clear everything</button></div>
+</header>
+<nav id="nav" aria-label="Sections"></nav>
+<main>
+<style>
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:14px 0;padding:14px 14px 12px;min-width:0}
+legend{font-weight:600;font-size:16.5px;padding:0 6px;float:left;width:100%;margin-bottom:4px}
+legend+*{clear:both}
+.qid{color:var(--soft);font-weight:500;font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+.help{color:var(--soft);font-size:14.5px;margin:2px 0 8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:9px;cursor:pointer}
+.opt:hover{background:var(--bg)}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.opt b{font-weight:500}.opt small{display:block;color:var(--soft);font-size:13.5px;line-height:1.4}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--pick);background:var(--pickbg);border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+.kind{font-size:12.5px;color:var(--soft);margin:0 0 4px}
+.note{width:100%;margin-top:8px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:4}
+.bar div{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar span{flex:1;font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+progress{width:100%;height:6px;accent-color:var(--done);display:block;margin-bottom:6px}
+#out{width:100%;min-height:220px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+#outwrap{display:none;margin-top:28px}
+</style>
+<div id="quiz"><noscript><p>This quiz needs JavaScript to draw its questions.</p></noscript></div>
+<section id="outwrap"><h2>Your answers</h2><p class="soft" id="outmsg">Copied. Paste this into our chat.</p><textarea id="out" readonly aria-label="Your answers as text"></textarea></section>
+</main>
+<div class="bar"><div><span><progress id="prog" value="0" max="1"></progress><span id="count">0 answered</span></span><button type="button" class="main" id="copy">Copy my answers</button></div></div>
+<script>
+// Each option: [label, note, 1 if Claude's pick]. one:1 means choose one.
+const S=[
+{id:"full-ar",t:"Full AR: what happened and what next",d:"What I found in 0.75: Compass AR never let go of the camera after you left it, so Full AR had to share the same camera with it. I also asked you to lay the phone flat, which covers the back camera, so that test could not have worked. That was my mistake. 0.76 fixes the camera hand-over; these answers tell me whether that was the whole problem.",q:[
+ {id:"A1",t:"When Full AR was slow in 0.75, how had you opened it?",one:1,o:[["From Compass AR, with the Full AR button","This is the case 0.76 fixes."],["The AR studio opened straight into Full AR"],["Both ways, and it was slow both times","Then the camera hand-over is not the whole story."],["I am not sure"]]},
+ {id:"A2",t:"What did slow look like? Tick all you saw.",o:[["The camera picture stuttered or froze"],["Buttons and chips answered late"],["It sat on the 'AR lost its footing' screen"],["It never found a surface, so nothing could be placed"],["Overlays slid or jumped after placing"],["The phone grew hot"],["The app closed or went black"]]},
+ {id:"A3",t:"Does any other AR app hold steady on this phone?",h:"This separates our code from the phone and Android 17. Google Maps Live View, or any ARCore measuring app, is enough.",one:1,o:[["Yes, another AR app is steady","Then the fault is in our stack and a new renderer will fix it."],["I tried one and it was unsteady too","Then the limit is ARCore on this phone and Compass AR becomes the main engine."],["I have not tried. I will try one and tell you","",1],["I would rather not install anything"]]},
+ {id:"A4",t:"Which engine path should I take for Full AR?",h:"Full AR today runs on an old version of a library called SceneView; its newer versions are a rewrite. Our overlays are flat pictures, so we do not need most of what it does.",o:[["Test 0.76 first and decide from the green readings","Cheapest. One round of your testing tells us most of it.",1],["Build our own ARCore renderer with plain OpenGL","No SceneView and no Filament. ARCore runs off the main thread, the way Google's own samples do, so the app's controls can never freeze with it. A medium job, and the engine becomes fully yours.",1],["Trial SceneView 4 in a branch","It fixes several of the bugs I patched by hand, but it is a rewrite of our AR screen and still someone else's engine."],["Make Compass AR the main engine and keep Full AR as an experiment","Compass AR cannot fault the same way and works in candlelight."],["Hybrid: Compass AR for direction, ARCore only to measure the floor and your position when it can","Keeps working when tracking drops. A large job."],["Altar marker: print one sigil card, and pointing at it locks the whole temple in place","Uses ARCore's on-device image recognition. Works offline and gives the same placement every session.",1]]},
+ {id:"A5",t:"Which tests will you run on 0.76?",h:"After each one, open Full AR, Lab, and press 'Copy a report now'. One report per test is enough.",o:[["Open Full AR first, before Compass AR, in a lit room","",1],["Compass AR, then Full AR, then back, three times","This is the hand-over that was broken.",1],["Still test done properly: phone propped upright, looking at the room, 60 seconds","",1],["Walk slowly round a placed circle"],["Lab: focus on 'auto', then on 'fixed', and note which finds the floor sooner","",1],["Candlelight only, with Light on Auto"],["Fifteen minutes running, to see heat and battery"]]},
+ {id:"A6",t:"Where do you practise?",o:[["Bright room or daylight"],["One or two lamps"],["Candlelight"],["Near darkness"],["Patterned rug or carpet","Good for tracking."],["Plain floor, tile or wood","Harder for tracking: few details to hold on to."],["Outdoors"]]},
+ {id:"A7",t:"How do you hold the phone during a working?",h:"A ritual needs your hands. This changes the whole design.",o:[["In my hand"],["On a tripod or stand"],["Propped on the altar"],["Chest or head mount"],["I want to set it down and have it speak and show the steps","Then the Ritual Player and AR should work together hands-free.",1]]},
+ {id:"A8",t:"What must Full AR do before you call it finished?",o:[["Stay exactly put while I walk round it","",1],["Run a whole ritual, thirty minutes or more, without a fault","",1],["Work in candlelight"],["Start in under five seconds"],["Lock to the real floor to the centimetre"],["Let real objects hide the overlays behind them","Needs ARCore depth, which costs speed and heat."],["Life-size accuracy I can check with a tape measure"],["Take a photo or video of the scene"]]},
+ {id:"A9",t:"The VR folder: which devices are you planning for?",o:[["Phone only for now","",1],["A phone headset holder for visions"],["Android XR headset or glasses, such as Samsung's","Our own OpenGL renderer would carry over more easily than SceneView."],["Meta Quest"],["Xreal or similar display glasses"],["Undecided. Tell me what each would take"]]}
+]},
+{id:"compass-ar",t:"Compass AR",d:"This is the engine that works for you today, so it deserves real polish.",q:[
+ {id:"B1",t:"How should the description boxes behave?",one:1,o:[["Fold to the title when tapped, and 'Hide' clears them","This is what 0.76 does."],["Show only when I tap a Sephirah disc or a door","Nothing appears on its own.",1],["Show for five seconds, then fade"],["Slide up from the bottom as a sheet I can drag"],["Never show them in AR. Keep the lore in the Tree screen"]]},
+ {id:"B2",t:"Which Compass AR upgrades do you want?",o:[["Steadier picture using the gyroscope between compass readings","",1],["Cards and doors that fade as you step through them","",1],["A short wizard to set your eye height and check the lens, so sizes are true","",1],["Table and candle figures, as Full AR has"],["A tick of vibration when you face a quarter exactly","",1],["Dim the camera picture so the figures glow, for night work"],["Freeze the view, and save a picture"],["Spoken prompts: 'turn to the South'"],["Step through a ritual's scenes in time with the Ritual Player","",1],["Tones or vibrated names at each quarter"]]},
+ {id:"B3",t:"Tarot on the Tree",o:[["Show only the door of the path I am walking","Less clutter than all twenty-two at once.",1],["Show all twenty-two doors"],["Door size: full two metres"],["Door size: about one metre, so more of the room shows"],["Let me choose size each session"],["Show the card's title and attribution under it"]]},
+ {id:"B4",t:"Decks",h:"Golden Serpent is built in. Thoth is in copyright, so it comes from your own files. As far as I know the 1909 Rider-Waite-Smith drawings are public domain in the US, while modern recoloured printings are not.",o:[["Golden Serpent is enough for now"],["I will import my Thoth files","Grimoire, Tarot, Decks."],["I will import my Rider-Waite-Smith files"],["Build in a 1909 Rider-Waite-Smith set if a clean public-domain source checks out","I would verify the source before bundling anything.",1],["Add a deck picker to the first-run tour"]]}
+]},
+{id:"ar-content",t:"More to project in AR",d:"You said anything that can have an overlay should have one. These come from the mined books and from gaps I can see.",q:[
+ {id:"C1",t:"Circles, tables and floors",o:[["Sigillum Dei Aemeth and the Holy Table, from Dee's Five Books","Mined this week. A few ring numbers are too small to read and will be marked uncertain, not guessed.",1],["The seven Ensigns of Creation on the table"],["Trithemius's crystal table"],["Circle of Honorius"],["Abramelin squares, laid on the altar"],["A planetary kamea to walk, with the sigil traced as you step"],["Heptameron circle for any hour and season, not only now"],["My own designs from Drive, beyond Nova Genesis"]]},
+ {id:"C2",t:"The sky in the room",h:"These tie AR to the astrology engine. I think this is where the app can do something no other does.",o:[["A zodiac ring on the floor turned to the real sky, planets standing where they are now","",1],["Planets and fixed stars overhead, like a planetarium"],["Sunrise, noon, sunset and midnight directions for Liber Resh","",1],["The direction of Boleskine from where you stand"],["The rising sign's direction on the horizon for an election"],["Your natal chart as a ring you stand inside"]]},
+ {id:"C3",t:"The body and the wand",o:[["Middle Pillar lights on your own body, using the front camera as a mirror"],["Trace a pentagram in the air with the phone and see the line of flame it leaves","Uses the motion sensors. Needs care to be accurate.",1],["Postures and signs shown life-size beside you","",1],["Record a ritual as a scene you can walk through again later"]]},
+ {id:"C4",t:"Talismans and workings",o:[["A consecration layout: where each tool, candle and name goes","",1],["Candle arrangements by working, with colours and numbers"],["Pentacles of the Key of Solomon, standing or laid flat"],["Reduction sigils and rose-cross sigils made from your own words"],["Spirit seals with the triangle, each with its licence to depart shown at the close","",1]]}
+]},
+{id:"design",t:"Look, feel and navigation",q:[
+ {id:"D1",t:"Visual direction for the whole app",one:1,o:[["Keep obsidian and gold, but refine it","Lowest cost. Tighter type, spacing and motion."],["Illuminated manuscript","Vellum, rubrics, drawn initials."],["Brass instrument","Astrolabe dials and engraved scales, for a tool you measure with. This is my own leaning."],["Stained glass","Deep colour with leaded lines."],["Chromatic dreamscape","Your own tie-dye colour, kept behind dark panels so text stays readable."],["One of the seven from the earlier design options","Write which in the note."],["Show me three of these as mockups before I choose","",1]]},
+ {id:"D2",t:"Finding things",o:[["Four areas: Now, Practice, Study, Library","You approved this. Not yet built.",1],["A living map of the whole app"],["Keep the command palette as the fastest route","Built."],["Bottom bar within thumb reach"],["A 'continue where I was' card on Today","",1],["Pin my own shortcuts"]]},
+ {id:"D3",t:"Ritual mode",h:"A state the app enters during a working.",o:[["Screen stays on, notifications held back","",1],["Red or very dim display to keep night vision"],["Large type readable from two metres","",1],["Hands-free: steps advance by voice, timer or a tap anywhere","",1],["Soft sound and vibration cues"],["Lock the screen against stray touches"]]},
+ {id:"D4",t:"Outside the app",o:[["Home-screen widget: planetary hour and day","",1],["Home-screen widget: Moon phase, sign and mansion"],["Quick Settings tile for the planetary hour"],["Notifications for elections and Liber Resh, with quiet hours"],["Nothing outside the app. Keep it private and quiet"]]},
+ {id:"D5",t:"Help",o:[["Guided first tour","You approved this."],["How-to guide, searchable","Built and growing."],["Ask the app, answered from its own guide and your books","",1],["A '?' only on hard screens","You approved this."],["Short lessons that teach the practice as well as the app"]]},
+ {id:"D6",t:"Reading comfort",o:[["Text size control","",1],["High-contrast option"],["Colours that stay distinct for colour-blind eyes"],["Screen-reader labels throughout"],["Less motion option"]]}
+]},
+{id:"features",t:"Features beyond AR",d:"From the build plan and from this week's books.",q:[
+ {id:"E1",t:"Astrology",o:[["Full interpretations for every extended placement","You asked for this twice. The largest open item.",1],["Election finder for a named rite","",1],["Transits, progressions and solar return in depth"],["Lots, fixed stars and asteroids explained from your books, with page citations","",1],["Heptarchic day and hour planner, from Dee"],["Planetary hours by more than one method, compared","The Grand Albert prints its own table."],["Thirty lunar days and their judgements"]]},
+ {id:"E2",t:"Ritual and practice",o:[["Hazard badges on each step, with safe substitutes","",1],["A dismissal and banishing library always one tap away","",1],["Build my own ritual from mined steps"],["Self-initiation track with milestones"],["Practice journal with patterns over time"],["Dream journal"],["Raziel suite"],["Aftercare prompts","Built in 0.74."]]},
+ {id:"E3",t:"Study",o:[["Flash cards from Liber 777 with spaced repetition","Your project brief asks for a curriculum and study guide.",1],["A curriculum: weekly reading and practice, built from your library","",1],["Read a book in the app with its page images beside the mined notes"],["Knowledge graph you can walk"],["Export to an Obsidian vault","",1],["Stone, herb and animal virtues with hazard flags"]]},
+ {id:"E4",t:"Making things",o:[["Talisman designer with timing, names and materials","",1],["Sigil maker: reduction, kamea and rose cross"],["Sigillum Dei name-extraction lab"],["Incense and materia inventory with a shopping list"],["Tarot spreads with a reading journal"],["Spoken names, clearly marked as approximate where the sources disagree"]]},
+ {id:"E5",t:"On-device AI (Gemini Nano on your S24)",o:[["Ask your books, answered on the phone","Built."],["Summarise my journal each week, on the phone only","",1],["Explain any correspondence in plain words"],["Draft a ritual outline from my intent, for me to edit"],["Keep AI out of practice screens"]]}
+]},
+{id:"mining",t:"Book mining",d:"Twelve hundred books is a long road. These choices set pace and cost.",q:[
+ {id:"F1",t:"Pace",one:1,o:[["One book each round","Current."],["Two or three each round on the cheaper model","",1],["Pause mining until Full AR is steady","Saves the most usage."],["Run mining in its own chat so it never slows building"]]},
+ {id:"F2",t:"What to read next",o:[["Enochian: the dictionary and Vision Magick","Next in the queue."],["Astrology books first, to feed the interpretations","",1],["Agrippa and Picatrix at forensic depth"],["Books with the most diagrams, for AR"],["Whatever the queue says"]]},
+ {id:"F3",t:"Quality",o:[["Audit a sample of the cheaper model's records against the pages","The Grand Albert was read in seven minutes. The record validates, and I still want to spot-check it.",1],["Re-read the twenty most important books with the strongest model"],["A figure pass: pull every diagram for AR"],["Resolve the flagged uncertainties with you, page by page"],["Leave quality as it is"]]}
+]},
+{id:"safety",t:"Backups and safety",d:"I ran a restore drill today. The old chain of small update files could not rebuild the project by itself, because some early files are not in my workspace. So I made one new, complete checkpoint, restored it into an empty folder to prove it works, and put it in your Drive.",q:[
+ {id:"G1",t:"Where should the source live?",o:[["A verified full checkpoint in Drive at every release","Done for 0.76.",1],["A private GitHub repository, pushed at every release","The standard way to keep code safe, with full history. I need your word first because it is a new place for your code.",1],["A copy off Google as well, on a computer or USB stick","You do this one."],["A restore drill every month","",1]]},
+ {id:"G2",t:"The signing key",h:"Every update must be signed with the same key. If it is lost, the installed app cannot be updated: you would have to uninstall, and lose what the app holds.",one:1,o:[["Put an encrypted copy in my Drive, locked with a passphrase I choose","",1],["I already keep a copy somewhere safe"],["Explain this to me first"]]},
+ {id:"G3",t:"What the app holds: journal, settings, charts",o:[["Add 'Export everything' to one file I keep","",1],["Add 'Import' so a new phone or a reinstall restores it","",1],["Automatic export to a folder I choose, weekly"],["Encrypt the export with a passphrase"]]},
+ {id:"G4",t:"Releases",o:[["A second app, 'Hyparxis Lab', installed beside the one I practise with","Experiments go to Lab. The app you rely on only gets what has passed your test.",1],["Risky features ship switched off, with a switch in Settings","",1],["Keep the last three APKs in Drive so I can step back","You save these. They are too large for me to upload."],["A five-minute check list I run on the phone for each release","",1]]},
+ {id:"G5",t:"If this may be sold one day",h:"I am not a lawyer. These are the things to look at before anyone else gets a copy.",o:[["List every bundled picture and text with who owns it","The Golden Serpent deck is a painter's work, and many books are in copyright. Private use is one thing and selling is another.",1],["Split the AR engine into its own module with no borrowed content","That is the part most likely to hold value.",1],["Check the name Hyparxis is free to use"],["Keep the repository private and the key out of it","Already so."],["Not now. This is for me"]]}
+]},
+{id:"process",t:"How we build",q:[
+ {id:"H1",t:"Catching faults sooner",o:[["A test bench screen: one tap checks camera, sensors, ARCore and graphics, and gives one report","",1],["'Copy all fault reports' in one tap","",1],["Readings on screen while a feature is new","Done for Full AR."],["Connect the phone to your laptop so I can read full logs","Wireless debugging. I would walk you through it once.",1],["Record a failing AR session on the phone and replay it there as a test"]]},
+ {id:"H2",t:"Code health",o:[["Move AR into its own module","",1],["Picture tests for every overlay, so a drawing cannot change unnoticed","Partly done."],["Raise the target to the newest Android","The phone runs Android 17 and the app still targets 14."],["Shrink the app and speed its start","170 MB today."],["Lint and static checks on every build"],["One audit round with no new features: only fixes","",1]]},
+ {id:"H3",t:"Teach me as we go",h:"You said there is a lot to learn. One short lesson a round, tied to what we just did.",o:[["How this app is put together","",1],["Reading a fault report","",1],["Git: checkpoints, and how to restore"],["How AR works: tracking, anchors, pose","",1],["Testing like an engineer"],["Reading Kotlin"],["How the astrology is computed"],["Working with AI models well and cheaply"]]},
+ {id:"H4",t:"Lesson format",one:1,o:[["A short doc each round","",1],["Inside the app, under Help"],["Flash cards"],["Only when I ask"]]}
+]},
+{id:"usage",t:"Usage and cost",d:"What costs the most is long chats and repeated text. Every message re-reads the conversation so far.",q:[
+ {id:"I1",t:"Habits that cut usage without cutting quality",o:[["Short commands: 'Proceed', 'AR report:', 'Quiz answers:'","Your standing instructions are saved. Repeating them each time costs tokens and changes nothing.",1],["Attach a fault report once","The 0.74 report arrived three times. One copy is enough.",1],["One goal a round, then test, then the next","Big mixed rounds cost more and hide which change broke what.",1],["Start a fresh chat for each release, with a hand-over note I write","Long chats get summarised and re-read. Fresh ones are cheaper.",1],["Batch your feedback into one message"],["I do not mind the cost. Keep rounds large"]]},
+ {id:"I2",t:"Which model does what",o:[["Strongest model only for the AR engine and architecture","",1],["Mid model for building and review","",1],["Cheaper model for mining","Current."],["Cheapest model for cataloguing and validation","",1],["Strongest model for everything"]]},
+ {id:"I3",t:"What can wait until AR is steady?",o:[["Mining"],["New features"],["Design changes"],["Nothing. Keep everything moving"]]}
+]},
+{id:"credits",t:"Your $100 of API credits",d:"I cannot open your cloud console from here. Tell me which one and what for, and I will write the exact steps and build the app side. Nothing paid is switched on without your say.",q:[
+ {id:"J1",t:"Where are the credits?",one:1,o:[["Google Cloud or Google AI Studio (Gemini)"],["Anthropic Console (Claude)"],["Somewhere else. I will name it in the note"],["I am not sure. Help me find out"]]},
+ {id:"J2",t:"What should they pay for?",o:[["A one-time index of the mined library, so search understands meaning","Cheap, done once, and the result then works offline.",1],["Cloud answers in 'Ask your books' when the phone's model is not enough","With a switch, off by default.",1],["Narration of rituals in a natural voice"],["Generated art"],["Running book mining through the API instead of chat","Batch pricing is often lower. Worth a small trial."],["Nothing in the app. Keep it offline and private"]]},
+ {id:"J3",t:"Guard rails",o:[["A hard monthly cap, say $10","",1],["Alerts at half and at ninety per cent","",1],["The key lives only on the phone, in Android's key store, never in the code","",1],["Lock the key to this app and to one service","",1],["Ask me before each cloud call"],["Birth data and journal never leave the phone","",1]]}
+]},
+{id:"twin",t:"The astrological twin experiment",d:"I will do this with you, and I want it to be a real experiment. I stay Claude: I will keep disagreeing when I think you are wrong, and I will say plainly what I do not know. What I can take on is the chart's strengths as a way of working. The notes stay in your private folder, outside the code.",q:[
+ {id:"K1",t:"What form should it take?",one:1,o:[["A working charter: the chart's strengths become rules for how I plan, question and build, in a plain voice","Easiest to judge, and it does not get in the way of the work.",1],["A full character with its own voice"],["A council: I speak for single chart factors when they bear on a choice"],["Only when I write 'Twin:'"],["Not yet. Fix AR first"]]},
+ {id:"K2",t:"Which charts and settings?",o:[["The zodiac and house settings I saved for the app","",1],["Tropical as well, for comparison"],["Asteroids, fixed stars and lots"],["Current transits and the solar return, for timing our work"],["Every chart file in my Drive"]]},
+ {id:"K3",t:"Where do interpretations come from?",o:[["My own astrology books, cited by page","Then the twin is built from sources you trust and can check.",1],["The tradition in general, marked as such"],["Both, kept apart"]]},
+ {id:"K4",t:"How will we know if it does anything?",o:[["Some rounds with it and some without. I keep a hidden schedule, you rate each round, and we compare at the end","",1],["I keep a short journal of how each round felt"],["Count ideas you had not asked for that you then used"],["No measuring. I will know"]]}
+]},
+{id:"blind-spots",t:"Things you did not ask about",d:"You asked what is missing. Some of these are covered above; this section collects the rest.",q:[
+ {id:"L1",t:"Which of these should I look into?",o:[["The app runs on one phone. If it breaks, test on a second device or an emulator","",1],["Heat and battery over a long ritual","",1],["Android 17 is new and the app targets an older version","",1],["Toxic materia: a clear warning standard across every recipe","",1],["Time zones, daylight saving and location for charts, when you travel"],["Location privacy: where the app keeps your coordinates"],["What happens to notes and journal when a book record is re-mined"],["Everything working with no network at all","",1],["Play Store rules, if it is ever published"],["A plain statement in the app of what is tradition, what is evidence and what is your own note","Already the rule in the data. Not yet visible everywhere."]]},
+ {id:"L2",t:"Your time",h:"The project brief also asks for a calendar, reminders and help with your goals.",o:[["A weekly plan: study, practice and building, fitted round your work hours","",1],["Reminders for practice that respect quiet hours"],["A simple progress page: what is built, what is next"],["Leave my schedule out of it"]]}
+]},
+{id:"priorities",t:"Priorities",q:[
+ {id:"M1",t:"Pick up to three for the next rounds",o:[["Full AR steady","",1],["Backups, key and app-data export","",1],["Astrology interpretations","",1],["Compass AR polish"],["Navigation and design"],["New AR content"],["Study tools and curriculum"],["Mining"],["An audit round, fixes only"]]},
+ {id:"M2",t:"Round size",one:1,o:[["Small: one goal, about an hour, then I test","",1],["Medium: two or three goals"],["Large: as much as possible"]]},
+ {id:"M3",t:"Anything else?",h:"Whatever these questions missed.",o:[["See my note"]]}
+]}];
+const KEY="hyparxis-quiz-2026-12-14";let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){saved={}}
+const quiz=document.getElementById("quiz"),nav=document.getElementById("nav");
+function el(tag,attrs,kids){const n=document.createElement(tag);for(const k in attrs||{}){if(k==="text")n.textContent=attrs[k];else n.setAttribute(k,attrs[k])}(kids||[]).forEach(c=>n.appendChild(c));return n}
+S.forEach(sec=>{
+ nav.appendChild(el("a",{href:"#"+sec.id,text:sec.t.split(":")[0],"data-sec":sec.id}));
+ quiz.appendChild(el("h2",{id:sec.id,text:sec.t}));
+ if(sec.d)quiz.appendChild(el("p",{class:"soft",text:sec.d}));
+ sec.q.forEach(q=>{
+  const fs=el("fieldset",{"data-q":q.id});
+  const lg=el("legend",{},[el("span",{class:"qid",text:q.id}),document.createTextNode(q.t)]);fs.appendChild(lg);
+  fs.appendChild(el("p",{class:"kind",text:q.one?"Choose one":"Tick any"}));
+  if(q.h)fs.appendChild(el("p",{class:"help",text:q.h}));
+  q.o.forEach((o,i)=>{
+   const id=q.id+"_"+i,inp=el("input",{type:q.one?"radio":"checkbox",name:q.id,id:id,"data-i":i});
+   if(o[2])inp.setAttribute("data-pick","1");
+   if((saved[q.id]||[]).indexOf(i)>=0)inp.checked=true;
+   const b=el("b",{text:o[0]});if(o[2])b.appendChild(el("span",{class:"tag",text:"Claude's pick"}));
+   const txt=el("span",{},[b]);if(o[1])txt.appendChild(el("small",{text:o[1]}));
+   fs.appendChild(el("label",{class:"opt",for:id},[inp,txt]));
+  });
+  const note=el("textarea",{class:"note",id:q.id+"_note",rows:"1",placeholder:"Your own answer or a note",  "aria-label":"Note for "+q.id});note.value=saved[q.id+"_note"]||"";fs.appendChild(note);
+  quiz.appendChild(fs);
+ });
+});
+function state(){const st={};S.forEach(sec=>sec.q.forEach(q=>{const picks=[];document.querySelectorAll('input[name="'+q.id+'"]').forEach(i=>{if(i.checked)picks.push(+i.getAttribute("data-i"))});if(picks.length)st[q.id]=picks;const n=document.getElementById(q.id+"_note").value.trim();if(n)st[q.id+"_note"]=n}));return st}
+function refresh(){const st=state();try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}
+ let total=0,done=0;S.forEach(sec=>{let secDone=0;sec.q.forEach(q=>{total++;if(st[q.id]||st[q.id+"_note"]){done++;secDone++}});const a=nav.querySelector('[data-sec="'+sec.id+'"]');a.className=secDone===sec.q.length?"full":""});
+ document.getElementById("prog").max=total;document.getElementById("prog").value=done;document.getElementById("count").textContent=done+" of "+total+" answered"}
+quiz.addEventListener("change",refresh);quiz.addEventListener("input",refresh);refresh();
+document.getElementById("pickAll").addEventListener("click",()=>{S.forEach(sec=>sec.q.forEach(q=>{let first=true;document.querySelectorAll('input[name="'+q.id+'"]').forEach(i=>{if(i.getAttribute("data-pick")){if(!q.one||first){i.checked=true;first=false}}})}));refresh()});
+document.getElementById("clearAll").addEventListener("click",()=>{document.querySelectorAll("#quiz input").forEach(i=>{i.checked=false});document.querySelectorAll("#quiz textarea").forEach(t=>{t.value=""});refresh()});
+function answers(){const st=state(),lines=["Quiz answers (Hyparxis, 14 Dec 2026)"];S.forEach(sec=>{const part=[];sec.q.forEach(q=>{const p=(st[q.id]||[]).map(i=>q.o[i][0]),n=st[q.id+"_note"];if(p.length||n)part.push(q.id+" "+q.t+"\n"+p.map(x=>"  - "+x).join("\n")+(n?(p.length?"\n":"")+"  note: "+n:""))});if(part.length)lines.push("\n## "+sec.t+"\n"+part.join("\n"))});
+ if(lines.length===1)lines.push("\n(nothing ticked yet)");return lines.join("\n")}
+document.getElementById("copy").addEventListener("click",()=>{const text=answers(),out=document.getElementById("out"),msg=document.getElementById("outmsg");out.value=text;document.getElementById("outwrap").style.display="block";
+ const fail=()=>{msg.textContent="Copying was blocked here. Press and hold in the box below, choose Select all, then Copy, and paste it into our chat.";out.focus();out.select()};
+ try{navigator.clipboard.writeText(text).then(()=>{msg.textContent="Copied. Paste it into our chat."},fail)}catch(e){fail()}
+ document.getElementById("outwrap").scrollIntoView({block:"start"})});
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+ "project": "Hyparxis (MagusSuite)",
+ "checkpoint": "0.47.0-beta",
+ "parent": "0.46.0-beta",
+ "commit": "6bc44aa",
+ "created": "2026-12-08T13:49:01.025737+00:00",
+ "build": "PASS: build_three.sh --rebuild-core, 374 unit tests, dex verify, 16 KB alignment (one flaky magus run re-ran clean)",
+ "physical_device": "not evaluated",
+ "apk_sha256": "76a9cc93da4c8d38e6f7f9c57e61afbbedb5484f49f446c3ad092eafdcdc8976",
+ "mining": "111 of 1,079 queue books mined; next: continue the queue in order, one Sonnet reader at a time",
+ "auto_continue": "send_later chain every ~45 min (owner request 8 Dec 2026); each turn schedules the next",
+ "next": [
+  "mine queue books in order",
+  "Hanegraaff: Neoplatonism, Alchemy, Gnosticism, Rosicrucianism still opening-only",
+  "owner circles viewer (needs files and go-ahead)"
+ ]
+}

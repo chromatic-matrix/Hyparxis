@@ -1,0 +1,2792 @@
+{
+ "source": "Behenian stars",
+ "note": "Agrippa I.32 names the eighth star the tail of Ursa Minor; II.31 and Jackson say Ursa Major (Alkaid). Both kept. Agrippa's degrees are for his own epoch and differ from the modern places by 6-13 degrees (precession plus his sources).",
+ "epoch": 2021.2,
+ "stars": [
+  {
+   "n": 1,
+   "agrippa_name": "Caput Algol",
+   "star": "Algol",
+   "lon2021": 56.45,
+   "pos2021": "26° Taurus 27'",
+   "agrippa_pos": "18° Taurus",
+   "agrippa_nature": "Saturn and Jupiter",
+   "stones": "diamond",
+   "plants": "black hellebore, mugwort",
+   "jackson": {
+    "position (Jackson)": "26 Taurus",
+    "planetary nature": "Saturn and Jupiter",
+    "talismanic image": "severed head of a serpent-tressed Gorgon with a bloody neck",
+    "stone": "diamond",
+    "plants": "black hellebore (toxic) and mugwort",
+    "uses": "success, boldness and self-confidence, good outcome of petitions; protection against malign sorcery, turning evil back on its senders"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Caput Algol",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "3 of 15",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Saturn, complexion of Jupiter; described as bright, red and clear, far north of the Sun's path; 'one of the mightiest' stars",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "9 deg 28 min Aries 'in our day' (Hermes)",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Diamond; hardest stone, colour of shining iron",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "imparts mettle and boldness, keeps the limbs unharmed; spells cast at the bearer rebound on the caster; power proven when the Moon is with the star",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Black Hellebore (cruel, deadly); a little under Diamond with an equal amount of Mugwort",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "[historical only] said to let the operator obtain vengeance where he will - harmful aim, no procedure recorded",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "head of a man with a long beard and a little blood about the neck",
+     "page": "39"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "horizontal stroke with vertical uprights, small circles, an m-like letter, ending at the right in a solid filled triangle (both versions; shapes approximate) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "39"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "Mars with it on ASC/MC makes a man quarrelsome and strong; Moon with it on ASC opposed by Mars or Saturn = trouble and loss of the head",
+     "page": "26"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Algol",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "19th degree of Taurus",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Saturn nature, Jupiter complexion; 'of all stars the worst' (vs Quad 'one of the mightiest')",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Diamond; makes great of heart, guards from sorcery",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "bit of Black Hellebore and equal Mugwort under Diamond when the Moon is with Algol: [historical only] power 'to judge as thou wouldst' (translator: oblique reference to vengeance)",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "head of a man with long beard and some blood about the neck",
+     "page": "60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "H-like figure: two circle-tipped uprights joined by a bar, beside a stepped line bearing a comb of short strokes (both MSS)",
+     "page": "60"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "1 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Algol",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "23 deg 7 min Taurus",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Diamond",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Mugwort (black hellebore omitted, probably by mistake - fn 251)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "mettle, boldness, victory among enemies, security wherever one goes, keeps limbs from harm; spells rebound on the caster",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "69"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 7 pdf 835. Jackson pp. 115-116 [pdf 120-121]"
+  },
+  {
+   "n": 2,
+   "agrippa_name": "Pleiades",
+   "star": "Alcyone (brightest of the Pleiades)",
+   "lon2021": 60.2667,
+   "pos2021": "0° Gemini 16'",
+   "agrippa_pos": "22° Taurus",
+   "agrippa_nature": "lunar nature, martial complexion",
+   "stones": "crystal, diodocos; metal: quicksilver",
+   "plants": "diacedon, frankincense, fennel",
+   "jackson": {
+    "position (Jackson)": "30 Taurus",
+    "planetary nature": "Moon and Mars",
+    "talismanic image": "a flaming lamp surrounded by seven virgins",
+    "stone": "quartz crystal; metal: mercury (quicksilver)",
+    "incense": "frankincense and fennel",
+    "uses": "clear eyesight; assembling spirits, raising winds, revealing secrets; illumination and vision"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Hebrew Lampada (torch-shaped); Arabic Choraya / Alchoraya; Greek Virgilias; Latin Pleiades; 'the seven Capellas'",
+     "page": "25-26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "2 of 15",
+     "page": "25-26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of the Moon, complexion of Mars",
+     "page": "25-26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "27 deg 20 min Aries 'in the time of Hermes'",
+     "page": "25-26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Crystal; some say Diadocos (more tinted than crystal); colour of frozen water, clear within, cloudy without",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "assembles daemons and spirits of the dead, summons winds, makes secrets and hidden things known; work when the Moon is with Alchoraya",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Fennel; its seed under Crystal with Frankincense and Quicksilver doubles its power of guarding the sight; fennel is said to be opposed to animal births",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "augments eyesight",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a torch or a maiden; character said to come from the 'First Book of the Seraphim'",
+     "page": "38"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "horizontal stroke carrying small letter-like loops (resembling m / w) and circle-tipped terminals; Corpus version adds a zigzag (shapes approximate - consult page image) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "39"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "Moon with it, Venus and Mercury aspecting 'from the humid mansion', on ASC/MC with Mars or Sun opposing = clouding of and injury to the eyes; not of 1st or 2nd magnitude",
+     "page": "26"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "stone",
+     "value": "Crystal",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "herb",
+     "value": "Fennel (with Frankincense and Quicksilver)",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "position as printed: longitude / second figure (apparently ecliptic latitude in degrees with direction)",
+     "value": "none printed ; epoch: 1357 by adding 18 deg 10 min to Ptolemy's longitudes (conclusion, MS e Musaeo 52)",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "character (figure description; two MSS side by side: MS e Musaeo 52 and Trinity MS O.1.58)",
+     "value": "horizontal stroke with a small comb of short strokes, a stepped-down open rectangle with a solid wedge/cup inside, hooked or circle-tipped ends",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "virtue of the ring",
+     "value": "preserves eyesight, assembles daemons and spirits of the dead, summons winds, reveals secrets",
+     "page": "55"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Clota; Pleiades; Capellas (drops 'Lampada')",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "2nd degree of Taurus",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Moon nature, Mars complexion",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Crystal / Diadoco (said to 'resound' more than crystal); clear within, turbid without",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Fennel seed under Crystal with Frankincense and Quicksilver; clarifies the eyes",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "as a torch, with the unexplained words 'omatipa berggi'",
+     "page": "59-60"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "horizontal line with circle at left, short upright strokes, a stepped-down section with two short uprights, circle-tipped end (both MSS)",
+     "page": "60"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "2 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Pleiades",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "21 deg 52 min Taurus",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Crystal or Dyacodos",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Fennel-seed with Frankincense and Quicksilver",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "brings together daemons and spirits of the dead and so reveals hidden things; good vision",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "69"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "materia (Occult Philosophy I.32)",
+     "value": "Crystal and Diodoco; Diacedon, Frankincense, Fennel; Quicksilver among metals",
+     "page": "83-84"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "image and virtue (II.47)",
+     "value": "virgin girl or torch: augments eyesight, assembles daemons, calls winds, reveals secrets",
+     "page": "85-86"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "character (II.52, single printed version)",
+     "value": "horizontal line with a circle at left and three short crossbars, then a circle and a stepped-down open rectangle with a small stroke inside, ending in a circle-tipped upright",
+     "page": "87"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 8 pdf 835. Jackson pp. 116 [pdf 121]"
+  },
+  {
+   "n": 3,
+   "agrippa_name": "Aldebaran",
+   "star": "Aldebaran",
+   "lon2021": 70.0667,
+   "pos2021": "10° Gemini 04'",
+   "agrippa_pos": "3° Gemini",
+   "agrippa_nature": "nature of Mars, complexion of Venus (Hermes placed it at 25 Aries)",
+   "stones": "carbuncle, ruby",
+   "plants": "spurge, woodruff",
+   "jackson": {
+    "position (Jackson)": "11 Gemini",
+    "planetary nature": "Mars and Venus",
+    "talismanic image": "a winged god in flight followed by many stars",
+    "stone": "carbuncle and ruby",
+    "plants": "milk thistle and woodruff",
+    "uses": "honours, accolades and wealth; truth and justice (Babylonian lore)"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Aldebaran",
+     "page": "24-25"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "1 of 15",
+     "page": "24-25"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Mars, complexion of Venus (Martial: brighter than the other stars in the head of Taurus, which are allotted to Venus)",
+     "page": "24-25"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "15 deg 27 min Aries, 'in the time of Hermes' and then on the midheaven (translator fn 70: the longitudes of the first three stars are mutually inconsistent and vary among MSS)",
+     "page": "24-25"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Ruby, also called Carbuncle (rubinus/carbunculus); colour of a burning coal; of the nature of the Sun",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "increases the bearer's wealth and gives great honour",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Spurge or Euphorbia (titimallus); its seed under the Ruby doubles the stone's virtue; herb is hot and harmful if eaten",
+     "page": "34"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "doubles the stone's virtue",
+     "page": "34"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as God, or a man quarrelling",
+     "page": "38"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "X-shaped cross of two straight strokes, each of the four ends finished with a small circle (both Royal and Corpus Christi versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "38"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "drought (Mars) or great humidity (Venus); Mars within 1 deg = pure Martial; Venus within 1 deg = as Venus joined to Mars; Moon with it aspecting Saturn/Mars or square/opposite Sun = Martial, aspecting Jupiter/Venus or Sun amicably = Venereal; on ASC/MC unfortunate = wars, quarrels, violence; fortunate = mildness",
+     "page": "24-25"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "stone",
+     "value": "Carbuncle or Ruby",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "herb",
+     "value": "Spurge or Euphorbia",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "position as printed: longitude / second figure (apparently ecliptic latitude in degrees with direction)",
+     "value": "1 Gemini / 6 Northerly ; epoch: 1357 by adding 18 deg 10 min to Ptolemy's longitudes (conclusion, MS e Musaeo 52)",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "character (figure description; two MSS side by side: MS e Musaeo 52 and Trinity MS O.1.58)",
+     "value": "X of two strokes with circle-tipped ends (both MSS)",
+     "page": "49"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "virtue of the ring",
+     "value": "seed of spurge under carbuncle with its character, Moon joined to Aldebaran on ASC/MC: wealth and great honour",
+     "page": "55"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Aldebaran",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "20th degree of Taurus",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Mars nature, Venus complexion",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Ruby / Carbuncle (nature of the Sun)",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Spurge seed under Ruby, Moon with Aldebaran on ASC/MC",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "as God, or as men who do battle",
+     "page": "59"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "X of two strokes with circle tips (BnF); Clm 667 a heavy cross with flared bar-ends (cross-potent-like)",
+     "page": "59"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "9 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Aldebaram",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "[degree missing] 57 min Gemini (fn 261)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Ruby",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Euphorbia or Honeysuckle (not in Quad) with its seed",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "increases wealth, great honour",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "70"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "materia (Occult Philosophy I.32)",
+     "value": "Carbuncle and Ruby; Euphorbia, Honeysuckle",
+     "page": "83-84"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "image and virtue (II.47)",
+     "value": "likeness of God or a man flying: wealth and honours",
+     "page": "85-86"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "character (II.52, single printed version)",
+     "value": "X of two strokes with circle-tipped ends",
+     "page": "87"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 9 pdf 835. Jackson pp. 116-117 [pdf 121-122]"
+  },
+  {
+   "n": 4,
+   "agrippa_name": "The Goat (Alhayoth)",
+   "star": "Capella",
+   "lon2021": 82.15,
+   "pos2021": "22° Gemini 09'",
+   "agrippa_pos": "13° Gemini",
+   "agrippa_nature": "Jupiter and Saturn",
+   "stones": "sapphire",
+   "plants": "horehound (prasium), mint, mugwort, mandrake",
+   "jackson": {
+    "position (Jackson)": "21 Gemini",
+    "planetary nature": "Jupiter and Saturn",
+    "talismanic image": "a faun making merry playing a flute",
+    "stone": "sapphire",
+    "plants": "horehound, mint, mugwort, mandrake (toxic)",
+    "uses": "honour and exaltation, favour and goodwill from on high; toothache and teething (historical)"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Alhaioth (Arabic 'the Kid'); 'holder of the bridle' / 'keeper of the reins'",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "4 of 15",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Jupiter and Saturn; power doubled when Jupiter or Saturn is with or aspects it while the Moon is joined with it",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given in Quadripertitus",
+     "page": "26"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Sapphire (saphirus; translator suggests ancient lapis lazuli was meant); azure, some tending to white",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "exalts a man to honour, gives favour before kings and nobles; operate when the Moon is conjunct the star",
+     "page": "31"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Horehound / Prasium (prasium, marrubium); its seed under Sapphire with a little Mint, Mugwort and Mandrake",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "removes toothache, very medicinal; 'through this ring' one knows wonders and great favour",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a man who would rejoice with (musical) instruments",
+     "page": "39"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "X-shaped cross with circle-tipped ends, the lower ends curled into small loops (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "39-40"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Alhaioth",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "13th degree of Gemini",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Jupiter or Saturn",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Sapphire; azure, some whitish; exalts and gives favour with the great",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Horehound seed with Mint, Mugwort, Mandrake under Sapphire when the Moon is with Alhaioth; favour among men",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a man who would rejoice with instruments",
+     "page": "60-61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "crossing strokes with circle tips plus a long curved arm (BnF ends in a small barbed tip); Clm a Y/X form with circle tips",
+     "page": "61"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "8 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Alaior",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "13 deg 17 min Gemini",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Sapphire",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Horehound seed with a little Mint, Mugwort, Mandrake",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "exalts greatly, favour before kings and rulers",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "70"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 10 pdf 835. Jackson pp. 117 [pdf 122]"
+  },
+  {
+   "n": 5,
+   "agrippa_name": "Canis Major",
+   "star": "Sirius",
+   "lon2021": 104.3667,
+   "pos2021": "14° Cancer 22'",
+   "agrippa_pos": "7° Cancer",
+   "agrippa_nature": "Venus",
+   "stones": "beryl",
+   "plants": "savin juniper, mugwort, dragonwort; animal: serpent's tongue",
+   "jackson": {
+    "position (Jackson)": "15 Cancer",
+    "planetary nature": "Venus",
+    "talismanic image": "a virgin crowned with a bright star, a hound beside her",
+    "stone": "beryl",
+    "plants": "mugwort, dragonwort, adder's tongue",
+    "uses": "goodwill, magnanimity, honour, reconciliation; favour of men and aerial spirits"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Arabic Alhabor; Latin Canis Major",
+     "page": "26-27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "5 of 15",
+     "page": "26-27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Venus; 'a star of fortune'; greatest and most visible star; may not rise above the astrolabe horizon in the 5th-8th climes",
+     "page": "26-27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "26-27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Beryl; clear like crystal or sea-water, like an eye, should be cut with angles for its splendour",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "great honour and goodwill, imposing concord among kings and others; virtue increased when the Moon is with Alhabor, especially on ascendant or MC; set it in gold when the Moon AND Venus are with Alhabor",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Savin; under Beryl with Mugwort, Dragonwort and a bit of a serpent's tongue, when Alhabor is on ascendant or MC with the Moon joined",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "bearer has favour with aerial spirits and peoples; can make peace among rulers and between quarrelling spouses",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a harehound, or a well-disposed maiden",
+     "page": "40"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "rhombus/diamond of crossing strokes with circle and small cup/trident tips, joined to a row of vertical bars (comb-like) ending in a point; Corpus version heavier [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "40-41"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "on ASC/MC with Moon or Part of Fortune in the same degree = great favour; an image of it is for good and great honour",
+     "page": "27"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Canis Major",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "4th degree of Cancer",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Venus; great fortune",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Beryl; clear as crystal or sea-water or 'the colour of oil', angled; makes the bearer loved, imposes peace",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Savin with Mugwort, Dragonwort, serpent's tongue under Beryl when the Moon is with Canis Major; engrave when Moon and Venus are with it",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "as a hare (lepus) or a beautiful virgin",
+     "page": "61"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "horizontal line with small loops/circles at left, an 8-like loop, three short crossbars and a forked (Y) end; Clm ends in a C",
+     "page": "61-62"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "7 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Alabor",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "5 deg 57 min Cancer",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Beryl",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Savin with Mugwort, Dragonwort and serpent's tongue",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "peace among kings, nobles, spouses and all men; favour with aerial spirits and peoples",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "70"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 11 pdf 835. Jackson pp. 117 [pdf 122]"
+  },
+  {
+   "n": 6,
+   "agrippa_name": "Canis Minor",
+   "star": "Procyon",
+   "lon2021": 116.0667,
+   "pos2021": "26° Cancer 04'",
+   "agrippa_pos": "17° Cancer",
+   "agrippa_nature": "Mercurial nature, Martial complexion",
+   "stones": "agate",
+   "plants": "heliotrope flowers, pennyroyal",
+   "jackson": {
+    "position (Jackson)": "25 Cancer",
+    "planetary nature": "Mercury and Mars",
+    "talismanic image": "a cockerel crowing at a star, and three maidens",
+    "stone": "agate",
+    "plants": "marigold and pennyroyal",
+    "uses": "wealth, fame, good tidings; favour of gods, spirits and men; power against witchcraft; preserves health"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Arabic Algomeisa; Latin Canis Minor",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "6 of 15",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Mercury, complexion of Mars; near the zodiac",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Agate (achates); golden, some black, some white and striated",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "favour before God and man, influence over aerial spirits, great power against magic; virtue proven when the Moon is with the star",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Primrose (solsequium; Greek Eliotropium); its flower under Agate with Pennyroyal flower",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "this ring keeps a man in health",
+     "page": "35"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as the smallest cock, or three maidens",
+     "page": "41"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "candelabrum-like figure: an arched cross-bar with three upward forked (cup/trident) ends, on a central stem with a solid triangular foot (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "41"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "on ASC makes men bold and reasonable; on ASC/MC with the Moon gives power to conquer",
+     "page": "27"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Canis Minor",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "15th degree of Cancer",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Mercury nature, Mars complexion; makes bold and eloquent, gives power 'to deceive' with the Moon (vs Quad 'to conquer')",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Agate; colour like wax, sometimes black or white-striated; favour of God, men and spirits, great power IN the art of magic (Quad: against magic)",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Primrose flower with Pennyroyal flower under Agate; keeps the body sound",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "as a cock or three maidens",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "candelabrum: arched arms with forked tips joined at a central circle on a vertical stem with a flat foot (BnF); Clm compressed, with an x-mark",
+     "page": "62"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "3 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Algomesia",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "17 deg 21 min Cancer",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Agate",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Primrose flower with Pennyroyal flower",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "favour before God and men, influence over aerial spirits, power against magic",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "69"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 12 pdf 835. Jackson pp. 118 [pdf 123]"
+  },
+  {
+   "n": 7,
+   "agrippa_name": "Heart of the Lion (Cor Leonis)",
+   "star": "Regulus",
+   "lon2021": 150.1167,
+   "pos2021": "0° Virgo 07'",
+   "agrippa_pos": "21° Leo",
+   "agrippa_nature": "Jupiter and Mars",
+   "stones": "garnet",
+   "plants": "swallow-wort, mugwort, mastic",
+   "jackson": {
+    "position (Jackson)": "29 Leo",
+    "planetary nature": "Jupiter and Mars",
+    "talismanic image": "a crowned king seated on a winged lion with a star burning at its breast",
+    "stone": "deep red garnet",
+    "plants": "celandine and mugwort",
+    "incense": "mastic",
+    "uses": "sovereign influence and wealth; favour, clemency, benign reception, ascendancy; lessens anger and opposition"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Cor Leonis; the Royal Star; the Star of Power Sublime",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "7 of 15",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "two natures/complexions: Jupiter and Mars; nearest of all stars to the Sun's path",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "27"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Jacinth (gorgonza = jargon/zircon per translator), some red as garnets (pomegranate-seed colour), others varied",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "removes wrath and melancholy, makes mild, gives good favour; work when the Moon is with Cor Leonis",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Celandine; under crimson Jacinth with Mugwort and Mastic while the Moon is with Cor Leonis",
+     "page": "35-36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "virtue multiplied if in a ring or solid image",
+     "page": "35-36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a cat or a lion, or an honoured man seated",
+     "page": "41"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "q-like hook, then a stepped (right-angled) line carrying letters resembling 'ba', ending in a curl (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "42"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "on ASC/MC or in natal radix, free of malefic aspects with benefics applying = king or great lord; great honour, riches and dread",
+     "page": "27"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Cor Leonis; 'Arexal' (not seen elsewhere)",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "19th degree of Leo",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Jupiter and Mars; two natures",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Jacinth called Garnet",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Celandine with Mugwort and Mastic under crimson Jacinth; star should be on ASC/MC",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "as a cat or a lion or a man seated pondering",
+     "page": "62"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "a group of three small stepped/zigzag strokes each topped by a circle (both MSS)",
+     "page": "62-63"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "10 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Cor Leonis",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "11 deg 47 min Leo",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Garnet",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Celandine with Mastic",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "represses melancholy, makes mild, good favour",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 13 pdf 835. Jackson pp. 118 [pdf 123]"
+  },
+  {
+   "n": 8,
+   "agrippa_name": "Tail of the Bear",
+   "star": "Alkaid",
+   "lon2021": 177.2333,
+   "pos2021": "27° Virgo 14'",
+   "agrippa_pos": "19° Virgo",
+   "agrippa_nature": "Venus and the Moon",
+   "stones": "lodestone",
+   "plants": "chicory, mugwort, periwinkle; animal: tooth of a wolf",
+   "jackson": {
+    "position (Jackson)": "27 Virgo",
+    "planetary nature": "Venus and Moon",
+    "talismanic image": "a bull-headed man with a golden sceptre, seven stars shining above",
+    "stone": "lodestone (also a wolf's tooth as power-object)",
+    "plants": "chicory, mugwort, periwinkle",
+    "uses": "against evil magic; protection on travels; overthrowing potentates"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Benenays; the last star of Cauda Ursae Majoris (end of the tail of the 'Ox driving the Wain')",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "11 of 15",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Venus and the Moon; far from the zodiac; when it shines much, rain is near; used to tell the hour by night",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Magnet (lodestone); colour of shining polished iron",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "attracts iron, shows the part of heaven where Benenays revolves and the north pole; magicians work wonders with it",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Chicory (cicorea) with Mugwort and Periwinkle flower, a polished Magnet placed on top, when the Moon is joined with Benenays",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "safe travel wherever one wishes; potent against enchantments and sorcery and for being carried from place to place; [historical only] adding a wolf's tooth 'profits ravishers' (raptores) - not elaborated",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a bull or bull-calf, or a man who thinks much",
+     "page": "44"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "horizontal stem with several diagonal branches ending in small circles (tree/branch-like), right end a b-like hook (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "44"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "avails only to one who can rightly place it on the ascendant",
+     "page": "28"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Benenays",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "21st degree of Libra",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Venus and the Moon",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Magnet; brown shining iron colour; attracts iron, shows Benenays and the mariners' star; avails in casting spells",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Chicory flower, Mugwort, Periwinkle and a wolf's tooth under Magnet: go securely, no one can enchant or hinder by sorcery",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a bull or a 'circle' (circulus, vs Quad vitulus) or a man thinking much",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "horizontal stem with circle-tipped branches (forked ends), a vertical column of three small circles mid-way, and a C/circle at the end; Clm a branched stem forked at both ends",
+     "page": "65"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "4 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Benenam",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "18 deg 10 min Virgo (Plut. 89.38 reads 'fiftieth' minute)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Magnet",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Chicory flower with Mugwort-flower and 'pronirelle/pronitene' (translation speculative; Periwinkle?)",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "against all spells; security in travel; [historical only] wolf's tooth 'profits ravishers'",
+     "page": "69"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "69"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 14 pdf 835. Jackson pp. 118-119 [pdf 123-124]"
+  },
+  {
+   "n": 9,
+   "agrippa_name": "Raven's Wing",
+   "star": "Gienah (right wing; Algorab, the left wing, 13 Libra 44 in 2021)",
+   "lon2021": 191.0,
+   "pos2021": "11° Libra 00'",
+   "agrippa_pos": "7° Libra",
+   "agrippa_nature": "Saturn and Mars (both wings)",
+   "stones": "black onyx",
+   "plants": "greater burdock, henbane, comfrey; animal: tongue of a frog",
+   "jackson": {
+    "position (Jackson)": "15 Libra",
+    "planetary nature": "Saturn and Mars",
+    "talismanic image": "a man robed in black with a raven on his wrist and a black serpent in his other hand",
+    "stone": "black onyx and jet",
+    "plants": "burdock, daffodil/asphodel, comfrey (and toxic henbane)",
+    "uses": "evoking and exorcising spirits; protection against malice of men, devils and winds; (also sending dreams and melancholy)"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Ala Corvi (Wing of the Raven)",
+     "page": "27-28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "8 of 15",
+     "page": "27-28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Saturn and Mars; full of misfortune; with the Moon exceedingly evil; use 'in a work of destruction' unless Sun, Jupiter or Venus meet it",
+     "page": "27-28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "27-28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Onyx; black",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "makes wrathful, bold, evil of thought and speech, causes perverse dreams; puts daemons to flight and gathers them",
+     "page": "32"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Greater Burdock (lapatium maius) seed, leaf and root under Onyx with a frog's tongue when the Moon is conjunct Ala Corvi",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "profits against men, daemons and evil winds",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a raven, or a serpent, or a black man clothed in black",
+     "page": "42"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "horizontal stroke with g-like hooked loop(s) at left (two in Corpus), a small fork or G-like mark mid-way, and a hooked crescent at the right end [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "42"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "on natal ASC/MC portends the native's infelicity",
+     "page": "28"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "stone",
+     "value": "Onyx",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "herb",
+     "value": "Greater Burdock (seed, root, leaf, with frog's tongue)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "position as printed: longitude / second figure (apparently ecliptic latitude in degrees with direction)",
+     "value": "2 Libra / 15 Southerly ; epoch: 1357 by adding 18 deg 10 min to Ptolemy's longitudes (conclusion, MS e Musaeo 52)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "character (figure description; two MSS side by side: MS e Musaeo 52 and Trinity MS O.1.58)",
+     "value": "horizontal stroke with circle-tipped forks and a C-shaped hook at one end",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "virtue of the ring",
+     "value": "wrathful, bold, perverse dreams, puts daemons to flight, profits against men, daemons, evil winds",
+     "page": "56"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Ala Corvi",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "3rd degree of Libra",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Saturn and Mars; full of every evil; can work every evil unless Jupiter, Venus or Sun aspect it",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Onyx; black, sometimes striated like a fingernail; wrathful, perverse; drives off and assembles daemons",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Burdock seed, leaf or root with a frog's tongue under Onyx when the Moon is with the star within 1 degree; avails against enemies, daemons, evil winds",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a raven or serpent or a black man in black vesture",
+     "page": "63"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "upright stem forking at top into two circle-tipped arms (Y), with a cross-bar with circle ends at the foot; Clm has S-like curls",
+     "page": "63"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "5 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Allacorvii - two stars: Ala Dextra (Gienah) 2 deg 24 min Libra; Ala Sinistra (Algorab) 10 deg 28 min Libra",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "see name",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Onyx (MS 'uituicon'; speculative)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "root, leaf and seed of Burdock with Henbane and a frog's tongue (henbane not in Quad)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "mettle, boldness, evil thoughts, evil dreams; profits against daemons, wicked men and evil winds",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "70"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "materia (Occult Philosophy I.32)",
+     "value": "black Onyx; four-cornered Burdock, Henbane, Comfrey (only in Agrippa); Frog's-tongue",
+     "page": "83-84"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "image and virtue (II.47)",
+     "value": "raven, serpent or black man in black: irascible, evil dreams, drives off/assembles daemons, against malice of men, daemons, winds",
+     "page": "85-86"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "character (II.52, single printed version)",
+     "value": "two facing arcs with circle-tipped ends on a horizontal line ending in a dotted circle with a small rectangular tab",
+     "page": "89"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 15 pdf 835. Jackson pp. 119 [pdf 124]"
+  },
+  {
+   "n": 10,
+   "agrippa_name": "Spica",
+   "star": "Spica",
+   "lon2021": 204.1333,
+   "pos2021": "24° Libra 08'",
+   "agrippa_pos": "16° Libra",
+   "agrippa_nature": "Venus and Mercury",
+   "stones": "emerald",
+   "plants": "sage, trefoil, periwinkle, mugwort, mandrake",
+   "jackson": {
+    "position (Jackson)": "24 Libra",
+    "planetary nature": "Venus and Mercury",
+    "talismanic image": "a bird bearing an ear of wheat, and a man laden with merchandise",
+    "stone": "emerald",
+    "plants": "sage, trefoil, periwinkle, mugwort, mandrake (toxic)",
+    "uses": "prosperity and wealth; resolving conflicts; deliverance from poverty and ill luck"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Alchimech Alaazel ('the unarmed'); Star of Beauty and Reason",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "9 of 15",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Venus and Mercury; near the zodiac, southern side",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Emerald; green",
+     "page": "32-33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "increases wealth of one who sets it in gold and behaves worthily; wins causes; frees from difficulty and distress",
+     "page": "32-33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Sage; joined with Trefoil, Periwinkle, Mugwort and Mandrake under Emerald when the Moon is with the star",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "bearer accumulates much wealth",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a bird, or a man bearing goods for sale",
+     "page": "43"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "g-like hook at left, horizontal stroke with C-shaped curl(s) and circles, ending in an N-like letter (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "43"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "honesty and goodness in games and merriment",
+     "page": "28"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "stone",
+     "value": "Emerald",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "herb",
+     "value": "Sage (in gold, with Trefoil, Periwinkle, Mugwort, Mandrake)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "position as printed: longitude / second figure (apparently ecliptic latitude in degrees with direction)",
+     "value": "15 Libra / 2 Southerly ; epoch: 1357 by adding 18 deg 10 min to Ptolemy's longitudes (conclusion, MS e Musaeo 52)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "character (figure description; two MSS side by side: MS e Musaeo 52 and Trinity MS O.1.58)",
+     "value": "letter-like crossed figure with r/n-like mark ending in a V shape; Trinity has a forked left end",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "virtue of the ring",
+     "value": "wealth, winning causes, deliverance from difficulty",
+     "page": "56"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Alaazel; Star of Beauty and Reason",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "13th degree of Libra",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Venus and Mercury",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Emerald; very green; wealth if set in gold and worn worthily, wins lawsuits",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Sage with Quitchgrass (gramen) and Periwinkle under Emerald (the 'book named Brel' gives Periwinkle, Mugwort, Mandrake)",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a bird or a man bearing goods to sell",
+     "page": "63-64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "cross-like upright with curled arms, a curled foot, and small v/c marks at the top (both MSS)",
+     "page": "64"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "11 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Azimor",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "14 deg 57 min Libra",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Emerald, affixed in gold",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Sage with Trefoil, Promarulla (probably periwinkle), Mugwort, Mandrake",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "wealth, winning all causes, deliverance from distress",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "materia (Occult Philosophy I.32)",
+     "value": "Emerald; Sage, Trefoil, Periwinkle or Promarulla, Mugwort, Mandrake",
+     "page": "83-84"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "image and virtue (II.47)",
+     "value": "bird or man laden with goods: riches, lawsuits, removes distress",
+     "page": "85-86"
+    },
+    {
+     "version": "Agrippa (1533)",
+     "key": "character (II.52, single printed version)",
+     "value": "two back-to-back arcs with circle-tipped ends on a horizontal line ending in a circle",
+     "page": "90"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 17 pdf 835. Jackson pp. 119-120 [pdf 124-125]"
+  },
+  {
+   "n": 11,
+   "agrippa_name": "Alchameth",
+   "star": "Arcturus",
+   "lon2021": 204.5167,
+   "pos2021": "24° Libra 31'",
+   "agrippa_pos": "17° Libra",
+   "agrippa_nature": "Mars and Jupiter (Jupiter when a luminary aspects it well, Mars when opposed)",
+   "stones": "jasper",
+   "plants": "greater plantain",
+   "jackson": {
+    "position (Jackson)": "25 Libra",
+    "planetary nature": "Mars and Jupiter",
+    "talismanic image": "a horse, a wolf and a dancing man",
+    "stone": "jasper (listed among 'plants')",
+    "plants": "plantain",
+    "uses": "historical: fevers and staunching bleeding"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Alchimech Alramech ('lofty lance-bearer'); Saltator (the Dancer)",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "10 of 15",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Mars and Jupiter: Jovial when luminaries aspect it well with fortunes, Martial when contrary",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "28"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Jasper; green, red or spotted",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "removes agues; some stanch bleeding",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Plantain leaf, seed or root under Jasper when the Moon is conjunct the star",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "reliable febrifuge; every physician should bear Jasper, especially green",
+     "page": "36"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a man dancing and disporting, or a horse or a wolf",
+     "page": "43"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "short horizontal stroke with circle-tipped uprights, ending in small b/u-like hooks; Corpus version bent at the left (shapes approximate) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "43"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "stone",
+     "value": "Jasper",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "herb",
+     "value": "Plantain (leaf, seed or root; green jasper best)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "position as printed: longitude / second figure (apparently ecliptic latitude in degrees with direction)",
+     "value": "12 Libra / 31 Northerly ; epoch: 1357 by adding 18 deg 10 min to Ptolemy's longitudes (conclusion, MS e Musaeo 52)",
+     "page": "52"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "character (figure description; two MSS side by side: MS e Musaeo 52 and Trinity MS O.1.58)",
+     "value": "short horizontal line with hooked start and small u-like tick marks",
+     "page": "53"
+    },
+    {
+     "version": "Tabula XV stellarum",
+     "key": "virtue of the ring",
+     "value": "removes agues, stanches bleeding",
+     "page": "56"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Alrameth",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "16th degree of Libra",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Mars and Jupiter",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Jasper; green, red or spotted; removes agues, stanches bleeding",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Plantain leaf, seed or root under Jasper; protects from agues; physicians should carry it, greenest most potent",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a man dancing, or a horse or a 'book' (liber, vs Quad lupus 'wolf')",
+     "page": "64"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "a numeral-like '2' mark and a looped hook joined by a horizontal line to a b/u-like end (both MSS)",
+     "page": "64-65"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "15 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Alchameth",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "15 deg 17 min Libra",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "green Jasper with bloody spots",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Plantain with root, leaf and seed",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "stanches bleeding, banishes all agues",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 18 pdf 835. Jackson pp. 120 [pdf 125]"
+  },
+  {
+   "n": 12,
+   "agrippa_name": "Elpheia",
+   "star": "Alphecca",
+   "lon2021": 222.5833,
+   "pos2021": "12° Scorpio 35'",
+   "agrippa_pos": "4° Scorpio",
+   "agrippa_nature": "Venus and Mars",
+   "stones": "topaz",
+   "plants": "rosemary, trefoil, ivy",
+   "jackson": {
+    "position (Jackson)": "12 Scorpio",
+    "planetary nature": "Venus and Mars",
+    "talismanic image": "a hen and a crowned man",
+    "stone": "topaz",
+    "plants": "rosemary, trefoil, ivy",
+    "uses": "favour, goodwill and love; preserving chastity"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Alfeca; Corona (the Crown)",
+     "page": "28-29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "12 of 15",
+     "page": "28-29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Venus and Mercury; not very bright; better when Sun trine/sextile",
+     "page": "28-29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "28-29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Topaz; yellow like pure gold",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "cold virtue, makes chaste; gives friendship and love among men",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Rosemary (also called Adal = iklil al-jabal) under Topaz with a little Trefoil and Ivy when the Moon is with Alfeca",
+     "page": "36-37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "bearer good and pure, esteemed by God and men",
+     "page": "36-37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a man elevated and crowned, or a hen",
+     "page": "44"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "X-shaped cross with circle-tipped ends joined to a double-bar (Greek pi / 'II'-like) figure (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "44"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "honour and exaltation in natal radix; deliverance from evil on MC/ASC",
+     "page": "29"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Alpheta",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "1st degree of Scorpio",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "nature not stated in Enoch; northerly hence better",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Topaz; pure gold colour; coldness and chastity",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Rosemary with a little Trefoil and Ivy under Topaz; good, chaste, beloved",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a man crowned or a hen",
+     "page": "65"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "cross of a horizontal and a vertical stroke with circle tips, joined to a pi/step figure with a curl (both MSS)",
+     "page": "66"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "12 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Corona",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "2 deg 57 min Scorpio",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Topaz",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Rosemary with a little Trefoil and Ivy",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "friendship and love of peoples, chastity, purity",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 19 pdf 835. Jackson pp. 120 [pdf 125]"
+  },
+  {
+   "n": 13,
+   "agrippa_name": "Heart of the Scorpion",
+   "star": "Antares",
+   "lon2021": 250.05,
+   "pos2021": "10° Sagittarius 03'",
+   "agrippa_pos": "3° Sagittarius",
+   "agrippa_nature": "Mars and Jupiter",
+   "stones": "sardonyx, amethyst",
+   "plants": "long aristolochia, saffron",
+   "jackson": {
+    "position (Jackson)": "11 Sagittarius",
+    "planetary nature": "Venus and Jupiter",
+    "talismanic image": "an armed man in a coat of mail, and a scorpion",
+    "stone": "amethyst and sardonyx",
+    "plants": "long birthwort (aristolochia; toxic) and saffron",
+    "uses": "understanding, memory, general health; drives away and binds evil spirits"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Cor Scorpionis; also Caldalacrab",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "13 of 15",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Mars and Jupiter; bright, reddish; near the zodiac",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Sard with Amethyst; sard red, amethyst like a drop of rose-tinted wine",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "sard gives good colour; amethyst binds and puts daemons to flight, malign spirits do not hinder the bearer",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Long Birthwort / Thora (aristologia longa) under Sard with a little Toxicus (yew poison per translator) when the Moon is with Caldalacrab on the ascendant",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "good understanding (seems wise even if not), good colour, sound memory, advancement",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a man armed or in mail, about to do mischief with a sword in hand",
+     "page": "45"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "horizontal bar with circle-tipped ends, a raised rectangle in the middle and several vertical legs hanging below (both versions) [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "45"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "in natal radix on ASC/MC = exaltation and honour, increased with benefics, contrary with malefics",
+     "page": "29"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Cor Scorpionis",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "no position given",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Mars and Jupiter; on ASC exalts, on descendant humbles",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Sard (dusky red) and Amethyst (rosy wine): here Sard binds daemons and Amethyst gives good colour (inverse of Quad)",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Long Birthwort under Sard with a little Toxicus; understanding, colour, memory",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a man armed with mail, sword in hand, as if to do mischief",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "horizontal bar with circle ends and small T/hook-shaped uprights (BnF); Clm a nested C/crescent figure on a line with a slanted spur",
+     "page": "66"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "13 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Cor Scorpionus",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "[degree missing] 57 min Sagittarius (fn 264)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Sard with Amethyst",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Long Birthwort with a little Saffron (Saffron replaces Quad's Toxicus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "good colour, binds daemons, understanding, joy, appearing wise, sound memory",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 20 pdf 835. Jackson pp. 120-121 [pdf 125-126]"
+  },
+  {
+   "n": 14,
+   "agrippa_name": "Falling Vulture",
+   "star": "Vega",
+   "lon2021": 285.6,
+   "pos2021": "15° Capricorn 36'",
+   "agrippa_pos": "7° Capricorn",
+   "agrippa_nature": "Mercury and Venus, temperate",
+   "stones": "chrysolite",
+   "plants": "savory, fumitory",
+   "jackson": {
+    "position (Jackson)": "15 Capricorn",
+    "planetary nature": "Mercury and Venus",
+    "talismanic image": "a traveller and a vulture",
+    "stone": "chrysolite",
+    "plants": "chicory and fumitory",
+    "uses": "self-esteem, magnanimity; power over devils and beasts"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Vultur Cadens (the Falling Vulture)",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "14 of 15",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Venus and Mercury; mild; high in the 5th-7th climes; good on ascendant, better on MC unless afflicted by Mars or Saturn",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Chrysolite; shining gold seeming to cast fiery rays, others like sea-water",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "greatly frightens daemons; points east as magnet points north; represses nocturnal phantoms and fears",
+     "page": "33"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Savory (satureia) with an equal amount of Fumitory and a bit of Turquoise (turonsa) when the Moon is with Vultur Cadens",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "great influence over beasts; kept clean of the scab",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a man making his way forward, or a vulture or a hen",
+     "page": "45"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "two crossing strokes with a circle at the crossing point, circle-tipped ends, one end a solid arrow/triangle (Corpus); Royal smaller [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "45"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Botercadent",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "3rd degree of Capricorn",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Venus and Mercury; mild",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Chrysolite; power over spirits; points east; bearer will not fear phantoms",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Savory with Fumitory and a little Turquoise under Chrysolite: favour of beasts to be ridden",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a vulture or a hen, or a man going forward",
+     "page": "66"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "X with circle-tipped ends and a circle (or quatrefoil loops) at the crossing (both MSS)",
+     "page": "67"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "6 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Vultur Cadens",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "5 deg 37 min Capricorn",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Chrysolite (shining gold)",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Savory with Fumitory under Chrysolite",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "gift of enchanting beasts; Venus/Mercury, mild, good on ASC, better on MC",
+     "page": "70"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "70"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 21 pdf 835. Jackson pp. 121 [pdf 126]"
+  },
+  {
+   "n": 15,
+   "agrippa_name": "Tail of Capricorn",
+   "star": "Deneb Algedi",
+   "lon2021": 323.8167,
+   "pos2021": "23° Aquarius 49'",
+   "agrippa_pos": "16° Aquarius",
+   "agrippa_nature": "Saturn and Mercury",
+   "stones": "chalcedony",
+   "plants": "marjoram, mugwort, catnip, calamint, mandrake root",
+   "jackson": {
+    "position (Jackson)": "24 Capricorn",
+    "planetary nature": "Saturn and Mercury",
+    "talismanic image": "a horned goat and a wrathful man",
+    "stone": "chalcedony",
+    "plants": "marjoram, mugwort, catnip, mandrake (toxic)",
+    "uses": "wealth and prosperity (also wrathfulness)"
+   },
+   "hermes": [
+    {
+     "version": "Quadripertitus",
+     "key": "name variants",
+     "value": "Cauda Capricorni (Tail of the Sea-goat)",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "order in version",
+     "value": "15 of 15",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "planetary nature",
+     "value": "nature of Saturn and Mercury; near the zodiac, south; very unfortunate conjoined with the Sun or in its square/opposition at birth; in magic counted by the misfortune of its lords when they aspect it retrograde or combust",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "position as printed (epoch)",
+     "value": "not given",
+     "page": "29"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone",
+     "value": "Chalcedony; colour between whitish Jacinth and Beryl",
+     "page": "34"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "stone virtue",
+     "value": "favour in causes; work when the Moon is with it",
+     "page": "34"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb and secondary ingredients",
+     "value": "Marjoram (Arabic Mundadux); a little with Chalcedony; 'in a certain book': with Mugwort, Catnip (nepeta) and Marjoram, carried in the armpit with a mandrake root to guard them, when the Moon is with the star on the ascendant",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "herb/ring virtue",
+     "value": "house where it stays is improved and unharmed; wealth increased 'omnimodously'",
+     "page": "37"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "image",
+     "value": "as a beast, a stag or a he-goat, or a man who seems wrathful",
+     "page": "46"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "character (figure description; see page image)",
+     "value": "X-shaped cross with circle-tipped ends whose right arms join a rectangle/bracket enclosing a small square or Z-like mark; Corpus version irregular [two MS versions side by side: Royal MS 12.E.25 and Corpus Christi MS 125]",
+     "page": "46"
+    },
+    {
+     "version": "Quadripertitus",
+     "key": "predictive signification (distinct from talismanic use)",
+     "value": "with Sun or in its square/opposition at birth = corruption and harm",
+     "page": "29"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "name variants",
+     "value": "Cauda Capricorni",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "position as printed (medieval rectified longitude; epoch not stated; translator fn 211 says spoiled by copyists)",
+     "value": "2nd degree of Aquarius",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "planetary nature",
+     "value": "Saturn and Mercury; evil with the Sun or in its opposition/square; evil beyond measure in magic when Saturn and Mercury aspect it retrograde",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "stone and virtue",
+     "value": "Chalcedony; between whitish Jacinth and Beryl; causes, giving and receiving judgments",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "herb, ring and virtue",
+     "value": "Marjoram under Chalcedony when the Moon is on the ASC with the star: house improved, dwellers healthy; Chalcedony with Mugwort, Catnip, Marjoram increases wealth",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "image",
+     "value": "a she-goat (capra) or he-goat or a man wroth",
+     "page": "67"
+    },
+    {
+     "version": "Liber Enoch",
+     "key": "character (two MSS side by side: BnF Lat. MS 13014 and MS Clm 667)",
+     "value": "long diagonal strokes with circle tips crossing into a rough box/loop topped by a small cross (both MSS)",
+     "page": "67"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "order in version",
+     "value": "14 of 15 (Thebit order differs from Hermes/Quadripertitus)",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "name variants",
+     "value": "Cauda Capricorni",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "position as printed (epoch 1360, 'verified' per conclusion p72)",
+     "value": "14 deg 37 min Aquarius",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "stone",
+     "value": "Chalcedony",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "herb and additions",
+     "value": "Marjoram with Catnip, Mandrake-root and Mugwort",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "virtue of the ring",
+     "value": "favour in causes; wealth if borne under the left arm; dwelling unharmed",
+     "page": "71"
+    },
+    {
+     "version": "Liber Thebit",
+     "key": "images/characters",
+     "value": "none - expurgated by the Latin translator (intro p18)",
+     "page": "71"
+    }
+   ],
+   "refs": "Agrippa (Purdue tr., your copy) I.32 pdf 129; II.31 pdf 386-387; translator's March 2021 position, note 22 pdf 835. Jackson pp. 121 [pdf 126]"
+  }
+ ]
+}

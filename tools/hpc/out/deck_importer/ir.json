@@ -1,0 +1,277 @@
+{
+ "ir": "ConfluenceSpecIR",
+ "version": "0.1",
+ "compiled": "2026-11-23T07:39:30Z",
+ "pipeline_source": "Prompt Engineering OS (owner's PDF), Master Execution Pipeline, pp. 9-20",
+ "product": "Arcana Magnum",
+ "platform": "Android (Kotlin, Jetpack Compose)",
+ "feature": "Private tarot deck importer",
+ "intent": {
+  "explicit_goal": "Let the owner import a tarot deck he owns (a folder or zip of 78 card images) into app-private storage, match each image to the app's card entries, validate all 78 cards, and choose which deck the tarot screens show, without bundling unlicensed art.",
+  "implicit_goal": "Show his own decks (e.g. a Thoth or Hermetic deck he owns) on the existing card pages and spreads.",
+  "assumptions": [
+   "File names carry the card name or number (e.g. 'ace_of_cups.jpg', '00-fool.png', 'XVI Tower.webp')",
+   "Court names may follow Waite (Page/Knight/Queen/King) or Golden Dawn/Thoth (Princess/Prince/Queen/Knight-King)"
+  ],
+  "output_form": null,
+  "success_criteria": [
+   "All 78 cards matched or the missing ones listed by name",
+   "Imported deck selectable; Golden Serpent stays the default",
+   "No existing data or features lost"
+  ],
+  "failure_modes": [
+   "Ambiguous file names matched to the wrong card",
+   "Huge images causing memory errors",
+   "Malicious zip entries (path traversal, zip bombs)"
+  ]
+ },
+ "classification": [
+  "coding",
+  "extraction",
+  "research",
+  "multimodal interpretation",
+  "evaluation / benchmarking"
+ ],
+ "context": {
+  "stable_rules": [
+   "Images are copied only into app-private storage; nothing leaves the phone (private storage, no overwrite of bundled assets)",
+   "Validate input: reject paths with '..', non-image files, files over 20 MB, more than 200 entries",
+   "The court mapping follows the user's existing Book T / by-name setting; the priority is to never assign one image to two cards (conflict -> report)",
+   "Untrusted input: zip contents are treated as hostile",
+   "Session state recorded in the handoff file"
+  ],
+  "sources": [
+   "Book T court equivalence (DIV-0004)",
+   "V7 spec tarot_deck.schema.json"
+  ],
+  "state": [],
+  "inputs": []
+ },
+ "user_stories": [],
+ "domain_entities": [
+  "Deck(id, name, cards: map card->file, imported_at, count)"
+ ],
+ "permissions": [
+  "Storage Access Framework picker only; no broad storage permission"
+ ],
+ "license_constraints": [
+  "Imported art is the owner's private copy; never bundled into the APK or uploaded"
+ ],
+ "ux": [
+  "Import button on the Tarot screen",
+  "Match report with thumbnails and a list of unmatched cards",
+  "Deck chooser chips",
+  "Delete deck"
+ ],
+ "requirements": [
+  {
+   "id": "REQ-001",
+   "text": "Match image file names to the 78 Waite card names, accepting numbers, Roman numerals, Thoth/GD titles and court-name variants",
+   "priority": "must",
+   "acceptance": [
+    "parse: 78 sample names in each of four naming styles map to 78 distinct cards",
+    "match: ambiguous or unknown names are reported, never guessed"
+   ],
+   "status": "built",
+   "source_requirement": null
+  },
+  {
+   "id": "REQ-002",
+   "text": "Import from a zip or a folder via the system picker into app-private storage, with hostile-input checks",
+   "priority": "must",
+   "acceptance": [
+    "validate: entries with '..' or absolute paths are rejected",
+    "validate: non-image and oversize entries are skipped and counted"
+   ],
+   "status": "built",
+   "source_requirement": null
+  },
+  {
+   "id": "REQ-003",
+   "text": "Validate the deck and report missing cards and duplicates",
+   "priority": "must",
+   "acceptance": [
+    "count: report lists exactly the missing card names",
+    "count: a file matching a card already taken is reported as a duplicate"
+   ],
+   "status": "built",
+   "source_requirement": null
+  },
+  {
+   "id": "REQ-004",
+   "text": "Choose the active deck; card pages, gallery, spreads and Opening of the Key use it, falling back to Golden Serpent per card",
+   "priority": "must",
+   "acceptance": [
+    "manual: switching decks changes the card page image",
+    "manual: a missing card falls back to the bundled image"
+   ],
+   "status": "built",
+   "source_requirement": null
+  },
+  {
+   "id": "REQ-005",
+   "text": "Delete an imported deck",
+   "priority": "should",
+   "acceptance": [
+    "manual: deleting removes its files and the chooser entry"
+   ],
+   "status": "built",
+   "source_requirement": null
+  }
+ ],
+ "implementation_tasks": [
+  {
+   "id": "TASK-001",
+   "text": "core DeckMapper.kt: name mapper, court-style guess, unit tests",
+   "requirements": [
+    "REQ-001",
+    "REQ-003"
+   ],
+   "after": [],
+   "artifacts": [
+    "core/src/main/kotlin/net/magnum/core/DeckMapper.kt",
+    "core/src/test/kotlin/net/magnum/core/DeckMapperTest.kt"
+   ]
+  },
+  {
+   "id": "TASK-002",
+   "text": "arcana Decks.kt: zip/folder import with path and size checks, deck index JSON, delete",
+   "requirements": [
+    "REQ-002",
+    "REQ-005"
+   ],
+   "after": [
+    "TASK-001"
+   ],
+   "artifacts": [
+    "arcana/src/main/kotlin/net/magnum/arcana/Decks.kt"
+   ]
+  },
+  {
+   "id": "TASK-003",
+   "text": "Tarot screens use the active deck with per-card fallback; deck chooser, import report",
+   "requirements": [
+    "REQ-004",
+    "REQ-003"
+   ],
+   "after": [
+    "TASK-002"
+   ],
+   "artifacts": [
+    "arcana/src/main/kotlin/net/magnum/arcana/Tarot.kt",
+    "arcana/src/main/kotlin/net/magnum/arcana/Tree.kt"
+   ]
+  },
+  {
+   "id": "TASK-004",
+   "text": "Build, run tests, release receipt and handoff",
+   "requirements": [
+    "REQ-001",
+    "REQ-002",
+    "REQ-003",
+    "REQ-004",
+    "REQ-005"
+   ],
+   "after": [
+    "TASK-003"
+   ],
+   "artifacts": [
+    "ship/RELEASE_MANIFEST.md",
+    "tools/hpc/out/deck_importer/release_receipt.json"
+   ]
+  }
+ ],
+ "acceptance_tests": [
+  {
+   "id": "TEST-001-1",
+   "requirement": "REQ-001",
+   "check": "parse: 78 sample names in each of four naming styles map to 78 distinct cards",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-001-2",
+   "requirement": "REQ-001",
+   "check": "match: ambiguous or unknown names are reported, never guessed",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-002-1",
+   "requirement": "REQ-002",
+   "check": "validate: entries with '..' or absolute paths are rejected",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-002-2",
+   "requirement": "REQ-002",
+   "check": "validate: non-image and oversize entries are skipped and counted",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-003-1",
+   "requirement": "REQ-003",
+   "check": "count: report lists exactly the missing card names",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-003-2",
+   "requirement": "REQ-003",
+   "check": "count: a file matching a card already taken is reported as a duplicate",
+   "kind": "unit"
+  },
+  {
+   "id": "TEST-004-1",
+   "requirement": "REQ-004",
+   "check": "manual: switching decks changes the card page image",
+   "kind": "manual"
+  },
+  {
+   "id": "TEST-004-2",
+   "requirement": "REQ-004",
+   "check": "manual: a missing card falls back to the bundled image",
+   "kind": "manual"
+  },
+  {
+   "id": "TEST-005-1",
+   "requirement": "REQ-005",
+   "check": "manual: deleting removes its files and the chooser entry",
+   "kind": "manual"
+  }
+ ],
+ "robustness": [
+  {
+   "risk": "ambiguity",
+   "addressed": true
+  },
+  {
+   "risk": "hallucination / unsupported certainty",
+   "addressed": true
+  },
+  {
+   "risk": "prompt injection / malicious input",
+   "addressed": true
+  },
+  {
+   "risk": "schema violation",
+   "addressed": true
+  },
+  {
+   "risk": "uncontrolled file/system mutation",
+   "addressed": true
+  },
+  {
+   "risk": "conflicting constraints",
+   "addressed": true
+  },
+  {
+   "risk": "long-context drift",
+   "addressed": true
+  }
+ ],
+ "uncertainty": [
+  "Real-world deck file naming is varied; unmatched cards can be assigned by hand in a later version"
+ ],
+ "lint": {
+  "ok": true,
+  "issues": []
+ }
+}

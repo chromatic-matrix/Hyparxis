@@ -1,0 +1,146 @@
+# Ritual completeness report
+
+5649 rites with records.
+
+## Score bands
+- 90-100: 1948
+- 70-89: 1475
+- 50-69: 1788
+- below 50: 438
+
+## Most often missing
+- Preparation: 2940
+- Spoken words: 1495
+- Materials: 1464
+- Timing: 393
+- Steps: 42
+- Purpose: 40
+- Licence to depart: 24
+
+## Evocations without a licence to depart
+- MR-AST-0013-01 The Great Invocation - first and second stanzas (group invocation)
+- MR-AST-0016-06 Jambex wax-image love operation (Book of Offices, as summarised)
+- MR-GDQ-0417-37 Ritual of Transformation into the Form of Isis (Book Six example)
+- MR-GDQ-0417-46 Assumption of Godforms
+- MR-GDQ-0418-10 Ceremonial Archangelic Divination (four-contact group oracle)
+- MR-PGM-0022-36 PGM VII.540-78 Lamp divination with a medium (Hermes Trismegistos)
+- MR-PGM-0026-90 Opening and Balancing Ritual with the Orphic Hymns
+- MR-PLM-0016-08 Creation of an Elementary (thought-form servitor)
+- MR-PLM-0022-14 Golden Dawn Empowerment Ritual for a Talisman (Farrell's Z2-based solo version)
+- MR-PLM-0030-24 Baneful (priming for harmful magic)
+- MR-REF-0017-01 Magic Messenger Dolls (a doll that carries a message to a spirit)
+- MR-SOL-0007-28 Triangle of Doom working
+- MR-SOL-0018-16 Invoking folkloric spirits of place with a table, bread and milk (Fourth Book, as quoted by the author for Moulth's subordinate spirits)
+- MR-SOL-0021-33 Consecrating wax and virgin earth for images (Key II.18)
+- MR-SOL-0055-09 Sage of the Pyramids P-18: words against enemies' evil thoughts
+- MR-SOL-0059-03 Composition and consecration of the Seal of God (Sigillum Dei)
+- MR-SOL-0069-23 The Qabalistical Invocation of Solomon (from Eliphas Levi)
+- MR-SOL-0076-10 Making the reed pen of the art
+- MR-SOL-0076-15 Gathering river clay for images
+- MR-SOL-0076-16 Preparation of the operator (purity, fast and garments)
+- MR-THE-0007-11 A Self-Dedication Rite of Attunement to the Path of the Lunar Witch
+- MR-UPLD-2026D-01-43 Fetching someone (copper sigil in fire)
+- MR-UPLD-2026D-04-56 Employments of the Third Name (the wind of Sulayman)
+- MR-UPLD-2026D-15-26 Fiery attraction upon an iron sheet, proved (second)
+
+## Lowest 100
+- 8% MR-UPLD-2026D-10-475 al-Walī: commentary (missing: Purpose, Steps, Timing, Materials, Preparation)
+- 8% MR-UPLD-2026D-10-547 Closing doxology of Shams al-Maʿārif (missing: Purpose, Steps, Timing, Materials, Preparation)
+- 8% MR-UPLD-2026D-10-549 Closing doxology of the planetary treatise (missing: Purpose, Steps, Timing, Materials, Preparation)
+- 17% RIT-007 Liber Resh vel Helios (four adorations) (missing: Purpose, Steps, Timing, Materials, Preparation)
+- 25% MR-REF-0001-20 Appendix: The Prayers of the Elementals (Levi; translations by the author) (missing: Timing, Materials, Preparation, Spoken words)
+- 25% MR-UPLD-2026C-03-30 Psalm 92 - Longevity (missing: Purpose, Materials, Preparation, Spoken words)
+- 25% MR-UPLD-2026D-10-405 Lām-alif: invocation for reconciliation (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-418 al-Raḥmān: invocation (servant Ṭiryāqīl) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-430 Ablution remembrance (gates of Paradise) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-435 al-Razzāq: the four provisions (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-455 al-Kabīr: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-459 al-Jalīl: remembrance (servant Ītāʾīl) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-460 al-Karīm: retreat and remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-462 al-Raqīb: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-465 al-Ḥakīm: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-469 al-Bāʿith: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-484 al-Mājid: remembrance (angel Mīkhāʾīl) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-486 al-Qādir al-Muqtadir: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-490 al-Ẓāhir al-Bāṭin: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-494 al-ʿAfūw: square for safety (missing: Timing, Materials, Preparation, Spoken words)
+- 25% MR-UPLD-2026D-10-495 al-Raʾūf: love square (servant Arʿiyāʾīl) (missing: Timing, Materials, Preparation, Spoken words)
+- 25% MR-UPLD-2026D-10-496 al-Raʾūf: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-500 al-Jāmiʿ: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-502 al-Māniʿ: preventing (servant Qafiyaʾil) (missing: Timing, Materials, Preparation, Spoken words)
+- 25% MR-UPLD-2026D-10-505 al-Nūr: remembrance (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-508 al-Bāqī: retreat (servant ʿAṭfāʾīl) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-509 al-Wārith: offices and ranks (servant Dardāʾīl) (missing: Steps, Timing, Materials, Preparation)
+- 25% MR-UPLD-2026D-10-522 Ch. 40: the 22 names of majesty (missing: Steps, Timing, Materials, Preparation)
+- 33% MR-PLM-0001-07 Reading the planets through a decan (natal and magical) (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-PLM-0011-15 Oration for luck before sleeping (missing: Purpose, Materials, Preparation)
+- 33% MR-REF-0001-12 Appendix: The Middle Pillar Ritual (original form, new presentation) (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-REF-0001-16 Appendix: The Star Ruby (Crowley; banishing, fleshed out in the book from Magick in Theory & Practice) (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026C-03-253 Psalm 137 - Instilling hatred between lovers (missing: Steps, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026C-03-264 Psalm 140 - Provoking hatred between husband and wife (missing: Steps, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026C-08-30 Disposing of amulets that are no longer needed (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026D-04-42 Subjugation of the four 'afarit of the carpet's corners (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-145 Names in Solomon's collar (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-156 Āyat al-Kursī over the possessed (and the burnt ʿifrīt story) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-172 The great supplication (commentary-prayer) of Āyat al-Kursī (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-181 Treasury of good things: Āyat al-Kursī with al-Baqarah's end, Āl ʿImrān's opening and the oaths (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-182 The great praise-supplication of Āyat al-Kursī (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-184 Letters of a person's name and ascendant put in his food (domination) (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026D-10-190 Protective form of Q 3:144 with Adam, Muḥammad and the four archangels (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-204 Talisman for binding tongues (one person or all) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-217 The folded slip of Shaykh Abū ʿAbd Allāh al-Sabtī (names that came down with Adam) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-218 Prayer of the names that came down with Adam (al-Sabtī's slip) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-224 Love toward a person by Yā Sīn (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-226 Yā Sīn verses for easing provision (Q 36:45-47) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-227 Q 36:48-50 a thousand times to make an enemy leave (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-229 Returning a runaway by Yā Sīn and Q 24:40 (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-298 al-Shāfī beside the sick (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-341 Invocation of the letter tāʾ (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-351 Invocations of the letters ghayn, kāf, mīm, nūn, wāw, yāʾ (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-360 Sevenfold Allāh and Muḥammad al-Mahdī formula (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-361 Jafr symbol verses and names (Jaʿfar al-Ṣādiq) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-362 Subjugating a named person by his name's number and an extracted king (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-421 al-Quddūs: remembrances of the angels (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-429 al-Khāliq: contemplation; marital prayer (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-458 al-Ḥasīb: against an enemy (servant Mīṭāʾīl) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-477 al-Ḥamīd: praise and remembrance (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-498 al-Muqsiṭ (with al-ʿAfūw): calming anger (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-506 al-Hādī: recitation (servant Aṭyāʾīl) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-507 al-Badīʿ: recitation (servant Ḥafḍāʾīl) (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-511 al-Ṣabūr: square for the bereaved (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-528 Ch. 40: the comprehensive sentence of the Names (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-544 Closing prayer from al-Najāʾ wa-al-Iʿlān ('answered without fail') (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-10-546 Prayer of Abū Muḥammad al-Ghumārī for provision (missing: Timing, Materials, Preparation)
+- 33% MR-UPLD-2026D-11-11 Method of the four directions (circle with planetary compositions) (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026D-11-29 Summoning spiritual beings with Qur'anic verses (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026D-11-31 Activating a talisman by breath (missing: Timing, Materials, Preparation, Spoken words)
+- 33% MR-UPLD-2026D-15-178 Healing: written for the patient to wash with (Yā Shāfī yā Kāfī) (missing: Purpose, Materials, Preparation)
+- 42% MR-GDQ-0267-11 Sleep-deprivation and bound sensory-deprivation death postures (dangerous) (missing: Materials, Preparation, Spoken words)
+- 42% MR-PGM-0017-06 Titles of Osiris (Papyrus of Ani Plate II; XVIIIth-XIXth dynasty) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-07 Pyramid Text formulae of eternal life (Unas, Pepi) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-08 Answer of Temu to Ani: 'Thou shalt exist for millions of millions of years' (Chapter CLXXV) and Ani's declaration (Chapter LXXXIV) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-09 Chapter CLIV: address of the deceased to Osiris against the decay of the body (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-10 Pyramid Text formulae on the sahu (Spirit-body) of Teta (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-11 Pyramid Text of Pepi I on the Ka (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-12 Petition for food for the Ka of the prophet Menu (XVIIIth dynasty) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-13 Pyramid Text formulae on the soul (Ba) of Unas and Pepi (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-14 Shadow, Khu, Sekhem and Name formulae (Book of the Dead XCII, LXXXIX; Pyramid Texts) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-16 Identification of the members of the dead king with gods (Unas) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-17 Pyramid Text of Pepi I: the condition of the blessed (Pepi enthroned as Osiris) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-18 Pyramid Text of Unas: the earth an abomination; Unas in the bows of the bark of Ra (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-19 Pyramid Text sayings on the deceased as Horus and companion of Ra; food of the gods (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-20 Pyramid Text of Unas, lines 496-525 (the king who devours the gods; the 'Cannibal Hymn') (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-22 Precepts of Kaqemna and Ptah-hetep (Prisse Papyrus) on god (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-24 Chapter CLIV (variant rendering): Preserve me, O Temu (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-25 Brugsch's collected sayings on God (as given in English by Budge) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-27 Attributes of Amen-Ra from the papyrus of Princess Nesi-Khensu (introduction to the contract between the god and the princess) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-29 Hymn to Ptah-Tatenn (about 1200 B.C.) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-30 Hymn to the Nile (Hapi): the unknowable god (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-31 Hymn to Amen-Ra (Grebaut) - extracts (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-38 Chapter XVII (sample statements and explanations as quoted by Budge, Papyrus of Nebseni) (missing: Timing, Materials, Preparation)
+- 42% MR-PGM-0017-39 Chapter CXLVI: address of Ani to the First Pylon (Papyrus of Ani) (missing: Timing, Materials, Preparation)
+- 42% MR-PLM-0009-13 Warnock wealth talisman (worked example, Ch.3) (missing: Purpose, Preparation, Spoken words)
+- 42% MR-PLM-0028-12 Venus love-scent perfume (oil blend) (missing: Timing, Preparation, Spoken words)
+- 42% MR-REF-0001-19 Appendix: The General Exordium, Particular Exordium and Rosicrucian Prayer (Golden Dawn, Second Order texts) with Crowley's poetic paraphrase (missing: Timing, Materials, Preparation)
+- 42% MR-SOL-0003-02 Binding the Nephesh with a tablet (lead/wax/paper) (missing: Materials, Preparation, Spoken words)
+- 42% MR-SOL-0003-05 Nephesh working for practical results (graveside offering with written request) (missing: Materials, Preparation, Spoken words)

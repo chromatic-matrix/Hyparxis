@@ -1,0 +1,283 @@
+Quiz answers (Hyparxis, 14 Dec 2026)
+
+## Full AR: what happened and what next
+A1 When Full AR was slow in 0.75, how had you opened it?
+  - From Compass AR, with the Full AR button
+A2 What did slow look like? Tick all you saw.
+  - The camera picture stuttered or froze
+  - It sat on the 'AR lost its footing' screen
+  - It never found a surface, so nothing could be placed
+  - Overlays slid or jumped after placing
+  - The app closed or went black
+A3 Does any other AR app hold steady on this phone?
+  - I would rather not install anything
+  note: .76 is working much better let's just keep improving and upgrading
+A4 Which engine path should I take for Full AR?
+  - Test 0.76 first and decide from the green readings
+  - Build our own ARCore renderer with plain OpenGL
+  - Trial SceneView 4 in a branch
+  - Altar marker: print one sigil card, and pointing at it locks the whole temple in place
+  note: For any and all coding, programming, features, software, for literally everything conceivable i always want the Newest versions the newest technologies, while also ensuring stability, high quality, full functionality
+A5 Which tests will you run on 0.76?
+  - Open Full AR first, before Compass AR, in a lit room
+  - Compass AR, then Full AR, then back, three times
+  - Still test done properly: phone propped upright, looking at the room, 60 seconds
+  - Walk slowly round a placed circle
+  - Lab: focus on 'auto', then on 'fixed', and note which finds the floor sooner
+A6 Where do you practise?
+  - Bright room or daylight
+  - One or two lamps
+  - Candlelight
+  - Near darkness
+  - Patterned rug or carpet
+  - Plain floor, tile or wood
+  - Outdoors
+A7 How do you hold the phone during a working?
+  - In my hand
+  - Propped on the altar
+  - I want to set it down and have it speak and show the steps
+A8 What must Full AR do before you call it finished?
+  - Stay exactly put while I walk round it
+  - Run a whole ritual, thirty minutes or more, without a fault
+  - Work in candlelight
+  - Lock to the real floor to the centimetre
+  - Let real objects hide the overlays behind them
+  - Life-size accuracy I can check with a tape measure
+  - Take a photo or video of the scene
+  note: Do everything you can to optimize and calibrate it for my Samsung Galaxy S24, we must make sure it runs smooth and stable without any crashing, errors, or causing the phone or app to run slow. Balance of quality and speed and accuracy, while aiming for highest quality
+A9 The VR folder: which devices are you planning for?
+  - Phone only for now
+  - Undecided. Tell me what each would take
+
+## Compass AR
+B1 How should the description boxes behave?
+  - Show only when I tap a Sephirah disc or a door
+B2 Which Compass AR upgrades do you want?
+  - Steadier picture using the gyroscope between compass readings
+  - Cards and doors that fade as you step through them
+  - A short wizard to set your eye height and check the lens, so sizes are true
+  - A tick of vibration when you face a quarter exactly
+  - Dim the camera picture so the figures glow, for night work
+  - Freeze the view, and save a picture
+  - Step through a ritual's scenes in time with the Ritual Player
+  - Tones or vibrated names at each quarter
+B3 Tarot on the Tree
+  - Show only the door of the path I am walking
+  - Let me choose size each session
+  - Show the card's title and attribution under it
+  note: Optional to show all 22 doors
+B4 Decks
+  - Golden Serpent is enough for now
+
+## More to project in AR
+C1 Circles, tables and floors
+  - Sigillum Dei Aemeth and the Holy Table, from Dee's Five Books
+  - The seven Ensigns of Creation on the table
+  - Trithemius's crystal table
+  - Circle of Honorius
+  - Abramelin squares, laid on the altar
+  - A planetary kamea to walk, with the sigil traced as you step
+  - Heptameron circle for any hour and season, not only now
+  - My own designs from Drive, beyond Nova Genesis
+C2 The sky in the room
+  - A zodiac ring on the floor turned to the real sky, planets standing where they are now
+  - Planets and fixed stars overhead, like a planetarium
+  - Sunrise, noon, sunset and midnight directions for Liber Resh
+  - The rising sign's direction on the horizon for an election
+  - Your natal chart as a ring you stand inside
+  note: Any other options, additions, upgrades, improvements, or anything else from this section?
+C3 The body and the wand
+  - Middle Pillar lights on your own body, using the front camera as a mirror
+  - Trace a pentagram in the air with the phone and see the line of flame it leaves
+  - Postures and signs shown life-size beside you
+  note: What other options are there for this? Please provide more options
+C4 Talismans and workings
+  - A consecration layout: where each tool, candle and name goes
+  - Candle arrangements by working, with colours and numbers
+  - Pentacles of the Key of Solomon, standing or laid flat
+  - Reduction sigils and rose-cross sigils made from your own words
+  - Spirit seals with the triangle, each with its licence to depart shown at the close
+  note: Anything else in addition? There are other types of talismans, amulets, image magick, runes, bindrunes, runestavs, talismanic images, there is also statues of deities, angels, spirits, we should also have incense with smoke, we should have actual real candles that actually burn and melt away of all different colors that can be customized with a candle scribe (carve words, prayers, spells, sigils, runes, glyphs, etc. For a candle magick)
+
+## Look, feel and navigation
+D1 Visual direction for the whole app
+  note: Im not sure i like these options they feel to limited,  can you give me much more detailed much more extensive exhaustive list of all conceivable options for these and provide detailed explanations of what everything means the differences, and anything else relevant
+D2 Finding things
+  - Four areas: Now, Practice, Study, Library
+  - A living map of the whole app
+  - Bottom bar within thumb reach
+  - A 'continue where I was' card on Today
+D3 Ritual mode
+  - Screen stays on, notifications held back
+  - Large type readable from two metres
+  - Hands-free: steps advance by voice, timer or a tap anywhere
+  note: Hands-free should be toggleable not automatic
+D4 Outside the app
+  - Home-screen widget: planetary hour and day
+  - Home-screen widget: Moon phase, sign and mansion
+  - Notifications for elections and Liber Resh, with quiet hours
+  note: Are there any other widgets that can be made? What is concievable? Explore possibilities and provide more options. I feel like you dont provide enough options, explanations, customization, personalization, I also need you to make these multiple choice quizzes much much much more extensive, it should have far more coverage and go much deeper, this is a highly advanced project,
+D5 Help
+  - Guided first tour
+  - How-to guide, searchable
+  - Ask the app, answered from its own guide and your books
+  - A '?' only on hard screens
+D6 Reading comfort
+  - Text size control
+  - High-contrast option
+
+## Features beyond AR
+E1 Astrology
+  - Full interpretations for every extended placement
+  - Election finder for a named rite
+  - Transits, progressions and solar return in depth
+  - Lots, fixed stars and asteroids explained from your books, with page citations
+  - Heptarchic day and hour planner, from Dee
+  - Planetary hours by more than one method, compared
+  - Thirty lunar days and their judgements
+  note: Continue feature discovery, and general discovery of anything else during continued mining of books, anything related to astrology, identify anything else; this sections is very likely to grow
+E2 Ritual and practice
+  - Hazard badges on each step, with safe substitutes
+  - A dismissal and banishing library always one tap away
+  - Build my own ritual from mined steps
+  - Self-initiation track with milestones
+  - Practice journal with patterns over time
+  - Dream journal
+  - Raziel suite
+  - Aftercare prompts
+E3 Study
+  - Flash cards from Liber 777 with spaced repetition
+  - A curriculum: weekly reading and practice, built from your library
+  - Read a book in the app with its page images beside the mined notes
+  - Knowledge graph you can walk
+  - Export to an Obsidian vault
+  - Stone, herb and animal virtues with hazard flags
+E4 Making things
+  - Talisman designer with timing, names and materials
+  - Sigil maker: reduction, kamea and rose cross
+  - Sigillum Dei name-extraction lab
+  - Incense and materia inventory with a shopping list
+  - Tarot spreads with a reading journal
+  - Spoken names, clearly marked as approximate where the sources disagree
+E5 On-device AI (Gemini Nano on your S24)
+  - Ask your books, answered on the phone
+  - Explain any correspondence in plain words
+  - Draft a ritual outline from my intent, for me to edit
+
+## Book mining
+F1 Pace
+  - Two or three each round on the cheaper model
+  note: I would say pause mining, but as you mine more will be added, integrated, new features implemented, The app is built and designed from the mined books, so the app develops as the books mine, i havent found a better way to do this with large workflows like this so far that actually works.
+F2 What to read next
+  - Enochian: the dictionary and Vision Magick
+  - Astrology books first, to feed the interpretations
+  - Agrippa and Picatrix at forensic depth
+  - Books with the most diagrams, for AR
+  - Whatever the queue says
+F3 Quality
+  - Audit a sample of the cheaper model's records against the pages
+
+## Backups and safety
+G1 Where should the source live?
+  - A verified full checkpoint in Drive at every release
+  - A private GitHub repository, pushed at every release
+  - A restore drill every month
+G2 The signing key
+  - Put an encrypted copy in my Drive, locked with a passphrase I choose
+G3 What the app holds: journal, settings, charts
+  - Add 'Export everything' to one file I keep
+  - Add 'Import' so a new phone or a reinstall restores it
+G4 Releases
+  - A second app, 'Hyparxis Lab', installed beside the one I practise with
+  - Risky features ship switched off, with a switch in Settings
+  - Keep the last three APKs in Drive so I can step back
+  - A five-minute check list I run on the phone for each release
+G5 If this may be sold one day
+  - Check the name Hyparxis is free to use
+  - Not now. This is for me
+
+## How we build
+H1 Catching faults sooner
+  - A test bench screen: one tap checks camera, sensors, ARCore and graphics, and gives one report
+  - 'Copy all fault reports' in one tap
+  - Connect the phone to your laptop so I can read full logs
+H2 Code health
+  - Move AR into its own module
+  - Raise the target to the newest Android
+  - Lint and static checks on every build
+  - One audit round with no new features: only fixes
+H4 Lesson format
+  - Only when I ask
+
+## Usage and cost
+I1 Habits that cut usage without cutting quality
+  - Short commands: 'Proceed', 'AR report:', 'Quiz answers:'
+  - Attach a fault report once
+  - One goal a round, then test, then the next
+  - I do not mind the cost. Keep rounds large
+  note: Fresh chat each release is not feasible because i would have to upload the books and files to be mined to every fresh chat which is way too much of a hassle on a phone with limited storage which is why I want to get everything connected and configured to work through my google drive, github, and anything else
+I2 Which model does what
+  - Strongest model only for the AR engine and architecture
+  - Mid model for building and review
+  - Cheaper model for mining
+  - Cheapest model for cataloguing and validation
+I3 What can wait until AR is steady?
+  - Nothing. Keep everything moving
+
+## Your $100 of API credits
+J1 Where are the credits?
+  - Anthropic Console (Claude)
+J2 What should they pay for?
+  - A one-time index of the mined library, so search understands meaning
+  - Cloud answers in 'Ask your books' when the phone's model is not enough
+  - Narration of rituals in a natural voice
+  - Generated art
+  - Running book mining through the API instead of chat
+J3 Guard rails
+  - Alerts at half and at ninety per cent
+  - The key lives only on the phone, in Android's key store, never in the code
+  - Birth data and journal never leave the phone
+
+## The astrological twin experiment
+K1 What form should it take?
+  - A working charter: the chart's strengths become rules for how I plan, question and build, in a plain voice
+K2 Which charts and settings?
+  - The zodiac and house settings I saved for the app
+  - Asteroids, fixed stars and lots
+  - Current transits and the solar return, for timing our work
+  note: Tropical Whole Sign, Hellenistic, with Regiomontanus for specific elections where required.
+K3 Where do interpretations come from?
+  - My own astrology books, cited by page
+K4 How will we know if it does anything?
+  - Some rounds with it and some without. I keep a hidden schedule, you rate each round, and we compare at the end
+  - Count ideas you had not asked for that you then used
+
+## Things you did not ask about
+L1 Which of these should I look into?
+  - Heat and battery over a long ritual
+  - Android 17 is new and the app targets an older version
+  - Toxic materia: a clear warning standard across every recipe
+  - Time zones, daylight saving and location for charts, when you travel
+  - Location privacy: where the app keeps your coordinates
+  - What happens to notes and journal when a book record is re-mined
+  - Everything working with no network at all
+  - A plain statement in the app of what is tradition, what is evidence and what is your own note
+L2 Your time
+  - A weekly plan: study, practice and building, fitted round your work hours
+  - Reminders for practice that respect quiet hours
+  - A simple progress page: what is built, what is next
+
+## Priorities
+M1 Pick up to three for the next rounds
+  - Full AR steady
+  - Backups, key and app-data export
+  - Astrology interpretations
+  - Compass AR polish
+  - Navigation and design
+  - New AR content
+  - Study tools and curriculum
+  - Mining
+  - An audit round, fixes only
+M2 Round size
+  - Medium: two or three goals
+  note: Aggressively optimize and minimize token usage, i want to get the absolute most out of my usage limits

@@ -1,0 +1,58 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <!-- AR circle (owner approval 14 Dec 2026): the camera, only while the AR view is open; AR is optional, the app runs without ARCore. -->
+  <uses-permission android:name="android.permission.CAMERA"/>
+  <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+  <uses-feature android:name="android.hardware.camera.ar" android:required="false"/>
+  <uses-feature android:name="android.hardware.camera" android:required="false"/>
+  <!-- Only for "Ask your books" with Claude or the Gemini API, used after the owner approves each request. -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <application android:name="net.magnum.ui.MagnumApp" android:label="@string/app_name" android:icon="@mipmap/suite_launcher_hexagram"
+      android:theme="@android:style/Theme.Material.NoActionBar"
+      android:fullBackupContent="@xml/backup_rules" android:dataExtractionRules="@xml/data_extraction_rules">
+    <meta-data android:name="com.google.ar.core" android:value="optional" tools:replace="android:value"/>
+    <activity android:name=".SuiteActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density" android:windowSoftInputMode="adjustResize"/>
+    <!-- Selectable app icons (owner choice C9): exactly one alias is enabled at a time; it carries the launcher entry and shortcuts. -->
+    <activity-alias android:name=".IconHexagram" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="true" android:icon="@mipmap/suite_launcher_hexagram">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconMoon" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_moon">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconSun" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_sun">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconPentagram" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_pentagram">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconHeptagram" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_heptagram">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconTreeOfLife" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_tree">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconSeedOfLife" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_seed">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconWingedDisk" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_wingeddisk">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconEnochian" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_enochian">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <!-- Quick Settings tile: the current planetary hour in the pull-down (owner choice P1). -->
+    <service android:name=".HourTileService" android:exported="true" android:label="@string/tile_label" android:icon="@drawable/suite_icon_hexagram"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+      <meta-data android:name="android.service.quicksettings.ACTIVE_TILE" android:value="false"/>
+    </service>
+  </application>
+</manifest>

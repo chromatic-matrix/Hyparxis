@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermetic-codex/schemas/chart.schema.json",
+  "title": "AstrologicalChartRecord",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "chart_family",
+    "source_id",
+    "calculation_profile",
+    "birth_event",
+    "bodies",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "chart_family": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "calculation_profile": {
+      "type": "object",
+      "required": [
+        "zodiac",
+        "house_system",
+        "origin_frame",
+        "ephemeris_status"
+      ],
+      "properties": {
+        "zodiac": {
+          "type": "string"
+        },
+        "house_system": {
+          "type": "string"
+        },
+        "origin_frame": {
+          "enum": [
+            "geocentric",
+            "topocentric",
+            "heliocentric",
+            "unknown"
+          ]
+        },
+        "ephemeris_status": {
+          "enum": [
+            "imported_source",
+            "independently_calculated",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "node_definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lilith_definition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "star_epoch": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "birth_event": {
+      "type": "object",
+      "properties": {
+        "local_time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "utc_time": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iana_timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lat": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lon": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "bodies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "sign",
+          "degree_in_sign",
+          "longitude_degrees",
+          "source_physical_page"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "string"
+          },
+          "degree_in_sign": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 30
+          },
+          "longitude_degrees": {
+            "type": "number",
+            "minimum": 0,
+            "exclusiveMaximum": 360
+          },
+          "house": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 12
+          },
+          "source_physical_page": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "angles": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "review_status": {
+      "enum": [
+        "candidate",
+        "source_checked",
+        "calculation_verified",
+        "rejected"
+      ]
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": true
+}

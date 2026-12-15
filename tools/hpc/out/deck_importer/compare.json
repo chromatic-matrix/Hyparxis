@@ -1,0 +1,26 @@
+{
+ "structural_coverage": {
+  "conventional": {
+   "intent": true,
+   "classification": true,
+   "context": true,
+   "architecture": true,
+   "capability": true,
+   "robustness": true,
+   "evaluation": true,
+   "optimisation": true
+  },
+  "hermetic": {
+   "intent": true,
+   "classification": true,
+   "context": true,
+   "architecture": true,
+   "capability": true,
+   "robustness": true,
+   "evaluation": true,
+   "optimisation": true
+  }
+ },
+ "note": "Coverage of the 8 pipeline phases by section markers; not a measure of model output quality.",
+ "spec_sha": "53d63bdc0726"
+}

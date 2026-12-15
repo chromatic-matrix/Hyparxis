@@ -1,0 +1,1 @@
+{"schema_version":"1.0","locks":[],"instructions":"Use a short-lived mission-scoped file ownership lock. Each agent uses a separate worktree; release only after merge or cancellation."}

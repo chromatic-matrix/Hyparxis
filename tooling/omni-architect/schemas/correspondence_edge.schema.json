@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermetic-codex/schemas/correspondence_edge.schema.json",
+  "title": "TypedCorrespondenceEdge",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "source_node_id",
+    "target_node_id",
+    "relation",
+    "tradition",
+    "source_refs",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "source_node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target_node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relation": {
+      "enum": [
+        "corresponds_to",
+        "associated_with",
+        "same_as",
+        "alias_of",
+        "part_of",
+        "rules",
+        "exalts_in",
+        "depicts",
+        "illustrates",
+        "derived_from",
+        "claimed_by",
+        "contradicts",
+        "in_tradition",
+        "is_a",
+        "applies_to"
+      ]
+    },
+    "tradition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "table_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "row_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "column_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "candidate",
+        "reviewed",
+        "verified",
+        "rejected"
+      ]
+    },
+    "qualifiers": {
+      "type": "object"
+    },
+    "directional": {
+      "type": "boolean"
+    },
+    "computed_from_chart_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "interpretation_only": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,5 @@
+<resources>
+  <string name="app_name">Hyparxis</string>
+  <string name="sc_today">Today</string><string name="sc_search">Search</string><string name="sc_journal">Journal</string><string name="sc_sky">Hours</string>
+  <string name="tile_label">Planetary hour</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources><string name="app_name">Astra Operandi</string><string name="widget_loading">Astra Operandi</string>
+<string name="widget_desc">Moon phase and sign, planetary hour, void of course</string>
+<string name="sc_hours">Planetary hours</string><string name="sc_moon">Moon</string><string name="sc_elect">Elections</string>    <string name="hour_widget_desc">Planetary hour: ruler, time left, next hour, with how it was calculated</string>
+</resources>

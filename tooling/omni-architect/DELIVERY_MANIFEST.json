@@ -1,0 +1,552 @@
+{
+  "release": "1.0.0",
+  "created_utc": "2026-11-24T00:45:15.924122+00:00",
+  "description": "Prompt system, source-inspection metadata, original design diagrams, contract code examples; no compiled APKs or books",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 105,
+      "sha256": "2f3b0beeb394ef9056ff135743f2ac73b8d63bed7ac4ac0befa1629ef2902df0"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 2104,
+      "sha256": "ed832571ddefe2b880adcc2ca03eb2d02cc7ad799426d99702a9072d34d7c22b"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 614,
+      "sha256": "4a4a1dfcbb1155049777338f47a6e35eeeb0a7485aaa51d6b404be938649b366"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 1930,
+      "sha256": "5db4211c6b84e73fdeac6723ce5b2b850376b82f429a6f362af018c415cb465b"
+    },
+    {
+      "path": "GEMINI.md",
+      "bytes": 758,
+      "sha256": "79a8ce2e33d0b81e097daea6336ceb991c498f5c94a45250e12957209b4e00ae"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6928,
+      "sha256": "e89258ce177c034af6ca42a5251d5bbc913d66123645d81514d130e10b92ad3e"
+    },
+    {
+      "path": "architecture/01_PRODUCT_TOPOLOGY.md",
+      "bytes": 2570,
+      "sha256": "f25382a672ab5cb1ba9aae56ead884b4a7d1f7c54dee1fb4b942c3a7f31908f1"
+    },
+    {
+      "path": "architecture/02_ENGINEERING_STACK.md",
+      "bytes": 3606,
+      "sha256": "318325b84ae07b51a264486999741834859d4ca0cd77e87ac256a483571fab6c"
+    },
+    {
+      "path": "architecture/03_KNOWLEDGE_MODEL.md",
+      "bytes": 3565,
+      "sha256": "7754d40f9a172dcbddd62f29fb89d39efb51f74448a533ced54baf2b8fc09aa8"
+    },
+    {
+      "path": "architecture/04_VISUAL_SYSTEM.md",
+      "bytes": 7169,
+      "sha256": "c4b3564146428acea4eb86570d62ae396e1a81d614b839761abd7b383d61449c"
+    },
+    {
+      "path": "architecture/05_ASTRO_MATHEMATICS.md",
+      "bytes": 3998,
+      "sha256": "3fd101665a827f188be9962fda410f62e191c34911059b42d6e967e0b3b2e4be"
+    },
+    {
+      "path": "architecture/06_ROADMAP.md",
+      "bytes": 1928,
+      "sha256": "28a1809c9ae58d132db8ae3ecefd576e786cabb4ad492233ccdcd975eba207c0"
+    },
+    {
+      "path": "architecture/contracts/CelestialBodyRecord.kt",
+      "bytes": 1103,
+      "sha256": "3c56cac8cdd4efecdba019cee3e7b493905faa3f34ff2bde4b99113aff8017d3"
+    },
+    {
+      "path": "architecture/contracts/CorrespondenceRecord.kt",
+      "bytes": 830,
+      "sha256": "737aa6b2b68f8c921a4c0f35231c03f17946a55595feebf76cc0ca925b0ed251"
+    },
+    {
+      "path": "architecture/contracts/KnowledgeRetrieval.kt",
+      "bytes": 626,
+      "sha256": "28446e6b7e381e6a60817fabb1132865d801f4d9831d08c7b8d9cac8a04277d8"
+    },
+    {
+      "path": "architecture/contracts/README.md",
+      "bytes": 477,
+      "sha256": "ea462220abdc40cec7c00326411ca87bfd6537a3a87c120f09518ab6b3bd5145"
+    },
+    {
+      "path": "assets/original/ASSET_MANIFEST.json",
+      "bytes": 815,
+      "sha256": "f500a949932d513b82a67dbce9a73acd0244761ff116651d9ead1d6af1e62b6d"
+    },
+    {
+      "path": "assets/original/aether_command_dashboard.svg",
+      "bytes": 9284,
+      "sha256": "891eb7822187a9c581493c671ddbf99f59a69d8e605a010025e8f50b683a48b3"
+    },
+    {
+      "path": "assets/original/three_app_architecture.svg",
+      "bytes": 3122,
+      "sha256": "488c0ca0f1d8685f2f9b7b37dcea024fe6f940061766131d60530b00759b86c8"
+    },
+    {
+      "path": "assets/original/tree_of_life_concept.svg",
+      "bytes": 6778,
+      "sha256": "51a61c15ef91b2cccb9fa7c43e14800f9c112d0a19ce53bc21106e126c724869"
+    },
+    {
+      "path": "assets/previews/aether_command_dashboard.png",
+      "bytes": 185123,
+      "sha256": "dd67da650f68966990522c34d44e3e05ccb0e1ab25818b96f2042738e33669ff"
+    },
+    {
+      "path": "assets/previews/three_app_architecture.png",
+      "bytes": 101505,
+      "sha256": "d2a62c4237d9fc318b90fc99b76d36e774cdae91be1cfa6037278e217d3bfd97"
+    },
+    {
+      "path": "assets/previews/tree_of_life_concept.png",
+      "bytes": 211634,
+      "sha256": "31d6d669271858692f91b8fd7644f1cb5245acad12372a3f90dbf055b91c25f9"
+    },
+    {
+      "path": "data/corpus_inventory.json",
+      "bytes": 817880,
+      "sha256": "eb9ae7363497ee9566a1b6e5af2a146ae3c52e8173a6bf906206213221aff458"
+    },
+    {
+      "path": "data/feature_registry.json",
+      "bytes": 103523,
+      "sha256": "d5974166a3205a539ac7899baf5170d85701121149c0aeb1060ba5f5051a7217"
+    },
+    {
+      "path": "data/first_method_cards.json",
+      "bytes": 9462,
+      "sha256": "535fc661fe1b688ffa7be2875359fb2f648d3751d05da902670e2d846cb8662c"
+    },
+    {
+      "path": "data/initial_chart_seed.json",
+      "bytes": 5129,
+      "sha256": "3bce4e1337e1334f9f77cfcd9705ada27179e0b6d0ca56ad763f2312326e0fa0"
+    },
+    {
+      "path": "data/source_mining_progress.json",
+      "bytes": 635,
+      "sha256": "31751954c4cfa03f565e452f0611cd4076cfd3e5f44453535a23ff23ec4d3788"
+    },
+    {
+      "path": "docs/00_START_HERE.md",
+      "bytes": 3966,
+      "sha256": "83c0eec81c1195fc85b7afab8f712f42b6d5d5e361e5460a6caef201ec09db35"
+    },
+    {
+      "path": "docs/01_WORKFLOW.md",
+      "bytes": 3210,
+      "sha256": "6a7f57d24e09d32632a19bde6982936dca6382f64f4206f4cae9aa95f92d49c3"
+    },
+    {
+      "path": "docs/02_IP_PRIVACY_SECURITY.md",
+      "bytes": 2806,
+      "sha256": "7bdff4519a47e8d865a22dd500a1907de11994a342ee6a3908f01d84702ecef0"
+    },
+    {
+      "path": "docs/03_RESEARCH_SOURCES.md",
+      "bytes": 1598,
+      "sha256": "4b6118c8fe79ddbbfc0fa412e3e64e8abb0f1d132917c466ea1c053bb45ebee9"
+    },
+    {
+      "path": "docs/04_SOURCE_AUDIT_LIMITS.md",
+      "bytes": 1626,
+      "sha256": "c44dc37fbf131952c22f197d69fa5f2cc93bd35d87469f6a909381552927edd9"
+    },
+    {
+      "path": "docs/05_CAPABILITY_OPTIONS.md",
+      "bytes": 4762,
+      "sha256": "18cab49ab0c7f22c739dee94559d11c2f6d563b6b78737a1398905e0c1eba8eb"
+    },
+    {
+      "path": "docs/06_PASTE_INTO_CLAUDE_CODE.md",
+      "bytes": 3003,
+      "sha256": "3bf46bc2c67cf5a6b47307f964fa936189c8db01f3cb41cf2bbe62d7094b7ab6"
+    },
+    {
+      "path": "index.html",
+      "bytes": 25421,
+      "sha256": "3674e311161a947cf55d134e22f573cfe828e49c2078d40cfff6229d686f0d53"
+    },
+    {
+      "path": "missions/BACKLOG.md",
+      "bytes": 1520,
+      "sha256": "aac65831a75d0a90066ea342c8373cfe34177f75de0ceb20fc6cc0d46b699c7a"
+    },
+    {
+      "path": "missions/DECISIONS.md",
+      "bytes": 869,
+      "sha256": "28ffa0f48a67d774530962d66a21acc6838ae68697d4c8805981728aef7ba9ac"
+    },
+    {
+      "path": "missions/LOCKS.json",
+      "bytes": 186,
+      "sha256": "4cdc7318c8399913fd1e60fbe6d9997b550e800c4abcc52b89d648d84ea11e35"
+    },
+    {
+      "path": "missions/STATUS.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "missions/examples/SRC-002.json",
+      "bytes": 851,
+      "sha256": "1c6796c02a90531817cbee60bf0f6a8d0734b668b33c3f7b941b5f9cac50e5b3"
+    },
+    {
+      "path": "prompts/astrology/01_PERSONAL_BLUEPRINT.md",
+      "bytes": 5169,
+      "sha256": "89a14dafbbac7c9326bea57c12207cac2c33aae2ac5c6a6f8c53004378ee6ab0"
+    },
+    {
+      "path": "prompts/astrology/02_HELLENISTIC_CONDITION.md",
+      "bytes": 4047,
+      "sha256": "40e894470a4fd370ec5c28ef4fe2c9573bb24b59806b2b04fe9645b41d0a6b71"
+    },
+    {
+      "path": "prompts/astrology/03_EXTENDED_BODIES.md",
+      "bytes": 4285,
+      "sha256": "5bbddde3fd740baf9f5b6f155e72cc70067045560ff64f47a1baa91f3df8f626"
+    },
+    {
+      "path": "prompts/astrology/04_TIME_LORDS_PREDICTION.md",
+      "bytes": 4025,
+      "sha256": "1f7a62c889bc2220b613a7e58c44543cdd760c39ad782672ecfcd380505bc23d"
+    },
+    {
+      "path": "prompts/astrology/05_ELECTIONAL.md",
+      "bytes": 4272,
+      "sha256": "fe0262ce8f17c7885d422f5841d7c50f21c3b9061064cca594cc4d3c5ebda8c2"
+    },
+    {
+      "path": "prompts/astrology/06_HORARY.md",
+      "bytes": 3786,
+      "sha256": "a3e2ed3dd5664005a528d85bf78c97fdc3d16469873a82d4b27503066a0cf7ec"
+    },
+    {
+      "path": "prompts/astrology/07_ASTRO_DISCIPLINES.md",
+      "bytes": 4186,
+      "sha256": "907412d8728e43bae6f1f6eb20e62c5f537eac057090ed5169dd3af3e3a7906a"
+    },
+    {
+      "path": "prompts/correspondences/01_SKINNER_COMPLETE.md",
+      "bytes": 4623,
+      "sha256": "461496fff50e957b30a1a03d0495fa77ee0276686b32f81d11282b4fb025db57"
+    },
+    {
+      "path": "prompts/correspondences/02_TREE_OF_LIFE.md",
+      "bytes": 3719,
+      "sha256": "a677c6452f9d539d5ad4b3e271ef6784c839cf9f69a2e129744b6fe32b14023a"
+    },
+    {
+      "path": "prompts/correspondences/03_QLIPHOTH.md",
+      "bytes": 3564,
+      "sha256": "9b1045bc03859ffb96b26f33e0f2afe27b0bc3ce4d0586cf3bc70a276c6a1df0"
+    },
+    {
+      "path": "prompts/correspondences/04_SPIRITS_PANTHEONS.md",
+      "bytes": 4152,
+      "sha256": "668539899a9170bc5c5d003e75fa2b9f65498c744fe6b6adbd50426c4c8b1a7e"
+    },
+    {
+      "path": "prompts/correspondences/05_ASSET_SYMBOLS.md",
+      "bytes": 4129,
+      "sha256": "608d78f837032ef664040629e3b80a7e5b57b21f231e59373a6ceedc879508f7"
+    },
+    {
+      "path": "prompts/correspondences/06_CORRESPONDENCE_INFERENCE.md",
+      "bytes": 3965,
+      "sha256": "963194045f0d25ca812e906e2f2e2274f9062061ac3b58937cfaa861cc64edcd"
+    },
+    {
+      "path": "prompts/engineering/01_EXISTING_REPO_AUDIT.md",
+      "bytes": 4420,
+      "sha256": "7fb735e99a446b70b56f8809deb552660f6efe234cfeb08c6cf140981579b49b"
+    },
+    {
+      "path": "prompts/engineering/02_ANDROID_COMPOSE.md",
+      "bytes": 4224,
+      "sha256": "2b46b7d2b1c1b6723cc19f03da598b76b88da1577d41af3a2d7b217d9a23907c"
+    },
+    {
+      "path": "prompts/engineering/03_DESIGN_SYSTEM.md",
+      "bytes": 4244,
+      "sha256": "0492d69fbc78c07a201f160cda24b87d348df394fb560aa9c1691445c03be3f1"
+    },
+    {
+      "path": "prompts/engineering/04_GRAPHICS_VFX.md",
+      "bytes": 4155,
+      "sha256": "a5df42da7c37b3441afbe98e3c29735dafecbffc171f8228b97112fab65195dd"
+    },
+    {
+      "path": "prompts/engineering/05_INTERACTIVE_3D.md",
+      "bytes": 4200,
+      "sha256": "3e50c54d0fd1c5325550c3aaa29ad9a2254700aca3e6173bd803dc42f7becbf0"
+    },
+    {
+      "path": "prompts/engineering/06_BACKEND_SERVICES.md",
+      "bytes": 4037,
+      "sha256": "778bd8cdc83ceaccde7816a078762ff68a52cefc9e6cadd2516cae127ed94910"
+    },
+    {
+      "path": "prompts/engineering/07_LOCAL_DATABASE.md",
+      "bytes": 4092,
+      "sha256": "013d9bf3d7d08855196577c128154d4ff09668959119465c035e0140f111ebd1"
+    },
+    {
+      "path": "prompts/engineering/08_LLM_RAG.md",
+      "bytes": 4499,
+      "sha256": "9d514533b0e5098332d0a37714eb18aa1f3cb34f6f45406d20c052d0888da941"
+    },
+    {
+      "path": "prompts/engineering/09_DATA_PROTECTION.md",
+      "bytes": 4223,
+      "sha256": "d26d1e614eb2041e2ca783eeb7e1d238c865ac91ea1d65be7d80eb6cd06c8e7b"
+    },
+    {
+      "path": "prompts/engineering/10_ACCESSIBILITY_ADAPTIVE.md",
+      "bytes": 3982,
+      "sha256": "2dddc2ba25f237a8c78e0358470c83a2dbf575063c899aa2bf0c42ba0bf3f048"
+    },
+    {
+      "path": "prompts/engineering/11_QA_TEST.md",
+      "bytes": 4077,
+      "sha256": "bf735c33ab89cd8bb7df880e6614ad491d9d2445b7c06ca171799f93db357110"
+    },
+    {
+      "path": "prompts/engineering/12_PERFORMANCE.md",
+      "bytes": 4001,
+      "sha256": "8e177635dfeb70620544957cc94fd941dd08144336462ef814675134f793d4d4"
+    },
+    {
+      "path": "prompts/engineering/13_RELEASE_CI_CD.md",
+      "bytes": 3903,
+      "sha256": "6e10b232b1fbee6596f4fa3d123d4ed01ecb13c7c13ef31f74aef4428b64ac0e"
+    },
+    {
+      "path": "prompts/engineering/14_THREE_APP_INTEGRATION.md",
+      "bytes": 3928,
+      "sha256": "6ae97418f4aa1deaad8e560dfc89ac33e618c83bcc26bb1f1699606c01a482e4"
+    },
+    {
+      "path": "prompts/engineering/15_FIX_MOON_CRASH.md",
+      "bytes": 3790,
+      "sha256": "1ff00f5181f1a6c462609ecbf723169f2e64c2563b50f608bbd52b9d9ac0f00a"
+    },
+    {
+      "path": "prompts/engineering/16_FIX_ELECTIONS_EMPTY.md",
+      "bytes": 3785,
+      "sha256": "9361ff381d76b76ae7638fcc2eef49e45d121fc2e3a7a8946adfac852b389ef7"
+    },
+    {
+      "path": "prompts/engineering/17_TESTS_UNIFIED_CODEX.md",
+      "bytes": 4039,
+      "sha256": "1b643dde26c87bf562aa040030af076c5b4c9d43fc867ea0a05f3bb8c2e31d01"
+    },
+    {
+      "path": "prompts/engineering/18_CUSTOMIZATION_SETTINGS.md",
+      "bytes": 4052,
+      "sha256": "6ceaad68b9e958fd3aeb58a3601b2d4438c3b13379fb7725abdda676deedc52c"
+    },
+    {
+      "path": "prompts/engineering/19_DEVICE_WIDGETS.md",
+      "bytes": 3996,
+      "sha256": "2d7f5ccb4924e0c238a9dff80470660391cf736166a4e80943a404a7a88a6769"
+    },
+    {
+      "path": "prompts/engineering/20_SOURCE_STUDY_ACADEMY.md",
+      "bytes": 4121,
+      "sha256": "6a392d15846ed9dd2aadd7093aff1fe73b928e502be69984f6feae1564ce7e4a"
+    },
+    {
+      "path": "prompts/engineering/21_VISUAL_ATLAS_INTERACTIONS.md",
+      "bytes": 4025,
+      "sha256": "58df11bfc7589143fbb104a139dd2fb1444a6077d00d0b6f61d9d0b8c079ad7c"
+    },
+    {
+      "path": "prompts/engineering/22_IMMERSIVE_LIBRARY_BRIDGE.md",
+      "bytes": 4034,
+      "sha256": "bf2582778a3f14689f33e4b19e1fe1b1d5eac63b43204c7815568075819f968b"
+    },
+    {
+      "path": "prompts/engineering/23_USER_ASSET_GENERATOR.md",
+      "bytes": 4124,
+      "sha256": "1a49e07191df20d2ff539821cbc1b237df20979bdc0dbc9d247730f5524f70a6"
+    },
+    {
+      "path": "prompts/engineering/24_ADVANCED_AI_ENGINEERING.md",
+      "bytes": 4224,
+      "sha256": "78cd02f4362ded15a7b8e23cc88900740066ec04926a1aa134995a11a5bba2f6"
+    },
+    {
+      "path": "prompts/engineering/25_FEATURE_COVERAGE_AUDIT.md",
+      "bytes": 4245,
+      "sha256": "08cd6990f6157b189a7f5b6dbe75025db22cc7568a5051b5fac9cd5d891acff1"
+    },
+    {
+      "path": "prompts/meta/00_ORCHESTRATOR.md",
+      "bytes": 6958,
+      "sha256": "6f9a1b7a3746b182d37492dfff56c4a40e79ff80a4d46779cc3551560fd036a9"
+    },
+    {
+      "path": "prompts/meta/01_HERMETIC_PROMPT_COMPILER.md",
+      "bytes": 4435,
+      "sha256": "1c30e61f89fa742140094168b6f3c329722f4b7dab99110de9cc6556e2c86d27"
+    },
+    {
+      "path": "prompts/meta/02_PERSISTENT_MEMORY_OS.md",
+      "bytes": 2949,
+      "sha256": "a18e2d0879c24954bd514fd3a39acc930dd6ce6b758dd12795b9291620811960"
+    },
+    {
+      "path": "prompts/meta/03_GAP_HUNTER.md",
+      "bytes": 3190,
+      "sha256": "785aeb733d70b8d7982fc3e5078550c7096197ac2eb7153129b496052f96392e"
+    },
+    {
+      "path": "prompts/meta/04_ADVERSARIAL_REVIEWER.md",
+      "bytes": 2056,
+      "sha256": "3ca613999df4ee134bae8b2dc26ce172245ae68acd452f6147ccd1a06e706458"
+    },
+    {
+      "path": "prompts/meta/05_MULTIMODEL_CONDUCTOR.md",
+      "bytes": 2448,
+      "sha256": "4152b9c89c344a923ae2bdf6a5e23cc0dd1b5b0196ac677140dd716eadd2a3b4"
+    },
+    {
+      "path": "prompts/meta/06_MULTI_PROMPT_MERGER.md",
+      "bytes": 3417,
+      "sha256": "65a2787c4c411975444527db7a25e900a1af76d340e0b4274e2d4ea1e2912829"
+    },
+    {
+      "path": "prompts/meta/07_ESOTERIC_OPERATING_MODES.md",
+      "bytes": 3335,
+      "sha256": "e9b5ba9af033402ce156394dce67b082887cebed4a659d1fef0b5829583d1fa1"
+    },
+    {
+      "path": "prompts/mining/01_SOURCE_INGESTION.md",
+      "bytes": 5200,
+      "sha256": "9f931059efa55000ade4038b1afd2c34f23227d07f43416ffb7a0bed1ecbb7c9"
+    },
+    {
+      "path": "prompts/mining/02_DOCUMENT_LAYOUT_TABLES.md",
+      "bytes": 4721,
+      "sha256": "be145e85dce7683505876cdf2659d5c7604c799f51b344fa6d6ef35e123b1563"
+    },
+    {
+      "path": "prompts/mining/03_ASTRO_IMAGE_CHARTS.md",
+      "bytes": 5024,
+      "sha256": "68c7e8c022b1c46616891fe3accb9a87bb2beae808b777f3831fdcd39034824c"
+    },
+    {
+      "path": "prompts/mining/04_KNOWLEDGE_CLAIMS.md",
+      "bytes": 4508,
+      "sha256": "18cbd2d529c68374461a92b4684c333cba72ade78a7752318953e29ac8dff86d"
+    },
+    {
+      "path": "prompts/mining/05_BOOK_BY_BOOK_RESEARCH.md",
+      "bytes": 4983,
+      "sha256": "5349b5b8e51eb829ff80f3245aa6fc2f7cf0fcfb4b2abb0a7a655bf6ef4ade8d"
+    },
+    {
+      "path": "prompts/mining/06_OCR_GLYPH_TRANSLITERATION.md",
+      "bytes": 3999,
+      "sha256": "8af1bd839a031a27d088aede1c2c43cf4065241c4bd60a74f644625240b2b058"
+    },
+    {
+      "path": "prompts/mining/07_CALENDAR_IMPORT.md",
+      "bytes": 4200,
+      "sha256": "6ac46efabf520661cd4586825777d4975edaa7e4ca6a085b745ffa6519853361"
+    },
+    {
+      "path": "requirements-optional.txt",
+      "bytes": 49,
+      "sha256": "372a86530ca8bd41678500e23d55813d3ab4e957645dee393baf2aa68dfd253a"
+    },
+    {
+      "path": "schemas/chart.schema.json",
+      "bytes": 3552,
+      "sha256": "6506426021789d859edf68165f80c12280b25a3bc87156d29d2b78f54d0d17de"
+    },
+    {
+      "path": "schemas/claim.schema.json",
+      "bytes": 2568,
+      "sha256": "c51ecfc2bc09a2ac55f957ec4c3ed5fce3ee0ea117d97aa588b10d383d8e1c9d"
+    },
+    {
+      "path": "schemas/correspondence_edge.schema.json",
+      "bytes": 2264,
+      "sha256": "43dd73d9f214957d3435d402aae7e73aef96766507bf12b395ecb499da73f104"
+    },
+    {
+      "path": "schemas/mission.schema.json",
+      "bytes": 1582,
+      "sha256": "52fce54e77c41b66909030c0dd16ca28c32eebd7c1717f96339cdb0d1bb22f02"
+    },
+    {
+      "path": "schemas/source.schema.json",
+      "bytes": 2160,
+      "sha256": "529ef39f72ac818dcf958db0d3f47b1ad0a526fdd495f533f814b19fb9f3d80f"
+    },
+    {
+      "path": "schemas/spec_ir.schema.json",
+      "bytes": 2157,
+      "sha256": "8f7a7fe2e509cf2a181d78a208fb4500d371309c021130e680f90ca07c34e255"
+    },
+    {
+      "path": "schemas/visual_asset.schema.json",
+      "bytes": 1613,
+      "sha256": "6fcc79eb81b3c3a0a469d5cfdac60d6a980197401d26d28639ccf7d88468ba49"
+    },
+    {
+      "path": "scripts/build_fts_demo.py",
+      "bytes": 1451,
+      "sha256": "154107fe51ff8ee4a7f2a3f62c4af3d2dc6ef6427fdbf5e8a87b422d98d37407"
+    },
+    {
+      "path": "scripts/chart_seed.py",
+      "bytes": 3179,
+      "sha256": "be9861cf6a2182b48481d6d7a6c7204560f269cc5a7619eaa6fbef3e76b7e34a"
+    },
+    {
+      "path": "scripts/inventory_sources.py",
+      "bytes": 5533,
+      "sha256": "4ec53353fb34789dbfcf810f5ee52b6c6792c4aada8a12542f839ea8e0217126"
+    },
+    {
+      "path": "scripts/lot_fortune_reference.py",
+      "bytes": 698,
+      "sha256": "a374555bf51fb4f5a2923f265500a0a615a9d237bb2e7575179d8411e7f61f7f"
+    },
+    {
+      "path": "scripts/test_core.py",
+      "bytes": 2850,
+      "sha256": "16930fc8884d60513ec9b6308beab270c4901c9dbbb738f5dd1861c009d1782a"
+    },
+    {
+      "path": "scripts/validate_graph.py",
+      "bytes": 1567,
+      "sha256": "6340d07b5abf9ad8e5482fb79191a4f2c8a61124546bcde8d762ccd7be9bc095"
+    },
+    {
+      "path": "scripts/verify_package.py",
+      "bytes": 1972,
+      "sha256": "9155d1af4111cb666acef16ce3723f270c862ae4435a3bb78f72610775d6fca3"
+    }
+  ]
+}

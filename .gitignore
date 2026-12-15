@@ -1,0 +1,33 @@
+# Built outputs
+**/build/
+.gradle/
+*.apk
+# Private: content database and assets made from purchased books, private art, owner media
+core/build-assets/
+arcana/src/main/assets/tarot/
+arcana/src/main/assets/scripts/
+arcana/src/main/assets/enochian/
+magus/src/main/assets/seals/
+# Signing keys and secrets
+signing/
+*.keystore
+*.jks
+local.properties
+# Large owner uploads kept in the workspace only
+tooling/confluence_one_prototype/
+tooling/astra_v3/
+tooling/omni-architect/data/
+magus/src/main/assets/commons/
+
+# Owner birth profile for tests (never in Git)
+private/
+suite/magus-extra-assets/
+.kotlin/
+__pycache__/
+
+# Private: the owner's place, and old pages and a script that carry the owner's birth data and hours
+core/src/main/resources/home_place.properties
+magus/src/main/assets/clock.html
+magus/src/main/assets/cosmos.html
+magus/src/main/assets/practice.html
+tooling/omni-architect/scripts/chart_seed.py

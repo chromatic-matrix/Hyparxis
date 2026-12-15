@@ -1,0 +1,90 @@
+package net.magnum.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+object GuideState { val open = mutableStateOf(false); val topic = mutableStateOf<String?>(null) }
+
+/** One page of the How-to guide: what a part of the app is for, where to find it, and the steps to use it. */
+data class GuidePage(val title: String, val area: String, val what: String, val steps: List<String>, val words: String = "")
+
+/** The How-to guide (owner request 14 Dec 2026): every main tool, where it lives and how to use it. Searchable; the palette opens it too. */
+object Guide {
+    val PAGES = listOf(
+        GuidePage("Find anything: the command palette", "Today, the ⌕ at the top", "One bar that goes, does and finds.", listOf("Tap ⌕ at the top of Today.", "Type a place (\"mansions\", \"circle\"), an action (\"Mars hour\") or any name (\"Bael\", \"LBRP\").", "Tap a result. \"Search everything\" at the bottom opens the full archive search."), "search palette find"),
+        GuidePage("Today", "the first tab", "The present hour and day, the Moon, your practice, what is coming, and the best rites now.", listOf("The chapter strip under the header jumps between Now, Practice, Moon, Day, Hours, Transits and Hymn.", "The ring round the Today tab shows how far into the planetary hour you are, in the hour ruler's colour.", "Tap a folio title to open it; your choice is remembered.")),
+        GuidePage("Choosing a time: elections", "Cosmos, Elect tab · or palette: \"Mars hour\"", "Scores each hour of a planet over the next 14 days and says why.", listOf("Pick the planet and whether the work draws or banishes.", "The summary says how many hours are free of cautions and what holds them all back.", "Tap \"Why?\" on an hour for the rules and pages behind each point.")),
+        GuidePage("May I petition this planet now?", "Cosmos, Planetary condition", "Five tests from the Picatrix tradition for each planet: dignity, direction, the Sun's beams, the Moon increasing, the Moon joined to it.", listOf("Open Planetary condition with \"Now\" selected.", "Each planet shows how many of five tests it passes and which fail.")),
+        GuidePage("Your chart read in full", "Cosmos, Extended chart, Reading", "Each planet's place, condition, house, aspects, what each of your books says, its magic, and how to work with it.", listOf("Set your birth data first (Settings).", "Open Extended chart; the Reading tab is first.", "Books are kept apart with their pages; the working rules are labelled as composed.")),
+        GuidePage("Transits today", "Cosmos, Today tab, Transits to your chart", "Which planets touch your chart now, what it means for practice, and which houses it stirs.", listOf("Tap a transit to open its meaning, the practice advice and where it lands in your houses.")),
+        GuidePage("Rituals: reading and doing", "Grimoire, Rituals · or palette", "Every rite from your books, with safety first, what to visualise, the postures, the steps and the sources.", listOf("A ⚠ box opens the page when a rite has cautions: read it before you begin.", "\"See it\" plays the visualisation step by step (Qabalistic Cross, Middle Pillar, LBRP so far).", "\"Begin\" opens the full-screen player: tap anywhere to count repetitions, start a timer, and open \"How to\" for the diagram, the pose and how to pronounce the names.", "Finishing logs the session in your journal with the sky.")),
+        GuidePage("The circle of art and the AR studio", "Cosmos, Circle of art; or search \"AR studio\"", "Your room through the camera, with the circle, the quarters, the Tree and your figures laid into it at true size.", listOf("Move the phone over the floor until it is found, then tap where you will stand. The circle turns itself to true East by the compass; drag sideways to fine-tune, or face East and press \"I am facing East\" where metal upsets the compass.", "Circle: Circle of art, the Heptameron circle for this hour, your Nova Genesis circle, the Goetia circle with its triangle (1904 plate, the book's colours), or the Key of Solomon circle (Mathers, figure 2), 6 to 11 ft. The AR button at the top of Today opens the studio.", "Quarters: the flaming pentagrams (lesser, greater by element, supreme) or hexagrams stand East, South, West and North, each with its stroke order.", "Tree: the whole Tree on the floor, or \"Walk one path\": a door-sized trump stands ahead; walk through it into the next Sephirah, where its names stand round you.", "Vision: the Qabalistic Cross, Middle Pillar or pentagram ritual stands life-size before you, one step at a time.", "Table: choose a seal, pentacle, kamea, talisman or your own sigil, pick a size, lay it flat or stand it up, and tap the altar. Candle: a working from your books stands as a card beside the candle.", "Tarot: any of the 78 cards stands before you, door-sized to walk up to or smaller to sit before, from the Golden Serpent deck or a deck you imported (Thoth, Rider-Waite-Smith) under Grimoire, Tarot, Decks. The doors on the Tree are the trumps of the same deck.", "Full AR needs light and detail to see by. In a dim room press Light (the torch) or add a lamp, and move slowly; \"Place at my feet\" works even when no floor is found. For candlelit work use Compass AR, which needs no light.", "Two engines. Full AR (ARCore) fixes things to the real floor and follows you as you walk. Compass AR needs only the camera and compass: things keep their true direction and distance but do not lock to surfaces, and you walk the Tree by counted steps. Switch between them at the top.", "If Full AR stops with an internal error the app stays open and shows a report with ARCore's own log lines: press Copy report and send it, then carry on in Compass AR.", "\"Hide\" clears the screen, descriptions included. In Compass AR, tap a Sephirah's disc or a path's door to read about it, and tap empty floor to put the description away; tap the description itself to fold it to its title. Tree tab: choose the door size and whether each card has its title under it. Walk round the projected circle once with chalk if you want a mark on the real floor.", "Full AR, Lab: the green line shows pictures drawn and camera pictures each second, the work per frame, stalls, and whether ARCore is tracking. Change focus, draw rate or camera set-up one at a time; \"Copy a report now\" saves the readings even when nothing has failed.")),
+        GuidePage("Candle", "Search \"Candle\"", "A candle that burns for the time you set, in any colour, carved with your words.", listOf("Choose how long it lasts (fifteen minutes to seven days), its shape and its colour, then press Light. It burns by the clock, so it has burned the right amount when you come back, even if the app was closed.", "Carve words, names, runes and signs: type them, or tap the signs in the row. The carving is lost from the top as the wax goes. A taper carries one letter to a line.", "Tap the candle to hide the controls for gazing. \"Beside a real candle\" adds the safety reminders and keeps time for the real flame.", "The drawn flame gives no signs: it moves by arithmetic. Read omens only from a real candle.")),
+        GuidePage("Phone check and fault reports", "Search \"Phone check\"", "One tap checks what AR and the reminders depend on; every fault report is kept and can be copied at once.", listOf("Run the check and copy it when something misbehaves: power saving, heat, memory, sensors, permissions, cameras and ARCore are each marked OK or CHECK.", "The last fifteen fault reports are kept. \"Copy all\" puts them in one paste.", "Backups are in Settings: the encrypted backup holds your journal, settings, birth profile and files.")),
+        GuidePage("Practice journal and check-ins", "Today, Practice journal", "Your log, streak, and the follow-ups a day, three days, a week and a month after a working.", listOf("Log from the ritual player or \"Log as done\".", "Check-ins due appear on Today and in the journal.")),
+        GuidePage("Long operations", "Cosmos, Long operations", "Novenas, nine-day preparations, Saint Cyprian's thirty nights, a lunar month, Abramelin's six moons, or your own length.", listOf("Begin an operation and choose its first day.", "Mark each day kept; missed days are listed so you can mark them.")),
+        GuidePage("Intent studio", "Cosmos, Intent studio", "Write a statement of intent, check its wording, see its sigil, and repeat it aloud.", listOf("Write and keep the statement.", "Set the daily count (3, 7, 9, 21 or 108).", "\"Speak the rest\" has the phone speak it with you and counts each one.")),
+        GuidePage("Words of power and Solomon's spirits", "Cosmos, Moon section", "The voces magicae of the papyri with every rite that uses them; the Testament's spirits by complaint, star and thwarting angel.", listOf("Search by a word, a god's name or a purpose.")),
+        GuidePage("Back up your data", "Archive, Settings", "Encrypted backup with a passphrase (everything), or a quick plain zip.", listOf("Use the encrypted backup for anything private; keep the file on Drive.")),
+    )
+    fun search(q: String): List<GuidePage> { val w = q.trim().lowercase(); if (w.isEmpty()) return PAGES
+        return PAGES.filter { (it.title + " " + it.what + " " + it.words + " " + it.steps.joinToString(" ")).lowercase().contains(w) } }
+}
+
+@Composable
+fun GuideScreen(accent: Color, onBack: () -> Unit) {
+    var q by rememberSaveable { mutableStateOf("") }; var open by rememberSaveable { mutableStateOf(GuideState.topic.value) }
+    LazyColumn(Modifier.fillMaxSize()) {
+        item { TopBar("How to", "Every main tool: where it is and how to use it", accent, onBack) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("What do you want to do?") }, singleLine = true) }
+        items(Guide.search(q)) { g -> Column(Modifier.fillMaxWidth().clickable { open = if (open == g.title) null else g.title }.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Text(g.title, color = accent, fontSize = 16.sp); Text("Where: ${g.area}", fontSize = 12.sp, color = Dim)
+            if (open == g.title) { Text(g.what, Modifier.padding(top = 4.dp), fontSize = 14.sp); g.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 14.sp, lineHeight = 20.sp) } } } }
+        item { Spacer(Modifier.height(40.dp)) }
+    }
+}
+
+/** The first-run tour (owner request): a few pages that say what the app is and set up place and birth data. Shown once; Settings can show it again. */
+object Tour {
+    fun seen(ctx: android.content.Context) = ctx.getSharedPreferences("tour", 0).getBoolean("seen", false)
+    fun done(ctx: android.content.Context) = ctx.getSharedPreferences("tour", 0).edit().putBoolean("seen", true).apply()
+    fun reset(ctx: android.content.Context) = ctx.getSharedPreferences("tour", 0).edit().putBoolean("seen", false).apply()
+}
+
+@Composable
+fun TourScreen(onSettings: () -> Unit, onFinish: () -> Unit) {
+    val pages = listOf(
+        Triple("Hyparxis", "A private observatory, library and practice book for the Great Work: the sky computed on this phone, your books mined into rites, names and correspondences, and your practice kept.", "✦"),
+        Triple("Five rooms", "Today: the hour, the Moon and your practice.\nCosmos: the sky, elections, your chart, the circle.\nGrimoire: rituals, spirits, correspondences.\nWorkshop: tools for making.\nArchive: search, books, study and settings.", "☉"),
+        Triple("Your place and birth", "The hours, elections and readings need where you are and, for your chart, when and where you were born. They stay on this phone.", "♁"),
+        Triple("Find and do anything", "Tap ⌕ on Today for the command palette: type \"Mars hour\", \"circle\", \"LBRP\" or any name.", "⌕"),
+        Triple("Safety and sources", "Rites with cautions open with a ⚠ box. Every reading names its book and page; anything composed is labelled. Where your book differs, your book leads.", "⚠"),
+    )
+    var i by rememberSaveable { mutableIntStateOf(0) }; val ctx = LocalContext.current
+    Column(Modifier.fillMaxSize().background(Night).statusBarsPadding().navigationBarsPadding().padding(24.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { TextButton({ Tour.done(ctx); onFinish() }) { Text("Skip") } }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Text(pages[i].third, fontSize = 64.sp, color = Gold); Spacer(Modifier.height(16.dp))
+            Text(pages[i].first, fontSize = 28.sp, color = Ink, fontFamily = TitleFont, textAlign = TextAlign.Center); Spacer(Modifier.height(12.dp))
+            Text(pages[i].second, fontSize = 17.sp, lineHeight = 25.sp, color = Ink, textAlign = TextAlign.Center)
+            if (i == 2) Button({ onSettings() }, Modifier.padding(top = 16.dp)) { Text("Set place and birth data") } }
+        Column {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) { pages.indices.forEach { k -> Text(if (k == i) "●" else "○", Modifier.padding(4.dp), color = Gold) } }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                OutlinedButton({ if (i > 0) i-- }, enabled = i > 0) { Text("Back") }
+                Button({ if (i < pages.size - 1) i++ else { Tour.done(ctx); onFinish() } }) { Text(if (i < pages.size - 1) "Next" else "Begin") } } }
+    }
+}

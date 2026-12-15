@@ -1,0 +1,300 @@
+MAGUS SUITE CHOICES
+
+## A. App roles and structure
+A1 How many apps should the suite be?
+  - Merge into one app with three modes
+A2 If a feature belongs in two apps (Luck, Figure Atlas, Hekate, Cube), what should happen?
+  - Keep the full version in one, a small card in the other
+A3 What should the first screen be when you open an app?
+  - A Today screen: what to do now
+A4 How should the 60+ tools be organised?
+  - By purpose: Time, Learn, Practise, Divine, Make, Read
+  - By tradition: Hermetic, Solomonic, Kabbalah, PGM, Enochian, GD
+  - By planet: everything for Venus in one place
+  - Favourites I pin myself
+  - A single searchable index
+A5 Navigation style
+  - Bottom tab bar (4-5 tabs)
+  - Other: combination bottom tab, gesture navigation, navigation drawer, anything else if it makes sense
+A6 Should screens open full-page or as sheets that slide up?
+  - Bottom sheets for details, full pages for tools
+
+## B. Daily use
+B1 When do you mainly use the apps?
+  - Morning planning
+  - During practice sessions
+  - Study and reading sessions
+  - Evening journal
+  - Spontaneously when an hour or Moon changes
+  - At the altar, hands busy
+B2 What should the daily brief contain?
+  - Day ruler and current hour
+  - Moon phase, sign and mansion
+  - Retrogrades and stations
+  - Today's recommended rite
+  - Best elections in the next days
+  - A hymn, psalm or reading of the day
+  - A figure or talisman of the day
+  - Personal transits to your natal chart
+  - Weather and sky visibility
+  - Other: examine the webpage sections in the Magus App for all of their data
+B3 How much guidance during a rite?
+  - Both, switchable
+B4 Practice tracking
+  - Log each session automatically with the exact sky
+  - Streaks and consistency calendar
+  - Grade or curriculum progress
+  - Mood and energy ratings before and after
+  - Results journal for workings (follow-up reminders)
+B5 Study features
+  - A curriculum of lessons from your books
+  - Flashcards (correspondences, Hebrew letters, Goetic seals)
+  - Quizzes
+  - Reading plans through full texts
+  - Highlighting and notes inside books
+  - Spaced repetition of what you study
+B notes: As we continue mining books and files there should be continued ongoing discovery of new things related to and for daily use based on the mined and extracted material from the books
+
+Everything should always be aligned with my astrology, totally personalized to me, its a private personal app so my personal data is fine in the App
+
+## C. Visual design and themes
+C1 Overall look
+  - Illuminated manuscript: parchment, ink, gold leaf
+  - Celestial observatory: night sky, brass instruments
+  - Egyptian temple: stone, lapis, gold
+  - Holographic HUD: glass, glow, thin lines
+  - Alchemical laboratory: copper, glass, smoke
+  - Minimal and modern: clean, calm, flat
+  - Planetary: colours change with the hour's planet
+  - Let me mix layers myself
+  - Other: Discover more visual design and themes from and based on the material in the books
+C2 Theme layers you want to control separately
+  - Environment (nebula, temple, forest, observatory)
+  - Material (glass, gold, obsidian, stone)
+  - Colour palette (planetary, elemental, custom)
+  - Typography (scholarly, classical, manuscript, modern)
+  - Motion (cinematic, subtle, static)
+  - Lighting (glow, soft, none)
+  - Sound (temple ambience, none)
+  - Haptics (soft, rhythmic, off)
+C3 Dark or light?
+  - Change with day and night planetary hours
+C4 Animation and effects level
+  - Cinematic, with a battery-saver fallback
+  - Other: Rich, Cinematic, Ultra Max Settings and fully optimized for Samsung Galaxy S24 with adaptive features
+C5 Effects you would like
+  - Animated nebula and star fields
+  - Glowing sigils that trace themselves
+  - Parallax depth on cards
+  - Particles on the hour change
+  - Liquid gold or light shimmer on titles
+  - Animated Moon with the real phase
+  - Planet spheres with real textures
+  - Frosted glass panels
+  - Other: As we continue mining books and files there should be continued ongoing discovery of new effects based on the material in the books
+C6 3D
+  - 3D orrery with real planet positions
+  - 3D Tree of Life you can rotate
+  - 3D Cube of Space (exists) with more layers
+  - Explorable temple or library rooms
+  - 3D sky dome with constellations and fixed stars
+  - AR: point the phone at the sky to see planets
+  - Other: As we continue mining books and files there should be continued ongoing discovery of new effects based on the material in the books
+C7 Fonts
+  - A classical serif for titles (Cinzel style)
+  - A readable book serif for long text
+  - A clean sans for numbers and tables
+  - Proper Hebrew, Greek, Coptic and Arabic fonts
+  - Larger default text
+  - Other: Decorative, Gothic, Specialty, Futuristic, Calligraphy, Medieval, Renaissance
+C8 Icons and symbols
+  - Drawn planetary and zodiac glyphs everywhere
+  - Other: As we continue mining books and files there should be continued ongoing discovery of new effects based on and using the material in the books
+C9 App icons
+  - Choose from several in Settings
+C notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## D. Figures and images
+D1 Image enhancement
+  - AI upscaling of low-resolution plates (Real-ESRGAN type)
+  - Clean paper colour and stains, keep the ink
+  - Sharpen faint lines
+  - Vector redraw of simple seals (crisp at any size)
+  - Colourise in planetary colours
+  - Keep the untouched original one tap away
+  - Label every enhanced image as enhanced
+D2 Vector reconstructions
+  - Yes, for all simple seals and kameas, labelled as reconstructions
+D3 Using figures in practice
+  - Print at true size (PDF export for printing talismans)
+  - Export SVG for engraving or laser cutting
+  - Export STL for 3D printing of seals
+  - Full-screen focus mode for meditation
+  - Set as phone wallpaper of the hour
+  - Trace practice with your finger
+D4 Gallery layout
+  - Comparison mode: the same seal from several books side by side
+  - Other: I like the thumbnails, but i like some of the other ideas as well
+D notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## E. Search and AI
+E1 Search
+  - One search box over rites, figures, names, books and tables
+  - Search inside the full texts of your books
+  - Search by meaning ("protection from enemies" finds related rites)
+  - Search in Hebrew, Greek and Latin spellings
+  - Voice search
+E2 An assistant inside the apps?
+  - Both: local by default, Claude when I choose
+  - Other: I can provide other API keys as well, and we can figure out the local model
+E3 What the assistant may do
+  - Answer only from my books, with page citations
+  - Compare traditions and show disagreements
+  - Build a full ritual plan for a goal and a date
+  - Explain a chart or election in plain words
+  - Interpret tarot, geomancy, dreams with my prompts
+  - Write talisman consecrations from sources
+  - Never invent sources (always on)
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+E4 Privacy of AI questions
+  - I decide each time
+
+## F. Privacy, data and security
+F1 Where should your birth data live?
+  - Entered on the phone, stored only there (recommended)
+F2 Backups
+  - An encrypted backup file I keep (passphrase)
+F3 App lock
+  - Fingerprint or face to open the journal only
+F4 Remove birth data from the code history?
+  - No, just remove it from now on
+F5 Sharing
+  - Share a figure or rite as an image
+  - Share an election as a calendar event
+  - Export a rite as a printable PDF
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## G. Size and performance
+G1 Storage budget on your phone for the suite
+  - No limit
+  - Other: No limit for now
+G2 Large content (figures, full texts, audio)
+  - Downloadable packs I choose (by tradition or book)
+  - Other: I prefer everything inside the APKs, but if you are able to make downloadable update packs that are simple to install then download packs are okay
+G3 Battery behaviour
+  - Pause animations on battery saver
+  - Lower effects when the phone is hot
+
+## H. Installing and updates
+H1 How should updates arrive?
+  - APK files in this chat (as now)
+  - Other: for now this chat, we will figure out a long term solution
+H2 Release signing key
+  - Create one and send it to me privately to keep
+H3 Update rhythm
+  - Stable and beta versions side by side
+H4 Inside the app
+  - Crash log I can send to you
+
+## I. Practice instruments
+I1 Which instruments?
+  - Ritual player with timers and repetition counters
+  - Compass: face the right quarter (phone sensor)
+  - Pentagram and hexagram tracer with verified stroke order
+  - Pronunciation of divine names (audio)
+  - Breath and vibration trainer
+  - Candle and incense timers
+  - Planetary hour countdown on the lock screen
+  - Altar layout planner
+  - Circle and triangle construction drawn to scale
+  - Talisman maker: choose planet, get square, seal, timing, consecration
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+I2 Sound
+  - Planetary tones (labelled as chosen tunings, not planet sounds)
+  - Ambient temple soundscapes
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+I notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## J. Astrology options
+J1 More astrology tools
+  - Transit alerts to your natal chart
+  - Solar and lunar returns
+  - Profections and time lords dashboard
+  - Fixed-star conjunctions and parans
+  - Eclipse finder
+  - Horary chart of the moment with judgement aids
+  - Synastry (two charts)
+  - Electional search with custom rules
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+J2 Notifications
+  - Every planetary hour
+  - Moon sign changes and void of course
+  - Exact aspects and stations
+  - Good election windows
+  - Festivals and lunar days (Deipnon, Noumenia)
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+J notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## K. Mining and content
+K1 Priority after the refinement
+  - Follow the audit's value order
+K2 Depth versus breadth
+  - More books, key content first
+  - Other: More Books, Fully Mined and Illustrated, but being selective and prioritizing the highest value integrations, fully mined doesnt automatically means every single thing from every entire book is in the app, everything needs to be intelligently designed
+K notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## L. Technology choices (explained)
+L1 App technology
+  - Stay native Kotlin/Compose (best speed and phone features)
+L2 Graphics technology
+  - AGSL shaders (Android 13+) for glow, nebula, light
+  - Rive or Lottie for designed vector animations
+  - Filament for realistic 3D
+  - Godot engine for explorable 3D spaces
+  - Other: Any other Graphics technologies available?
+L3 On-device AI options
+  - Gemini Nano via Android AICore (if the phone supports it)
+  - On-device embeddings for meaning search (no chat model needed)
+  - Offline speech-to-text and text-to-speech
+  - Other: I have Gemini AICore Installed
+L4 A backend (server)?
+  - No server: everything offline (as now)
+  - Other: may create a server at a later time unless it is necessary now
+L5 Desktop companion
+  - None
+  - Other: none for now
+
+## M. Platforms and devices
+M1 Where else should the apps work?
+  - Smart display or TV for altar mode
+
+## N. Accessibility and comfort
+N1 Comfort
+  - Larger text option
+
+## P. Often overlooked options
+P1 Which of these?
+  - Quick Settings tile: current hour in the pull-down
+  - Lock-screen and always-on display hour
+  - App shortcuts (long-press icon: Today, Elections, Journal)
+  - Calendar sync of elections and festivals
+  - Home-screen widget gallery (Moon, hour, figure, hymn)
+  - Printable almanac PDF for the month
+  - Offline maps of sacred sites from your books
+  - Birthday and anniversary charts for people you name
+P2 Creative tools
+  - Sigil composer from words or numbers
+  - Talisman designer with real squares and seals
+  - Personal grimoire: your own rites saved beside the books
+  - Mood boards for workings
+  - Music and frequency lab (labelled tunings)
+  - Other: As we continue mining books and files there should be continued ongoing discovery based on the material in the books
+
+## Q. Working with Claude
+Q1 Reports
+  - Short report after each round
+Q2 Decisions
+  - Ask only for irreversible or privacy decisions
+Q3 Phone testing
+  - I will report problems as I find them
+Q notes: As we continue mining books and files there should be continued ongoing discovery based on the material in the books and always continue seek improvements, upgrades, expansions

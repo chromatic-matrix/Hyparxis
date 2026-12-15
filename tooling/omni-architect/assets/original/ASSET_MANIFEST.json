@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "created": "2026-11-23",
+  "artwork": "Original SVG conceptual diagrams, programmatically authored for this package. Not traced from protected books. Not screenshots of a working app.",
+  "license_state": "original_owned_in_package",
+  "assets": [
+    {
+      "file": "aether_command_dashboard.svg",
+      "type": "original_design_concept",
+      "historically_authentic": false,
+      "runtime_production_ready": false
+    },
+    {
+      "file": "tree_of_life_concept.svg",
+      "type": "original_design_concept",
+      "historically_authentic": false,
+      "runtime_production_ready": false
+    },
+    {
+      "file": "three_app_architecture.svg",
+      "type": "original_design_concept",
+      "historically_authentic": false,
+      "runtime_production_ready": false
+    }
+  ]
+}
