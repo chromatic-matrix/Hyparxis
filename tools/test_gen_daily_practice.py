@@ -1,6 +1,6 @@
 """Tests for tools/gen_daily_practice.py on a small invented fixture (no real book is read).
-Checks: classification by the entry's words and the record's section, "unclear" instead of a guess, the exclusion of harmful and coercive
-workings (and the keeping of protective ones), the adult and withheld flags, the plain safety rules, single pages, the 15-word quotation
+Checks: classification by the entry's words and the record's section, "unclear" instead of a guess, harmful and coercive workings
+flagged and kept in full but never offered (and protective ones unflagged), the adult and withheld flags, the plain safety rules, single pages, the 15-word quotation
 rule for in-copyright books, one copy of a .v3 record, and the table written. Run: python3 -I tools/test_gen_daily_practice.py"""
 import json, os, sqlite3, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,14 +38,42 @@ class Classify(unittest.TestCase):
         self.assertEqual(g.classify('practices', {'name': 'Read chapter one', 'type': 'study', 'steps': ['Read it.'], 'page': '1'})[0], 'skip')
 
 class Harm(unittest.TestCase):
-    def out(self, sec, it): self.assertEqual(g.classify(sec, it)[0], 'out', it['name'])
-    def test_left_out(self):
-        self.out('spells', {'name': 'Curse of the black candle', 'purpose_category': 'other', 'steps': ['Light it.'], 'page': '1'})
-        self.out('spells', {'name': 'Sweet jar', 'purpose_category': 'love', 'purpose': 'make him love you again', 'steps': ['Fill a jar.'], 'page': '1'})
-        self.out('rituals', {'name': 'Tongue binding', 'category': 'binding', 'steps': ['Tie a knot.'], 'pages': '2'})
-        self.out('rituals', {'name': 'Psalm for victory', 'category': 'thaumaturgy', 'purpose': 'destroy your enemy', 'steps': ['Recite.'], 'pages': '3'})
-        self.out('spells', {'name': 'Rite', 'purpose_category': 'protection', 'purpose': 'protect', 'steps': ['Bind her so she cannot leave.'], 'page': '4'})
-        self.out('rituals', {'name': 'Protection rite', 'category': 'protection', 'ethics_flag': 'baneful/coercive: full record with cautions', 'steps': ['x'], 'pages': '5'})
+    """Owner's ruling, 16 Dec 2026: harmful and coercive workings are rows, shown in full with cautions, flagged and never offered."""
+    def flagged(self, sec, it, words=None):
+        r, v = g.classify(sec, it); self.assertEqual(r, 'row', it['name'])
+        self.assertEqual((v['flagged'], v['offer']), (1, 0), it['name']); self.assertTrue(v['flag_reason'])
+        if words: self.assertIn(words, v['flag_reason'])
+        return v
+    def test_flagged_not_left_out(self):
+        v = self.flagged('spells', {'name': 'Curse of the black candle', 'purpose_category': 'other', 'steps': ['Light it.'], 'page': '1'}, 'Curse')
+        self.assertEqual((v['kind'], v['family'], v['steps']), ('spell', 'unclear', ['Light it.']))   # kept in full, not skipped for its family
+        v = self.flagged('spells', {'name': 'Sweet jar', 'purpose_category': 'love', 'purpose': 'make him love you again', 'steps': ['Fill a jar.'], 'page': '1'})
+        self.assertTrue(v['flag_reason'].startswith('its own words aim at harming or compelling a person: make him love'))
+        v = self.flagged('rituals', {'name': 'Tongue binding', 'category': 'binding', 'steps': ['Tie a knot.'], 'pages': '2'})
+        self.assertEqual((v['kind'], v['steps']), ('working', ['Tie a knot.']))
+        v = self.flagged('rituals', {'name': 'Psalm for victory', 'category': 'thaumaturgy', 'purpose': 'destroy your enemy', 'steps': ['Recite.'], 'pages': '3'}, 'destroy your enemy')
+        self.assertEqual(v['kind'], 'prayer')                                                     # kind worked out as for any item
+        self.flagged('spells', {'name': 'Rite', 'purpose_category': 'protection', 'purpose': 'protect', 'steps': ['Bind her so she cannot leave.'], 'page': '4'})
+        v = self.flagged('rituals', {'name': 'Protection rite', 'category': 'protection', 'ethics_flag': 'baneful/coercive: full record with cautions', 'cautions': ['Aimed at a person.'], 'steps': ['x'], 'pages': '5'})
+        self.assertEqual(v['flag_reason'], 'the record marks it baneful or coercive'); self.assertIn('Aimed at a person.', v['safety_notes'])
+        v = self.flagged('rituals', {'name': 'Evocation to harm', 'category': 'evocation', 'ethics_flag': 'harmful to a person', 'steps': ['Call.'], 'pages': '6'})
+        self.assertEqual((v['kind'], v['family']), ('working', 'unclear')); self.assertIn('its flag: harmful to a person', v['flag_reason'])
+    def test_record_withheld_method_keeps_no_steps(self):
+        v = self.flagged('rituals', {'name': 'Operation of Saturn', 'category': 'thaumaturgy', 'purpose': 'gain the favour of Saturn', 'cautions': ['Historical only.'],
+                                     'withheld': 'physical-harm component: the sacrifice of a calf (pdf 67)', 'steps': ['Burn the incense.', 'Say the prayer.'], 'words': ['O Saturn'], 'pages': '67'})
+        self.assertEqual((v['steps'], v['words']), ([], [])); self.assertIn('withheld', v['flags'])
+        self.assertEqual(v['withheld_note'], 'Method withheld by the record: physical-harm component: the sacrifice of a calf (pdf 67)')
+        self.assertEqual(v['purpose'], 'gain the favour of Saturn'); self.assertIn('Historical only.', v['safety_notes'])
+    def test_builder_limit_in_flagged_steps(self):
+        v = self.flagged('rituals', {'name': 'Attraction rite', 'category': 'love', 'ethics_flag': 'coercive', 'steps': ['Write the names.', 'Sacrifice the white cock.', 'Say the words.'], 'pages': '7'})
+        self.assertEqual(v['steps'], ['Write the names.', 'Say the words.']); self.assertIn('kills or injures an animal', v['withheld_note'])
+        v = self.flagged('spells', {'name': 'Love powder', 'purpose_category': 'love', 'purpose': 'make him love you by a powder put into his drink', 'steps': ['Grind the herbs.'], 'page': '8'})
+        self.assertEqual(v['steps'], [])
+    def test_offer_false_unflagged(self):
+        v = row('practices', {'name': 'Long retention', 'type': 'breath', 'offer_as_practice': False, 'steps': ['Hold the breath long.'], 'page': '9'})
+        self.assertEqual((v['flagged'], v['offer'], v['flag_reason']), (0, 0, ''))
+        v = row('practices', {'name': 'Fourfold breath', 'type': 'breath', 'steps': ['Breathe in for four.'], 'page': '9'})
+        self.assertEqual((v['flagged'], v['offer']), (0, 1))
     def test_protective_kept(self):
         v = row('spells', {'name': 'Hex-breaker bath', 'purpose_category': 'Cleansing Spells', 'purpose': 'remove a curse and protect against the evil eye', 'steps': ['Bathe in salt water.'], 'page': '6'})
         self.assertEqual(v['family'], 'cleansing')
@@ -132,9 +160,13 @@ class Build(unittest.TestCase):
             put('ARCHIVE-TEST-0001.v3.json', rec); put('ARCHIVE-TEST-0001.v3.part1.json', rec)          # a .part is a piece of the .v3: never read
             db = os.path.join(d, 'core.sqlite')
             rows, stats, left, _ = g.build(d, db, set(), quiet=True)
-            self.assertEqual(len(rows), 1); self.assertEqual(stats['dropped: no page'], 1); self.assertEqual(sum(left.values()), 1)
-            con = sqlite3.connect(db); r = con.execute('SELECT kind, family, source_kind, page, rights, time_of_day FROM daily_practice').fetchall()
-            self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
+            self.assertEqual(len(rows), 2); self.assertEqual(stats['dropped: no page'], 1); self.assertEqual(sum(left.values()), 1)
+            con = sqlite3.connect(db)
+            self.assertEqual(con.execute('SELECT title, kind, flagged, offer, flag_reason FROM daily_practice WHERE flagged = 1').fetchall(),
+                             [('Curse jar', 'spell', 1, 0, 'its own words aim at harming or compelling a person: Curse')])
+            r = con.execute('SELECT kind, family, source_kind, page, rights, time_of_day FROM daily_practice WHERE flagged = 0').fetchall()
+            self.assertEqual(con.execute('SELECT flagged, offer, flag_reason FROM daily_practice WHERE flagged = 0').fetchall(), [(0, 1, '')])
+            self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice WHERE flagged = 0').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
             self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
 
 class AppTranslations(unittest.TestCase):

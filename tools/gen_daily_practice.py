@@ -10,8 +10,13 @@ Every row is of source kind FROM A BOOK (law 1): the record's own text (readers 
 hold the author's words), with book and the single pdf page. An entry without a page is dropped, never given a guessed page. Entries
 from in-copyright books that carry a quotation of more than 15 words are dropped and counted.
 
-Left out altogether (counted): anything the record flags in ethics_flag (baneful, coercive, animal harm ...), and harmful or coercive
-workings by their own words (cursing, binding another person, compelling love, revenge, anything aimed at a person without consent).
+Flagged and shown in full with cautions (owner's ruling, 16 Dec 2026: "harmful workings are shown in full, with cautions"): anything the
+record flags in ethics_flag (baneful, coercive, animal harm ...), and harmful or coercive workings by their own words (cursing, binding
+another person, compelling love, revenge, anything aimed at a person without consent). Such a row has flagged = 1, flag_reason in plain
+words, and offer = 0: it never enters a set, a course or "Continue". Its kind is worked out as for other items where possible, else
+'working'. One kind of item loses its steps: where the record itself withheld the method because it poisons, drugs or injures a person or
+an animal (the builder's limit), the row keeps its title, purpose, cautions and the record's withheld note, and no steps.
+offer = 0 also for any record item carrying "offer_as_practice": false (a risk to one's own body: shown as printed, never offered).
 Flagged and kept: `adult` (sexual practice, law 6: hidden until the owner turns the switch on); `withheld` (a step that cuts, burns or
 injures the body: the name and the flag are kept, the method is dropped, a harmless substitute is given, law 3).
 Safety fields (law 3) for every physical item and every item a plain rule flags: level, what it loads, who should not, a gentler form.
@@ -104,6 +109,17 @@ INJURY = re.compile(r"\b(cut|cutting|prick|pricking|pierc\w*|lanc\w*|gash\w*|sla
                     r"|scarif\w*|self-harm|self-injur\w*|mutilat\w*|hot iron (to|on) (the )?(skin|flesh)|(swallow|drink|eat) (poison|mercury|arsenic|quicksilver)"
                     r"|(nail|needle|thorn)s? (into|through) (your|the|one'?s) (skin|flesh)", re.I)
 ANIMAL = re.compile(r"\banimal\b|\bbird\b|rooster|\bcock\b|hen\b|\bcat\b|\bdog\b|\bgoat|\blamb\b|\bdove\b|\bkid\b|frog|toad|\bkill|slaught|sacrific|behead|human remains|corpse|skull", re.I)
+
+# the builder's limit (first set 13 Dec, kept by the ruling of 16 Dec 2026): a step whose method physically poisons, drugs or injures another
+# person, or kills or injures an animal, is not written out in a flagged row; the row keeps its name, purpose, cautions and the rest.
+CREATURE = r"(?:animal|beast|bird|cock|rooster|hen|chicken|cat|dog|goat|kid|lamb|sheep|ram|ewe|calf|cow|bull|ox|pig|ass|donkey|dove|pigeon|crow|raven|owl|bat|mouse|mice|frog|toad|lizard|snake|serpent|hare|rabbit|mole|falcon|hawk|swallow|gosling|goose|fish|eel|creature|victim)s?"
+PHYS_HARM_OTHER = re.compile(r"\b(?:slaughter\w*|sacrific\w*|kill\w*|slay\w*|slit\w*|behead\w*|strangl\w*|drown\w*|flay\w*|skin(?:s|ned|ning)?|disembowel\w*|cut(?:s|ting)? off (?:the |its |their )?(?:head|throat)|cut(?:s|ting)? (?:the |its |their )?throat|tear(?:s|ing)? out (?:the |its )?(?:heart|eye|tongue)|pierc\w*|stab\w*|burn\w* (?:it |them )?alive|boil\w* (?:it |them )?alive|cook\w*|blind\w*)\W+(?:\w+\W+){0,4}?(?:live |living |young |newborn |black |white |red )?" + CREATURE + r"\b"
+                             r"|\bcut\w* off (?:\w+ ){0,2}heads?\b|\b(?:take|took|tear|tore|rip|cut)\w* out (?:\w+ ){0,3}(?:hearts?|eyes?|tongues?|livers?|gall)\b|\bwring\w* (?:\w+ ){0,2}necks?\b"
+                             r"|\b(?:live|living) " + CREATURE + r"\b|\bburn\w*\W+(?:\w+\W+){0,3}?" + CREATURE + r"\W+whole\b|\b" + CREATURE + r"\W+(?:\w+\W+){0,3}?(?:alive|while (?:it is |still )?alive)"
+                             r"|\bpoison\w* (?:" + PERSON + r")|\b(?:put|mix|slip|add|pour|give|feed)\w*\W+(?:\w+\W+){0,8}?(?:in|into|to) (?:his|her|their|the (?:victim|person|man|woman)'?s?) (?:food|drink|wine|coffee|tea|meal|bread|cup|bath)"
+                             r"|\b(?:give|feed)\w* (?:it )?to (?:" + PERSON + r")(?= to (?:eat|drink))", re.I)
+
+COVERT_DOSE = re.compile(r"\bpoison\w* (?:" + PERSON + r")|\b(?:put|mix|mixed|slip|add|pour|give|feed)\w*\W+(?:\w+\W+){0,8}?(?:in|into|to) (?:his|her|their|the (?:victim|person|man|woman)'?s?) (?:food|drink|wine|coffee|tea|meal|bread|cup)", re.I)
 
 def ethics_out(it):
     f = clean(it.get('ethics_flag'))
@@ -445,28 +461,45 @@ def classify(sec, it, pd=False):
     trad = clean(it.get('tradition'))
     alltext = ' '.join([name, purpose, cat, scat, ptype, timing, ' '.join(steps), ' '.join(words), materials])
 
-    # 1. left out: flagged by the record, or harmful and coercive by its own words
-    if ethics_out(it): return ('out', 'ethics flag in the record')
-    if rec_withheld and rec_withheld.lower() not in ('none', 'no'):
-        if ANIMAL.search(rec_withheld) or re.search(r'poison|for a person|another|baneful', rec_withheld, re.I): return ('out', 'record withheld a harm to an animal or a person')
+    # 1. flagged (shown in full with cautions, never offered): flagged by the record, or harmful and coercive by its own words; and the
+    # builder's limit: a method the record withheld because it poisons, drugs or injures a person or an animal
+    reasons = []
+    if ethics_out(it):
+        ef = clean(it.get('ethics_flag')).split(':')[0].strip()
+        reasons.append('the record marks it baneful or coercive' + ('' if ef.lower() in ('baneful/coercive', 'baneful', 'coercive', 'true', 'yes') else ' (its flag: ' + ef[:80] + ')'))
+    rec_harm = bool(rec_withheld and rec_withheld.lower() not in ('none', 'no') and (ANIMAL.search(rec_withheld) or re.search(r'poison|for a person|another|baneful', rec_withheld, re.I)))
     h = is_harmful(' '.join([name, purpose, ' '.join(words)]), ' '.join(steps + [timing]), cat, scat)
-    if h: return ('out', 'harmful or coercive (' + h[:60] + ')')
+    if h and not reasons:
+        reasons.append('its own words aim at harming or compelling a person: ' + h.split(': ', 1)[-1][:60] if h.startswith('words') else 'the record files it as ' + h.split(': ', 1)[-1][:60])
+    if rec_harm: reasons.append('its method harms a person or an animal; the record withholds that method')
+    flagged = bool(reasons)
+    offer = not flagged and it.get('offer_as_practice') is not False
 
     # 2. is it a daily practice at all, and of which kind
     middle = ' '.join([purpose, ptype, cat])
     stext = ' '.join(steps)
-    if sec == 'spells' and re.search(r'Death Spells|Gamblers|Courtcase|Fertility|Pregnancy|Animal Spells|Weather|Theft|Invisibility', scat): return ('skip', 'spell chapter ' + scat.split(':')[0])
-    if sec == 'rituals':
-        if cat.lower() in SKIP_RIT_CATS: return ('skip', 'ritual category ' + cat)
+    kind = ''
+    if sec == 'spells' and re.search(r'Death Spells|Gamblers|Courtcase|Fertility|Pregnancy|Animal Spells|Weather|Theft|Invisibility', scat):
+        if not flagged: return ('skip', 'spell chapter ' + scat.split(':')[0])
+        kind = 'spell'
+    elif sec == 'rituals' and cat.lower() in SKIP_RIT_CATS:
+        if not flagged: return ('skip', 'ritual category ' + cat)
+        kind = 'working'
+    if kind: pass
+    elif sec == 'rituals':
         kind = prayer_by_name(name) or kind_of(name, '', '') or DEFAULT_KIND_BY_RIT_CAT.get(cat.lower(), '') or kind_of('', middle, '')
         if not kind: kind = kind_of('', '', stext) if cat.lower() in ('devotion', 'theurgy', 'method', 'practice', 'mantra', 'energy', 'dream', 'gnosis', 'trance', 'observance', 'retreat') else ''
         if not kind:   # the record's own word for the item: readers of affirmation books file each formula as a ritual with kind 'affirmation', 'denial', 'spoken word'
             rk = clean(it.get('kind')).lower()
             if re.search(r'affirm|\bdenial', rk) or (re.search(r'spoken word|statement|treatment', rk) and 'read, not directed' not in rk and re.search(r'new thought', trad, re.I) and words): kind = 'affirmation'
-        if not kind: return ('skip', 'ritual not of a daily-practice kind')
+        if not kind:
+            if not flagged: return ('skip', 'ritual not of a daily-practice kind')
+            kind = 'working'
     elif sec == 'practices':
         kind = prayer_by_name(name) or kind_of(name, '', '') or DEFAULT_KIND_BY_PRACTICE.get(ptype.lower(), '') or kind_of('', middle, '')
-        if not kind and NOT_DAILY_PRACTICE_TYPES.search(ptype): return ('skip', 'practice type ' + ptype)
+        if not kind and NOT_DAILY_PRACTICE_TYPES.search(ptype):
+            if not flagged: return ('skip', 'practice type ' + ptype)
+            kind = 'working'
         kind = kind or kind_of('', '', stext) or 'unclear'
     elif sec == 'spells':
         kind = 'spell'
@@ -475,8 +508,10 @@ def classify(sec, it, pd=False):
     elif sec == 'divine_name_practices':
         kind = 'chant'
     elif sec in ('psalm_uses', 'verse_uses'):
-        if re.search(r'\bwrit|parchment|amulet|hang|engrav|\bink\b|carry', stext, re.I) and not re.search(r'recit|say|read|pray|chant|\btimes\b', stext, re.I): return ('skip', 'written use (amulet), not spoken')
-        kind = 'prayer'
+        if re.search(r'\bwrit|parchment|amulet|hang|engrav|\bink\b|carry', stext, re.I) and not re.search(r'recit|say|read|pray|chant|\btimes\b', stext, re.I):
+            if not flagged: return ('skip', 'written use (amulet), not spoken')
+            kind = 'working'
+        else: kind = 'prayer'
     else:
         return ('skip', 'section ' + sec)
 
@@ -484,10 +519,12 @@ def classify(sec, it, pd=False):
     if kind == 'spell':
         fam = family_of('spell', name, ' '.join([purpose, scat, cat]), stext)
         if fam == 'unclear':
-            if sec == 'spells': return ('skip', 'spell outside the daily-use families')
+            if sec == 'spells' and not flagged: return ('skip', 'spell outside the daily-use families')
             fam = {'protection': 'protection', 'purification': 'cleansing', 'banishing': 'cleansing'}.get(cat.lower(), 'unclear')
     elif kind == 'chant' and sec == 'divine_name_practices':
         fam = 'divine names'
+    elif kind == 'working':
+        fam = 'unclear'
     elif kind == 'prayer' and sec == 'psalm_uses':
         fam = 'psalm by need'
     elif kind == 'prayer' and sec == 'hymns':
@@ -507,7 +544,10 @@ def classify(sec, it, pd=False):
     aim_hurts = hurts(' '.join([name, purpose]))
     bad_steps = [x for x in steps if hurts(x)]
     rec_says = bool(rec_withheld and rec_withheld.lower() not in ('none', 'no') and re.search(r'blood|cut|burn|wound|injur|pierc|physical-harm|toxic|poison', rec_withheld, re.I))
-    injures = aim_hurts or bool(bad_steps) or rec_says or hurts(' '.join(words + [materials]))
+    other_steps = [x for x in steps if PHYS_HARM_OTHER.search(x)] if flagged else []   # the builder's limit, in flagged rows only
+    if flagged and COVERT_DOSE.search(' '.join([name, purpose])): rec_harm = True; other_steps = []   # the aim itself is to dose a person
+    bad_steps = bad_steps + [x for x in other_steps if x not in bad_steps]
+    injures = aim_hurts or bool(bad_steps) or rec_says or hurts(' '.join(words + [materials])) or rec_harm
     if injures: flags.append('withheld')
 
     # 5. text, rights
@@ -520,7 +560,7 @@ def classify(sec, it, pd=False):
     if injures:
         # the injuring method is withheld: the whole method when the aim itself injures or the harm is not in a step of its own (the record's
         # withheld note, a toxic material), else only the steps that injure
-        if aim_hurts or not bad_steps: steps = []; words = []; tg.update(original=[], translit=[], english=[], languages=[])
+        if aim_hurts or not bad_steps or rec_harm: steps = []; words = []; tg.update(original=[], translit=[], english=[], languages=[])
         else:
             steps = [x for x in steps if x not in bad_steps]; words = [w for w in words if not hurts(w)]
             for k in ('original', 'translit', 'english'): tg[k] = [w for w in tg[k] if not hurts(w)]
@@ -541,7 +581,11 @@ def classify(sec, it, pd=False):
         posture=posture_of(alltext), breath=breath_of(alltext), planet=planets_of(astro_text), weekday=weekdays_of(astro_text), element=elements_of(astro_text),
         sign=clean(it.get('sign')) if sec == 'hymns' else signs_of(astro_text), sephirah=sephiroth_of(astro_text), lunar_phase=phase_of(' '.join([name, purpose, timing])),
         tradition=trad[:160], flags=','.join(flags), safety_level=sf.get('level', ''), safety_loads=sf.get('loads', ''), safety_not_for=sf.get('not_for', ''),
-        safety_gentler=sf.get('gentler', ''), safety_notes=sf.get('notes', ''), withheld_note=('' if not injures else ('Method withheld: it cuts, burns, poisons or otherwise injures the body.' if not steps else 'A step that cuts, burns, poisons or otherwise injures the body is withheld; the rest is shown.'))))
+        safety_gentler=sf.get('gentler', ''), safety_notes=sf.get('notes', ''),
+        withheld_note=('' if not injures else ('Method withheld' + (' by the record: ' + rec_withheld[:600] if rec_withheld and rec_withheld.lower() not in ('none', 'no') else ': it poisons, drugs or injures a person or an animal.')) if rec_harm
+                       else ('A step that kills or injures an animal, or poisons, drugs or injures a person, is withheld; the rest is shown.' if other_steps and steps else
+                             'Method withheld: it cuts, burns, poisons or otherwise injures the body.' if not steps else 'A step that cuts, burns, poisons or otherwise injures the body is withheld; the rest is shown.')),
+        flagged=1 if flagged else 0, flag_reason='; '.join(reasons)[:400], offer=1 if offer else 0))
 
 # ------------------------------------------------------------------------------------------------ records
 SECTIONS = ('practices', 'rituals', 'spells', 'prayers_hymns', 'prayers', 'hymns', 'divine_name_practices', 'psalm_uses', 'verse_uses')
@@ -605,11 +649,11 @@ def clean_lines(v):
 COLS = ['id', 'kind', 'family', 'source_kind', 'title', 'purpose', 'steps', 'words', 'time_of_day', 'length_min', 'length_note', 'count', 'saying', 'posture', 'breath',
         'planet', 'weekday', 'element', 'sign', 'sephirah', 'lunar_phase', 'archive_id', 'work', 'book_title', 'author', 'page', 'page_basis', 'page_as_recorded', 'rights',
         'tradition', 'section', 'flags', 'safety_level', 'safety_loads', 'safety_not_for', 'safety_gentler', 'safety_notes', 'withheld_note', 'original', 'translit', 'english', 'languages',
-        'english_app', 'translit_app', 'app_basis', 'app_note']
+        'english_app', 'translit_app', 'app_basis', 'app_note', 'flagged', 'flag_reason', 'offer']
 
 def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
     tr = load_translations(translations) if isinstance(translations, (str, type(None))) else translations
-    rows = []; stats = collections.Counter(); seen = set(); left_out = collections.Counter(); skipped = collections.Counter()
+    rows = []; stats = collections.Counter(); seen = set(); seen_flagged = set(); left_out = collections.Counter(); skipped = collections.Counter()   # left_out: flagged rows, by reason
     for d in load_records(rdir):
         aid = d['archive_id']
         if aid in excluded: continue
@@ -622,23 +666,35 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
             for it in items:
                 if not isinstance(it, dict): continue
                 res, val = classify(sec, it, pd)
-                if res == 'out': left_out[val.split(' (')[0]] += 1; continue
                 if res == 'skip': skipped[val] += 1; continue
                 if res == 'drop': stats['dropped: ' + val] += 1; continue
                 raw = clean(it.get('page') or it.get('pages') or it.get('pdf_page'))
                 page = single_page(raw)
                 if not page: stats['dropped: no page'] += 1; continue
                 r = val
+                if re.search(r'kung-?fu|tauist|taoist gymnast|qi ?gong|tai chi|eight brocade', title, re.I):   # a whole book of Chinese exercise: file it where it can be found
+                    if r.get('kind') in ('unclear', 'working'): r['kind'] = 'movement'
+                    if r.get('family') in ('unclear', '', None): r['family'] = 'qigong and kung fu'
                 sig = (work, r['title'].lower(), page, r['kind'])
                 sig2 = (work, r['title'].lower(), page, json.dumps(r.get('steps'), sort_keys=True, default=str), json.dumps(r.get('words'), sort_keys=True, default=str))   # the same working filed in two sections of one record, under two kinds
-                if sig in seen or sig2 in seen: stats['duplicate copy'] += 1; continue
-                seen.add(sig); seen.add(sig2)
+                # flagged rows keep a seen-set of their own, so that a flagged copy never displaces an unflagged row (whose id must not change)
+                sn = seen_flagged if r['flagged'] else seen
+                if sig in sn or sig2 in sn or (r['flagged'] and (sig in seen or sig2 in seen)): stats['duplicate copy'] += 1; continue
+                sn.add(sig); sn.add(sig2)
+                if r['flagged']: left_out[r['flag_reason'].split(':')[0].split(' (')[0]] += 1
                 r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
                          page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'paraphrase', section=sec)
                 rows.append(r)
-    ids = collections.Counter(r['id'] for r in rows)
+    ids = collections.Counter(r['id'] for r in rows if not r['flagged'])   # unflagged ids exactly as before flagged rows were kept
     for r in rows:
-        if ids[r['id']] > 1: r['id'] = r['id'] + '-' + hashlib.sha1((r['section'] + r['purpose']).encode()).hexdigest()[:4]
+        if not r['flagged'] and ids[r['id']] > 1: r['id'] = r['id'] + '-' + hashlib.sha1((r['section'] + r['purpose']).encode()).hexdigest()[:4]
+    taken = set(r['id'] for r in rows if not r['flagged'])
+    for r in rows:
+        if not r['flagged']: continue
+        base = r['id']; n = 0
+        while r['id'] in taken:
+            n += 1; r['id'] = base + '-' + hashlib.sha1((r['section'] + r['purpose'] + str(n)).encode()).hexdigest()[:4]
+        taken.add(r['id'])
     for r in rows:
         if apply_translation(r, tr): stats['translated for the app'] += 1
         elif r['app_note']: stats['app note only (names, or not translated)'] += 1
@@ -648,7 +704,8 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
         steps TEXT, words TEXT, time_of_day TEXT, length_min INT, length_note TEXT, count INT, saying TEXT, posture TEXT, breath TEXT, planet TEXT, weekday TEXT, element TEXT, sign TEXT,
         sephirah TEXT, lunar_phase TEXT, archive_id TEXT, work TEXT, book_title TEXT, author TEXT, page TEXT NOT NULL, page_basis TEXT, page_as_recorded TEXT, rights TEXT,
         tradition TEXT, section TEXT, flags TEXT, safety_level TEXT, safety_loads TEXT, safety_not_for TEXT, safety_gentler TEXT, safety_notes TEXT, withheld_note TEXT,
-        original TEXT, translit TEXT, english TEXT, languages TEXT, english_app TEXT, translit_app TEXT, app_basis TEXT, app_note TEXT)''')
+        original TEXT, translit TEXT, english TEXT, languages TEXT, english_app TEXT, translit_app TEXT, app_basis TEXT, app_note TEXT,
+        flagged INT NOT NULL DEFAULT 0, flag_reason TEXT, offer INT NOT NULL DEFAULT 1)''')
     def val(r, c):
         v = r.get(c)
         if c in ('steps', 'words', 'original', 'translit', 'english'): return json.dumps(v or [], ensure_ascii=False)
@@ -672,8 +729,10 @@ def report(rows, stats, left_out, skipped):
     print('  with original tongue', sum(1 for r in rows if r['original']), 'with transliteration', sum(1 for r in rows if r['translit']), 'with English from the book', sum(1 for r in rows if r['english']))
     for k, n in tl.most_common(): print('    tongue', k, n)
     print('  with a count', sum(1 for r in rows if r['count']), 'with the saying quoted', sum(1 for r in rows if r['saying']))
-    print('  left out (harmful or coercive, or flagged by the record)', sum(left_out.values()))
-    for k, n in left_out.most_common(): print('    left out', k, n)
+    print('  flagged (harm, binding, compelling: shown in full with cautions, never offered)', sum(1 for r in rows if r['flagged']))
+    for k, n in collections.Counter(r['flag_reason'].split(':')[0].split(' (')[0] for r in rows if r['flagged']).most_common(): print('    flagged', k, n)
+    print('  flagged with the method withheld (builder\'s limit)', sum(1 for r in rows if r['flagged'] and 'withheld' in r['flags']))
+    print('  not offered as practice (offer = 0)', sum(1 for r in rows if not r['offer']), 'of them unflagged', sum(1 for r in rows if not r['offer'] and not r['flagged']))
     for k, n in stats.most_common(): print('  ', k, n)
     for k, n in skipped.most_common(12): print('   not daily practice:', k, n)
     for k, n in collections.Counter(r['book_title'][:70] for r in rows).most_common(10): print('  book', n, k)

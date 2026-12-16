@@ -24,6 +24,8 @@ import kotlin.math.ln
  *    best item that still fits the time left, until nothing more fits.
  *  - Left out of sets (still in the browser): items of unclear kind, items with a withheld step, items the safety rules mark demanding,
  *    sexual practices unless the owner's switch is on, spells, psalms by need, and prayers whose family ties them to another hour.
+ *  - Never in a set, a course or "Continue" (owner's ruling, 16 Dec 2026): flagged workings (harm, binding, compelling: shown in full with
+ *    cautions so that they can be recognised) and items the table does not offer as practice (offer = 0: a risk to one's own body).
  */
 object DailyPractice {
     data class Item(
@@ -52,7 +54,12 @@ object DailyPractice {
         /** Whether the database holds any English for the item (the book's or the app's); known in the browse list, before an item is opened. */
         val englishInDb: Boolean = false,
         /** The row's place in the table (the generator writes each book's items in the record's order): breaks ties within one page. */
-        val seq: Int = 0) {
+        val seq: Int = 0,
+        /** A working meant to harm, bind, coerce or compel (the record's ethics flag, or its own words); [flagReason] says which, in plain
+         *  words. Shown in full with cautions, never offered (owner's ruling, 16 Dec 2026). */
+        val flagged: Boolean = false, val flagReason: String = "",
+        /** False when the table does not offer the item as a practice (every flagged item, and items the record marks not to offer). */
+        val offer: Boolean = true) {
         val hasOriginal get() = languages.isNotEmpty()
         /** English lines from the book or from the app's translation. */
         val hasEnglish get() = englishInDb || english.isNotEmpty() || englishApp.isNotEmpty()
@@ -199,11 +206,17 @@ object DailyPractice {
                       val maxMinutes: Int? = null, val matchingIds: Set<String>? = null, val showAdult: Boolean = false,
                       val tongue: String? = null, val favourites: Set<String>? = null,
                       /** Only items with English lines, the book's or the app's translation. */
-                      val hasEnglish: Boolean = false)
+                      val hasEnglish: Boolean = false,
+                      /** Flagged workings (harm, binding, compelling) are listed only when the owner's switch is on (off by default). */
+                      val showFlagged: Boolean = false)
     const val ANY_TONGUE = "*"
+    /** Shown on every flagged working (owner's ruling, 16 Dec 2026). */
+    const val FLAGGED_NOTE = "Kept so that you can recognise such a working and understand it. The app never puts it in a set or a course."
+    /** Shown on an item the table does not offer as practice (a risk to one's own body). */
+    const val NOT_OFFERED_NOTE = "Shown as the source prints it. The app does not offer this as a practice."
 
     fun filter(items: List<Item>, f: Filter): List<Item> = items.filter { x ->
-        (f.showAdult || !x.adult) && (f.kind == null || x.kind == f.kind) && (f.family == null || x.family == f.family) &&
+        (f.showAdult || !x.adult) && (f.showFlagged || !x.flagged) && (f.kind == null || x.kind == f.kind) && (f.family == null || x.family == f.family) &&
             (f.time == null || f.time in x.timeOfDay) && (f.planet == null || f.planet in x.planets || planetOfWeekdays(x).contains(f.planet)) &&
             (f.maxMinutes == null || minutesFor(x).minutes <= f.maxMinutes) &&
             (f.matchingIds == null || x.id in f.matchingIds) &&
@@ -224,6 +237,7 @@ object DailyPractice {
 
     /** Whether [it] may go into [set] at all (before weighing). */
     fun eligible(x: Item, set: SetKind, showAdult: Boolean): Boolean {
+        if (x.flagged || !x.offer) return false
         if (x.kind == "unclear" || x.kind == "spell" || x.withheld || x.safetyLevel == "demanding" || (x.adult && !showAdult)) return false
         if (set.slots.none { s -> x.kind in s }) return false
         val t = x.timeOfDay

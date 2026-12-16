@@ -10,8 +10,8 @@ import java.time.LocalDate
  *    table records. Books are sorted by usable items: that number is the book's "rating" here, and it measures how much of the book the
  *    sets can use, not the book's worth.
  *  - [course]: one book's items in the book's own order (pdf or printed page, or the plain-text line where the page field holds
- *    "txt lines a-b"; ties kept in the table's order), divided into days that fit a daily time. Spells, items flagged adult and withheld
- *    items are not in a course; they are counted, never dropped silently.
+ *    "txt lines a-b"; ties kept in the table's order), divided into days that fit a daily time. Flagged workings, items not offered as
+ *    practice, spells, items flagged adult and withheld items are not in a course; they are counted, never dropped silently.
  *  - [review]: every [REVIEW_EVERY]th day begins with a short review of items from earlier days, chosen by a fixed hash (the same every time).
  *  - [streak]: consecutive calendar days with a course day done (any book), up to today, or up to yesterday when today has none yet.
  */
@@ -57,11 +57,15 @@ object CourseOfPractice {
     // ---------------------------------------------------------------------------------------------- what a course leaves out
     /** Why an item is not in a course, or null when it is. Each item is counted once, under the first reason that fits. */
     fun outReason(x: DailyPractice.Item): String? = when {
+        x.flagged -> OUT_FLAGGED
+        !x.offer -> OUT_NOT_OFFERED
         x.withheld -> OUT_WITHHELD
         x.kind == "spell" -> OUT_SPELL
         x.adult -> OUT_ADULT
         else -> null
     }
+    const val OUT_FLAGGED = "flagged workings (harm, binding, compelling)"
+    const val OUT_NOT_OFFERED = "not offered as a practice"
     const val OUT_WITHHELD = "method withheld"
     const val OUT_SPELL = "spells and charms"
     const val OUT_ADULT = "flagged adult"
@@ -123,7 +127,9 @@ object CourseOfPractice {
     data class BookStats(val archiveId: String, val book: String, val author: String, val total: Int, val usable: Int,
                          val byKind: List<Pair<String, Int>>, val withOriginal: Int, val adult: Int, val withheld: Int, val rights: List<String>,
                          /** Items a course of this book would hold. */
-                         val inCourse: Int)
+                         val inCourse: Int,
+                         /** Flagged workings (harm, binding, compelling) in this book. */
+                         val flagged: Int = 0)
 
     /** Counts per book, sorted by usable items (most first), then total, then title. */
     fun bookStats(items: List<DailyPractice.Item>, showAdult: Boolean): List<BookStats> =
@@ -133,7 +139,7 @@ object CourseOfPractice {
                 xs.count { DailyPractice.eligible(it, DailyPractice.SetKind.MORNING, showAdult) || DailyPractice.eligible(it, DailyPractice.SetKind.BEDTIME, showAdult) },
                 xs.groupingBy { it.kind }.eachCount().entries.sortedWith(compareBy({ -it.value }, { it.key })).map { it.key to it.value },
                 xs.count { it.hasOriginal }, xs.count { it.adult }, xs.count { it.withheld },
-                xs.map { it.rights.ifBlank { "not recorded" } }.distinct().sorted(), xs.count { outReason(it) == null })
+                xs.map { it.rights.ifBlank { "not recorded" } }.distinct().sorted(), xs.count { outReason(it) == null }, xs.count { it.flagged })
         }.sortedWith(compareBy({ -it.usable }, { -it.total }, { it.book }))
 
     /** Plain words for the rights the table records. */

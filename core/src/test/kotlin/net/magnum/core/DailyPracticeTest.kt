@@ -77,6 +77,25 @@ class DailyPracticeTest {
         assertEquals(6, DailyPractice.filter(lib, DailyPractice.Filter(kind = "energy", showAdult = true)).size)
     }
 
+    /** Owner's ruling, 16 Dec 2026: flagged workings and items not offered are shown, never chosen; favourites may hold them. */
+    @Test fun flaggedAndNotOfferedNeverInASet() {
+        val bad = (1..8).map { DailyPractice.Item("flag-$it", "prayer", "thanks", "Flagged $it", lengthMin = 1, flagged = true, flagReason = "the record marks it baneful or coercive", offer = false) } +
+            (1..8).map { DailyPractice.Item("nooffer-$it", "breath", "fourfold and rhythmic", "Not offered $it", lengthMin = 1, offer = false) }
+        val all = lib + bad
+        for (x in bad) for (k in DailyPractice.SetKind.values()) { assertFalse(DailyPractice.eligible(x, k, true)) }
+        val favs = bad.map { it.id }.toSet()
+        repeat(30) { n -> for (k in DailyPractice.SetKind.values()) {
+            val s = DailyPractice.build(all, day(d0.plusDays(n.toLong())), k, 60, showAdult = true, favourites = favs)
+            assertTrue(s.none { it.item.flagged || !it.item.offer })
+        } }
+        assertTrue(DailyPractice.filter(all, DailyPractice.Filter()).none { it.flagged })
+        assertEquals(8, DailyPractice.filter(all, DailyPractice.Filter(showFlagged = true)).count { it.flagged })
+        assertEquals(8, DailyPractice.filter(all, DailyPractice.Filter(favourites = favs)).size)   // not-offered favourites listed; flagged hidden with the switch off
+        val c = CourseOfPractice.course(bad.map { it.copy(archiveId = "B") } + lib.take(3).map { it.copy(archiveId = "B") }, 30)
+        assertEquals(3, c.itemCount); assertEquals(mapOf(CourseOfPractice.OUT_FLAGGED to 8, CourseOfPractice.OUT_NOT_OFFERED to 8), c.out)
+        assertEquals(8, CourseOfPractice.bookStats(bad.map { it.copy(archiveId = "B") }, true).single().flagged)
+    }
+
     @Test fun neverChosenAutomatically() {
         val all = (0L..60L).flatMap { n -> DailyPractice.SetKind.entries.flatMap { DailyPractice.build(lib, day(d0.plusDays(n)), it, 60) } }.map { it.item }
         assertTrue(all.none { it.withheld || it.safetyLevel == "demanding" || it.kind == "unclear" || it.kind == "spell" || it.family == "noon" })

@@ -55,6 +55,9 @@ object DailyPracticeStore {
     fun lastRating(ctx: Context, id: String): Int? = p(ctx).getInt("last:$id", 0).takeIf { it in 1..5 }
     fun adult(ctx: Context) = p(ctx).getBoolean("adult", false)
     fun setAdult(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("adult", on).apply()
+    /** Whether Browse lists flagged workings (harm, binding, compelling); off unless the owner turns it on (ruling of 16 Dec 2026). */
+    fun showFlagged(ctx: Context) = p(ctx).getBoolean("show_flagged", false)
+    fun setShowFlagged(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("show_flagged", on).apply()
     fun budget(ctx: Context) = p(ctx).getInt("budget", 15).takeIf { it in DailyPractice.BUDGETS } ?: 15
     /** Starred items (string set "favourites"). [favTick] changes when a star does, so lists read them again. */
     val favTick = mutableIntStateOf(0)
@@ -116,6 +119,7 @@ object DailyPracticeStore {
 }
 
 private val DpWarn = Color(0xFFE0A070)
+private val FlagRed = Color(0xFFC62828)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -204,6 +208,7 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
 private fun DpRow(it: DailyPractice.Item, minutes: String, why: String?, accent: Color, favourite: Boolean = false, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(DailyPractice.kindLabel(it.kind) + (if (it.family != "unclear") " · ${it.family}" else "") + " · $minutes", color = accent, fontSize = 12.sp)
+        if (it.flagged) Text("flagged", color = Color.White, fontSize = 11.sp, modifier = Modifier.padding(vertical = 2.dp).background(FlagRed, RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
         Text((if (favourite) "★ " else "") + it.title, color = Ink, fontSize = 16.sp)
         if (why != null) Text(why, color = Soft, fontSize = 13.sp)
         Text("${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}" + (if (it.safetyLevel.isNotBlank()) " · safety: ${it.safetyLevel}" else "") + (if (it.adult) " · adult" else ""),
@@ -220,6 +225,7 @@ private fun BookRow(b: CourseOfPractice.BookStats, started: String?, accent: Col
         if (b.author.isNotBlank()) Text(b.author, color = Dim, fontSize = 12.sp, maxLines = 1)
         Text("Usable in Morning or Bedtime sets: ${b.usable} of ${b.total} items", color = accent, fontSize = 14.sp)
         Text(b.byKind.joinToString(" · ") { (k, n) -> "${DailyPractice.kindLabel(k)} $n" }, color = Soft, fontSize = 12.sp)
+        Text("Flagged workings (harm, binding, compelling): ${b.flagged}", color = if (b.flagged > 0) FlagRed else Dim, fontSize = 12.sp)
         Text("Original tongue: ${b.withOriginal} · flagged adult: ${b.adult} · withheld: ${b.withheld} · rights as recorded: " +
             b.rights.joinToString("; ") { CourseOfPractice.rightsWords(it) }, color = Dim, fontSize = 12.sp)
         Text("Course: ${b.inCourse} items" + (started?.let { "; $it" } ?: ""), color = Dim, fontSize = 12.sp)
@@ -315,15 +321,23 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
     val ctx = LocalContext.current; val favTick by DailyPracticeStore.favTick
     val favs = remember(favTick) { DailyPracticeStore.favourites(ctx) }
     val matching by produceState<Set<String>?>(null, q) { delay(250); value = if (q.trim().length < 2) null else withContext(Dispatchers.IO) { runCatching { core.dailyPracticeMatching(q) }.getOrDefault(emptySet()) } }
-    val visible = remember(all, adult) { all.filter { adult || !it.adult } }
+    var showFlagged by rememberSaveable { mutableStateOf(DailyPracticeStore.showFlagged(ctx)) }
+    val hiddenFlagged = remember(all, adult) { all.count { it.flagged && (adult || !it.adult) } }
+    val visible = remember(all, adult, showFlagged) { all.filter { (adult || !it.adult) && (showFlagged || !it.flagged) } }
     val kinds = remember(visible) { visible.groupingBy { it.kind }.eachCount() }
     val families = remember(visible, kind) { if (kind == null) emptyMap() else visible.filter { it.kind == kind }.groupingBy { it.family }.eachCount() }
     val tongues = remember(visible) { visible.flatMap { it.languages }.groupingBy { it }.eachCount() }
     val withTongue = remember(visible) { visible.count { it.hasOriginal } }
     val withEnglish = remember(visible) { visible.count { it.hasOriginal && it.hasEnglish } }
     val found = remember(visible, kind, family, time, planet, maxMin, matching, favOnly, favs, tongue, englishOnly) {
-        DailyPractice.filter(visible, DailyPractice.Filter(kind, family, time, planet, maxMin, matching, adult, tongue, if (favOnly) favs else null, englishOnly)) }
+        DailyPractice.filter(visible, DailyPractice.Filter(kind, family, time, planet, maxMin, matching, adult, tongue, if (favOnly) favs else null, englishOnly, showFlagged)) }
     Column {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Show flagged workings (harm, binding, compelling)", color = Soft, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Switch(showFlagged, { showFlagged = it; DailyPracticeStore.setShowFlagged(ctx, it) }, Modifier.semantics { contentDescription = "Show flagged workings (harm, binding, compelling)" }) }
+        Text(if (showFlagged) "$hiddenFlagged flagged workings are listed, each with a red tag. They are never put in a set or a course."
+            else "$hiddenFlagged flagged workings are hidden. Turn the switch on to see them.", color = if (showFlagged) FlagRed else Dim, fontSize = 12.sp,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Search words, books, traditions") })
         @Composable fun label(t: String) = Text(t, color = Soft, fontSize = 12.sp, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
         FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
@@ -372,7 +386,18 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
         TopBar(it?.title ?: "Practice", it?.let { x -> DailyPractice.kindLabel(x.kind) + if (x.family != "unclear") " · ${x.family}" else "" }, accent, onBack)
         if (it == null) { OuroborosLoader("Opening…"); return@Column }
         val mins = DailyPractice.minutesFor(it)
+        val offered = it.offer && !it.flagged
         LazyColumn(Modifier.fillMaxSize()) {
+            if (it.flagged) item { Section("Warning: a flagged working", FlagRed) {
+                Text("What the source says it does: " + it.flagReason.ifBlank { "it is aimed at harming, binding or compelling" } + ".", color = FlagRed, fontSize = 14.sp)
+                if (it.purpose.isNotBlank()) Text("Its purpose, as recorded: ${it.purpose}", fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                if (it.safetyNotes.isNotBlank()) Text(it.safetyNotes, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                if (it.withheldNote.isNotBlank()) Text(it.withheldNote, color = DpWarn, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(DailyPractice.FLAGGED_NOTE, fontSize = 13.sp, modifier = Modifier.padding(top = 6.dp))
+            } }
+            else if (!it.offer) item { Section("Not offered as a practice", DpWarn) {
+                Text(DailyPractice.NOT_OFFERED_NOTE, color = DpWarn, fontSize = 14.sp) } }
+            if (!it.flagged && !it.offer && (it.physical || it.safetyNotes.isNotBlank())) item { SafetySection(it) }
             item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(DailyPractice.SOURCE_LABEL, color = Night, fontSize = 12.sp, modifier = Modifier.background(accent, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 2.dp))
                 Text(it.sourceLine, color = Ink, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
@@ -383,15 +408,8 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                     Text(if (fav) "★ In your favourites" else "☆ Add to favourites", color = accent) }
             } }
             if (why.isNotEmpty()) item { Section("Why this today", accent) { why.forEach { w -> Text("• $w", fontSize = 14.sp) } } }
-            if (it.physical) item { Section("Safety, before you begin", DpWarn) {
-                if (it.withheldNote.isNotBlank()) Text(it.withheldNote, color = DpWarn, fontSize = 14.sp)
-                KV("Level", it.safetyLevel.ifBlank { "not rated" }); KV("Loads", it.safetyLoads)
-                if (it.safetyNotFor.isNotBlank()) Text(it.safetyNotFor, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-                if (it.safetyGentler.isNotBlank()) Text(it.safetyGentler, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-                if (it.safetyNotes.isNotBlank()) Text(it.safetyNotes, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
-                if (it.safetyLevel.isNotBlank() && it.safetyNotFor.isBlank() && it.safetyNotes.isBlank()) Text("No caution is given in the record or by the plain rules; stop if anything hurts.", color = Dim, fontSize = 12.sp)
-            } }
-            if (it.purpose.isNotBlank()) item { Text(it.purpose, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            if (it.physical && (it.offer || it.flagged) && !(it.flagged && it.safetyLevel.isBlank() && it.safetyLoads.isBlank())) item { SafetySection(it) }
+            if (it.purpose.isNotBlank() && !it.flagged) item { Text(it.purpose, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
             if (it.steps.isNotEmpty()) item { Section("Steps", accent) { it.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
             else if (it.withheld) item { Text("The method is withheld.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
             val pics = PracticePictures.of(ctx, it.archiveId, it.page)
@@ -416,7 +434,9 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 KV("Sign", it.sign); KV("Sephirah", it.sephirah); if (it.lengthNote.isNotBlank() && !mins.fromBook) KV("Timing in the record", it.lengthNote)
                 if (it.adult) Text("Sexual practice: recorded as the book gives it (law 6).", color = Dim, fontSize = 12.sp)
             } }
-            item { FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+            if (it.flagged) item { Text("Read aloud, the counter, recording in your voice and logging are off for flagged workings.", color = Dim, fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            if (!it.flagged) item { FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
                 val say = DailyPractice.speakable(it, readTr)
                 if (ttsReady) OutlinedButton({ if (speaking) { tts?.stop(); speaking = false } else { tts?.speak(say, TextToSpeech.QUEUE_FLUSH, null, it.id); speaking = true } }, Modifier.padding(3.dp)) {
                     Text(if (speaking) "Stop reading" else "Read aloud") }
@@ -425,12 +445,12 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 Button({ PracticeLog.log(ctx, it.title, minutes = mins.minutes, notes = "Daily practice · ${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}"); PracticeLogState.tick.intValue++; logged = true },
                     Modifier.padding(3.dp), enabled = !logged) { Text(if (logged) "Logged" else "Log to journal") }
             } }
-            if (hasTongue || it.words.isNotEmpty() || it.english.isNotEmpty()) item {
+            if (!it.flagged && (hasTongue || it.words.isNotEmpty() || it.english.isNotEmpty())) item {
                 Text("Read aloud uses the English" + (if (it.englishApp.isNotEmpty()) ", the app's translation included," else "") +
                     (if (it.translit.isNotEmpty() || it.translitApp.isNotEmpty()) " (and the transliteration if you choose)" else "") + ". Letters of the original are never spoken.",
                     color = Dim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
-            item { MyVoiceSection(id, accent) }
-            item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+            if (!it.flagged) item { MyVoiceSection(id, accent) }
+            if (offered) item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text("After the practice: how was it? (1 to 5; it steers tomorrow's choice)", color = Soft, fontSize = 13.sp)
                 Row { (1..5).forEach { s -> FilterChip(rated == s, { DailyPracticeStore.rate(ctx, id, s); rated = s }, { Text("$s") }, Modifier.padding(2.dp)) } }
                 if (rated != null) Text("Saved on this phone.", color = Dim, fontSize = 12.sp)
@@ -440,6 +460,17 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
     }
 }
 
+
+/** Law 3: the safety fields, shown before the steps (and first of all for an item not offered as practice). */
+@Composable
+private fun SafetySection(it: DailyPractice.Item) = Section("Safety, before you begin", DpWarn) {
+    if (it.withheldNote.isNotBlank() && !it.flagged) Text(it.withheldNote, color = DpWarn, fontSize = 14.sp)
+    KV("Level", it.safetyLevel.ifBlank { "not rated" }); KV("Loads", it.safetyLoads)
+    if (it.safetyNotFor.isNotBlank()) Text(it.safetyNotFor, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+    if (it.safetyGentler.isNotBlank()) Text(it.safetyGentler, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+    if (it.safetyNotes.isNotBlank() && !it.flagged) Text(it.safetyNotes, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+    if (it.safetyLevel.isNotBlank() && it.safetyNotFor.isBlank() && it.safetyNotes.isBlank()) Text("No caution is given in the record or by the plain rules; stop if anything hurts.", color = Dim, fontSize = 12.sp)
+}
 
 /** Pictures cut from the scanned book for an exercise (assets practice_img, made by tools/gen_practice_images.py). Matched by the record's id and the page the item cites. */
 object PracticePictures {
