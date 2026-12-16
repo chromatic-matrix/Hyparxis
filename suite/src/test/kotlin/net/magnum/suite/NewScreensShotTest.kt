@@ -1,0 +1,42 @@
+package net.magnum.suite
+
+import android.graphics.Bitmap
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/** Pictures of the screens added in 0.78 and 0.79, so they are looked at before the owner sees them (private workspace only). */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
+class NewScreensShotTest {
+    @get:Rule val rule = createAndroidComposeRule<SuiteActivity>()
+    @org.junit.Before fun reset() { rule.runOnUiThread { SuiteNav.reset(); SearchState.reset(); TodayState.reset() } }
+    private fun shot(name: String) { rule.waitForIdle(); Thread.sleep(900); rule.waitForIdle()
+        val dir = File("/home/claude/ship/screens").apply { mkdirs() }
+        rule.runOnUiThread { val v = rule.activity.window.decorView
+            val b = Bitmap.createBitmap(v.width.coerceAtLeast(1), v.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888); v.draw(android.graphics.Canvas(b))
+            File(dir, "n_$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
+    private fun step(name: String, block: () -> Unit) { runCatching(block).onFailure { File("/home/claude/ship/screens/n_$name.ERROR.txt").writeText(it.toString().take(3000)) } }
+
+    @Test fun newScreens() {
+        rule.mainClock.autoAdvance = false                       // the candle animates for ever; drive the clock by hand
+        step("candle") { rule.runOnUiThread { rule.activity.getSharedPreferences("candle", 0).edit().putLong("lit", System.currentTimeMillis() - 20 * 60_000L).putInt("minutes", 60).putString("carve", "FIAT LUX\n☉ ᚠᚢᚦ").apply(); CandleState.open.value = true }
+            rule.mainClock.advanceTimeBy(1200); shot("candle_pillar")
+            rule.onNodeWithText("Taper").performClick(); rule.mainClock.advanceTimeBy(600); shot("candle_taper")
+            rule.onNodeWithText("Seven knobs").performClick(); rule.mainClock.advanceTimeBy(600); shot("candle_seven")
+            rule.runOnUiThread { CandleState.open.value = false }; rule.mainClock.advanceTimeBy(300) }
+        rule.mainClock.autoAdvance = true
+        step("lore") { rule.runOnUiThread { SuiteNav.area.value = Area.COSMOS; net.magnum.astra.ExtendedChartState.open.value = true }; rule.waitForIdle(); shot("extended")
+            rule.onNodeWithText("Placements in depth").performClick(); shot("lore_top")
+            rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp() }; shot("lore_scrolled"); rule.runOnUiThread { net.magnum.astra.ExtendedChartState.open.value = false; SuiteNav.reset() } }
+
+        step("desk") { rule.runOnUiThread { DataDeskState.open.value = true }; shot("desk") }
+    }
+}

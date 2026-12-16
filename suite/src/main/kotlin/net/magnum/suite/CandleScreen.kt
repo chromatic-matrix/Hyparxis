@@ -67,17 +67,20 @@ fun CandleScreen(onBack: () -> Unit) {
             // the carving sits at fixed places on the candle and is lost from the top down as the wax goes
             if (carve.isNotBlank() && shape != "seven") clipRect(cx - bw / 2, top, cx + bw / 2, base) {
                 val lines = carve.trim().lines().flatMap { l -> if (shape == "taper") l.map { it.toString() } else l.chunked(when { l.length <= 10 -> 10; else -> 12 }) }.take(if (shape == "taper") 28 else 9)
-                val ts = if (shape == "taper") bw * 0.7f else (bw / 7.2f).coerceAtMost(full / (lines.size + 1.5f)); val step = if (shape == "taper") ts * 1.05f else ts * 1.35f
-                val cut = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = ts; textAlign = android.graphics.Paint.Align.CENTER; color = dark.copy(alpha = 0.95f).toArgb(); typeface = android.graphics.Typeface.SERIF }
-                val lip = android.graphics.Paint(cut).apply { color = Color.White.copy(alpha = 0.35f).toArgb() }
-                val y0 = base - full + full * 0.16f + ts
+                // letters as large as the candle allows: the widest line fills four fifths of its width
+                val probe = android.graphics.Paint().apply { textSize = 100f; typeface = android.graphics.Typeface.SERIF }; val widest = lines.maxOf { probe.measureText(it) }.coerceAtLeast(1f)
+                val ts = if (shape == "taper") bw * 0.7f else (bw * 0.8f * 100f / widest).coerceAtMost(bw * 0.3f).coerceAtMost(full * 0.62f / (lines.size * 1.3f)); val step = if (shape == "taper") ts * 1.05f else ts * 1.3f
+                val deep = Color(wax.red * 0.3f, wax.green * 0.3f, wax.blue * 0.3f)
+                val cut = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textSize = ts; textAlign = android.graphics.Paint.Align.CENTER; color = deep.toArgb(); typeface = android.graphics.Typeface.SERIF; isFakeBoldText = true }
+                val lip = android.graphics.Paint(cut).apply { color = Color.White.copy(alpha = 0.45f).toArgb() }
+                val y0 = base - full + full * (if (shape == "taper") 0.2f else 0.34f) + ts
                 lines.forEachIndexed { i, l -> drawContext.canvas.nativeCanvas.drawText(l, cx + 1.5f, y0 + i * step + 1.5f, lip); drawContext.canvas.nativeCanvas.drawText(l, cx, y0 + i * step, cut) } }
             val tip = if (shape == "seven") base - ceil(7 * left).toInt().coerceIn(0, 7) * (full / 7f) else top
             if (alight) { drawLine(Color(0xFF2A2018), Offset(cx, tip), Offset(cx, tip - bw * 0.10f - 6f), 4f)
                 val sway = (sin(t * 2.3f) * 0.5f + sin(t * 5.1f + 1.3f) * 0.3f + sin(t * 11.7f) * 0.12f) * bw.coerceAtLeast(60f) * 0.05f; val fh = (bw.coerceIn(70f, 220f)) * (0.62f + 0.05f * sin(t * 7.3f) + 0.03f * sin(t * 17f)); val fw = fh * 0.34f; val fy = tip - bw * 0.10f - 4f
                 fun flame(sc: Float) = Path().apply { moveTo(cx, fy + 4f); cubicTo(cx - fw * sc, fy - fh * 0.18f * sc, cx - fw * 0.55f * sc + sway * 0.4f, fy - fh * 0.62f * sc, cx + sway, fy - fh * sc)
                     cubicTo(cx + fw * 0.55f * sc + sway * 0.4f, fy - fh * 0.62f * sc, cx + fw * sc, fy - fh * 0.18f * sc, cx, fy + 4f); close() }
-                drawPath(flame(1f), Brush.verticalGradient(listOf(Color(0xFFFFE9A8), Color(0xFFFFB03A), Color(0xFFE2571C)), fy - fh, fy + 4f)); drawPath(flame(0.52f), Brush.verticalGradient(listOf(Color(0xFFFFFBEA), Color(0xFFFFE08A)), fy - fh * 0.52f, fy)); drawCircle(Color(0xFF3F6BD8).copy(alpha = 0.55f), fw * 0.28f, Offset(cx, fy)) }
+                drawPath(flame(1f), Brush.verticalGradient(listOf(Color(0xFFFFE9A8), Color(0xFFFFB03A), Color(0xFFE2571C)), fy - fh, fy + 4f)); drawPath(flame(0.52f), Brush.verticalGradient(listOf(Color(0xFFFFFBEA), Color(0xFFFFE08A)), fy - fh * 0.52f, fy)); drawCircle(Color(0xFF3F6BD8).copy(alpha = 0.32f), fw * 0.16f, Offset(cx, fy - fh * 0.06f)) }
             drawLine(Color(0x33FFFFFF), Offset(cx - w * 0.3f, base), Offset(cx + w * 0.3f, base), 2f)
         }
         if (panel) Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.46f).background(Color(0xE60A0A14)).verticalScroll(rememberScrollState()).padding(12.dp)) {

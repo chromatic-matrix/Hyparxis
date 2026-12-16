@@ -44,7 +44,7 @@ object TestBench {
         val pm = ctx.getSystemService(Context.POWER_SERVICE) as PowerManager
         appendLine(line(!pm.isPowerSaveMode, "Power saving", if (pm.isPowerSaveMode) "ON. It slows the camera and sensors; turn it off for AR" else "off"))
         if (Build.VERSION.SDK_INT >= 29) pm.currentThermalStatus.let { appendLine(line(it < 3, "Heat", "thermal status $it of 6" + if (it >= 3) ": the phone is hot and will slow itself" else "")) }
-        runCatching { (ctx.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) }.getOrNull()?.let { appendLine(line(it > 20, "Battery", "$it%")) }
+        runCatching { (ctx.getSystemService(Context.BATTERY_SERVICE) as BatteryManager).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) }.getOrNull()?.takeIf { it in 0..100 }?.let { appendLine(line(it > 20, "Battery", "$it%")) }
         val mi = ActivityManager.MemoryInfo().also { (ctx.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager).getMemoryInfo(it) }
         appendLine(line(mi.availMem > 900L * 1048576, "Memory", "${mi.availMem / 1048576} MB free of ${mi.totalMem / 1048576}" + if (mi.lowMemory) " · the system reports low memory" else ""))
         appendLine(line(ctx.dataDir.usableSpace > 500L * 1048576, "Storage", "${ctx.dataDir.usableSpace / 1048576} MB free"))
@@ -65,7 +65,8 @@ object TestBench {
             val backs = cm.cameraIdList.filter { cm.getCameraCharacteristics(it).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK }
             appendLine(line(backs.isNotEmpty(), "Cameras", "${cm.cameraIdList.size} listed, back: ${backs.joinToString(",")}")) }.onFailure { appendLine(line(false, "Cameras", "could not be listed: ${it.message}")) }
         // ARCore
-        val av = runCatching { com.google.ar.core.ArCoreApk.getInstance().checkAvailability(ctx).name }.getOrElse { "could not be asked: ${it.message}" }
+        // the first answer is often "still checking": ask again for up to two seconds
+        val av = runCatching { val apk = com.google.ar.core.ArCoreApk.getInstance(); var a = apk.checkAvailability(ctx); var n = 0; while (a.isTransient && n++ < 10) { Thread.sleep(200); a = apk.checkAvailability(ctx) }; a.name }.getOrElse { "could not be asked: ${it.message}" }
         appendLine(line(av == "SUPPORTED_INSTALLED", "ARCore", "$av · ${ArDiag.arcore(ctx)}"))
         val sp = ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE)
         appendLine(line(null, "Full AR set-up", "focus ${sp.getString("lab_focus", "device")}, draw ${sp.getInt("lab_rate", 60)} a second, camera ${sp.getString("lab_camera", "default")}, light ${sp.getString("torch", "auto")}"))

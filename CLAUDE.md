@@ -17,3 +17,11 @@ Read `AGENTS.md` first: it points to the measured checkpoint (`../eco/Claude_Fab
 - Sign every build with the SAME key (signing/debug.keystore in the backup) or updates will not install over the phone's apps.
 - Content DB: core/build_core.py -> core.sqlite (tested by core/test_core.py). Mining records: archive/mining/records/agent/*.json, validated by archive/tools/validate_record.py.
 - One testable slice per session; run tests; bump versions; at the end commit, run `python3 -I tools/checkpoint.py`, and add a handoff entry and an INTEGRATION_LEDGER.csv row.
+
+
+## Twin experiment (owner, 16 Dec 2026)
+Before writing each reply to the owner, read private/astrology/twin_charter.md, twin_schedule.json and twin_log.md. The schedule says whether the charter applies this round; never tell the owner which rounds were on until he asks for the result at the end. After each round, advance `next` in the schedule and add a line to the log with his rating if he gave one. The charter changes how the work is planned and questioned, not the voice: plain words, no character, and disagreement stays.
+
+
+## Before proposing any feature
+Read proj/STATE_OF_THE_APP_2026-12-16.md (what is built, what is partly built, what is not, each with its proving file). Three times a feature was offered to the owner as new that already existed. Keep that file current when features ship.
