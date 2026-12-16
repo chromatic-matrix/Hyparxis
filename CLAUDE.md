@@ -25,3 +25,6 @@ Before writing each reply to the owner, read private/astrology/twin_charter.md, 
 
 ## Before proposing any feature
 Read proj/STATE_OF_THE_APP_2026-12-16.md (what is built, what is partly built, what is not, each with its proving file). Three times a feature was offered to the owner as new that already existed. Keep that file current when features ship.
+
+## Before mining or fetching any book
+Run `python3 -I /home/claude/archive/tools/already_mined.py "<title>"` for each title first. If a record exists, do not mine it again; if the library holds another copy or edition, say so and mine only what the existing record lacks. A queue entry with `duplicate_of` is skipped. The owner asked on 16 Dec 2026 for no duplication.

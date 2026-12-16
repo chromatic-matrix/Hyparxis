@@ -630,8 +630,9 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 if not page: stats['dropped: no page'] += 1; continue
                 r = val
                 sig = (work, r['title'].lower(), page, r['kind'])
-                if sig in seen: stats['duplicate copy'] += 1; continue
-                seen.add(sig)
+                sig2 = (work, r['title'].lower(), page, json.dumps(r.get('steps'), sort_keys=True, default=str), json.dumps(r.get('words'), sort_keys=True, default=str))   # the same working filed in two sections of one record, under two kinds
+                if sig in seen or sig2 in seen: stats['duplicate copy'] += 1; continue
+                seen.add(sig); seen.add(sig2)
                 r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
                          page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'paraphrase', section=sec)
                 rows.append(r)
