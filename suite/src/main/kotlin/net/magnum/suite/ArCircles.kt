@@ -135,7 +135,7 @@ object ArCircles {
 
 
 /** Circles beyond the built-in five: every version of the owner's Nova Genesis cloth (assets ar/ng) and plates cut from old printed books (assets ar/plates, with a manifest that names book, year and page). */
-internal data class ExtraCircle(val key: String, val title: String, val file: String, val source: String, val note: String)
+internal data class ExtraCircle(val key: String, val title: String, val file: String, val source: String, val note: String, val turn: Float = 0f)
 internal object ArExtra {
     @Volatile private var cached: List<ExtraCircle>? = null
     fun list(ctx: android.content.Context): List<ExtraCircle> = cached ?: run {
@@ -144,7 +144,9 @@ internal object ArExtra {
             out += ExtraCircle("ng:$n", "Nova Genesis ${n.removePrefix("NG-00").trimStart('0')} (yours)", "ar/ng/$f", "Your own design, $n, from your Drive", "") } }
         runCatching { val a = org.json.JSONArray(ctx.assets.open("ar/plates/manifest.json").bufferedReader().use { it.readText() })
             for (i in 0 until a.length()) { val o = a.getJSONObject(i); val id = o.getString("id")
-                out += ExtraCircle("plate:$id", o.optString("title", id), "ar/plates/$id.webp", o.optString("source"), listOf(o.optString("tradition"), o.optString("note")).filter { it.isNotBlank() && it != "null" }.joinToString(". ")) } }
+                out += ExtraCircle("plate:$id", o.optString("title", id), "ar/plates/$id.webp", o.optString("source"), listOf(o.optString("tradition"), o.optString("note"), o.optString("east").let { e -> when { e.startsWith("top") -> "East is marked at the top of the plate and is laid to the East"; e.startsWith("North is the top") -> "The plate prints North at the top; it is turned here so its East lies to the East"; else -> "The source does not say which side faces East; the top of the plate is laid to the East" } }).filter { it.isNotBlank() && it != "null" }.joinToString(". "), if (o.optString("east").startsWith("North is the top")) -90f else 0f) } }
         out.also { cached = it } }
+    /** The plate as a bitmap, turned when its printed top is not East. */
+    fun load(ctx: android.content.Context, e: ExtraCircle): android.graphics.Bitmap? = asset(ctx, e.file, 2048)?.let { b -> if (e.turn == 0f) b else android.graphics.Bitmap.createBitmap(b, 0, 0, b.width, b.height, android.graphics.Matrix().apply { postRotate(e.turn) }, true) }
     fun find(ctx: android.content.Context, key: String): ExtraCircle? = if (key.startsWith("ng:") || key.startsWith("plate:")) list(ctx).firstOrNull { it.key == key } else null
 }

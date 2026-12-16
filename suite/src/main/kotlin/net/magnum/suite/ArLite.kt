@@ -147,7 +147,7 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
     // ---- the circle at your feet ----
     LaunchedEffect(circle, feet, triangle, east) { val out = withContext(Dispatchers.Default) { synchronized(cache) { cache.keys.filter { it.startsWith("c:") && it != "c:$circle" }.forEach { cache.remove(it) } }
         val bmp = when (circle) { "art" -> art("c:art") { CircleOfArt.bitmap(ctx, 2048) }; "heptameron" -> art("c:heptameron") { heptameronBitmap(ctx, 2048) }; "nova" -> art("c:nova") { asset(ctx, "ar/nova_genesis.webp", 2048) }
-            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { asset(ctx, e.file, 2048) } } }
+            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { ArExtra.load(ctx, e) } } }
         val ext = when (circle) { "goetia" -> ArCircles.GOETIA_EXTENT; "kos" -> ArCircles.KEY_EXTENT; else -> 1f }; val m = feet * 0.3048f * ext
         val list = mutableListOf<Quad>(); if (bmp != null) list += Quad(listOf(bmp), ArLens.floor(0f, 0f, m, m, east), 12, true)
         if (circle == "goetia" && triangle >= 0) art("tri") { ArCircles.goetiaTriangle(1024) }?.let { t -> val u = feet / 9f * 0.3048f; val side = 3f * u; val b = east + 90.0 * triangle; val (e, n) = dirE(b, feet / 2f * 0.3048f + 2f * u + side * 0.2887f)

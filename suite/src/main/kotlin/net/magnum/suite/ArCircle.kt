@@ -471,7 +471,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         synchronized(cache) { cache.keys.filter { it.startsWith("c:") && it != "c:$circle" }.forEach { cache.remove(it) } }
         val bmp = withContext(Dispatchers.Default) { when (circle) { "art" -> art("c:art") { CircleOfArt.bitmap(ctx, 2048) }; "heptameron" -> art("c:heptameron") { heptameronBitmap(ctx) }
             "nova" -> art("c:nova") { asset(ctx, "ar/nova_genesis.webp", 2048) }
-            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { asset(ctx, e.file, 2048) } } } }
+            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { ArExtra.load(ctx, e) } } } }
         val tri = if (circle == "goetia" && triangle >= 0) withContext(Dispatchers.Default) { art("tri") { ArCircles.goetiaTriangle(1024) } } else null
         val ext = when (circle) { "goetia" -> ArCircles.GOETIA_EXTENT; "kos" -> ArCircles.KEY_EXTENT; else -> 1f }
         clearLayer("circle"); val m = feet * 0.3048f * ext
