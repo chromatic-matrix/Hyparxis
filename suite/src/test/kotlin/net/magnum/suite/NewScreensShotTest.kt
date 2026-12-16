@@ -42,6 +42,13 @@ class NewScreensShotTest {
             rule.onNodeWithText("Morning").performClick(); rule.waitForIdle(); shot("daily_morning"); rule.onNodeWithText("Bedtime").performClick(); rule.waitForIdle(); shot("daily_bedtime")
             // one item of the set (if the set is not empty): tongues, favourite star, own-voice section
             runCatching { rule.onNodeWithText("Books").performClick(); rule.waitForIdle(); shot("daily_books"); rule.onNodeWithText("Morning").performClick(); rule.waitForIdle() }
+            runCatching { val ctx = rule.activity; val pics = net.magnum.ui.PracticePictures.of(ctx, "ARCHIVE-BOOK-PDG-0010", "64")
+                val b = pics.firstOrNull()?.let { net.magnum.ui.PracticePictures.bitmap(ctx, it.file) }
+                java.io.File("/home/claude/ship/screens/n_daily_pictures_data.txt").writeText("pics=${pics.size} bitmap=${b?.width}x${b?.height} caption=${pics.firstOrNull()?.caption}") }
+            runCatching { rule.onNodeWithText("Browse the library").performClick(); rule.waitForIdle()
+                rule.onNodeWithText("Search words, books, traditions").performTextInput("alternate swinging"); Thread.sleep(900); rule.waitForIdle(); rule.onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(hasText("Exercise No.", substring = true)); rule.waitForIdle()
+                rule.onAllNodesWithText("Exercise No.", substring = true)[0].performClick(); rule.waitForIdle(); Thread.sleep(300); rule.waitForIdle(); shot("daily_pictures")
+                rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle(); rule.onNodeWithText("Morning").performClick(); rule.waitForIdle() }.onFailure { java.io.File("/home/claude/ship/screens/n_daily_pictures.ERROR.txt").writeText(it.toString().take(1500)) }
             runCatching { rule.onAllNodesWithText("From a book:", substring = true)[0].performClick(); rule.waitForIdle(); shot("daily_item") }
             rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = false } }
         step("desk") { rule.runOnUiThread { DataDeskState.open.value = true }; shot("desk") }
