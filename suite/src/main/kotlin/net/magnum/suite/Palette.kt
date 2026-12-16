@@ -45,6 +45,7 @@ object Palette {
         add(PaletteItem("How to: the guide", "Every main tool, where it is and how to use it", "help how to guide manual tutorial", "Go") { net.magnum.ui.GuideState.open.value = true })
         add(PaletteItem("Show the welcome tour again", "the first-run tour", "tour welcome start intro onboarding", "Do") { ctx?.let { net.magnum.ui.Tour.reset(it) } })
         add(PaletteItem("Practice journal", "Your log, streak and check-ins due", "journal log diary practice streak", "Go") { SuiteNav.area.value = Area.TODAY; TodayState.journal.value = true })
+        add(PaletteItem("Daily practice", "Morning and bedtime sets from your books: prayers, affirmations, breath, meditation", "daily practice morning bedtime affirmation prayer breath meditation autosuggestion mantra routine", "Go") { net.magnum.ui.DailyPracticeState.open.value = true })
         listOf(Triple("Lunar mansions", "the 28 stations of the Moon", net.magnum.astra.MansionState.open), Triple("Year ahead", "phases, ingresses, stations, eclipses", net.magnum.astra.YearState.open),
             Triple("Behenian stars", "the fifteen stars", net.magnum.ui.BehenianState.open), Triple("Circle of art", "the 9 ft circle and AR", net.magnum.ui.ArtCircleState.open), Triple("AR studio", "circles, pentagrams, hexagrams, the Tree to walk, talismans and candles in your room", ArCircleState.open),
             Triple("Candle", "a candle that burns for the time you set, any colour, carved with your words, runes and signs", CandleState.open),

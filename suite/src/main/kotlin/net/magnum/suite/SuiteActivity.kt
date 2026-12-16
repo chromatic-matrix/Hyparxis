@@ -82,6 +82,7 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; ArCircleScreen { ArCircleState.open.value = false }; return }
     if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; DataDeskScreen { DataDeskState.open.value = false }; return }
     if (CandleState.open.value) { androidx.activity.compose.BackHandler { CandleState.open.value = false }; CandleScreen { CandleState.open.value = false }; return }
+    if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false }; return }
     Column(Modifier.fillMaxSize().background(Night)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             holder.SaveableStateProvider(area.name) {

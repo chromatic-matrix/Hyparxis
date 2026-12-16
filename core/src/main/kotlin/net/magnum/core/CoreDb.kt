@@ -306,6 +306,31 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
                 fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
                 buildList { while (c.moveToNext()) add(PlacementLore.Statement(s(0), s(1), s(2), s(3), s(4), s(5), s(6), s(7), s(8), s(9), s(10), s(11), s(12), s(13), s(14), s(15),
                     if (c.isNull(16)) null else c.getInt(16), if (c.isNull(17)) null else c.getInt(17))) } } }
+    // --- Daily practice library (table daily_practice, tools/gen_daily_practice.py; read by DailyPractice).
+    /** Whether this build's database carries the daily practice library. */
+    fun hasDailyPractice(): Boolean = q("SELECT name FROM sqlite_master WHERE type='table' AND name='daily_practice'").use { it.moveToFirst() }
+    private fun csv(s: String?): Set<String> = (s ?: "").split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    private val dpCols = """id,kind,family,title,purpose,time_of_day,length_min,length_note,count,posture,breath,planet,weekday,element,sign,sephirah,lunar_phase,
+        archive_id,book_title,author,page,page_basis,rights,tradition,section,flags,safety_level,safety_loads,safety_not_for,safety_gentler,safety_notes,withheld_note,
+        LENGTH(steps)+LENGTH(words)-4"""
+    private fun dpRow(c: android.database.Cursor, full: Boolean): DailyPractice.Item {
+        fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+        fun n(i: Int) = if (c.isNull(i)) null else c.getInt(i)
+        return DailyPractice.Item(s(0), s(1), s(2), s(3), s(4), if (full) jsonList(s(33)) else emptyList(), if (full) jsonList(s(34)) else emptyList(),
+            csv(s(5)), n(6), s(7), n(8), s(9), s(10), csv(s(11)), csv(s(12)), s(13), s(14), s(15), csv(s(16)), s(17), s(18), s(19), s(20), s(21).ifBlank { "pdf" },
+            s(22), s(23), s(24), csv(s(25)), s(26), s(27), s(28), s(29), s(30), s(31), (n(32) ?: 0).coerceAtLeast(0))
+    }
+    /** Every item without its steps and words (enough to browse and to build the day's sets). */
+    fun dailyPracticeItems(): List<DailyPractice.Item> = if (!hasDailyPractice()) emptyList() else
+        q("SELECT $dpCols FROM daily_practice ORDER BY kind, family, title").use { c -> buildList { while (c.moveToNext()) add(dpRow(c, false)) } }
+    /** One item with its steps and spoken words. */
+    fun dailyPracticeItem(id: String): DailyPractice.Item? = if (!hasDailyPractice()) null else
+        q("SELECT $dpCols, steps, words FROM daily_practice WHERE id=?", id).use { c -> if (c.moveToFirst()) dpRow(c, true) else null }
+    /** Ids of the items whose title, purpose, steps, words, book or tradition contain [text] (case-insensitive). */
+    fun dailyPracticeMatching(text: String): Set<String> = if (!hasDailyPractice() || text.isBlank()) emptySet() else
+        q("SELECT id FROM daily_practice WHERE title LIKE ? OR purpose LIKE ? OR steps LIKE ? OR words LIKE ? OR book_title LIKE ? OR tradition LIKE ?",
+            *Array(6) { "%${text.trim()}%" }).use { c -> buildSet { while (c.moveToNext()) add(c.getString(0)) } }
+
     /** File name and size of the owner's own PDF for each source (to find it on the phone). */
     fun sourceFiles(): List<Triple<String, String, Long>> = runCatching { q("SELECT f.archive_id, f.filename, COALESCE(f.bytes,0) FROM source_file f").use { c -> buildList { while (c.moveToNext()) add(Triple(c.getString(0), c.getString(1), c.getLong(2))) } } }.getOrDefault(emptyList())
     fun sourceTitle(archiveId: String): String = runCatching { q("SELECT title FROM source WHERE archive_id=?", archiveId).use { c -> if (c.moveToNext()) c.getString(0) else archiveId } }.getOrDefault(archiveId)

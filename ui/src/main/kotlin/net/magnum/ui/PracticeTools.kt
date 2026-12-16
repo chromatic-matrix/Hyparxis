@@ -132,11 +132,11 @@ private fun Bar(label: String, frac: Double, accent: Color) = Row(Modifier.fillM
 // ------------------------------------------------------------------ mantra and affirmation counter (practice.html)
 
 @Composable
-fun CounterScreen(accent: Color, onBack: () -> Unit) {
+fun CounterScreen(accent: Color, initialText: String = "", initialGoal: Int? = null, onBack: () -> Unit) {
     val ctx = LocalContext.current; val haptic = LocalHapticFeedback.current
-    var text by rememberSaveable { mutableStateOf("") }
+    var text by rememberSaveable { mutableStateOf(initialText) }
     var n by rememberSaveable { mutableIntStateOf(0) }
-    var goal by rememberSaveable { mutableStateOf("108") }
+    var goal by rememberSaveable { mutableStateOf((initialGoal ?: 108).toString()) }
     val g = goal.toIntOrNull() ?: 0
     Column(Modifier.fillMaxSize()) {
         TopBar("Counter", "Mantras, names and affirmations", accent, onBack)

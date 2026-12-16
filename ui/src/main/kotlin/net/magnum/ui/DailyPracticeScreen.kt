@@ -1,0 +1,236 @@
+package net.magnum.ui
+
+import android.content.Context
+import android.speech.tts.TextToSpeech
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
+import net.magnum.core.AstroEngine
+import net.magnum.core.CoreDb
+import net.magnum.core.DailyPractice
+import net.magnum.core.PracticeLog
+import net.magnum.core.Settings
+import java.time.LocalDate
+import java.time.ZonedDateTime
+
+/** Opens the Daily practice place (from the Today card, the command palette). */
+object DailyPracticeState { val open = mutableStateOf(false) }
+
+/**
+ * What the owner sets and gives in Daily practice, kept on this phone (store "daily_practice"): ratings, the adult switch, the time budget,
+ * and the day's chosen sets (so a set does not change when the screen is reopened; a rating steers tomorrow's choice, not today's).
+ */
+object DailyPracticeStore {
+    private fun p(ctx: Context) = ctx.getSharedPreferences("daily_practice", Context.MODE_PRIVATE)
+    /** Average stars by item id. */
+    fun ratings(ctx: Context): Map<String, Double> = p(ctx).all.mapNotNull { (k, v) ->
+        if (!k.startsWith("rating:")) null else (v as? String)?.split(',')?.let { a -> val s = a[0].toDoubleOrNull(); val n = a.getOrNull(1)?.toDoubleOrNull()
+            if (s != null && n != null && n > 0) k.removePrefix("rating:") to s / n else null } }.toMap()
+    fun rate(ctx: Context, id: String, stars: Int) {
+        val a = (p(ctx).getString("rating:$id", "0,0") ?: "0,0").split(','); val s = (a[0].toIntOrNull() ?: 0) + stars; val n = (a.getOrNull(1)?.toIntOrNull() ?: 0) + 1
+        p(ctx).edit().putString("rating:$id", "$s,$n").putInt("last:$id", stars).apply()
+    }
+    fun lastRating(ctx: Context, id: String): Int? = p(ctx).getInt("last:$id", 0).takeIf { it in 1..5 }
+    fun adult(ctx: Context) = p(ctx).getBoolean("adult", false)
+    fun setAdult(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("adult", on).apply()
+    fun budget(ctx: Context) = p(ctx).getInt("budget", 15).takeIf { it in DailyPractice.BUDGETS } ?: 15
+    fun setBudget(ctx: Context, b: Int) = p(ctx).edit().putInt("budget", b).apply()
+
+    /** The [set] for [day]: the one chosen earlier today for this budget and switch if there is one, else a new choice, which is kept. */
+    fun setFor(ctx: Context, items: List<DailyPractice.Item>, day: DailyPractice.Day, set: DailyPractice.SetKind, budget: Int, adult: Boolean): List<DailyPractice.Chosen> {
+        val key = "set:${set.name}:${day.date}:$budget:$adult"; val ratings = ratings(ctx)
+        val byId = items.associateBy { it.id }
+        p(ctx).getString(key, null)?.let { saved ->
+            val ids = saved.split(',').filter { it.isNotBlank() }
+            if (ids.all { it in byId }) return ids.map { id -> val it = byId.getValue(id); DailyPractice.Chosen(it, DailyPractice.minutesFor(it), DailyPractice.reasons(it, day, set, ratings)) }
+        }
+        val chosen = DailyPractice.build(items, day, set, budget, ratings, adult)
+        val e = p(ctx).edit()
+        p(ctx).all.keys.filter { it.startsWith("set:") && it.split(':').getOrNull(2)?.let { d -> runCatching { LocalDate.parse(d).isBefore(day.date) }.getOrDefault(true) } == true }.forEach { e.remove(it) }
+        e.putString(key, chosen.joinToString(",") { it.item.id }).apply()
+        return chosen
+    }
+}
+
+private val DpWarn = Color(0xFFE0A070)
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
+    val ctx = LocalContext.current; val core = remember { CoreDb.get(ctx) }
+    var tab by rememberSaveable { mutableStateOf("morning") }
+    var budget by rememberSaveable { mutableIntStateOf(DailyPracticeStore.budget(ctx)) }
+    var adult by rememberSaveable { mutableStateOf(DailyPracticeStore.adult(ctx)) }
+    var openId by rememberSaveable { mutableStateOf<String?>(null) }
+    var openWhy by rememberSaveable { mutableStateOf("") }
+    var counterFor by remember { mutableStateOf<DailyPractice.Item?>(null) }
+    val items by produceState<List<DailyPractice.Item>?>(null) { value = withContext(Dispatchers.IO) { runCatching { core.dailyPracticeItems() }.getOrDefault(emptyList()) } }
+    val today by produceState<DailyPractice.Day?>(null) { value = withContext(Dispatchers.Default) { runCatching {
+        val now = ZonedDateTime.now(Settings.current.zone); val m = AstroEngine().moon(now); DailyPractice.day(now.toLocalDate(), m.phaseName, m.waxing) }.getOrNull() } }
+
+    counterFor?.let { it -> BackHandler { counterFor = null }
+        CounterScreen(accent, initialText = it.words.firstOrNull()?.take(120) ?: it.title, initialGoal = it.count) { counterFor = null }; return }
+    openId?.let { id -> BackHandler { openId = null }
+        DailyPracticeItemScreen(core, id, openWhy.split('\n').filter { it.isNotBlank() }, accent, onCounter = { counterFor = it }) { openId = null }; return }
+    fun open(id: String, why: List<String>) { openWhy = why.joinToString("\n"); openId = id }
+
+    val set = if (tab == "bedtime") DailyPractice.SetKind.BEDTIME else DailyPractice.SetKind.MORNING
+    val all = items; val d = today
+    val chosen = remember(all, d, set, budget, adult, tab) { if (all.isNullOrEmpty() || d == null || tab == "browse") emptyList() else DailyPracticeStore.setFor(ctx, all, d, set, budget, adult) }
+    Column(Modifier.fillMaxSize()) {
+        TopBar("Daily practice", "Things to say, pray, breathe and do, from your books", accent, onBack)
+        LazyColumn(Modifier.fillMaxSize()) {
+            item { Text(DailyPractice.NOTICE, color = Soft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
+                listOf("morning" to "Morning", "bedtime" to "Bedtime", "browse" to "Browse the library").forEach { (k, l) ->
+                    FilterChip(tab == k, { tab = k }, { Text(l) }, Modifier.padding(3.dp)) } } }
+            item { Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Show sexual practices (adult)", color = Soft, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                Switch(adult, { adult = it; DailyPracticeStore.setAdult(ctx, it) }, Modifier.semantics { contentDescription = "Show sexual practices (adult)" }) } }
+            when {
+                all == null -> item { OuroborosLoader("Opening the library…") }
+                all.isEmpty() -> item { Text("This build carries no daily practice table (tools/gen_daily_practice.py has not been run).", color = DpWarn, modifier = Modifier.padding(16.dp)) }
+                tab == "browse" -> item { DailyPracticeBrowser(core, all, adult, accent) { open(it, emptyList()) } }
+                else -> {
+                    item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
+                        Text("Time you have:", color = Soft, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterVertically).padding(end = 6.dp))
+                        DailyPractice.BUDGETS.forEach { b -> FilterChip(budget == b, { budget = b; DailyPracticeStore.setBudget(ctx, b) }, { Text("$b min") }, Modifier.padding(3.dp)) } } }
+                    if (d == null) item { OuroborosLoader("Reading the day…") }
+                    else {
+                        item { Text("${set.label} set for ${DailyPractice.weekdayName(d.date.dayOfWeek)}, day of ${d.ruler}; the Moon is ${d.moonWords}. " +
+                            "${chosen.size} item${if (chosen.size == 1) "" else "s"}, ${DailyPractice.total(chosen)} of $budget min. The set stays the same all day; nothing in it comes back tomorrow.",
+                            color = Dim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+                        if (chosen.isEmpty()) item { Text("Nothing in the library fits $budget minutes for this set today. Try a longer time.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
+                        items(chosen, key = { it.item.id }) { c -> DpRow(c.item, c.minutes.note, c.why.firstOrNull(), accent) { open(c.item.id, c.why) } }
+                    }
+                }
+            }
+            item { Spacer(Modifier.height(32.dp)) }
+        }
+    }
+}
+
+@Composable
+private fun DpRow(it: DailyPractice.Item, minutes: String, why: String?, accent: Color, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Text(DailyPractice.kindLabel(it.kind) + (if (it.family != "unclear") " · ${it.family}" else "") + " · $minutes", color = accent, fontSize = 12.sp)
+        Text(it.title, color = Ink, fontSize = 16.sp)
+        if (why != null) Text(why, color = Soft, fontSize = 13.sp)
+        Text("${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}" + (if (it.safetyLevel.isNotBlank()) " · safety: ${it.safetyLevel}" else "") + (if (it.adult) " · adult" else ""),
+            color = Dim, fontSize = 12.sp, maxLines = 2)
+        HorizontalDivider(Modifier.padding(top = 8.dp), color = Dim.copy(alpha = 0.25f))
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, adult: Boolean, accent: Color, onOpen: (String) -> Unit) {
+    var q by rememberSaveable { mutableStateOf("") }
+    var kind by rememberSaveable { mutableStateOf<String?>(null) }; var family by rememberSaveable { mutableStateOf<String?>(null) }
+    var time by rememberSaveable { mutableStateOf<String?>(null) }; var planet by rememberSaveable { mutableStateOf<String?>(null) }
+    var maxMin by rememberSaveable { mutableStateOf<Int?>(null) }
+    val matching by produceState<Set<String>?>(null, q) { delay(250); value = if (q.trim().length < 2) null else withContext(Dispatchers.IO) { runCatching { core.dailyPracticeMatching(q) }.getOrDefault(emptySet()) } }
+    val visible = remember(all, adult) { all.filter { adult || !it.adult } }
+    val kinds = remember(visible) { visible.groupingBy { it.kind }.eachCount() }
+    val families = remember(visible, kind) { if (kind == null) emptyMap() else visible.filter { it.kind == kind }.groupingBy { it.family }.eachCount() }
+    val found = remember(visible, kind, family, time, planet, maxMin, matching) {
+        DailyPractice.filter(visible, DailyPractice.Filter(kind, family, time, planet, maxMin, matching, adult)) }
+    Column {
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Search words, books, traditions") })
+        @Composable fun label(t: String) = Text(t, color = Soft, fontSize = 12.sp, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
+        label("Kind")
+        FlowRow(Modifier.padding(horizontal = 12.dp)) {
+            FilterChip(kind == null, { kind = null; family = null }, { Text("All") }, Modifier.padding(2.dp))
+            DailyPractice.KIND_LABEL.keys.filter { it in kinds }.forEach { k -> FilterChip(kind == k, { kind = if (kind == k) null else k; family = null }, { Text("${DailyPractice.kindLabel(k)} · ${kinds[k]}", fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        if (families.isNotEmpty()) { label("Family")
+            FlowRow(Modifier.padding(horizontal = 12.dp)) { families.entries.sortedWith(compareBy({ it.key == "unclear" }, { it.key })).forEach { (f, n) ->
+                FilterChip(family == f, { family = if (family == f) null else f }, { Text("$f · $n", fontSize = 12.sp) }, Modifier.padding(2.dp)) } } }
+        label("Time of day the book gives")
+        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.TIMES.forEach { t -> FilterChip(time == t, { time = if (time == t) null else t }, { Text(t, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        label("Planet or its day")
+        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.PLANETS.forEach { p -> FilterChip(planet == p, { planet = if (planet == p) null else p }, { Text(p, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        label("Length")
+        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.BUDGETS.forEach { b -> FilterChip(maxMin == b, { maxMin = if (maxMin == b) null else b }, { Text("up to $b min", fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        Text("${found.size} item${if (found.size == 1) "" else "s"}" + (if (found.size > SHOW) "; the first $SHOW are shown, narrow the search to see the rest" else "") +
+            ". Lengths the book does not give are the app's estimate.", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(16.dp, 8.dp))
+        found.take(SHOW).forEach { DpRow(it, DailyPractice.minutesFor(it).note, null, accent) { onOpen(it.id) } }
+    }
+}
+private const val SHOW = 150
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent: Color, onCounter: (DailyPractice.Item) -> Unit, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val item by produceState<DailyPractice.Item?>(null, id) { value = withContext(Dispatchers.IO) { runCatching { core.dailyPracticeItem(id) }.getOrNull() } }
+    var tts by remember { mutableStateOf<TextToSpeech?>(null) }; var ttsReady by remember { mutableStateOf(false) }; var speaking by remember { mutableStateOf(false) }
+    DisposableEffect(Unit) { val t = TextToSpeech(ctx) { ttsReady = it == TextToSpeech.SUCCESS }; tts = t; onDispose { t.stop(); t.shutdown() } }
+    var rated by remember(id) { mutableStateOf(DailyPracticeStore.lastRating(ctx, id)) }
+    var logged by remember(id) { mutableStateOf(false) }
+    val it = item
+    Column(Modifier.fillMaxSize()) {
+        TopBar(it?.title ?: "Practice", it?.let { x -> DailyPractice.kindLabel(x.kind) + if (x.family != "unclear") " · ${x.family}" else "" }, accent, onBack)
+        if (it == null) { OuroborosLoader("Opening…"); return@Column }
+        val mins = DailyPractice.minutesFor(it)
+        LazyColumn(Modifier.fillMaxSize()) {
+            item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Text(DailyPractice.SOURCE_LABEL, color = Night, fontSize = 12.sp, modifier = Modifier.background(accent, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 2.dp))
+                Text(it.sourceLine, color = Ink, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
+                Text(if (it.rights == "public domain") "The book is in the public domain; the record may give its own words." else "Restated from the book in the reader's words; short quotations only.",
+                    color = Dim, fontSize = 12.sp)
+                if (it.tradition.isNotBlank()) Text("Tradition: ${it.tradition}", color = Soft, fontSize = 13.sp)
+            } }
+            if (why.isNotEmpty()) item { Section("Why this today", accent) { why.forEach { w -> Text("• $w", fontSize = 14.sp) } } }
+            if (it.physical) item { Section("Safety, before you begin", DpWarn) {
+                if (it.withheldNote.isNotBlank()) Text(it.withheldNote, color = DpWarn, fontSize = 14.sp)
+                KV("Level", it.safetyLevel.ifBlank { "not rated" }); KV("Loads", it.safetyLoads)
+                if (it.safetyNotFor.isNotBlank()) Text(it.safetyNotFor, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                if (it.safetyGentler.isNotBlank()) Text(it.safetyGentler, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                if (it.safetyNotes.isNotBlank()) Text(it.safetyNotes, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+                if (it.safetyLevel.isNotBlank() && it.safetyNotFor.isBlank() && it.safetyNotes.isBlank()) Text("No caution is given in the record or by the plain rules; stop if anything hurts.", color = Dim, fontSize = 12.sp)
+            } }
+            if (it.purpose.isNotBlank()) item { Text(it.purpose, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            if (it.steps.isNotEmpty()) item { Section("Steps", accent) { it.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
+            else if (it.withheld) item { Text("The method is withheld.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
+            if (it.words.isNotEmpty()) item { Section("Words, as the record gives them", accent) { it.words.forEach { w -> Text(w, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 2.dp)) } } }
+            item { Section("Details", accent) {
+                KV("Length", mins.note); it.count?.let { c -> KV("Repetitions", "$c") }; KV("Time of day", it.timeOfDay.joinToString(", ")); KV("Posture", it.posture); KV("Breath", it.breath)
+                KV("Planet", it.planets.joinToString(", ")); KV("Day", it.weekdays.joinToString(", ")); KV("Moon", it.lunarPhases.joinToString(", ")); KV("Element", it.element)
+                KV("Sign", it.sign); KV("Sephirah", it.sephirah); if (it.lengthNote.isNotBlank() && !mins.fromBook) KV("Timing in the record", it.lengthNote)
+                if (it.adult) Text("Sexual practice: recorded as the book gives it (law 6).", color = Dim, fontSize = 12.sp)
+            } }
+            item { FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                val say = (listOf(it.title) + it.words.ifEmpty { it.steps }).joinToString(". ")
+                if (ttsReady) OutlinedButton({ if (speaking) { tts?.stop(); speaking = false } else { tts?.speak(say, TextToSpeech.QUEUE_FLUSH, null, it.id); speaking = true } }, Modifier.padding(3.dp)) {
+                    Text(if (speaking) "Stop reading" else "Read aloud") }
+                OutlinedButton({ onCounter(it) }, Modifier.padding(3.dp)) { Text("Counter" + (it.count?.let { c -> " ($c)" } ?: "")) }
+                Button({ PracticeLog.log(ctx, it.title, minutes = mins.minutes, notes = "Daily practice · ${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}"); PracticeLogState.tick.intValue++; logged = true },
+                    Modifier.padding(3.dp), enabled = !logged) { Text(if (logged) "Logged" else "Log to journal") }
+            } }
+            item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Text("After the practice: how was it? (1 to 5; it steers tomorrow's choice)", color = Soft, fontSize = 13.sp)
+                Row { (1..5).forEach { s -> FilterChip(rated == s, { DailyPracticeStore.rate(ctx, id, s); rated = s }, { Text("$s") }, Modifier.padding(2.dp)) } }
+                if (rated != null) Text("Saved on this phone.", color = Dim, fontSize = 12.sp)
+            } }
+            item { Spacer(Modifier.height(32.dp)) }
+        }
+    }
+}

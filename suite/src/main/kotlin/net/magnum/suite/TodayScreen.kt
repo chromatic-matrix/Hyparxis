@@ -113,6 +113,7 @@ fun TodayScreen() {
                 val enc = a.optJSONArray(2)?.let { e -> (0 until e.length()).mapNotNull { e.optJSONArray(it) }.joinToString("\n") { x -> x.optString(2).removePrefix("⚠").trim() + " (" + x.optString(0) + " to " + x.optString(1) + ")" } } ?: ""
                 EnamelCard("Programme day ${a.optInt(0)}", a.optString(1) + if (enc.isNotBlank()) "\n$enc" else "", Gold, emblem = { ToolEmblem(5, Gold, 46.dp, "${a.optInt(0)}") }) { journal = true } } }
         d.practice?.let { p -> cItem(null) { EnamelCard("Today's practice", p.title, Gold, emblem = { PlanetSeal(c.dayRuler, 46.dp) }) { SuiteNav.library(p.deepLink ?: "arcana://today") } } }
+        cItem(null) { EnamelCard("Daily practice", "Morning and bedtime sets from your books, for the time you have", Gold, emblem = { ToolEmblem(4, Gold, 46.dp, "☼") }) { net.magnum.ui.DailyPracticeState.open.value = true } }
         cItem(null) { val core = remember { CoreDb.get(ctx) }
             val due by produceState(-1) { value = withContext(Dispatchers.Default) { runCatching { Study.queue(allStudyDecks(ctx, core), Study.Store(ctx), Study.today()).size }.getOrDefault(0) } }
             EnamelCard("Study", when { due < 0 -> "Counting cards…"; due > 0 -> "$due cards to review today"; else -> "Nothing due today" }, Gold, emblem = { ToolEmblem(7, Gold, 46.dp, "✎") }) { SuiteNav.library("arcana://study") } }

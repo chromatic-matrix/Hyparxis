@@ -135,7 +135,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "regna" -> SeptemRegnaScreen(net.magnum.core.CoreDb.get(act), Gold, WorkshopState.planet.value, back)
             "portae" -> PortaeScreen(net.magnum.core.CoreDb.get(act), Gold, back)
             "habits" -> HabitsScreen(Gold, back)
-            "counter" -> CounterScreen(Gold, back)
+            "counter" -> CounterScreen(Gold, onBack = back)
             "palace" -> PalaceScreen(net.magnum.core.CoreDb.get(act), Gold, back)
             "findhour" -> HourFinderScreen(Gold, back)
             "timeline" -> TimelineScreen(Gold, back)

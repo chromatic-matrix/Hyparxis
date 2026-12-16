@@ -1,0 +1,128 @@
+package net.magnum.core
+
+import org.junit.Assert.*
+import org.junit.Test
+import java.time.LocalDate
+
+/** The daily sets and the browser filter on an invented library (no book is read). Classification and the exclusion of harmful
+ *  workings are tested on the generator itself: tools/test_gen_daily_practice.py. */
+class DailyPracticeTest {
+    private fun item(id: String, kind: String, family: String = "unclear", time: Set<String> = emptySet(), len: Int? = 3, planets: Set<String> = emptySet(),
+                     weekdays: Set<String> = emptySet(), moon: Set<String> = emptySet(), flags: Set<String> = emptySet(), level: String = "", chars: Int = 0, count: Int? = null) =
+        DailyPractice.Item(id, kind, family, "Item $id", timeOfDay = time, lengthMin = len, planets = planets, weekdays = weekdays, lunarPhases = moon,
+            flags = flags, safetyLevel = level, book = "Invented Book", page = "12", textChars = chars, count = count)
+
+    private val lib: List<DailyPractice.Item> = buildList {
+        val kinds = listOf("prayer" to "thanks", "breath" to "fourfold and rhythmic", "affirmation" to "courage", "meditation" to "visualisation", "posture" to "asana",
+            "relaxation" to "body scan", "routine" to "evening review", "autosuggestion" to "bedtime formula", "chant" to "mantra")
+        for ((k, f) in kinds) for (i in 1..12) add(item("$k-$i", k, f, len = 1 + i % 6))
+        add(item("jup", "prayer", "planetary day and hour", planets = setOf("Jupiter"), len = 2))
+        add(item("thu", "prayer", "petition", weekdays = setOf("Thursday"), len = 2))
+        add(item("full", "meditation", "contemplation", moon = setOf("full"), len = 4))
+        add(item("dawn", "prayer", "sunrise", time = setOf("morning"), len = 2))
+        add(item("night", "autosuggestion", "bedtime formula", time = setOf("bedtime"), len = 2))
+        for (i in 1..6) add(item("adult-$i", "energy", "tantric", flags = setOf("adult"), len = 2))
+        for (i in 1..6) add(item("held-$i", "prayer", "thanks", flags = setOf("withheld"), len = 2))
+        for (i in 1..6) add(item("hard-$i", "breath", "unclear", level = "demanding", len = 2))
+        for (i in 1..6) add(item("odd-$i", "unclear", len = 2))
+        for (i in 1..6) add(item("spell-$i", "spell", "protection", len = 2))
+        for (i in 1..4) add(item("noon-$i", "prayer", "noon", len = 2))
+    }
+    private val d0 = LocalDate.of(2027, 3, 4)   // a Thursday
+    private fun day(date: LocalDate, phase: String = "Waxing crescent", waxing: Boolean = true) = DailyPractice.day(date, phase, waxing)
+    private fun ids(s: List<DailyPractice.Chosen>) = s.map { it.item.id }
+
+    @Test fun deterministicForADate() {
+        for (set in DailyPractice.SetKind.entries) for (b in DailyPractice.BUDGETS) {
+            val a = DailyPractice.build(lib, day(d0), set, b); val c = DailyPractice.build(lib.shuffled(java.util.Random(7)), day(d0), set, b)
+            assertEquals("$set $b", ids(a), ids(c)); assertTrue(a.isNotEmpty())
+        }
+    }
+
+    @Test fun rotatesSoNothingRepeatsOnConsecutiveDays() {
+        for (set in DailyPractice.SetKind.entries) for (b in listOf(15, 60)) {
+            var prev = ids(DailyPractice.build(lib, day(d0), set, b)).toSet(); val seen = HashSet(prev)
+            for (n in 1L..40L) {
+                val cur = ids(DailyPractice.build(lib, day(d0.plusDays(n)), set, b)).toSet()
+                assertTrue("$set $b day $n repeats ${cur intersect prev}", (cur intersect prev).isEmpty()); seen += cur; prev = cur
+            }
+            assertTrue("rotation reaches many items: ${seen.size}", seen.size > 20)
+        }
+    }
+
+    @Test fun keepsWithinTheTimeBudget() {
+        for (n in 0L..20L) for (set in DailyPractice.SetKind.entries) {
+            val sizes = DailyPractice.BUDGETS.map { b -> val s = DailyPractice.build(lib, day(d0.plusDays(n)), set, b); assertTrue("over $b", DailyPractice.total(s) <= b); s.size }
+            assertTrue("bigger budget, no fewer items: $sizes", sizes.zipWithNext().all { (a, b) -> b >= a })
+        }
+        val longOnly = listOf(item("long", "prayer", "thanks", len = 20))
+        assertTrue(DailyPractice.build(longOnly, day(d0), DailyPractice.SetKind.MORNING, 15).isEmpty())
+    }
+
+    @Test fun morningSetFollowsTheSlotOrder() {
+        val s = DailyPractice.build(lib, day(d0), DailyPractice.SetKind.MORNING, 60)
+        val firstKinds = s.map { it.item.kind }.take(5)
+        assertEquals("prayer", firstKinds[0]); assertEquals("breath", firstKinds[1])
+        assertTrue(s.none { it.item.kind == "relaxation" || it.item.kind == "routine" })
+    }
+
+    @Test fun adultSwitch() {
+        repeat(30) { n ->
+            val off = DailyPractice.build(lib, day(d0.plusDays(n.toLong())), DailyPractice.SetKind.MORNING, 60, showAdult = false)
+            assertTrue(off.none { it.item.adult })
+        }
+        val on = (0L..30L).flatMap { DailyPractice.build(lib, day(d0.plusDays(it)), DailyPractice.SetKind.MORNING, 60, showAdult = true) }
+        assertTrue("with the switch on adult items can be chosen", on.any { it.item.adult })
+        assertTrue(DailyPractice.filter(lib, DailyPractice.Filter()).none { it.adult })
+        assertEquals(6, DailyPractice.filter(lib, DailyPractice.Filter(kind = "energy", showAdult = true)).size)
+    }
+
+    @Test fun neverChosenAutomatically() {
+        val all = (0L..60L).flatMap { n -> DailyPractice.SetKind.entries.flatMap { DailyPractice.build(lib, day(d0.plusDays(n)), it, 60) } }.map { it.item }
+        assertTrue(all.none { it.withheld || it.safetyLevel == "demanding" || it.kind == "unclear" || it.kind == "spell" || it.family == "noon" })
+    }
+
+    @Test fun planetAndMoonWeighAndTheReasonIsTrue() {
+        // Over many Thursdays, the Jupiter prayer and the Thursday prayer come up far more often than on other days.
+        val thursdays = (0L until 40L).map { d0.plusWeeks(it) }; val others = (0L until 40L).map { d0.plusWeeks(it).plusDays(1) }
+        fun hits(days: List<LocalDate>, id: String) = days.count { d -> ids(DailyPractice.build(lib, day(d), DailyPractice.SetKind.MORNING, 15)).contains(id) }
+        assertTrue(hits(thursdays, "jup") > hits(others, "jup")); assertTrue(hits(thursdays, "thu") > hits(others, "thu"))
+        val thu = day(d0); val jup = lib.first { it.id == "jup" }
+        assertEquals(listOf("Thursday is Jupiter's day, and this prayer is given for Jupiter."), DailyPractice.reasons(jup, thu, DailyPractice.SetKind.MORNING, emptyMap()))
+        assertEquals(listOf("The book gives this prayer for Thursday."), DailyPractice.reasons(lib.first { it.id == "thu" }, thu, DailyPractice.SetKind.MORNING, emptyMap()))
+        val full = day(d0, "Full", false)
+        assertTrue(DailyPractice.reasons(lib.first { it.id == "full" }, full, DailyPractice.SetKind.MORNING, emptyMap()).single().startsWith("The Moon is full today"))
+        assertTrue(DailyPractice.reasons(lib.first { it.id == "dawn" }, thu, DailyPractice.SetKind.MORNING, emptyMap()).contains("The book gives this for the morning."))
+        // a plain item gets the plain reason, never an invented one
+        assertTrue(DailyPractice.reasons(lib.first { it.id == "prayer-1" }, thu, DailyPractice.SetKind.MORNING, emptyMap()).single().contains("comes up in turn"))
+        assertTrue(DailyPractice.reasons(lib.first { it.id == "prayer-1" }, thu, DailyPractice.SetKind.MORNING, mapOf("prayer-1" to 5.0)).single().startsWith("You rated it 5.0"))
+    }
+
+    @Test fun ratingsSteerTheChoice() {
+        assertTrue(DailyPractice.ratingFactor(1.0) < DailyPractice.ratingFactor(null)); assertTrue(DailyPractice.ratingFactor(5.0) > DailyPractice.ratingFactor(3.0))
+        val prayers = lib.filter { it.kind == "prayer" && it.family == "thanks" && "withheld" !in it.flags }.map { it.id }
+        val even = prayers.filter { DailyPractice.parity(it) == 0 }; assertTrue(even.size >= 2)
+        val low = even.take(even.size / 2); val high = even.drop(even.size / 2)
+        val ratings = (low.map { it to 1.0 } + high.map { it to 5.0 }).toMap()
+        val days = (0L until 200L).map { d0.plusDays(2 * it + (if (d0.toEpochDay() % 2 == 0L) 0 else 1)) }   // even days only: the parity of these items
+        val chosen = days.flatMap { ids(DailyPractice.build(lib, day(it), DailyPractice.SetKind.MORNING, 5, ratings)) }
+        assertTrue("high-rated ${chosen.count { it in high }} vs low-rated ${chosen.count { it in low }}", chosen.count { it in high } > 2 * chosen.count { it in low })
+    }
+
+    @Test fun minutesAreTheBooksOrALabelledEstimate() {
+        assertEquals(DailyPractice.Minutes(7, true, "7 min (the book)"), DailyPractice.minutesFor(item("a", "breath", len = 7)))
+        val spoken = DailyPractice.minutesFor(item("b", "prayer", len = null, chars = 6 * 260))
+        assertEquals(2, spoken.minutes); assertFalse(spoken.fromBook); assertTrue(spoken.note.contains("estimate"))
+        assertEquals(DailyPractice.ASSUMED_MINUTES, DailyPractice.minutesFor(item("c", "meditation", len = null)).minutes)
+        assertTrue(DailyPractice.minutesFor(item("c", "meditation", len = null)).note.contains("no length"))
+        assertEquals(4, DailyPractice.minutesFor(item("d", "chant", len = null, chars = 6 * 50, count = 10)).minutes)
+    }
+
+    @Test fun browserFilter() {
+        assertEquals(setOf("dawn"), DailyPractice.filter(lib, DailyPractice.Filter(time = "morning")).map { it.id }.toSet())
+        assertEquals(setOf("jup", "thu"), DailyPractice.filter(lib, DailyPractice.Filter(planet = "Jupiter")).map { it.id }.toSet())
+        assertTrue(DailyPractice.filter(lib, DailyPractice.Filter(maxMinutes = 2)).all { DailyPractice.minutesFor(it).minutes <= 2 })
+        assertEquals(listOf("prayer-3"), DailyPractice.filter(lib, DailyPractice.Filter(matchingIds = setOf("prayer-3"))).map { it.id })
+        assertEquals(setOf("new", "waxing"), DailyPractice.moonPhases("New", true)); assertEquals(setOf("waning"), DailyPractice.moonPhases("Last quarter / waning crescent", false))
+    }
+}

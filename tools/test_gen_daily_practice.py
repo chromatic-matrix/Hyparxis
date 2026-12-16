@@ -1,0 +1,109 @@
+"""Tests for tools/gen_daily_practice.py on a small invented fixture (no real book is read).
+Checks: classification by the entry's words and the record's section, "unclear" instead of a guess, the exclusion of harmful and coercive
+workings (and the keeping of protective ones), the adult and withheld flags, the plain safety rules, single pages, the 15-word quotation
+rule for in-copyright books, one copy of a .v3 record, and the table written. Run: python3 -I tools/test_gen_daily_practice.py"""
+import json, os, sqlite3, sys, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gen_daily_practice as g
+
+def row(sec, it, pd=False):
+    r, v = g.classify(sec, it, pd)
+    assert r == 'row', (r, v)
+    return v
+
+class Classify(unittest.TestCase):
+    def test_kinds_and_families(self):
+        v = row('practices', {'name': 'Fourfold breath', 'type': 'breath', 'steps': ['Breathe in to a count of four, hold for four, out for four.'], 'duration': '5 minutes', 'page': '12'})
+        self.assertEqual((v['kind'], v['family'], v['length_min']), ('breath', 'fourfold and rhythmic', 5))
+        v = row('practices', {'name': 'Morning affirmation of gratitude', 'type': 'exercise', 'steps': ['On waking say: I am grateful for this day.'], 'page': '3'})
+        self.assertEqual((v['kind'], v['family']), ('affirmation', 'gratitude')); self.assertIn('morning', v['time_of_day'])
+        v = row('rituals', {'name': 'Prayer at sunrise to the Sun', 'category': 'devotion', 'steps': ['Face east and say the prayer.'], 'pages': '40-41'})
+        self.assertEqual((v['kind'], v['family']), ('prayer', 'sunrise')); self.assertIn('Sun', v['planet'])
+        v = row('rituals', {'name': 'Thursday petition', 'category': 'devotion', 'purpose': 'ask Jupiter for good counsel', 'steps': ['Recite on Thursday.'], 'pages': '9'})
+        self.assertEqual(v['planet'], 'Jupiter'); self.assertEqual(v['weekday'], 'Thursday')
+        v = row('spells', {'name': 'Salt threshold', 'purpose_category': 'protection', 'purpose': 'protect the home', 'steps': ['Sprinkle salt at the door.'], 'page': '7'})
+        self.assertEqual((v['kind'], v['family']), ('spell', 'protection'))
+        v = row('practices', {'name': 'New Moon visualisation', 'type': 'visualisation', 'steps': ['Picture the crescent.'], 'page': '5'})
+        self.assertEqual((v['kind'], v['family'], v['lunar_phase']), ('meditation', 'visualisation', 'new'))
+
+    def test_unclear_not_guessed(self):
+        v = row('practices', {'name': 'Lesson 4', 'type': 'other', 'steps': ['Note what you see.'], 'page': '8'})
+        self.assertEqual((v['kind'], v['family']), ('unclear', 'unclear'))
+        v = row('practices', {'name': 'Breath exercise', 'type': 'breath', 'steps': ['Breathe.'], 'page': '8'})
+        self.assertEqual((v['kind'], v['family']), ('breath', 'unclear'))
+
+    def test_not_daily_practice(self):
+        self.assertEqual(g.classify('rituals', {'name': 'Evocation of a spirit', 'category': 'evocation', 'steps': ['Call him.'], 'pages': '1'})[0], 'skip')
+        self.assertEqual(g.classify('spells', {'name': 'Lucky coin', 'purpose_category': 'luck', 'purpose': 'win money', 'steps': ['Carry a coin.'], 'page': '1'})[0], 'skip')
+        self.assertEqual(g.classify('practices', {'name': 'Read chapter one', 'type': 'study', 'steps': ['Read it.'], 'page': '1'})[0], 'skip')
+
+class Harm(unittest.TestCase):
+    def out(self, sec, it): self.assertEqual(g.classify(sec, it)[0], 'out', it['name'])
+    def test_left_out(self):
+        self.out('spells', {'name': 'Curse of the black candle', 'purpose_category': 'other', 'steps': ['Light it.'], 'page': '1'})
+        self.out('spells', {'name': 'Sweet jar', 'purpose_category': 'love', 'purpose': 'make him love you again', 'steps': ['Fill a jar.'], 'page': '1'})
+        self.out('rituals', {'name': 'Tongue binding', 'category': 'binding', 'steps': ['Tie a knot.'], 'pages': '2'})
+        self.out('rituals', {'name': 'Psalm for victory', 'category': 'thaumaturgy', 'purpose': 'destroy your enemy', 'steps': ['Recite.'], 'pages': '3'})
+        self.out('spells', {'name': 'Rite', 'purpose_category': 'protection', 'purpose': 'protect', 'steps': ['Bind her so she cannot leave.'], 'page': '4'})
+        self.out('rituals', {'name': 'Protection rite', 'category': 'protection', 'ethics_flag': 'baneful/coercive: full record with cautions', 'steps': ['x'], 'pages': '5'})
+    def test_protective_kept(self):
+        v = row('spells', {'name': 'Hex-breaker bath', 'purpose_category': 'Cleansing Spells', 'purpose': 'remove a curse and protect against the evil eye', 'steps': ['Bathe in salt water.'], 'page': '6'})
+        self.assertEqual(v['family'], 'cleansing')
+        v = row('rituals', {'name': 'Psalm 91 for travellers', 'category': 'thaumaturgy', 'purpose': 'safe journey; no one shall harm him', 'steps': ['Recite Psalm 91.'], 'pages': '10'})
+        self.assertEqual((v['kind'], v['family']), ('prayer', 'psalm by need'))
+
+class Flags(unittest.TestCase):
+    def test_adult(self):
+        v = row('practices', {'name': 'Union practice', 'type': 'energy', 'steps': ['With a consenting partner, during intercourse, circulate the breath.'], 'page': '30'})
+        self.assertIn('adult', v['flags'])
+        v = row('practices', {'name': 'Purification week', 'type': 'meditation', 'steps': ['Abstain from sex and meat for seven days; meditate each morning.'], 'page': '31'})
+        self.assertNotIn('adult', v['flags'])
+    def test_withheld(self):
+        v = row('rituals', {'name': 'Oath of the book', 'category': 'devotion', 'steps': ['Say the oath.', 'Prick your finger and sign with your own blood.', 'Close the book.'], 'pages': '50'})
+        self.assertIn('withheld', v['flags']); self.assertEqual(v['steps'], ['Say the oath.', 'Close the book.']); self.assertTrue(v['safety_gentler'])
+        self.assertNotIn('blood', json.dumps(v['steps']))
+        v = row('practices', {'name': 'Scourging of the flesh', 'type': 'exercise', 'steps': ['Whip yourself nine times.'], 'page': '51'})
+        self.assertIn('withheld', v['flags']); self.assertEqual(v['steps'], [])
+    def test_safety_rules(self):
+        v = row('practices', {'name': 'Breath retention', 'type': 'breath', 'steps': ['Inhale, then hold the breath as long as you can.'], 'page': '60'})
+        self.assertEqual(v['safety_level'], 'demanding'); self.assertIn('breath-holding', v['safety_loads']); self.assertTrue(v['safety_not_for'].startswith('Common caution'))
+        v = row('practices', {'name': 'Fast of three days', 'type': 'exercise', 'steps': ['Fast for three days before the working.'], 'page': '61'})
+        self.assertIn('fasting', v['safety_loads']); self.assertEqual(v['safety_level'], 'demanding')
+        v = row('practices', {'name': 'Kneeling meditation', 'type': 'meditation', 'steps': ['Kneel and be still.'], 'page': '62'})
+        self.assertIn('knees', v['safety_loads'])
+        v = row('practices', {'name': 'Quiet sitting', 'type': 'meditation', 'steps': ['Sit and watch the mind.'], 'page': '63'})
+        self.assertEqual(v['safety_level'], '')
+        v = row('practices', {'name': 'Cold bath', 'type': 'exercise', 'cautions': ['Not if your heart is weak.'], 'steps': ['Take a cold bath at dawn.'], 'page': '64'})
+        self.assertIn('cold', v['safety_loads']); self.assertIn('From the record', v['safety_notes'])
+
+class Text(unittest.TestCase):
+    def test_pages(self):
+        self.assertEqual(g.single_page('182-184'), '182'); self.assertEqual(g.single_page('printed 12-13 [pdf 30-31]'), '30'); self.assertEqual(g.single_page('pdf 7 (book 5)'), '7')
+        self.assertEqual(g.single_page(''), ''); self.assertEqual(g.single_page('xii'), 'xii')
+    def test_quotation_rule(self):
+        long = '"' + ' '.join(['word'] * 20) + '"'
+        self.assertEqual(g.classify('practices', {'name': 'Prayer of the heart', 'type': 'devotion', 'steps': ['Say ' + long], 'page': '1'})[0], 'drop')
+        self.assertEqual(g.classify('practices', {'name': 'Prayer of the heart', 'type': 'devotion', 'steps': ['Say ' + long], 'page': '1'}, True)[0], 'row')
+    def test_minutes(self):
+        self.assertEqual(g.minutes_of('Start with 10 minutes, increasing to half an hour'), 10); self.assertEqual(g.minutes_of('half an hour'), 30)
+        self.assertEqual(g.minutes_of('One week'), None); self.assertEqual(g.minutes_of('ninety seconds'), None); self.assertEqual(g.minutes_of('90 seconds'), 2)
+
+class Build(unittest.TestCase):
+    def test_build_table(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = {'archive_id': 'ARCHIVE-TEST-0001', 'title': 'An Invented Manual', 'author': 'A. Nobody', 'public_domain': False, 'status': 'complete',
+                   'practices': [{'name': 'Evening review', 'type': 'meditation', 'steps': ['Before sleep review the day backwards.'], 'page': '21'},
+                                 {'name': 'No page here', 'type': 'breath', 'steps': ['Breathe.']}],
+                   'spells': [{'name': 'Curse jar', 'purpose_category': 'other', 'steps': ['x'], 'page': '2'}]}
+            def put(name, obj):
+                with open(os.path.join(d, name), 'w') as h: json.dump(obj, h)
+            put('ARCHIVE-TEST-0001.json', dict(rec, status='draft', practices=rec['practices'][:1] * 2))   # the first pass: superseded by the complete .v3
+            put('ARCHIVE-TEST-0001.v3.json', rec); put('ARCHIVE-TEST-0001.v3.part1.json', rec)          # a .part is a piece of the .v3: never read
+            db = os.path.join(d, 'core.sqlite')
+            rows, stats, left, _ = g.build(d, db, set(), quiet=True)
+            self.assertEqual(len(rows), 1); self.assertEqual(stats['dropped: no page'], 1); self.assertEqual(sum(left.values()), 1)
+            con = sqlite3.connect(db); r = con.execute('SELECT kind, family, source_kind, page, rights, time_of_day FROM daily_practice').fetchall(); con.close()
+            self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
+
+if __name__ == '__main__':
+    unittest.main(verbosity=1)

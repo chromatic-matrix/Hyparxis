@@ -84,3 +84,6 @@ Owner: "proceed with the readers on Sonnet, use Opus for special books". Book re
 - Hands-free: tap, volume keys, knock, voice, timer, wave; speaking optional but available; disputed names shown, not spoken.
 - Headsets: most likely an XR headset later, perhaps a Meta one; phone only for now.
 - Astrology: every technique and branch listed; each book's reading with the page, disagreements side by side; round wheel, Hellenistic layout and a full table, switchable.
+
+## 15 Dec 2026 (night): daily practice track
+The owner adds a track to the development plan: mine his astrology and his books for far more daily affirmations (more kinds, more specific), daily prayers, daily spoken spells, daily physical exercises (martial arts, yoga, tai chi, qigong, tantra, spiritual and esoteric exercises), autosuggestions on waking and before bed, neuro-linguistic programming, subconscious reprogramming and neurosculpting; "seek all possible improvements to what I am asking". The engineered prompt is proj/prompts/DAILY_PRACTICE_MINING_PROMPT_2026-12-16.md (project doc 43).

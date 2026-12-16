@@ -37,6 +37,10 @@ class NewScreensShotTest {
             rule.onNodeWithText("Placements in depth").performClick(); shot("lore_top")
             rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp() }; shot("lore_scrolled"); rule.runOnUiThread { net.magnum.astra.ExtendedChartState.open.value = false; SuiteNav.reset() } }
 
+        step("daily") { rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = true }; shot("daily_morning")
+            rule.onNodeWithText("Bedtime").performClick(); shot("daily_bedtime"); rule.onNodeWithText("Browse the library").performClick(); shot("daily_browse")
+            rule.onNodeWithText("Morning").performClick(); rule.waitForIdle(); shot("daily_morning"); rule.onNodeWithText("Bedtime").performClick(); rule.waitForIdle(); shot("daily_bedtime")
+            rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = false } }
         step("desk") { rule.runOnUiThread { DataDeskState.open.value = true }; shot("desk") }
     }
 }
