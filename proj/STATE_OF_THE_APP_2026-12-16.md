@@ -601,3 +601,9 @@ Things the code alone cannot settle.
 13. The plan lists "BP-14 Compass AR table and candle figures still to add". Compass AR has no Table or Candle tab (S/ArLite.kt tabs: Circle, Quarters, Tree, Tarot, Vision, Adjust). Full AR has both.
 14. Whether on-device Gemini Nano is actually offered on the phone (AICore availability) is runtime state.
 15. Sizes in Part 4 are estimates from related code, not measured work.
+
+## Changes since this inventory was made
+
+### 0.81 (16 Dec 2026)
+- Built (was "not built"): zodiac ring of the real sky in AR, both engines, Circle tab — C/Sky.kt, U/ArArt.kt (skyRing), S/ArLite.kt, S/ArCircle.kt. Shows sign wedges by true direction, planets with sign and degree and R for retrograde, the four angles. Not yet: time slider, election preview, dignity labels, natal ring round it, houses as wedges.
+- Built (was "partly built"): ritual mode switches in the ritual player — hands-free (tap anywhere, volume keys, knock by motion sensor, timer moves on), read aloud in Android's voice (names with a pronunciation note are not spoken), large type — U/RitualPlayer.kt, C/KnockDetector.kt. Not yet: voice commands, wave, holding back notifications, sounds wired to steps. Not seen on a screen or tried on a phone.

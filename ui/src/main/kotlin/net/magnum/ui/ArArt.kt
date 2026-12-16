@@ -375,4 +375,52 @@ object ArArt {
         block(cv, lines, RectF(colR + pad * 0.4f, y0 + pad * 0.7f, r.right - pad * 0.6f, r.bottom - pad), w * 0.055f, PAPER, shadow = true)
         return bmp
     }
+
+    /**
+     * The zodiac ring of the real sky, to lie on the floor with true North at the top of the picture: each sign's wedge runs between the
+     * compass directions where it begins and ends just now (so the wedges are unequal), signs below the horizon are dimmed, the planets
+     * stand at their true directions (a filled disc when above the horizon, a hollow one when below), and the four angles are ticked.
+     * The middle is left clear for the circle. Positions come from net.magnum.core.Sky; nothing is read into them here.
+     */
+    fun skyRing(ring: net.magnum.core.Sky.Ring, px: Int = 2048): Bitmap {
+        val b = Bitmap.createBitmap(px, px, Bitmap.Config.ARGB_8888); val c = Canvas(b); val cx = px / 2f; val r1 = px * 0.495f; val r0 = px * 0.335f; val mid = (r0 + r1) / 2; val bandW = r1 - r0
+        fun pt(az: Double, r: Float) = floatArrayOf(cx + r * kotlin.math.sin(Math.toRadians(az)).toFloat(), cx - r * kotlin.math.cos(Math.toRadians(az)).toFloat())
+        fun signed(d: Double) = ((d + 540.0) % 360.0) - 180.0
+        val element = longArrayOf(0xFFE0402E, 0xFF5C8C3A, 0xFFF2D94E, 0xFF3B6FE0)                    // fire, earth, air, water
+        val band = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = bandW }
+        val oval = RectF(cx - mid, cx - mid, cx + mid, cx + mid)
+        val gold = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFFD9B45A.toInt(); style = Paint.Style.STROKE; strokeWidth = px * 0.003f }
+        val text = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER; typeface = Typeface.SERIF; color = 0xFFF8EED0.toInt(); setShadowLayer(px * 0.004f, 0f, 0f, 0xFF000000.toInt()) }
+        // everything written on the ring is turned to be read from the middle, looking outward
+        fun write(s: String, az: Double, r: Float, size: Float, colour: Int = 0xFFF8EED0.toInt(), alpha: Int = 255) { val q = pt(az, r); text.textSize = size; text.color = colour; text.alpha = alpha
+            c.save(); c.rotate(az.toFloat(), q[0], q[1]); c.drawText(s, q[0], q[1] + size * 0.35f, text); c.restore() }
+        for (i in 0 until 12) { val a0 = ring.cusps[i].az; val sweep = signed(ring.cusps[(i + 1) % 12].az - a0); val up = (ring.cusps[i].alt + ring.cusps[(i + 1) % 12].alt) / 2 > 0
+            band.color = element[i % 4].toInt(); band.alpha = if (up) 165 else 70
+            c.drawArc(oval, (a0 - 90.0).toFloat(), sweep.toFloat(), false, band)
+            write(net.magnum.core.SIGN_GLYPHS[i] + "\uFE0E", a0 + sweep / 2, r0 + bandW * 0.87f, px * 0.038f, alpha = if (up) 255 else 150) }
+        for (i in 0 until 12) { val p0 = pt(ring.cusps[i].az, r0); val p1 = pt(ring.cusps[i].az, r1); c.drawLine(p0[0], p0[1], p1[0], p1[1], gold) }
+        c.drawCircle(cx, cx, r0, gold); c.drawCircle(cx, cx, r1 - gold.strokeWidth, gold)
+        // the four angles: a long tick and a name just inside the ring
+        ring.angles.forEach { a -> val p0 = pt(a.az, r0 - px * 0.03f); val p1 = pt(a.az, r1); gold.strokeWidth = px * 0.007f; c.drawLine(p0[0], p0[1], p1[0], p1[1], gold); gold.strokeWidth = px * 0.003f
+            write(a.name, a.az, r0 - px * 0.055f, px * 0.026f) }
+        listOf("N" to 0.0, "E" to 90.0, "S" to 180.0, "W" to 270.0).forEach { (n, az) -> write(n, az, r0 - px * 0.1f, px * 0.02f, alpha = 170) }
+        // planets: each on one track at its true direction; where several crowd together they are eased apart to seven degrees, and a
+        // short line from the inner edge still marks each one's true direction
+        val colour = mapOf("Sun" to 0xFFF2C94C, "Moon" to 0xFFD9DEE8, "Mercury" to 0xFFE08A2E, "Venus" to 0xFF4CAF6E, "Mars" to 0xFFD9412E, "Jupiter" to 0xFF4A6FD9, "Saturn" to 0xFF8A82A6)
+        val glyph = mapOf("Sun" to "☉", "Moon" to "☽", "Mercury" to "☿", "Venus" to "♀", "Mars" to "♂", "Jupiter" to "♃", "Saturn" to "♄")
+        val ps = ring.planets.sortedBy { it.az }; val shown = ps.map { it.az }.toDoubleArray(); val gap = 7.0
+        // neighbours closer than the gap (or pushed past one another) are set the gap apart about their midpoint; repeated until it settles
+        repeat(60) { for (k in 0 until ps.size - 1) { val d = signed(shown[k + 1] - shown[k]); if (d < gap) { val m = shown[k] + d / 2; shown[k] = m - gap / 2; shown[k + 1] = m + gap / 2 } } }
+        val disc = Paint(Paint.ANTI_ALIAS_FLAG); val rad = px * 0.019f; val track = r0 + bandW * 0.42f
+        ps.forEachIndexed { k, p -> val col = (colour[p.name] ?: 0xFFFFFFFF).toInt(); val q = pt(shown[k], track); val foot = pt(p.az, r0)
+            disc.style = Paint.Style.STROKE; disc.strokeWidth = px * 0.003f; disc.color = col; c.drawLine(foot[0], foot[1], q[0], q[1], disc)
+            disc.style = Paint.Style.FILL; disc.color = if (p.alt > 0) col else 0xF00A0A14.toInt(); c.drawCircle(q[0], q[1], rad, disc)
+            disc.style = Paint.Style.STROKE; disc.strokeWidth = px * 0.004f; disc.color = col; c.drawCircle(q[0], q[1], rad, disc)
+            text.clearShadowLayer(); write((glyph[p.name] ?: "?") + "\uFE0E", shown[k], track, px * 0.028f, colour = if (p.alt > 0) 0xFF14101E.toInt() else col); text.setShadowLayer(px * 0.004f, 0f, 0f, 0xFF000000.toInt())
+            val x = ((p.lon % 360.0) + 360.0) % 360.0
+            // in a crowd the labels take turns below and above their discs, so they do not run into one another
+            val crowded = (k > 0 && signed(shown[k] - shown[k - 1]) < 10.0) || (k < ps.size - 1 && signed(shown[k + 1] - shown[k]) < 10.0)
+            write("${(x % 30.0).toInt()}°" + net.magnum.core.SIGN_GLYPHS[(x / 30.0).toInt() % 12] + "\uFE0E" + (if (p.retrograde) "R" else ""), shown[k], r0 + bandW * (if (crowded && k % 2 == 1) 0.68f else 0.14f), px * 0.018f) }
+        return b
+    }
 }

@@ -119,6 +119,7 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
 
     // ---- choices (shared with full AR, so both open as you left them) ----
     var tab by remember { mutableStateOf("Circle") }; var showPanel by remember { mutableStateOf(true) }
+    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }; var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }
     var quarters by remember { mutableStateOf(sp.getString("quarters", "none") ?: "none") }; var rite by remember { mutableStateOf(sp.getString("rite", "lesser") ?: "lesser") }; var invoking by remember { mutableStateOf(sp.getBoolean("invoking", false)) }
     var element by remember { mutableStateOf(sp.getString("element", "Fire") ?: "Fire") }; var planet by remember { mutableStateOf(sp.getString("planet", "Saturn") ?: "Saturn") }
@@ -167,6 +168,12 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
             if (quarters == "pentagram" && rite == "lesser" && names) art("qn:$k") { ArArt.banner("${CircleOfArt.QUARTER_NAMES[k]}  ${CircleOfArt.QUARTER_LATIN[k]}", listOf("${ArSpace.QUARTERS[k]} · ${CircleOfArt.ARCHANGELS[k].first} ${CircleOfArt.ARCHANGELS[k].second}"),
                 listOf(0xFFF2D94E, 0xFFE0402E, 0xFF3B6FE0, 0xFF8C8A3A)[k], 640, 300) }?.let { nb -> list += Quad(listOf(nb), ArLens.upright(ce, cn, 2.15f, 0.9f, 0.9f * nb.height / nb.width, b + 180.0), 1, false) } }
         list }; layers["quarters"] = out }
+    // ---- the zodiac ring of the real sky, round the circle, true North at its top; redrawn each minute ----
+    LaunchedEffect(sky, feet, east) { if (!sky) { layers.remove("sky"); return@LaunchedEffect }
+        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(Settings.current, java.time.ZonedDateTime.now(Settings.current.zone)), 2048) }.getOrNull() }
+            val size = (feet * 0.3048f + 0.3f) / 0.67f                          // the clear middle of the ring is 0.67 of its width: the circle fits inside with 15 cm to spare
+            if (bmp != null) layers["sky"] = listOf(Quad(listOf(bmp), ArLens.floor(0f, 0f, size, size, east - 90.0), 12, true))
+            delay(60_000) } }
     // ---- the Tree (ArSpace.Tree works in x = east, z = minus north) ----
     LaunchedEffect(tree, treeMode, deck, doorSize, doorTitles) { val t = tree; sp.edit().putString("deck", deck).apply(); if (t == null || treeMode == "none") { layers.remove("tree"); return@LaunchedEffect }
         val out = withContext(Dispatchers.Default) { val list = mutableListOf<Quad>()
@@ -246,7 +253,8 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
         if (showPanel) Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(Color(0xCC000000)).navigationBarsPadding().padding(8.dp)) {
             Chips(listOf("Circle", "Quarters", "Tree", "Tarot", "Vision", "Adjust").map { it to it }, tab) { tab = it }
             when (tab) {
-                "Circle" -> { Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
+                "Circle" -> { Chips(listOf(false to "No sky ring", true to "Sky ring: zodiac and planets as they stand now"), sky) { sky = it; sp.edit().putBoolean("sky", it).apply() }
+                    Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
                     Chips(listOf(6f, 7f, 9f, 11f).map { it to "${it.toInt()} ft" }, feet) { feet = it }
                     if (circle == "goetia") Chips(listOf(0 to "Triangle East", 1 to "South", 2 to "West", 3 to "North", -1 to "No triangle"), triangle) { triangle = it } }
                 "Quarters" -> { Chips(listOf("none" to "None", "pentagram" to "Pentagrams", "hexagram" to "Hexagrams", "lesserhex" to "Lesser hexagram forms"), quarters) { quarters = it }

@@ -2,6 +2,11 @@ package net.magnum.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -46,15 +51,46 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
     var timer by remember(i) { mutableIntStateOf(0) }; var running by remember(i) { mutableStateOf(false) }
     var done by remember { mutableStateOf<String?>(null) }
     val step = steps.getOrElse(i) { "" }; val reps = StepCues.reps(step); val mins = StepCues.minutes(step)
-    LaunchedEffect(running, i) { while (running && timer > 0) { delay(1000); timer-- }; if (timer == 0) running = false }
+    // Ritual mode (owner, 15 Dec 2026): three switches, all off until he turns them on, and remembered. Nothing here is automatic.
+    val sp = remember { ctx.getSharedPreferences("ritual_mode", android.content.Context.MODE_PRIVATE) }
+    var hands by remember { mutableStateOf(sp.getBoolean("hands", false)) }; var speak by remember { mutableStateOf(sp.getBoolean("speak", false)) }; var big by remember { mutableStateOf(sp.getBoolean("big", false)) }
+    fun advance() { if (done != null) return
+        if (i < steps.size - 1) i++ else { val m = ((System.currentTimeMillis() - started) / 60_000).toInt()
+            val e = PracticeLog.log(ctx, name, riteId, m); PracticeLogState.reset(); done = "Logged in your practice journal: hour of ${e.hourRuler}, Moon in ${e.moonSign}, $m min." } }
+    fun back() { if (i > 0 && done == null) i-- }
+    LaunchedEffect(running, i) { var ticked = false; while (running && timer > 0) { delay(1000); timer--; ticked = true }; if (timer == 0) { running = false; if (ticked && hands) advance() } }
+    // hands-free: a knock on the table beside the phone (felt by the accelerometer; no microphone)
+    DisposableEffect(hands) { val sm = ctx.getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager; val det = net.magnum.core.KnockDetector()
+        val l = object : android.hardware.SensorEventListener { override fun onSensorChanged(e: android.hardware.SensorEvent) { if (det.feed(e.timestamp / 1_000_000L, e.values[0], e.values[1], e.values[2])) advance() }
+            override fun onAccuracyChanged(s: android.hardware.Sensor?, a: Int) {} }
+        if (hands) sm.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER)?.let { sm.registerListener(l, it, android.hardware.SensorManager.SENSOR_DELAY_GAME) }
+        onDispose { sm.unregisterListener(l) } }
+    // read aloud in the phone's own voice; a name that carries a pronunciation note is shown, not spoken
+    val tts = remember { arrayOfNulls<android.speech.tts.TextToSpeech>(1) }; var voice by remember { mutableStateOf(false) }
+    DisposableEffect(speak) { if (speak) tts[0] = android.speech.tts.TextToSpeech(ctx.applicationContext) { st -> voice = st == android.speech.tts.TextToSpeech.SUCCESS }
+        onDispose { runCatching { tts[0]?.stop(); tts[0]?.shutdown() }; tts[0] = null; voice = false } }
+    LaunchedEffect(i, speak, voice) { if (speak && voice) { var t = step; net.magnum.core.StepGuide.guide(step).says.forEach { w -> t = t.replace(w.word, " , ", ignoreCase = true) }
+        runCatching { tts[0]?.speak(t, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "step$i") } } }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(hands) { if (hands) runCatching { focus.requestFocus() } }
     Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false)) {
-        Column(Modifier.fillMaxSize().background(Night).clickable(MutableInteractionSource(), null) { if (reps != null || done == null) count++ }.padding(20.dp)) {
+        Column(Modifier.fillMaxSize().background(Night)
+            .onPreviewKeyEvent { ev -> val k = ev.nativeKeyEvent; val vol = k.keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN || k.keyCode == android.view.KeyEvent.KEYCODE_VOLUME_UP
+                if (!hands || !vol) false else { if (k.action == android.view.KeyEvent.ACTION_DOWN && k.repeatCount == 0) { if (k.keyCode == android.view.KeyEvent.KEYCODE_VOLUME_DOWN) advance() else back() }; true } }
+            .focusRequester(focus).focusable()
+            .clickable(MutableInteractionSource(), null) { if (hands && (reps == null || count >= reps)) advance() else if (reps != null || done == null) count++ }.padding(20.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(name, Modifier.weight(1f), color = accent, fontSize = 15.sp, maxLines = 2); TextButton(onClose) { Text("Close") } }
             LinearProgressIndicator({ (i + 1f) / steps.size.coerceAtLeast(1) }, Modifier.fillMaxWidth().padding(vertical = 8.dp), color = accent)
+            Row(Modifier.horizontalScroll(rememberScrollState())) {
+                FilterChip(hands, { hands = !hands; sp.edit().putBoolean("hands", hands).apply() }, { Text("Hands-free") }, Modifier.padding(end = 6.dp))
+                FilterChip(speak, { speak = !speak; sp.edit().putBoolean("speak", speak).apply() }, { Text("Read aloud") }, Modifier.padding(end = 6.dp))
+                FilterChip(big, { big = !big; sp.edit().putBoolean("big", big).apply() }, { Text("Large type") }) }
+            if (hands) Text("Hands-free: tap anywhere, press volume down, or knock on the table beside the phone for the next step. Volume up goes back. A step's timer moves on by itself when it ends.", color = Dim, fontSize = 12.sp)
+            if (speak) Text("Steps are read in the phone's own voice. Names that carry a pronunciation note are shown, not spoken.", color = Dim, fontSize = 12.sp)
             Text("Step ${i + 1} of ${steps.size}", color = Dim, fontSize = 13.sp)
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.Center) {
-                Text(step, fontSize = 22.sp, lineHeight = 31.sp, color = Ink)
+                Text(step, fontSize = if (big) 34.sp else 22.sp, lineHeight = if (big) 45.sp else 31.sp, color = Ink)
                 val g = remember(step) { net.magnum.core.StepGuide.guide(step) }
                 if (g.figure != null || g.poses.isNotEmpty() || g.says.isNotEmpty()) {
                     var open by remember(i) { mutableStateOf(false) }
@@ -73,17 +109,16 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
             }
             if (reps != null || count > 0) Text(if (reps != null) "$count / $reps" else "$count", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 40.sp,
                 color = if (reps != null && count >= reps) accent else Ink)
-            if (reps != null || count > 0) Text("Tap anywhere to count", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 12.sp, color = Dim)
+            if (reps != null || count > 0) Text(if (hands && reps != null) "Tap to count; after the last, tap again to go on" else "Tap anywhere to count", Modifier.fillMaxWidth(), textAlign = TextAlign.Center, fontSize = 12.sp, color = Dim)
             Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                 if (timer > 0 || running) Text("%d:%02d".format(timer / 60, timer % 60), fontSize = 26.sp, color = accent, modifier = Modifier.padding(end = 12.dp))
                 (listOfNotNull(mins) + listOf(1, 3, 5).filter { it != mins }).take(3).forEach { m -> OutlinedButton({ timer = m * 60; running = true }, Modifier.padding(horizontal = 3.dp)) { Text("$m min") } }
                 if (running) TextButton({ running = false }) { Text("Pause") }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                OutlinedButton({ if (i > 0) i-- }, enabled = i > 0, modifier = Modifier.height(56.dp).weight(1f)) { Text("Back") }
+                OutlinedButton({ back() }, enabled = i > 0, modifier = Modifier.height(56.dp).weight(1f)) { Text("Back") }
                 Spacer(Modifier.width(12.dp))
-                Button({ if (i < steps.size - 1) i++ else { val m = ((System.currentTimeMillis() - started) / 60_000).toInt()
-                    val e = PracticeLog.log(ctx, name, riteId, m); PracticeLogState.reset(); done = "Logged in your practice journal: hour of ${e.hourRuler}, Moon in ${e.moonSign}, $m min." } },
+                Button({ advance() },
                     Modifier.height(56.dp).weight(1f)) { Text(if (i < steps.size - 1) "Next" else "Finish") }
             }
             done?.let { Text(it, Modifier.padding(top = 10.dp), color = accent, fontSize = 13.sp) }

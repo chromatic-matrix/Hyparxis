@@ -412,6 +412,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
     var headingText by remember { mutableStateOf("") }
     val sp = remember { ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE) }      // the studio opens as you left it
     var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }           // the Goetia's triangle: quarter it lies towards (0 East .. 3 North), -1 none
+    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }
     var quarters by remember { mutableStateOf(sp.getString("quarters", "none") ?: "none") }; var rite by remember { mutableStateOf(sp.getString("rite", "lesser") ?: "lesser") }; var invoking by remember { mutableStateOf(sp.getBoolean("invoking", false)) }
     var element by remember { mutableStateOf(sp.getString("element", "Fire") ?: "Fire") }; var planet by remember { mutableStateOf(sp.getString("planet", "Saturn") ?: "Saturn") }; var reach by remember { mutableFloatStateOf(sp.getFloat("reach", 1.3f)) }; var names by remember { mutableStateOf(sp.getBoolean("names", true)) }
@@ -460,6 +461,12 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         status = "The compass is not steady here (metal or magnets nearby). East is set to where you face: turn to face East and press \"I am facing East\", or drag to turn." } }
 
     // ---- circle on the floor ----
+    // the zodiac ring of the real sky round the circle; in pivot space East is bearing 0, so true North is at minus 90; redrawn each minute
+    LaunchedEffect(pivot, sky, feet) { val p = pivot; if (p == null || !sky) { clearLayer("sky"); return@LaunchedEffect }
+        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(net.magnum.core.Settings.current, java.time.ZonedDateTime.now(net.magnum.core.Settings.current.zone)), 2048) }.getOrNull() }
+            val size = (feet * 0.3048f + 0.3f) / 0.67f
+            if (bmp != null) setLayer("sky", p, listOf(flat(bmp, size, size, 0f, 0f, -90.0, 0.006f, 1)))
+            delay(60_000) } }
     LaunchedEffect(pivot, circle, feet, triangle) { val p = pivot ?: return@LaunchedEffect; crumb[0] = "circle $circle, ${feet.toInt()} ft"
         synchronized(cache) { cache.keys.filter { it.startsWith("c:") && it != "c:$circle" }.forEach { cache.remove(it) } }
         val bmp = withContext(Dispatchers.Default) { when (circle) { "art" -> art("c:art") { CircleOfArt.bitmap(ctx, 2048) }; "heptameron" -> art("c:heptameron") { heptameronBitmap(ctx) }
@@ -699,7 +706,8 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
             if (needSpot) Row(verticalAlignment = Alignment.CenterVertically) { Button({ placeAtFeet() }, Modifier.padding(2.dp)) { Text("Place at my feet") }
                 Text("or tap the floor where you will stand. No surface has to be found first.", color = Color.White, fontSize = 12.sp, modifier = Modifier.padding(4.dp)) }
             when (tab) {
-                "Circle" -> { Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
+                "Circle" -> { Chips(listOf(false to "No sky ring", true to "Sky ring: zodiac and planets as they stand now"), sky) { sky = it; sp.edit().putBoolean("sky", it).apply() }
+                    Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
                     if (circle == "goetia") { Chips(listOf(0 to "Triangle East", 1 to "South", 2 to "West", 3 to "North", -1 to "No triangle"), triangle) { triangle = it }
                         Text("Mathers and Crowley, The Goetia, figures 153 and 154, in the book's colours. The size is the circle's own width (9 ft in the book); the pentagrams, where the candles stand, lie outside it. The triangle goes towards the quarter the spirit belongs to. The names run along the serpent in English letters as Mathers's note gives them.", color = Color(0xFFCFC6A8), fontSize = 12.sp) }
                     if (circle == "kos") Text("Mathers, The Key of Solomon, Book I ch. III and Figure 2, with the plate's Hebrew. The size is the ring's width; the squares and the four censer circles lie outside it, so it needs a room about ${"%.0f".format(feet * ArCircles.KEY_EXTENT)} ft across. The Key itself strikes the circle with a nine-foot cord.", color = Color(0xFFCFC6A8), fontSize = 12.sp)
