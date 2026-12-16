@@ -197,5 +197,13 @@ class TranslationFile(unittest.TestCase):
         c = d['_counts']; self.assertEqual(c['items'], len(ents))
         self.assertEqual({k: c[k] for k in n}, n)
 
+class RecordKind(unittest.TestCase):
+    def test_a_ritual_the_record_calls_an_affirmation_is_one(self):
+        base = {'name': 'Shinn 04: the right apartment', 'category': 'other', 'tradition': 'modern (New Thought, 1925)', 'steps': ['Say the words.'], 'words': ['Infinite Spirit, open the way.'], 'pages': 'txt lines 1-2'}
+        for k in ('affirmation', 'denial', 'spoken word', 'affirmation (closing list)'):
+            r, v = g.classify('rituals', dict(base, kind=k), True); self.assertEqual((r, v['kind']), ('row', 'affirmation'), k)
+        self.assertEqual(g.classify('rituals', dict(base, kind='statement (read, not directed to be said)'), True)[0], 'skip')
+        self.assertEqual(g.classify('rituals', dict(base, kind='spoken word', tradition='Solomonic'), True)[0], 'skip')
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

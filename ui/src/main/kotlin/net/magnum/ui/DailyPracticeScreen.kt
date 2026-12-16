@@ -15,6 +15,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -393,6 +394,10 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
             if (it.purpose.isNotBlank()) item { Text(it.purpose, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
             if (it.steps.isNotEmpty()) item { Section("Steps", accent) { it.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
             else if (it.withheld) item { Text("The method is withheld.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
+            val pics = PracticePictures.of(ctx, it.archiveId, it.page)
+            if (pics.isNotEmpty()) item { Section("Pictures from the book", accent) { pics.forEach { p -> val bmp = remember(p.file) { PracticePictures.bitmap(ctx, p.file) }
+                if (bmp != null) { androidx.compose.foundation.Image(bmp.asImageBitmap(), p.caption.ifBlank { "Picture from the book" }, Modifier.fillMaxWidth().padding(vertical = 6.dp).background(Color.White, RoundedCornerShape(8.dp)).padding(4.dp), contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                    Text(listOf(p.caption, p.source).filter { s -> s.isNotBlank() }.joinToString(". ") + ". Shown as printed.", color = Dim, fontSize = 12.sp) } } } }
             val hasTongue = it.original.isNotEmpty() || it.translit.isNotEmpty()
             if (hasTongue) item { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
                 Text("Show the words in", color = Soft, fontSize = 13.sp)
@@ -433,4 +438,16 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
             item { Spacer(Modifier.height(32.dp)) }
         }
     }
+}
+
+
+/** Pictures cut from the scanned book for an exercise (assets practice_img, made by tools/gen_practice_images.py). Matched by the record's id and the page the item cites. */
+object PracticePictures {
+    data class Pic(val archiveId: String, val page: String, val file: String, val caption: String, val source: String)
+    @Volatile private var all: List<Pic>? = null
+    private fun load(ctx: Context): List<Pic> = all ?: runCatching { val a = org.json.JSONArray(ctx.assets.open("practice_img/manifest.json").bufferedReader().use { it.readText() })
+        (0 until a.length()).map { i -> val o = a.getJSONObject(i); Pic(o.optString("archive_id"), o.optString("page"), o.optString("file"), o.optString("caption"), o.optString("source")) } }.getOrDefault(emptyList()).also { all = it }
+    fun of(ctx: Context, archiveId: String, page: String): List<Pic> = if (archiveId.isBlank() || page.isBlank()) emptyList() else load(ctx).filter { it.archiveId == archiveId && (it.page.trim() == page.trim() || (nums(it.page).isNotEmpty() && nums(it.page).last() == nums(page).lastOrNull())) }
+    private fun nums(s: String) = Regex("\\d+").findAll(s).map { it.value }.toList()
+    fun bitmap(ctx: Context, file: String): android.graphics.Bitmap? = runCatching { ctx.assets.open("practice_img/" + file.substringAfterLast('/')).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()
 }

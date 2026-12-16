@@ -25,6 +25,7 @@ python3 -I tools/gen_workbench.py /home/claude/archive/mining/records/agent core
 [ -f core/data/extended_interp.json ] && cp core/data/extended_interp.json core/build-assets/extended_interp.json
 sh tools/import_nova_genesis.sh /home/claude/archive/owner_media/drive/nova_genesis/NG-0010_vector_108in.pdf core/build-assets/ar >> $LOG/owner_images.log 2>&1
 python3 -I tools/gen_ar_plates.py core/build-assets/ar >> $LOG/owner_images.log 2>&1 || exit 1  # magic circles cut from pre-1931 printed plates (manifest read by suite ArExtra)
+python3 -I tools/gen_practice_images.py core/build-assets >> $LOG/owner_images.log 2>&1 || exit 1  # exercise photographs cut from Muller, My System (1912) for the daily practices (manifest practice_img/manifest.json)
 python3 -I tools/gen_psalms.py /home/claude/archive/mining/sources/psalms core/build-assets magus/src/main/assets >> $LOG/owner_images.log 2>&1 || exit 1
 [ -d /home/claude/archive/media/commons ] && { python3 -I tools/import_commons.py /home/claude/archive/media/commons core/build-assets/commons >> $LOG/owner_images.log 2>&1 || exit 1; }
 rm -rf magus/src/main/assets/commons && cp -r core/build-assets/commons magus/src/main/assets/commons

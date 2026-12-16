@@ -460,6 +460,9 @@ def classify(sec, it, pd=False):
         if cat.lower() in SKIP_RIT_CATS: return ('skip', 'ritual category ' + cat)
         kind = prayer_by_name(name) or kind_of(name, '', '') or DEFAULT_KIND_BY_RIT_CAT.get(cat.lower(), '') or kind_of('', middle, '')
         if not kind: kind = kind_of('', '', stext) if cat.lower() in ('devotion', 'theurgy', 'method', 'practice', 'mantra', 'energy', 'dream', 'gnosis', 'trance', 'observance', 'retreat') else ''
+        if not kind:   # the record's own word for the item: readers of affirmation books file each formula as a ritual with kind 'affirmation', 'denial', 'spoken word'
+            rk = clean(it.get('kind')).lower()
+            if re.search(r'affirm|\bdenial', rk) or (re.search(r'spoken word|statement|treatment', rk) and 'read, not directed' not in rk and re.search(r'new thought', trad, re.I) and words): kind = 'affirmation'
         if not kind: return ('skip', 'ritual not of a daily-practice kind')
     elif sec == 'practices':
         kind = prayer_by_name(name) or kind_of(name, '', '') or DEFAULT_KIND_BY_PRACTICE.get(ptype.lower(), '') or kind_of('', middle, '')
