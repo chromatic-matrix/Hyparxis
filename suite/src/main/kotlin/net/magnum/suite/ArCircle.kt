@@ -196,9 +196,9 @@ object ArDiag {
     @Volatile var closing = false; @Volatile var settings = "not read"; @Volatile var jumps = 0; @Volatile var stalls = 0; @Volatile var camFrames = 0
     /** The camera's own account of recent pictures: exposure (ms), sensitivity (ISO), focus distance (dioptres) and autofocus state, newest last. Long exposures mean blur; a changing focus distance means the lens is moving. */
     val shots = ArrayDeque<String>()
-    @Volatile var light = -1f; @Volatile var torch = false; @Volatile var torchNote = "not asked"; @Volatile var torchWanted = false; @Volatile var planes = 0; @Volatile var speed = 0f; @Volatile var placedBy = "nothing placed"
+    @Volatile var light = -1f; @Volatile var torch = false; @Volatile var torchNote = "not asked"; @Volatile var torchWanted = false; @Volatile var planes = 0; @Volatile var travel = 0f; @Volatile var lookDown = 0f; @Volatile var floorWait = 0f; @Volatile var speed = 0f; @Volatile var placedBy = "nothing placed"
     @Volatile var opened = 0L; @Volatile var frames = 0; @Volatile var tracking = "not started"; @Volatile var problem = "none"; @Volatile var firstTracked = 0L
-    fun reset() { drawn = 0; workMs = 0f; jumps = 0; stalls = 0; camFrames = 0; settings = "not read"; synchronized(shots) { shots.clear() }; light = -1f; speed = 0f; placedBy = "nothing placed"; opened = System.currentTimeMillis(); frames = 0; tracking = "not started"; problem = "none"; firstTracked = 0L }
+    fun reset() { travel = 0f; floorWait = 0f; lookDown = 0f; drawn = 0; workMs = 0f; jumps = 0; stalls = 0; camFrames = 0; settings = "not read"; synchronized(shots) { shots.clear() }; light = -1f; speed = 0f; placedBy = "nothing placed"; opened = System.currentTimeMillis(); frames = 0; tracking = "not started"; problem = "none"; firstTracked = 0L }
     fun readSettings(s: Session) { settings = runCatching { val c = s.config; val cc = s.cameraConfig
         "focus ${c.focusMode}, torch ${c.flashMode}, planes ${c.planeFindingMode}, instant placement ${c.instantPlacementMode}, light ${c.lightEstimationMode}, depth ${c.depthMode}; camera ${cc.cameraId} ${cc.imageSize} at ${cc.fpsRange} fps, texture ${cc.textureSize}" }.getOrElse { "could not be read: ${it.message}" } }
     fun arcore(ctx: Context): String = runCatching { ctx.packageManager.getPackageInfo("com.google.ar.core", 0).let { "${it.versionName} (${androidx.core.content.pm.PackageInfoCompat.getLongVersionCode(it)})" } }.getOrDefault("not installed or not visible")
@@ -218,7 +218,7 @@ object ArDiag {
             appendLine("AR fault report · Hyparxis $v · ${java.time.ZonedDateTime.now().format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm xxx"))}")
             appendLine("Showing: $crumb")
             appendLine("Session: ${(now - opened) / 1000.0} s after opening, $frames frames, tracking $tracking" + (if (firstTracked > 0) ", first tracked after ${(firstTracked - opened) / 1000.0} s" else ", never tracked") + ", last tracking problem $problem")
-            appendLine("Light: " + (if (light < 0) "not measured" else "%.2f of 1 (below about 0.20 is too dim for steady tracking)".format(light)) + ", torch: $torchNote · floors found: $planes · camera speed by ARCore %.2f m/s · placed by $placedBy · drawing ${1_000_000_000L / (minFrameNanos + 1_200_000L)} per second".format(speed))
+            appendLine("Light: " + (if (light < 0) "not measured" else "%.2f of 1 (below about 0.20 is too dim for steady tracking)".format(light)) + ", torch: $torchNote · floors found: $planes (phone moved ${"%.2f".format(travel)} m while tracking, pointing ${"%.0f".format(lookDown)}° below level, ${"%.0f".format(floorWait)} s without a floor) · camera speed by ARCore %.2f m/s · placed by $placedBy · drawing ${1_000_000_000L / (minFrameNanos + 1_200_000L)} per second".format(speed))
             appendLine("Session settings as ARCore reports them: $settings")
             appendLine("Engine: SceneView 2.3.0 over Filament · focus asked for $focusPref (device default $deviceFocus) · draw rate $ratePref a second · camera set-up $cameraPref · drawn $drawn frames, last frame's work %.1f ms".format(workMs))
             appendLine("Camera pictures $camFrames · world jumps over 5 cm: $jumps · main-thread stalls over 50 ms: $stalls")
@@ -577,6 +577,9 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         if (torchMode == "auto" && !torch) { if (live[0] in 0f..0.2f) { if (dimSince[0] == 0L) dimSince[0] = System.currentTimeMillis() else if (System.currentTimeMillis() - dimSince[0] > 2000) { torch = true; status = "The room is dim for AR, so the torch is on (Light: Auto). Tap Light to change it." } } else dimSince[0] = 0L }
         hint = when { ArDiag.tracking != "TRACKING" && ArDiag.frames > 60 -> "AR is finding its footing: move the phone slowly; point at things with detail, not a blank wall."
             live[0] in 0f..0.2f -> "It is dim for full AR (light %.1f). ARCore needs to see detail: a second lamp helps most, the torch helps some; move slowly. For candlelit work Compass AR needs no light.".format(live[0])
+            planeCount == 0 && placed == null && ArDiag.floorWait > 6f && ArDiag.travel < 0.3f -> "No floor found yet, and the phone has hardly moved (%.0f cm). AR finds a floor only by seeing it from two places: point the phone down at the floor and take one slow step to the side.".format(ArDiag.travel * 100)
+            planeCount == 0 && placed == null && ArDiag.floorWait > 6f && ArDiag.lookDown < 20f -> "No floor found yet: the phone is pointing too level (%.0f° down). Tilt it down at the floor, about halfway between level and straight down, and move slowly.".format(ArDiag.lookDown)
+            planeCount == 0 && placed == null && ArDiag.floorWait > 18f -> "Still no floor after %.0f s and %.1f m of movement. A plain floor gives AR nothing to hold: lay a patterned cloth or a few sheets of paper where the circle will go, or tap to place the circle by the phone's height.".format(ArDiag.floorWait, ArDiag.travel)
             live[5] > 1.2f -> "The phone is moving fast for AR in this light: slow down and the overlays stay put."
             else -> "" }
         runCatching { val th = if (android.os.Build.VERSION.SDK_INT >= 29) (ctx.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager).currentThermalStatus else 0
@@ -585,6 +588,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         if (beat[0]++ % 3 == 0) runCatching { val s = sessionRef[0] ?: return@runCatching
             val floors = s.getAllTrackables(Plane::class.java).filter { it.trackingState == TrackingState.TRACKING && it.subsumedBy == null && it.type == Plane.Type.HORIZONTAL_UPWARD_FACING }
             ArDiag.planes = floors.size; if (planeCount != floors.size) planeCount = floors.size
+            if (floors.isEmpty() && ArDiag.tracking == "TRACKING") ArDiag.floorWait += 0.9f else if (floors.isNotEmpty()) ArDiag.floorWait = 0f
             val pn = placed
             if (pn != null && ArDiag.placedBy == "the phone's height" && ArDiag.tracking == "TRACKING") { val wp = pn.worldPosition
                 val under = floors.filter { abs(it.centerPose.ty() - wp.y) < 0.5f && it.isPoseInPolygon(Pose.makeTranslation(wp.x, it.centerPose.ty(), wp.z)) }.minByOrNull { abs(it.centerPose.ty() - wp.y) }
@@ -657,6 +661,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
                     val look = -z[0] to -z[2]
                     val top = when (view.display?.rotation ?: 0) { 1 -> -x[0] to -x[2]; 2 -> -y[0] to -y[2]; 3 -> x[0] to x[2]; else -> y[0] to y[2] }
                     val facing = if (hypot(look.first, look.second) >= 0.5f) look else top
+                    run { val d = hypot(hypot(p.tx() - cam[0], p.ty() - cam[1]), p.tz() - cam[2]); if (ArDiag.travel >= 0f && d < 0.3f && (cam[0] != 0f || cam[2] != 0f)) ArDiag.travel += d }; ArDiag.lookDown = Math.toDegrees(kotlin.math.asin(z[1].coerceIn(-1f, 1f)).toDouble()).toFloat()
                     cam[0] = p.tx(); cam[1] = p.ty(); cam[2] = p.tz(); cam[3] = ArSpace.bearing(facing.first, facing.second).toFloat()
                     if (compass.has) north.add(ArSpace.northBearing(look, top, ArSpace.heading(compass.matrix), declination))
                     val dt = if (lastTs[0] == 0L) 0f else (f.timestamp - lastTs[0]) / 1e9f      // whole nanoseconds: as Float seconds the stamps were too coarse, which miscounted pictures and blurred the speed

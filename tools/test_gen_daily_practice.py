@@ -88,6 +88,32 @@ class Text(unittest.TestCase):
         self.assertEqual(g.minutes_of('Start with 10 minutes, increasing to half an hour'), 10); self.assertEqual(g.minutes_of('half an hour'), 30)
         self.assertEqual(g.minutes_of('One week'), None); self.assertEqual(g.minutes_of('ninety seconds'), None); self.assertEqual(g.minutes_of('90 seconds'), 2)
 
+class CountAndTongues(unittest.TestCase):
+    def test_count_and_saying(self):
+        it = {'name': "Supplication of 'Ya Hayy, Ya Qayyum' (213 times)", 'category': 'devotion', 'page': '5',
+              'steps': ["Recite 'Ya Hayy, Ya Qayyum' 1,000 times.", "Recite the supplication 'Allahumma ya Hayy ya man nusibat lahu ...' 213 times and ask."]}
+        v = row('rituals', it)
+        self.assertEqual(v['count'], 213)                                    # the name's count first; "1,000" is never read as 0
+        self.assertEqual(v['saying'], 'Allahumma ya Hayy ya man nusibat lahu ...')   # the phrase quoted beside that same count
+        self.assertEqual(g.count_of({}, ['say it 1,000 times']), 1000); self.assertEqual(g.count_of({'count': 0}, ['no number']), None)
+        self.assertEqual(g.saying_of(7, "Chant 'IAO' (7 times)", ['Breathe first.']), 'IAO')
+        self.assertEqual(g.saying_of(7, 'Chant seven times', ['Chant it 7 times.']), '')     # nothing quoted: no saying is made up
+    def test_tongues_only_what_the_record_holds(self):
+        sp = [{'slot': 'opening', 'language': 'Arabic (printed with transliteration)', 'opening_words': 'Bismi Allah al-Rahman', 'page': '3'},
+              {'slot': 'waking thanks', 'language': 'Hebrew (translation in the book)', 'opening_words': 'I give thanks to You', 'page': '3'},
+              {'slot': 'incipit', 'language': 'Latin', 'opening_words': 'Domine, exaudi', 'text': 'Domine, exaudi orationem meam', 'page': '3'},
+              {'slot': 'calling', 'language': 'English (improvised)', 'opening_words': 'no fixed text given', 'page': '3'},
+              {'slot': 'hymn', 'language': 'English', 'opening_words': 'Hail to thee', 'page': '3'},
+              {'slot': 'name', 'language': 'Greek', 'opening_words': 'ΙΑΩ', 'page': '3'}]
+        v = row('rituals', {'name': 'Prayer on waking', 'category': 'devotion', 'page': '3', 'steps': ['Say the words.'],
+                            'words': ['שדי Shadai', 'Amen'], 'spoken': sp}, True)
+        self.assertEqual(v['original'], ['שדי Shadai', 'incipit: Domine, exaudi orationem meam', 'name (opening words): ΙΑΩ'])
+        self.assertEqual(v['translit'], ['opening (opening words): Bismi Allah al-Rahman'])
+        self.assertEqual(v['english'], ['waking thanks (opening words): I give thanks to You', 'hymn (opening words): Hail to thee'])
+        self.assertEqual(v['words'], ['Amen']); self.assertEqual(v['languages'], 'Hebrew,Arabic,Latin,Greek')
+        v = row('rituals', {'name': 'Prayer of praise', 'category': 'devotion', 'page': '4', 'steps': ['Say it.'], 'words': ['Praise be']})
+        self.assertEqual((v['original'], v['translit'], v['languages']), ([], [], ''))
+
 class Build(unittest.TestCase):
     def test_build_table(self):
         with tempfile.TemporaryDirectory() as d:
@@ -102,7 +128,8 @@ class Build(unittest.TestCase):
             db = os.path.join(d, 'core.sqlite')
             rows, stats, left, _ = g.build(d, db, set(), quiet=True)
             self.assertEqual(len(rows), 1); self.assertEqual(stats['dropped: no page'], 1); self.assertEqual(sum(left.values()), 1)
-            con = sqlite3.connect(db); r = con.execute('SELECT kind, family, source_kind, page, rights, time_of_day FROM daily_practice').fetchall(); con.close()
+            con = sqlite3.connect(db); r = con.execute('SELECT kind, family, source_kind, page, rights, time_of_day FROM daily_practice').fetchall()
+            self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
             self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
 
 if __name__ == '__main__':

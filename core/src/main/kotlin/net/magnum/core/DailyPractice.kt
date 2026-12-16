@@ -18,7 +18,8 @@ import kotlin.math.ln
  *    sets of two days running, whatever else changes.
  *  - Within that half, weighted sampling without replacement (Efraimidis and Spirakis): key = -ln(u) / weight, smallest keys first,
  *    where u is a hash of (item, date, set). The weight is raised when the item is given for the day's planet or weekday, for the Moon's
- *    present phase, or for the set's time of day, lowered when it is given for another planet or phase, and scaled by the owner's ratings.
+ *    present phase, or for the set's time of day, lowered when it is given for another planet or phase, scaled by the owner's ratings, and
+ *    multiplied by FAVOURITE_FACTOR (1.25) when the owner has starred it.
  *  - Slots are filled in a fixed order of kinds (for the morning: prayer, breath, spoken formula, meditation or chant, body), each with the
  *    best item that still fits the time left, until nothing more fits.
  *  - Left out of sets (still in the browser): items of unclear kind, items with a withheld step, items the safety rules mark demanding,
@@ -35,7 +36,15 @@ object DailyPractice {
         val section: String = "", val flags: Set<String> = emptySet(), val safetyLevel: String = "", val safetyLoads: String = "",
         val safetyNotFor: String = "", val safetyGentler: String = "", val safetyNotes: String = "", val withheldNote: String = "",
         /** Characters of the item's spoken words and steps (for the reading-time estimate when the book gives no length). */
-        val textChars: Int = 0) {
+        val textChars: Int = 0,
+        /** The words said each time when the item is said [count] times, as the record quotes them ("" when it quotes none). */
+        val saying: String = "",
+        /** Lines in the original letters, kept whole as the record gives them; lines the record marks as a transliteration; lines it marks as
+         *  English (or as the translation of an original). Filled only when one item is opened. */
+        val original: List<String> = emptyList(), val translit: List<String> = emptyList(), val english: List<String> = emptyList(),
+        /** The tongues of the original and transliterated lines (Hebrew, Arabic, Greek, Latin ...), named by their letters or by the record. */
+        val languages: Set<String> = emptySet()) {
+        val hasOriginal get() = languages.isNotEmpty()
         val adult get() = "adult" in flags
         val withheld get() = "withheld" in flags
         /** Physical items show their safety fields before anything else (law 3). */
@@ -72,15 +81,69 @@ object DailyPractice {
     private val OTHER_HOUR = setOf("noon", "sunset", "midnight", "before food", "before work", "before study", "psalm by need", "for the dead and ancestors", "unclear")
     const val ASSUMED_MINUTES = 5
     const val WORDS_PER_MINUTE = 130
+    /** The shortest time the app counts for one saying of a formula, however short (a breath and the name). */
+    const val MIN_SECONDS_PER_SAYING = 2.0
 
+    /** Words in [s]: runs of characters that hold a letter or digit ("..." is not a word). */
+    fun wordCount(s: String): Int = s.split(Regex("\\s+")).count { w -> w.any { it.isLetterOrDigit() } }
+
+    /**
+     * The time an item takes. The book's own length always wins. When the record gives a count (say it 213 times), the time is one saying
+     * times the count: one saying is the phrase the record quotes beside that count ([Item.saying]) or, when it quotes none, the item's whole
+     * text, read at [WORDS_PER_MINUTE] and never under [MIN_SECONDS_PER_SAYING] seconds. Otherwise a spoken item takes the time to read
+     * its text once, and anything else is counted as [ASSUMED_MINUTES]. Every estimate says it is the app's.
+     */
     fun minutesFor(x: Item): Minutes {
-        x.lengthMin?.let { m -> return Minutes(m, true, "$m min (the book)") }
+        x.lengthMin?.takeIf { it > 0 }?.let { m -> return Minutes(m, true, "$m min (the book)") }
+        val reps = x.count?.takeIf { it > 1 }
+        if (reps != null && (x.kind in SPOKEN || x.saying.isNotBlank())) {
+            val words = if (x.saying.isNotBlank()) wordCount(x.saying).toDouble() else x.textChars / 6.0
+            if (words > 0) {
+                val secs = maxOf(MIN_SECONDS_PER_SAYING, words * 60.0 / WORDS_PER_MINUTE)
+                val m = kotlin.math.ceil(secs * reps / 60.0).toInt().coerceAtLeast(1)
+                return Minutes(m, false, "about $m min for $reps times (the app's estimate)")
+            }
+        }
         if (x.kind in SPOKEN && x.textChars > 0) {
-            val reps = (x.count ?: 1).coerceIn(1, 108)
-            val m = kotlin.math.ceil(x.textChars / 6.0 * reps / WORDS_PER_MINUTE).toInt().coerceIn(1, 60)
-            return Minutes(m, false, "about $m min to say (the app's estimate from the length of the text" + (if (reps > 1) " and the $reps repetitions" else "") + ")")
+            val m = kotlin.math.ceil(x.textChars / 6.0 / WORDS_PER_MINUTE).toInt().coerceIn(1, 60)
+            return Minutes(m, false, "about $m min to say once (the app's estimate from the length of the text)")
         }
         return Minutes(ASSUMED_MINUTES, false, "the book gives no length; counted as $ASSUMED_MINUTES min")
+    }
+
+    // ---------------------------------------------------------------------------------------------- tongues
+    /** What the item screen shows of the words: English (the record's English and its other lines), the original, or both. */
+    enum class Tongue(val label: String) { ENGLISH("English"), ORIGINAL("Original"), BOTH("Both") }
+    data class Block(val label: String, val lines: List<String>)
+    const val WORDS_LABEL = "Words, as the record gives them"
+    const val ENGLISH_LABEL = "English (from the book)"
+    const val TRANSLIT_LABEL = "Transliteration (from the book)"
+    fun originalLabel(x: Item) = "Original" + (x.languages.takeIf { it.isNotEmpty() }?.joinToString(", ", " (", ")") ?: "")
+
+    /** The labelled blocks of words to show for [t]. Items with no original or transliteration always show their English and other lines. */
+    fun blocks(x: Item, t: Tongue): List<Block> {
+        val orig = Block(originalLabel(x), x.original); val tr = Block(TRANSLIT_LABEL, x.translit)
+        val en = Block(ENGLISH_LABEL, x.english); val other = Block(WORDS_LABEL, x.words)
+        val show = when {
+            x.original.isEmpty() && x.translit.isEmpty() -> listOf(en, other)
+            t == Tongue.ENGLISH -> listOf(en, other)
+            t == Tongue.ORIGINAL -> listOf(orig, tr)
+            else -> listOf(orig, tr, en, other)
+        }
+        return show.filter { it.lines.isNotEmpty() }
+    }
+
+    /** Letters outside the Latin alphabet (Greek, Coptic, Hebrew, Arabic, Syriac, Devanagari, Ethiopic, Chinese): never given to the phone's voice. */
+    private val NON_LATIN = Regex("[\\u0370-\\u03FF\\u1F00-\\u1FFF\\u2C80-\\u2CFF\\u0590-\\u05FF\\uFB1D-\\uFB4F\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF\\u0700-\\u074F\\u0900-\\u097F\\u1200-\\u137F\\u4E00-\\u9FFF]+")
+    fun withoutOriginalLetters(s: String): String = s.replace(NON_LATIN, " ").replace(Regex("[(\\[]\\s*[)\\]]"), " ").replace(Regex("\\s+"), " ").trim()
+
+    /**
+     * What "Read aloud" says: the title, the record's English and its other lines (or the steps when there are none). With [withTranslit],
+     * also the lines the record marks as transliteration. Original letters are never spoken: the phone's voice would only guess at them.
+     */
+    fun speakable(x: Item, withTranslit: Boolean = false): String {
+        val body = (x.english + x.words).ifEmpty { x.steps }
+        return (listOf(x.title) + body + (if (withTranslit) x.translit else emptyList())).map(::withoutOriginalLetters).filter { it.isNotBlank() }.joinToString(". ")
     }
 
     /** The Moon's phase words used by the items, from the engine's phase name. */
@@ -97,14 +160,19 @@ object DailyPractice {
     fun weekdayName(d: DayOfWeek) = d.name.lowercase().replaceFirstChar { it.uppercase() }
 
     // ---------------------------------------------------------------------------------------------- browsing
+    /** [tongue]: null for all, [ANY_TONGUE] for items with an original tongue, or one tongue. [favourites]: when given, only these ids. */
     data class Filter(val kind: String? = null, val family: String? = null, val time: String? = null, val planet: String? = null,
-                      val maxMinutes: Int? = null, val matchingIds: Set<String>? = null, val showAdult: Boolean = false)
+                      val maxMinutes: Int? = null, val matchingIds: Set<String>? = null, val showAdult: Boolean = false,
+                      val tongue: String? = null, val favourites: Set<String>? = null)
+    const val ANY_TONGUE = "*"
 
     fun filter(items: List<Item>, f: Filter): List<Item> = items.filter { x ->
         (f.showAdult || !x.adult) && (f.kind == null || x.kind == f.kind) && (f.family == null || x.family == f.family) &&
             (f.time == null || f.time in x.timeOfDay) && (f.planet == null || f.planet in x.planets || planetOfWeekdays(x).contains(f.planet)) &&
             (f.maxMinutes == null || minutesFor(x).minutes <= f.maxMinutes) &&
-            (f.matchingIds == null || x.id in f.matchingIds)
+            (f.matchingIds == null || x.id in f.matchingIds) &&
+            (f.tongue == null || (if (f.tongue == ANY_TONGUE) x.hasOriginal else f.tongue in x.languages)) &&
+            (f.favourites == null || x.id in f.favourites)
     }
 
     private fun planetOfWeekdays(x: Item): Set<String> = x.weekdays.mapNotNull { w -> runCatching { DAY_RULER[DayOfWeek.valueOf(w.uppercase())] }.getOrNull() }.toSet()
@@ -147,12 +215,15 @@ object DailyPractice {
     private fun planetMismatch(x: Item, d: Day) = (x.planets.isNotEmpty() || x.weekdays.isNotEmpty()) && !planetMatch(x, d)
     private fun moonMatch(x: Item, d: Day) = x.lunarPhases.any { it in d.moon }
 
-    fun weight(x: Item, d: Day, set: SetKind, ratings: Map<String, Double>): Double {
+    /** A favourite weighs this much more in the choice of a set: a little, so favourites come up more often without crowding out the rest. */
+    const val FAVOURITE_FACTOR = 1.25
+
+    fun weight(x: Item, d: Day, set: SetKind, ratings: Map<String, Double>, favourites: Set<String> = emptySet()): Double {
         var w = 1.0
         if (planetMatch(x, d)) w += 2.0 else if (planetMismatch(x, d)) w *= 0.25
         if (moonMatch(x, d)) w += 1.0 else if (x.lunarPhases.isNotEmpty()) w *= 0.5
         if (set.time in x.timeOfDay || (set == SetKind.BEDTIME && x.timeOfDay.any { it == "night" || it == "evening" })) w += 1.0
-        return w * ratingFactor(ratings[x.id])
+        return w * ratingFactor(ratings[x.id]) * (if (x.id in favourites) FAVOURITE_FACTOR else 1.0)
     }
 
     /** 64-bit FNV-1a: stable across devices and runs (String.hashCode is too, but has poor low bits for parity). */
@@ -161,7 +232,7 @@ object DailyPractice {
     private fun unit(s: String): Double = ((fnv(s) ushr 11).toDouble() + 0.5) / (1L shl 53).toDouble()
 
     /** Why [it] is in today's [set]: only reasons that are true of the data and the day. */
-    fun reasons(x: Item, d: Day, set: SetKind, ratings: Map<String, Double>): List<String> = buildList {
+    fun reasons(x: Item, d: Day, set: SetKind, ratings: Map<String, Double>, favourites: Set<String> = emptySet()): List<String> = buildList {
         val wd = weekdayName(d.date.dayOfWeek)
         if (d.ruler in x.planets) add("$wd is ${d.ruler}'s day, and this ${noun(x.kind)} is given for ${d.ruler}.")
         else if (wd in x.weekdays) add("The book gives this ${noun(x.kind)} for $wd.")
@@ -171,16 +242,18 @@ object DailyPractice {
         if (t != null) add("The book gives this for the $t.")
         ratings[x.id]?.let { r -> if (r >= 4.0) add("You rated it %.1f of 5 before.".format(r)) }
         if (isEmpty()) add("The book names no day, Moon or hour for it; it comes up in turn (no item is in the sets of two days running).")
+        if (x.id in favourites) add("It is one of your favourites, so it comes up a little more often.")
     }
 
     /**
      * The [set] for [d] within [budget] minutes. Deterministic for the same date, items and ratings. [ratings]: average stars by item id.
      */
-    fun build(items: List<Item>, d: Day, set: SetKind, budget: Int, ratings: Map<String, Double> = emptyMap(), showAdult: Boolean = false): List<Chosen> {
+    fun build(items: List<Item>, d: Day, set: SetKind, budget: Int, ratings: Map<String, Double> = emptyMap(), showAdult: Boolean = false,
+              favourites: Set<String> = emptySet()): List<Chosen> {
         val dayParity = (d.date.toEpochDay() and 1L).toInt()
         val pool = items.asSequence().filter { eligible(it, set, showAdult) && parity(it.id) == dayParity }
             .map { it to minutesFor(it) }.filter { (_, m) -> m.minutes <= budget }
-            .map { (x, m) -> Triple(x, m, -ln(unit("${x.id}|${d.date}|${set.name}")) / weight(x, d, set, ratings)) }
+            .map { (x, m) -> Triple(x, m, -ln(unit("${x.id}|${d.date}|${set.name}")) / weight(x, d, set, ratings, favourites)) }
             .sortedWith(compareBy({ it.third }, { it.first.id })).toList()
         val chosen = mutableListOf<Chosen>(); var left = budget; val used = HashSet<String>()
         var added = true
@@ -188,7 +261,7 @@ object DailyPractice {
             added = false
             for (slot in set.slots) {
                 val pick = pool.firstOrNull { (x, m, _) -> x.kind in slot && x.id !in used && m.minutes <= left } ?: continue
-                chosen += Chosen(pick.first, pick.second, reasons(pick.first, d, set, ratings)); used += pick.first.id; left -= pick.second.minutes; added = true
+                chosen += Chosen(pick.first, pick.second, reasons(pick.first, d, set, ratings, favourites)); used += pick.first.id; left -= pick.second.minutes; added = true
                 if (left <= 0) break
             }
         }

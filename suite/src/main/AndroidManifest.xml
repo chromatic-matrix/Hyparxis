@@ -2,6 +2,8 @@
   <!-- AR circle (owner approval 14 Dec 2026): the camera, only while the AR view is open; AR is optional, the app runs without ARCore. -->
   <uses-permission android:name="android.permission.CAMERA"/>
   <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+  <!-- Daily practice, "Record this in my voice": asked only at the first tap; recordings stay in the app's private files on the phone. -->
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
   <uses-feature android:name="android.hardware.camera.ar" android:required="false"/>
   <uses-feature android:name="android.hardware.camera" android:required="false"/>
   <!-- Only for "Ask your books" with Claude or the Gemini API, used after the owner approves each request. -->

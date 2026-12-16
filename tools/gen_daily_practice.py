@@ -228,12 +228,83 @@ def minutes_of(t):
     for m in re.finditer(r'\b(an|one|1|two|2)\s*hours?\b', t): found.append((m.start(), 60 * {'an': 1, 'one': 1, '1': 1, 'two': 2, '2': 2}[m.group(1)]))
     return min(found)[1] if found else None
 
-def count_of(it, t):
+TIMES_RX = re.compile(r'(?<![\d,])(\d{1,3}(?:,\d{3})+|\d{1,5})\s*(?:times|repetitions|recitations)\b', re.I)
+QUOTED = re.compile(r"""(?:^|(?<=[\s(\[:]))['‘"“]([^'‘’"“”]{2,240}?)['’"”](?=[\s.,;:)\]!?]|$)""")
+def _num(s): return int(s.replace(',', ''))
+
+def count_of(it, parts):
+    """The number of times the record says to say or do the item: its own count field, else the first "N times" in [parts] (the item's name
+    first, then its timing, steps and purpose). "1,000 times" is 1000. None when no count above zero is given."""
     c = it.get('count')
     if isinstance(c, (int, float)) and c > 0: return int(c)
-    if isinstance(c, str) and re.match(r'^\d+$', c.strip()): return int(c.strip())
-    m = re.search(r'\b(\d{1,4})\s*(?:times|repetitions|recitations)\b', t, re.I)
-    return int(m.group(1)) if m else None
+    if isinstance(c, str) and re.match(r'^\d[\d,]*$', c.strip()) and _num(c.strip()) > 0: return _num(c.strip())
+    for t in parts:
+        for m in TIMES_RX.finditer(t or ''):
+            if _num(m.group(1)) > 0: return _num(m.group(1))
+    return None
+
+def saying_of(n, name, texts):
+    """The words said each time, for the length estimate of an item said [n] times: the phrase the record quotes in the same step as that
+    count (the last quotation before the count, else the first after it), else the phrase quoted in the item's name. '' when the record
+    quotes none: the app then estimates from the whole text and says so."""
+    if not n or n < 2: return ''
+    for t in texts:
+        for m in TIMES_RX.finditer(t or ''):
+            if _num(m.group(1)) != n: continue
+            qs = [(q.start(), q.group(1)) for q in QUOTED.finditer(t)]
+            before = [q for pos, q in qs if pos < m.start()]; after = [q for pos, q in qs if pos >= m.start()]
+            if before or after: return clean((before[-1] if before else after[0]))[:240]
+    q = QUOTED.findall(name or '')
+    return clean(q[0])[:240] if q else ''
+
+# ------------------------------------------------------------------------------------------------ original tongues
+# Letters outside the Latin alphabet, by block. A line that holds any is original-script text; it is kept whole, as the record gives it
+# (with any reading the record puts beside it). The language is named by its letters: Hebrew letters may also write Aramaic.
+SCRIPTS = [('Hebrew', '\u0590-\u05FF\uFB1D-\uFB4F'), ('Arabic', '\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF'), ('Coptic', '\u2C80-\u2CFF\u03E2-\u03EF'),
+           ('Greek', '\u0370-\u03E1\u03F0-\u03FF\u1F00-\u1FFF'), ('Syriac', '\u0700-\u074F'), ('Devanagari', '\u0900-\u097F'), ('Ethiopic', '\u1200-\u137F'),
+           ('Chinese characters', '\u4E00-\u9FFF')]
+SCRIPT_RX = [(n, re.compile('[' + r + ']')) for n, r in SCRIPTS]
+ANY_SCRIPT = re.compile('[' + ''.join(r for _, r in SCRIPTS) + ']')
+LATIN_TONGUES = {'latin', 'french', 'german', 'italian', 'spanish', 'portuguese'}   # original tongues written in Latin letters
+NO_TEXT = re.compile(r'^\(?\s*no (fixed |set )?text|own words|improvised|^free\b', re.I)
+
+def scripts_in(t):
+    return [n for n, r in SCRIPT_RX if r.search(t)]
+
+def tongues(words, spoken, pd):
+    """Split an item's spoken text by tongue, keeping only what the record holds:
+      original  lines in original letters (any line of `words` with non-Latin letters; a spoken entry in Latin, French ...; kept whole)
+      translit  spoken entries the record itself marks as a transliteration or romanisation
+      english   spoken entries the record marks as English, or as the translation of an original
+      words     the other lines of `words`, and spoken entries whose tongue the record leaves open (shown as the record gives them)
+      languages the tongues of the original and transliterated lines
+    A spoken entry often holds only its opening words: such a line says so. Nothing is translated or transliterated here."""
+    out = dict(original=[], translit=[], english=[], words=[], languages=[])
+    def lang(n):
+        if n and n not in out['languages']: out['languages'].append(n)
+    for w in words:
+        sc = scripts_in(w)
+        if sc: out['original'].append(w); [lang(n) for n in sc]
+        else: out['words'].append(w)
+    for x in spoken:
+        if not isinstance(x, dict):
+            out['words'].extend(strs(x)); continue
+        text = clean(j(x.get('text'))); opening = clean(j(x.get('opening_words'))); body = text or opening
+        L = clean(x.get('language')); low = L.lower(); head = (re.findall(r'[A-Za-z]+', L) or [''])[0].lower()
+        if not body or NO_TEXT.search(body) or not L or head in ('any', 'none', 'not', 'own', 'unknown') or 'not specified' in low or NO_TEXT.search(low):
+            if body and not NO_TEXT.search(body): out['words'].append(j(x))
+            continue
+        if not pd and len(body.split()) > MAXQ: continue
+        slot = clean(j(x.get('slot')))
+        line = (slot + (' (opening words)' if not text else '') + ': ' if slot else ('(opening words) ' if not text else '')) + body
+        sc = scripts_in(body)
+        if sc: out['original'].append(line); [lang(n) for n in sc]
+        elif head == 'english': out['english'].append(line)
+        elif re.search(r'translit|romani[sz]', low): out['translit'].append(line); lang(head.capitalize())
+        elif re.search(r'translat', low): out['english'].append(line)
+        elif head in LATIN_TONGUES: out['original'].append(line); lang(head.capitalize())
+        else: out['words'].append(j(x))
+    return out
 
 def planets_of(t):
     found = []
@@ -354,7 +425,8 @@ def classify(sec, it, pd=False):
     if sec == 'hymns': steps = [clean(v.get('text')) for v in it.get('verses') or [] if isinstance(v, dict) and v.get('text')]; name = clean(it.get('chapter_title') or name) + (f" ({it['sign']})" if it.get('sign') else '')
     if sec == 'psalm_uses' and not steps: steps = strs(it.get('procedure'))
     if sec == 'verse_uses': steps = ['Verses: ' + clean(it.get('verses'))] if it.get('verses') else []
-    words = strs(it.get('words')) + strs(it.get('spoken'))
+    spoken = it.get('spoken') if isinstance(it.get('spoken'), list) else strs(it.get('spoken'))
+    words = strs(it.get('words')) + [j(x) for x in spoken]   # all spoken text, for the checks below; split by tongue after them
     timing = ' '.join(clean(j(it.get(k))) for k in ('timing', 'time', 'duration', 'conditions', 'when'))
     materials = j(it.get('materials'))
     cautions = '; '.join(strs(it.get('cautions')) + strs(it.get('caution')) + [h for h in strs(it.get('hazard')) if not h.startswith('auto:')])
@@ -426,14 +498,19 @@ def classify(sec, it, pd=False):
     if injures: flags.append('withheld')
 
     # 5. text, rights
+    if not pd and long_quote(alltext): return ('drop', 'quotation over 15 words in an in-copyright book')
+    tg = tongues(strs(it.get('words')), spoken, pd)
+    words = tg['words']
     if not pd:
-        if long_quote(alltext): return ('drop', 'quotation over 15 words in an in-copyright book')
         words = [w for w in words if len(w.split()) <= MAXQ]
+        for k in ('original', 'translit', 'english'): tg[k] = [w for w in tg[k] if len(w.split()) <= MAXQ]
     if injures:
         # the injuring method is withheld: the whole method when the aim itself injures or the harm is not in a step of its own (the record's
         # withheld note, a toxic material), else only the steps that injure
-        if aim_hurts or not bad_steps: steps = []; words = []
-        else: steps = [x for x in steps if x not in bad_steps]; words = [w for w in words if not hurts(w)]
+        if aim_hurts or not bad_steps: steps = []; words = []; tg.update(original=[], translit=[], english=[], languages=[])
+        else:
+            steps = [x for x in steps if x not in bad_steps]; words = [w for w in words if not hurts(w)]
+            for k in ('original', 'translit', 'english'): tg[k] = [w for w in tg[k] if not hurts(w)]
         materials = ''
     elif materials and sec == 'spells':
         steps = ['Materials: ' + clean(materials)] + steps
@@ -443,9 +520,11 @@ def classify(sec, it, pd=False):
     length = minutes_of(clean(j(it.get('duration')))) or minutes_of(timing) or minutes_of(stext)
     astro_text = ' '.join([name, purpose, timing, clean(it.get('planet')), clean(it.get('sign')), clean(it.get('deity'))])
     sf = safety(kind, alltext, cautions, substitute, injures)
+    n_times = count_of(it, [name, timing, stext, purpose])
     return ('row', dict(
         kind=kind, family=fam, title=name[:240], purpose=purpose[:1200], steps=[clean(s) for s in steps if clean(s)], words=words,
-        time_of_day=tod, length_min=length, length_note=clean(j(it.get('duration')) or j(it.get('timing')))[:200], count=count_of(it, ' '.join([timing, stext, purpose])),
+        time_of_day=tod, length_min=length, length_note=clean(j(it.get('duration')) or j(it.get('timing')))[:200], count=n_times, saying=saying_of(n_times, name, steps + [timing, purpose]),
+        original=tg['original'], translit=tg['translit'], english=tg['english'], languages=','.join(tg['languages']) if (tg['original'] or tg['translit']) else '',
         posture=posture_of(alltext), breath=breath_of(alltext), planet=planets_of(astro_text), weekday=weekdays_of(astro_text), element=elements_of(astro_text),
         sign=clean(it.get('sign')) if sec == 'hymns' else signs_of(astro_text), sephirah=sephiroth_of(astro_text), lunar_phase=phase_of(' '.join([name, purpose, timing])),
         tradition=trad[:160], flags=','.join(flags), safety_level=sf.get('level', ''), safety_loads=sf.get('loads', ''), safety_not_for=sf.get('not_for', ''),
@@ -481,9 +560,9 @@ def work_of(d):
 def stable_id(aid, title, page, steps):
     return 'DP-' + hashlib.sha1('|'.join([aid, title.lower(), page, ' '.join(steps)[:200].lower()]).encode()).hexdigest()[:12]
 
-COLS = ['id', 'kind', 'family', 'source_kind', 'title', 'purpose', 'steps', 'words', 'time_of_day', 'length_min', 'length_note', 'count', 'posture', 'breath',
+COLS = ['id', 'kind', 'family', 'source_kind', 'title', 'purpose', 'steps', 'words', 'time_of_day', 'length_min', 'length_note', 'count', 'saying', 'posture', 'breath',
         'planet', 'weekday', 'element', 'sign', 'sephirah', 'lunar_phase', 'archive_id', 'work', 'book_title', 'author', 'page', 'page_basis', 'page_as_recorded', 'rights',
-        'tradition', 'section', 'flags', 'safety_level', 'safety_loads', 'safety_not_for', 'safety_gentler', 'safety_notes', 'withheld_note']
+        'tradition', 'section', 'flags', 'safety_level', 'safety_loads', 'safety_not_for', 'safety_gentler', 'safety_notes', 'withheld_note', 'original', 'translit', 'english', 'languages']
 
 def build(rdir, core, excluded, quiet=False):
     rows = []; stats = collections.Counter(); seen = set(); left_out = collections.Counter(); skipped = collections.Counter()
@@ -518,12 +597,13 @@ def build(rdir, core, excluded, quiet=False):
     db = sqlite3.connect(core)
     db.execute('DROP TABLE IF EXISTS daily_practice')
     db.execute('''CREATE TABLE daily_practice(id TEXT PRIMARY KEY, kind TEXT NOT NULL, family TEXT NOT NULL, source_kind TEXT NOT NULL, title TEXT NOT NULL, purpose TEXT,
-        steps TEXT, words TEXT, time_of_day TEXT, length_min INT, length_note TEXT, count INT, posture TEXT, breath TEXT, planet TEXT, weekday TEXT, element TEXT, sign TEXT,
+        steps TEXT, words TEXT, time_of_day TEXT, length_min INT, length_note TEXT, count INT, saying TEXT, posture TEXT, breath TEXT, planet TEXT, weekday TEXT, element TEXT, sign TEXT,
         sephirah TEXT, lunar_phase TEXT, archive_id TEXT, work TEXT, book_title TEXT, author TEXT, page TEXT NOT NULL, page_basis TEXT, page_as_recorded TEXT, rights TEXT,
-        tradition TEXT, section TEXT, flags TEXT, safety_level TEXT, safety_loads TEXT, safety_not_for TEXT, safety_gentler TEXT, safety_notes TEXT, withheld_note TEXT)''')
+        tradition TEXT, section TEXT, flags TEXT, safety_level TEXT, safety_loads TEXT, safety_not_for TEXT, safety_gentler TEXT, safety_notes TEXT, withheld_note TEXT,
+        original TEXT, translit TEXT, english TEXT, languages TEXT)''')
     def val(r, c):
         v = r.get(c)
-        if c in ('steps', 'words'): return json.dumps(v or [], ensure_ascii=False)
+        if c in ('steps', 'words', 'original', 'translit', 'english'): return json.dumps(v or [], ensure_ascii=False)
         return v if v is not None else ('' if c not in ('length_min', 'count') else None)
     db.executemany(f'INSERT INTO daily_practice VALUES ({",".join("?" * len(COLS))})', [tuple(val(r, c) for c in COLS) for r in rows])
     db.execute('CREATE INDEX ix_daily_practice_kind ON daily_practice(kind, family)')
@@ -540,6 +620,10 @@ def report(rows, stats, left_out, skipped):
     print('  with safety level', sum(1 for r in rows if r['safety_level'])); print('  demanding', sum(1 for r in rows if r['safety_level'] == 'demanding'))
     print('  with time of day', sum(1 for r in rows if r['time_of_day'])); print('  with length', sum(1 for r in rows if r['length_min']))
     print('  with planet', sum(1 for r in rows if r['planet'] or r['weekday'])); print('  with lunar phase', sum(1 for r in rows if r['lunar_phase']))
+    tl = collections.Counter(l for r in rows for l in (r['languages'].split(',') if r['languages'] else []))
+    print('  with original tongue', sum(1 for r in rows if r['original']), 'with transliteration', sum(1 for r in rows if r['translit']), 'with English from the book', sum(1 for r in rows if r['english']))
+    for k, n in tl.most_common(): print('    tongue', k, n)
+    print('  with a count', sum(1 for r in rows if r['count']), 'with the saying quoted', sum(1 for r in rows if r['saying']))
     print('  left out (harmful or coercive, or flagged by the record)', sum(left_out.values()))
     for k, n in left_out.most_common(): print('    left out', k, n)
     for k, n in stats.most_common(): print('  ', k, n)

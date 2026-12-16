@@ -118,6 +118,64 @@ class DailyPracticeTest {
         assertEquals(4, DailyPractice.minutesFor(item("d", "chant", len = null, chars = 6 * 50, count = 10)).minutes)
     }
 
+    @Test fun aStatedCountMultipliesOneSaying() {
+        // "Supplication of Ya Hayy, Ya Qayyum (213 times)": the record quotes an 8-word supplication beside the count of 213
+        val ya = DailyPractice.Item("ya", "prayer", "petition", "Supplication of 'Ya Hayy, Ya Qayyum' (213 times)", count = 213, textChars = 400,
+            saying = "Allahumma ya Hayy ya man nusibat lahu al-hayah ...")
+        val m = DailyPractice.minutesFor(ya)
+        assertEquals(14, m.minutes)   // 8 words at 130 a minute = 3.7 s, times 213 = 786 s = 13.1 min, rounded up
+        assertEquals("about 14 min for 213 times (the app's estimate)", m.note); assertFalse(m.fromBook)
+        // the book's own length wins over the count
+        assertEquals(DailyPractice.Minutes(10, true, "10 min (the book)"), DailyPractice.minutesFor(ya.copy(lengthMin = 10)))
+        // a very short formula still takes at least 2 s a time: 1,000 sayings of a two-word name = 2000 s = 34 min
+        assertEquals(34, DailyPractice.minutesFor(ya.copy(count = 1000, saying = "Ya Hayy")).minutes)
+        // no 108 cap: 500 times takes longer than 108 times
+        assertTrue(DailyPractice.minutesFor(ya.copy(count = 500)).minutes > DailyPractice.minutesFor(ya.copy(count = 108)).minutes)
+        // a count of 0 or 1 is no count; a non-spoken item with a quoted saying is counted too
+        assertTrue(DailyPractice.minutesFor(ya.copy(count = 0)).note.contains("to say once"))
+        assertEquals("about 1 min for 20 times (the app's estimate)", DailyPractice.minutesFor(item("br", "breath", len = null, count = 20).copy(saying = "So ham")).note)
+        assertEquals(3, DailyPractice.wordCount("Allahumma ya Hayy ..."))
+    }
+
+    @Test fun tonguesShowOnlyTheRecordsLinesAndReadAloudNeverSpeaksOriginalLetters() {
+        val x = DailyPractice.Item("t", "prayer", "thanks", "Modeh Ani (\u05DE\u05D5\u05D3\u05D4)", words = listOf("Amen"),
+            original = listOf("\u05DE\u05D5\u05D3\u05D4 \u05D0\u05E0\u05D9 (modeh ani)"), translit = listOf("opening (opening words): Modeh ani lefanecha"),
+            english = listOf("waking thanks (opening words): I give thanks to You"), languages = setOf("Hebrew"))
+        assertEquals(listOf(DailyPractice.ENGLISH_LABEL, DailyPractice.WORDS_LABEL), DailyPractice.blocks(x, DailyPractice.Tongue.ENGLISH).map { it.label })
+        assertEquals(listOf("Original (Hebrew)", DailyPractice.TRANSLIT_LABEL), DailyPractice.blocks(x, DailyPractice.Tongue.ORIGINAL).map { it.label })
+        assertEquals(4, DailyPractice.blocks(x, DailyPractice.Tongue.BOTH).size)
+        val plain = x.copy(original = emptyList(), translit = emptyList(), languages = emptySet())
+        assertEquals(listOf(DailyPractice.ENGLISH_LABEL, DailyPractice.WORDS_LABEL), DailyPractice.blocks(plain, DailyPractice.Tongue.ORIGINAL).map { it.label })
+        val say = DailyPractice.speakable(x)
+        assertEquals("Modeh Ani. waking thanks (opening words): I give thanks to You. Amen", say)
+        assertFalse(say.any { it in '\u0590'..'\u05FF' })
+        assertTrue(DailyPractice.speakable(x, withTranslit = true).endsWith("Modeh ani lefanecha"))
+        assertEquals("Ya Hayy", DailyPractice.withoutOriginalLetters("Ya Hayy (\u064A\u0627 \u062D\u064A)"))
+    }
+
+    @Test fun tongueAndFavouriteFilters() {
+        val heb = item("heb", "prayer").copy(languages = setOf("Hebrew")); val ar = item("ar", "prayer").copy(languages = setOf("Arabic"))
+        val all = lib + heb + ar
+        assertEquals(setOf("heb", "ar"), DailyPractice.filter(all, DailyPractice.Filter(tongue = DailyPractice.ANY_TONGUE)).map { it.id }.toSet())
+        assertEquals(listOf("ar"), DailyPractice.filter(all, DailyPractice.Filter(tongue = "Arabic")).map { it.id })
+        assertEquals(setOf("prayer-1", "heb"), DailyPractice.filter(all, DailyPractice.Filter(favourites = setOf("prayer-1", "heb"))).map { it.id }.toSet())
+    }
+
+    @Test fun favouritesWeighALittleMore() {
+        val x = item("f", "prayer", "thanks"); val d = day(d0)
+        assertEquals(DailyPractice.FAVOURITE_FACTOR, DailyPractice.weight(x, d, DailyPractice.SetKind.MORNING, emptyMap(), setOf("f")) /
+            DailyPractice.weight(x, d, DailyPractice.SetKind.MORNING, emptyMap()), 1e-9)
+        assertEquals(1.25, DailyPractice.FAVOURITE_FACTOR, 0.0)
+        val prayers = lib.filter { it.kind == "prayer" && it.family == "thanks" && "withheld" !in it.flags }.map { it.id }.filter { DailyPractice.parity(it) == 0 }
+        val fav = prayers.take(prayers.size / 2).toSet(); val rest = prayers.drop(prayers.size / 2).toSet()
+        val days = (0L until 400L).map { d0.plusDays(2 * it + (if (d0.toEpochDay() % 2 == 0L) 0 else 1)) }
+        val chosen = days.flatMap { ids(DailyPractice.build(lib, day(it), DailyPractice.SetKind.MORNING, 5, favourites = fav)) }
+        val nf = chosen.count { it in fav }; val nr = chosen.count { it in rest }
+        assertTrue("favourites $nf vs others $nr", nf > nr)                   // more often ...
+        assertTrue("favourites $nf vs others $nr", nf < 2 * nr)               // ... but only a little
+        assertTrue(DailyPractice.reasons(x, d, DailyPractice.SetKind.MORNING, emptyMap(), setOf("f")).last().contains("favourites"))
+    }
+
     @Test fun browserFilter() {
         assertEquals(setOf("dawn"), DailyPractice.filter(lib, DailyPractice.Filter(time = "morning")).map { it.id }.toSet())
         assertEquals(setOf("jup", "thu"), DailyPractice.filter(lib, DailyPractice.Filter(planet = "Jupiter")).map { it.id }.toSet())
