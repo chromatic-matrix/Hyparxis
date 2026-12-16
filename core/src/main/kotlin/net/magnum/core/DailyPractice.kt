@@ -43,8 +43,17 @@ object DailyPractice {
          *  English (or as the translation of an original). Filled only when one item is opened. */
         val original: List<String> = emptyList(), val translit: List<String> = emptyList(), val english: List<String> = emptyList(),
         /** The tongues of the original and transliterated lines (Hebrew, Arabic, Greek, Latin ...), named by their letters or by the record. */
-        val languages: Set<String> = emptySet()) {
+        val languages: Set<String> = emptySet(),
+        /** The app's own English and transliteration for original-tongue words the book leaves untranslated (tools/data/practice_translations.json;
+         *  owner's ruling of 15 Dec 2026), never the book's: one line per translated line. [appBasis] says what the English is ("translated for
+         *  the app", or "King James Version, Ps 91:1" for an exact verse); [appNote] what was left out and why (also given when nothing could be
+         *  translated: names only, or a damaged text). Filled only when one item is opened. */
+        val englishApp: List<String> = emptyList(), val translitApp: List<String> = emptyList(), val appBasis: String = "", val appNote: String = "",
+        /** Whether the database holds any English for the item (the book's or the app's); known in the browse list, before an item is opened. */
+        val englishInDb: Boolean = false) {
         val hasOriginal get() = languages.isNotEmpty()
+        /** English lines from the book or from the app's translation. */
+        val hasEnglish get() = englishInDb || english.isNotEmpty() || englishApp.isNotEmpty()
         val adult get() = "adult" in flags
         val withheld get() = "withheld" in flags
         /** Physical items show their safety fields before anything else (law 3). */
@@ -119,18 +128,37 @@ object DailyPractice {
     const val ENGLISH_LABEL = "English (from the book)"
     const val TRANSLIT_LABEL = "Transliteration (from the book)"
     fun originalLabel(x: Item) = "Original" + (x.languages.takeIf { it.isNotEmpty() }?.joinToString(", ", " (", ")") ?: "")
+    const val APP_TRANSLIT_LABEL = "Transliteration (the app's, not from the book)"
+    const val APP_NOTE_LABEL = "Note on the app's English"
+    const val APP_BASIS_DEFAULT = "translated for the app"
+    /** The heading of the app's English: says where it comes from and that it is not the book's. */
+    fun appEnglishLabel(basis: String): String = when {
+        basis.isBlank() || basis == APP_BASIS_DEFAULT -> "English (translated for the app; not from the book)"
+        basis.startsWith("King James Version") -> "English ($basis)"
+        else -> "English ($basis; not from the book)"
+    }
+    /** A stored multi-line column (one line per translated line) as lines. */
+    fun appLines(s: String?): List<String> = (s ?: "").split('\n').map { it.trim() }.filter { it.isNotEmpty() }
 
-    /** The labelled blocks of words to show for [t]. Items with no original or transliteration always show their English and other lines. */
+    /**
+     * The labelled blocks of words to show for [t]. Items with no original or transliteration always show their English and other lines.
+     * The app's own English and transliteration come beneath the book's blocks, each under a heading that says it is not from the book:
+     * English shows the app's English, Original the app's transliteration, Both shows both; the note on them follows whenever one is shown
+     * (or, when the app could translate nothing, in place of them).
+     */
     fun blocks(x: Item, t: Tongue): List<Block> {
         val orig = Block(originalLabel(x), x.original); val tr = Block(TRANSLIT_LABEL, x.translit)
         val en = Block(ENGLISH_LABEL, x.english); val other = Block(WORDS_LABEL, x.words)
+        val appEn = Block(appEnglishLabel(x.appBasis), x.englishApp); val appTr = Block(APP_TRANSLIT_LABEL, x.translitApp)
         val show = when {
             x.original.isEmpty() && x.translit.isEmpty() -> listOf(en, other)
-            t == Tongue.ENGLISH -> listOf(en, other)
-            t == Tongue.ORIGINAL -> listOf(orig, tr)
-            else -> listOf(orig, tr, en, other)
-        }
-        return show.filter { it.lines.isNotEmpty() }
+            t == Tongue.ENGLISH -> listOf(en, other, appEn)
+            t == Tongue.ORIGINAL -> listOf(orig, tr, appTr)
+            else -> listOf(orig, tr, en, other, appEn, appTr)
+        }.filter { it.lines.isNotEmpty() }
+        val appShown = show.any { it === appEn || it === appTr }
+        val noteFits = x.appNote.isNotBlank() && (x.original.isNotEmpty() || x.translit.isNotEmpty()) && (appShown || (x.englishApp.isEmpty() && x.translitApp.isEmpty()))
+        return if (noteFits) show + Block(APP_NOTE_LABEL, listOf(x.appNote)) else show
     }
 
     /** Letters outside the Latin alphabet (Greek, Coptic, Hebrew, Arabic, Syriac, Devanagari, Ethiopic, Chinese): never given to the phone's voice. */
@@ -138,12 +166,13 @@ object DailyPractice {
     fun withoutOriginalLetters(s: String): String = s.replace(NON_LATIN, " ").replace(Regex("[(\\[]\\s*[)\\]]"), " ").replace(Regex("\\s+"), " ").trim()
 
     /**
-     * What "Read aloud" says: the title, the record's English and its other lines (or the steps when there are none). With [withTranslit],
-     * also the lines the record marks as transliteration. Original letters are never spoken: the phone's voice would only guess at them.
+     * What "Read aloud" says: the title, the record's English, the app's English and the record's other lines (or the steps when there are
+     * none). With [withTranslit], also the lines marked as transliteration (the book's, then the app's). Original letters are never spoken:
+     * the phone's voice would only guess at them, and nothing is said about them.
      */
     fun speakable(x: Item, withTranslit: Boolean = false): String {
-        val body = (x.english + x.words).ifEmpty { x.steps }
-        return (listOf(x.title) + body + (if (withTranslit) x.translit else emptyList())).map(::withoutOriginalLetters).filter { it.isNotBlank() }.joinToString(". ")
+        val body = (x.english + x.englishApp + x.words).ifEmpty { x.steps }
+        return (listOf(x.title) + body + (if (withTranslit) x.translit + x.translitApp else emptyList())).map(::withoutOriginalLetters).filter { it.isNotBlank() }.joinToString(". ")
     }
 
     /** The Moon's phase words used by the items, from the engine's phase name. */
@@ -163,7 +192,9 @@ object DailyPractice {
     /** [tongue]: null for all, [ANY_TONGUE] for items with an original tongue, or one tongue. [favourites]: when given, only these ids. */
     data class Filter(val kind: String? = null, val family: String? = null, val time: String? = null, val planet: String? = null,
                       val maxMinutes: Int? = null, val matchingIds: Set<String>? = null, val showAdult: Boolean = false,
-                      val tongue: String? = null, val favourites: Set<String>? = null)
+                      val tongue: String? = null, val favourites: Set<String>? = null,
+                      /** Only items with English lines, the book's or the app's translation. */
+                      val hasEnglish: Boolean = false)
     const val ANY_TONGUE = "*"
 
     fun filter(items: List<Item>, f: Filter): List<Item> = items.filter { x ->
@@ -172,7 +203,8 @@ object DailyPractice {
             (f.maxMinutes == null || minutesFor(x).minutes <= f.maxMinutes) &&
             (f.matchingIds == null || x.id in f.matchingIds) &&
             (f.tongue == null || (if (f.tongue == ANY_TONGUE) x.hasOriginal else f.tongue in x.languages)) &&
-            (f.favourites == null || x.id in f.favourites)
+            (f.favourites == null || x.id in f.favourites) &&
+            (!f.hasEnglish || x.hasEnglish)
     }
 
     private fun planetOfWeekdays(x: Item): Set<String> = x.weekdays.mapNotNull { w -> runCatching { DAY_RULER[DayOfWeek.valueOf(w.uppercase())] }.getOrNull() }.toSet()

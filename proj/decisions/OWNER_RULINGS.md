@@ -87,3 +87,8 @@ Owner: "proceed with the readers on Sonnet, use Opus for special books". Book re
 
 ## 15 Dec 2026 (night): daily practice track
 The owner adds a track to the development plan: mine his astrology and his books for far more daily affirmations (more kinds, more specific), daily prayers, daily spoken spells, daily physical exercises (martial arts, yoga, tai chi, qigong, tantra, spiritual and esoteric exercises), autosuggestions on waking and before bed, neuro-linguistic programming, subconscious reprogramming and neurosculpting; "seek all possible improvements to what I am asking". The engineered prompt is proj/prompts/DAILY_PRACTICE_MINING_PROMPT_2026-12-16.md (project doc 43).
+
+## 15 Dec 2026 (late): translation, book acquisition
+- Translation: "I dont want you to invent translations, but you are able and allowed to translate just make sure you do so accurately". The app may carry translations made for it, each labelled as the app's and never as the book's; names and words of power stay untranslated; where a reading is doubtful, no translation is given.
+- Books: search Project Gutenberg, Internet Archive and other public-domain libraries across all categories; "we don't want to just add any book, we should be very selective, and prioritize". Choices are asked in the book-finding quiz (ship/quiz3, artifact "Hyparxis book-finding quiz"); candidates and search results in ship/quiz3/cand.py and found.json.
+- Martial arts interest: Jeet Kune Do, kung fu. Recorded voice: optional feature. Prayers: English, and original tongues with translation and transliteration. GitHub: set aside.

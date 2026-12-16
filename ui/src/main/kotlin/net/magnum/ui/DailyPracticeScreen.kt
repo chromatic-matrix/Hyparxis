@@ -164,6 +164,7 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
     var time by rememberSaveable { mutableStateOf<String?>(null) }; var planet by rememberSaveable { mutableStateOf<String?>(null) }
     var maxMin by rememberSaveable { mutableStateOf<Int?>(null) }
     var favOnly by rememberSaveable { mutableStateOf(false) }; var tongue by rememberSaveable { mutableStateOf<String?>(null) }
+    var englishOnly by rememberSaveable { mutableStateOf(false) }
     val ctx = LocalContext.current; val favTick by DailyPracticeStore.favTick
     val favs = remember(favTick) { DailyPracticeStore.favourites(ctx) }
     val matching by produceState<Set<String>?>(null, q) { delay(250); value = if (q.trim().length < 2) null else withContext(Dispatchers.IO) { runCatching { core.dailyPracticeMatching(q) }.getOrDefault(emptySet()) } }
@@ -172,15 +173,18 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
     val families = remember(visible, kind) { if (kind == null) emptyMap() else visible.filter { it.kind == kind }.groupingBy { it.family }.eachCount() }
     val tongues = remember(visible) { visible.flatMap { it.languages }.groupingBy { it }.eachCount() }
     val withTongue = remember(visible) { visible.count { it.hasOriginal } }
-    val found = remember(visible, kind, family, time, planet, maxMin, matching, favOnly, favs, tongue) {
-        DailyPractice.filter(visible, DailyPractice.Filter(kind, family, time, planet, maxMin, matching, adult, tongue, if (favOnly) favs else null)) }
+    val withEnglish = remember(visible) { visible.count { it.hasOriginal && it.hasEnglish } }
+    val found = remember(visible, kind, family, time, planet, maxMin, matching, favOnly, favs, tongue, englishOnly) {
+        DailyPractice.filter(visible, DailyPractice.Filter(kind, family, time, planet, maxMin, matching, adult, tongue, if (favOnly) favs else null, englishOnly)) }
     Column {
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Search words, books, traditions") })
         @Composable fun label(t: String) = Text(t, color = Soft, fontSize = 12.sp, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
         FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
             FilterChip(favOnly, { favOnly = !favOnly }, { Text("★ Favourites · ${favs.count { f -> visible.any { it.id == f } }}", fontSize = 12.sp) }, Modifier.padding(2.dp))
             if (withTongue > 0) FilterChip(tongue == DailyPractice.ANY_TONGUE, { tongue = if (tongue == DailyPractice.ANY_TONGUE) null else DailyPractice.ANY_TONGUE },
-                { Text("Has original tongue · $withTongue", fontSize = 12.sp) }, Modifier.padding(2.dp)) }
+                { Text("Has original tongue · $withTongue", fontSize = 12.sp) }, Modifier.padding(2.dp))
+            if (withTongue > 0) FilterChip(englishOnly, { englishOnly = !englishOnly },
+                { Text("Has English (the book's or the app's) · $withEnglish of these", fontSize = 12.sp) }, Modifier.padding(2.dp)) }
         if (tongues.size > 1) { label("Original tongue")
             FlowRow(Modifier.padding(horizontal = 12.dp)) { tongues.entries.sortedByDescending { it.value }.forEach { (l, n) ->
                 FilterChip(tongue == l, { tongue = if (tongue == l) null else l }, { Text("$l · $n", fontSize = 12.sp) }, Modifier.padding(2.dp)) } } }
@@ -252,8 +256,9 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 b.lines.forEach { w -> Text(w, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 2.dp)) }
                 if (b.label.startsWith("Original")) Text("Kept whole, as the record gives it. The tongue is named by its letters (Hebrew letters may also write Aramaic).", color = Dim, fontSize = 12.sp)
             } } }
-            if (hasTongue && tongue == DailyPractice.Tongue.ENGLISH && it.english.isEmpty() && it.words.isEmpty())
-                item { Text("The record holds no English for these words. Choose Original or Both.", color = Dim, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
+            if (hasTongue && tongue == DailyPractice.Tongue.ENGLISH && it.english.isEmpty() && it.words.isEmpty() && it.englishApp.isEmpty())
+                item { Text("The record holds no English for these words" + (if (it.appNote.isNotBlank()) ", and the app gives none (see the note)" else "") + ". Choose Original or Both.",
+                    color = Dim, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
             item { Section("Details", accent) {
                 KV("Length", mins.note); it.count?.let { c -> KV("Repetitions", "$c") }; KV("Said each time (as the record quotes it)", it.saying); KV("Time of day", it.timeOfDay.joinToString(", ")); KV("Posture", it.posture); KV("Breath", it.breath)
                 KV("Planet", it.planets.joinToString(", ")); KV("Day", it.weekdays.joinToString(", ")); KV("Moon", it.lunarPhases.joinToString(", ")); KV("Element", it.element)
@@ -264,13 +269,14 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 val say = DailyPractice.speakable(it, readTr)
                 if (ttsReady) OutlinedButton({ if (speaking) { tts?.stop(); speaking = false } else { tts?.speak(say, TextToSpeech.QUEUE_FLUSH, null, it.id); speaking = true } }, Modifier.padding(3.dp)) {
                     Text(if (speaking) "Stop reading" else "Read aloud") }
-                if (it.translit.isNotEmpty()) FilterChip(readTr, { readTr = !readTr; DailyPracticeStore.setReadTranslit(ctx, readTr) }, { Text("Read the transliteration too") }, Modifier.padding(3.dp))
+                if (it.translit.isNotEmpty() || it.translitApp.isNotEmpty()) FilterChip(readTr, { readTr = !readTr; DailyPracticeStore.setReadTranslit(ctx, readTr) }, { Text("Read the transliteration too") }, Modifier.padding(3.dp))
                 OutlinedButton({ onCounter(it) }, Modifier.padding(3.dp)) { Text("Counter" + (it.count?.let { c -> " ($c)" } ?: "")) }
                 Button({ PracticeLog.log(ctx, it.title, minutes = mins.minutes, notes = "Daily practice · ${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}"); PracticeLogState.tick.intValue++; logged = true },
                     Modifier.padding(3.dp), enabled = !logged) { Text(if (logged) "Logged" else "Log to journal") }
             } }
             if (hasTongue || it.words.isNotEmpty() || it.english.isNotEmpty()) item {
-                Text("Read aloud uses the English" + (if (it.translit.isNotEmpty()) " (and the transliteration if you choose)" else "") + ". Letters of the original are never spoken.",
+                Text("Read aloud uses the English" + (if (it.englishApp.isNotEmpty()) ", the app's translation included," else "") +
+                    (if (it.translit.isNotEmpty() || it.translitApp.isNotEmpty()) " (and the transliteration if you choose)" else "") + ". Letters of the original are never spoken.",
                     color = Dim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
             item { MyVoiceSection(id, accent) }
             item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {

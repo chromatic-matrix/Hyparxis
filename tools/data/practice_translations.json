@@ -1,0 +1,3312 @@
+{
+ "_about": "The app's own English (and transliteration) for daily-practice items whose original-tongue text the book leaves untranslated (owner's ruling, 15 Dec 2026: translate, accurately; invent nothing). Merged by tools/gen_daily_practice.py into english_app, translit_app, app_basis and app_note; the book's own english and translit columns are never overwritten. Shown in the app as 'translated for the app; not from the book'.",
+ "_key": "archive_id + ':' + the first 12 hex digits of sha1 of the item's original lines joined by newline (gen_daily_practice.app_key). A changed original drops the entry.",
+ "_fields": "english: the translation, one line per translated original line, or null. translit: the app's reading, or null where the book gives one or the vowels would be a guess. basis: 'translated for the app', or 'King James Version, <ref>' where the original is an exact biblical verse (KJV verse numbers; the Hebrew numbering is given in the note where it differs), null when english is null. confidence: high or medium for a translation; null when there is none (no 'low' entries exist). note: what was left out and why. _item and _original are for checking only and are not read by the generator.",
+ "_rules": "Divine names, angel names, voces magicae, letter constructs, permutations and acrostics are kept as names, never translated (a standard gloss may appear in the note). Where the record holds only opening words, only those are translated, marked '...'. Damaged, doubtful or obscure text is not translated.",
+ "_scheme": "Transliteration: Arabic with long vowels as ā ī ū, ʿ for ʿayn, ʾ for hamza, and a dot under the emphatic letters (ḥ ṣ ḍ ṭ ẓ); Hebrew in a plain modern Sephardi reading (ch for ח and כ, tz for צ, ' for a vocal shva); Greek and Coptic letter for letter with ē for eta, ō for omega, y for upsilon, ch, ph, th, ps, and h for the rough breathing. Latin needs none.",
+ "_counts": {
+  "items": 268,
+  "translated": 60,
+  "kjv_matched": 36,
+  "names_only": 168,
+  "declined": 4,
+  "by_language": {
+   "Arabic": {
+    "names only": 16,
+    "translated": 18,
+    "declined": 2
+   },
+   "Coptic,Greek": {
+    "translated": 2
+   },
+   "Greek": {
+    "names only": 3,
+    "declined": 1,
+    "translated": 14
+   },
+   "Hebrew": {
+    "KJV-matched": 36,
+    "names only": 149,
+    "translated": 23,
+    "declined": 1
+   },
+   "Latin": {
+    "translated": 3
+   }
+  }
+ },
+ "_checked": "Second pass done 16 Dec 2026: every entry re-read against its original; doubtful lines removed or marked medium.",
+ "ARCHIVE-BOOK-CHA-0006:7e6eda2a06ba": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. A series of the vowel omega",
+  "_item": "The Lyre of Phoibos-Apollon (Vowel Pyramid chant)",
+  "_original": [
+   "ΩΩΩΩΩΩΩ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:093d1335919c": {
+  "english": "I am Benchōōōch ...",
+  "translit": "onok pe Benchōōōch",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "\"onok pe\" is a spelling of Coptic \"anok pe\", \"I am\". All the other lines (Abrasax, Michael and the rest) are names and are not translated.",
+  "_item": "GEMF 54 (PGM LXXX, P.Prag. I 5): second copy of the anger-restraining formula (variant orthography)",
+  "_original": [
+   "ⲟⲛⲟⲕ ⲡⲉ ⲃⲉⲛⲭⲱⲱⲱⲭ",
+   "ⲁⲃⲣⲁⲥⲁⲝ",
+   "ⲉⲣⲓⲛⲧ",
+   "ⲙⲓⲭⲁⲏⲗ",
+   "ⲡⲁⲣⲁⲛ",
+   "ⲕⲙⲏⲧ",
+   "ⲑⲱⲟⲩⲑ",
+   "Νεουφνειωθ",
+   "coptic anger-restraining (opening words): ⲟⲛⲟⲕ ⲡⲉ ⲃⲉⲛⲭⲱⲱⲱⲭ ⲡⲉ ⲁⲃⲣⲁⲥⲁⲝ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:116651ff7656": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. A wing of vowels and words of power",
+  "_item": "GEMF 41.1-31 (P.Oxy. LXXXII 5305 col. i-ii): amulet fragment with vowel wing and anger-restraining on the left arm",
+  "_original": [
+   "ωυ̣οιηεα",
+   "υοιηεα",
+   "οιηεα",
+   "ιηεα",
+   "ηεα",
+   "εα",
+   "α",
+   "κηϊ φερφερετ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:1afb9e577c7e": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "GEMF 40.36-44: anger-restraining procedure with living chameleon, chameleon root fumigation, and a lentil-sized golden s",
+  "_original": [
+   "αφωλ µενθω εεριζων"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:2352c519c453": {
+  "english": "I am Banchōōch ...\nRestrain the anger and the wrath",
+  "translit": "anok pe Banchōōch\nkatastilate tēn orgēn kai ton thymon",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The first line is Coptic; the line on anger is Greek. The other lines (Abrasax, Michael and the rest) are names and are not translated.",
+  "_item": "GEMF 53 (PGM LXXIX, P.Prag. I 4): anger-restraining (thymokatochon) in Coptic voces, say three times",
+  "_original": [
+   "ⲁⲛⲟⲕ ⲡⲉ ⲃⲁⲛⲭⲱⲱⲭ",
+   "ⲁⲃⲣⲁⲥⲁⲝ",
+   "ⲉⲣⲓⲛⲧ",
+   "ⲙⲓⲭⲁⲏⲗ",
+   "ⲡⲁⲣⲁⲛ",
+   "ⲛⲙⲏⲧ",
+   "ⲑⲱⲟⲩⲑ",
+   "Νεουφνειωθ",
+   "καταϲτίλατε τὴν ὀργὴν καὶ τὸν θυµὸν",
+   "coptic anger-restraining (opening words): ⲁⲛⲟⲕ ⲡⲉ ⲃⲁⲛⲭⲱⲱⲭ ⲁⲃⲣⲁⲥⲁⲝ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:477ecc4bfdd3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "not translated: the lines are fragmentary and seem to be Egyptian words written in Greek letters; their sense cannot be read securely",
+  "_item": "GEMF 6.118-123: phylactery for going out and in",
+  "_original": [
+   "ανακ αγκ[",
+   "ανκ αµα ραλλ[",
+   "νταφ µν µν["
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:4ff6a1109847": {
+  "english": "Iē ie, glorious Paian\nLaurel, holy plant of Apollo's prophetic art, whose once ...\nHail, steward of fire, far-seeing one ...",
+  "translit": "iēie kydime Paian\nDaphnē mantosynēs hieron phyton Apollōnos, hēs pote ...\nchaire pyros tamia, tēleskope ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "\"Iē ie\" is the ritual cry to Paian. The invocation and the greeting are opening words only. The other lines are names and vowel series and are not translated.",
+  "_item": "GEMF 30.123-149 (PGM II 76-102): lamp speech, Gemini timing, first invocation to Laurel and Apollo and greeting hymn to ",
+  "_original": [
+   "περφαην̣ωÇ διαµανθωτ' διαµενχθωθ' περπερχρ̣η ωανουθ' φρουµεν θορψου",
+   "ακτι καρα̣ αβαϊωθ",
+   "αααααα· εεεεεεε· ηηηηηηη· ιιιιιιι· οοοοοοο· υυυυυυυ· ωωωωωωω",
+   "αραραχχαρα ηφθηϲικηρε",
+   "ϊηϊε κύδιµε Παιάν",
+   "first invocation (opening words): Δάφνη µαντοϲύνηϲ ιερὸν φυτὸν Ἀπόλλωνοϲ· ἧϲ ποτε",
+   "Helios greeting (opening words): χαῖρε πυρὸϲ ταµία, τηλεϲκόπε"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:6d8051c381d2": {
+  "english": "Hail, you who rise from the material region ...",
+  "translit": "chaire moi, ho anatellōn ek tou hylōdous diastēmatos ...",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "The record holds only the opening words; only those are translated. \"Hail\" renders the greeting chaire moi; \"rise\" fills a gap restored by the editors. The other lines are names and vowels.",
+  "_item": "GEMF 21.28-54 (P.Duke inv. 729 verso): petitionary hymn to Helios identified with Harpokrates, Abrasax, Hephaistos",
+  "_original": [
+   "ἄϲτερ εκµηφ [ϲατραπε]ρκµηφ αφθπαι",
+   "ελ̅ω̅ε̅υ",
+   "α̅ρ̅ο̅υ̅ηρ",
+   "αεη̅ι̅ο̅υ̅ω̅",
+   "βιου βιβιο[υ] βιου βιβιου",
+   "ανατι",
+   "[ια]εωβαφρενε[µοιονεµοθιλαρικιφι]αευεαϊ [φιρκιρα]λιθοµενοιοµ[ενεφαβωεαι",
+   "µιθρα ϲου̅[µαρτα] µαρ̅β̅α̅χ̅α̅ρ̅β̅α̣̅",
+   "η̅φ̅ιω",
+   "ω̅ρ̅α̅χ̅ιφ",
+   "ηϲο̅",
+   "Helios hymn (opening words): χαῖρέ µοι, ὁ [ἀνατέλλ]ων ἐκ τοῦ υλώδουϲ διαϲτήµατοϲ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:72ad731e2b88": {
+  "english": "I call upon you by the divine names ...\nI ask you: guard me from every evil thing ...",
+  "translit": "epikaloumai se tois theiois onomasi ...\naxiō se, diaphylaxon me apo pantos kakou pragmatos ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. The papyrus spells \"theiois\" as \"thiois\". The other lines are names and are not translated.",
+  "_item": "GEMF 51 (P.Berl. inv. P 11734): favor (charitesion) with a bound frog and bronze, Hekate-Selene frog-tongue rite, ritual",
+  "_original": [
+   "νεβουτουϲουµηθ",
+   "νουτηρ",
+   "µοϲιουτε",
+   "µουθειρω",
+   "ααρωρ",
+   "εϲαωψ",
+   "αθυραϲ",
+   "χιωουχ",
+   "αρουβα",
+   "δειρεω",
+   "αχθιωφ",
+   "ερεϲχιγαλ",
+   "νεβουτοϲουαληθ",
+   "βναϲεφε",
+   "νουθιτοθωρω",
+   "µειλειε",
+   "χαρααυαψ",
+   "θωὺθ",
+   "µαχα",
+   "βανοφοουν",
+   "ται",
+   "αρηι",
+   "αρδ[.]ι",
+   "αραντθα",
+   "µαεϲϲι",
+   "hymn to Hekate-Selene (opening words): ἐπικαλοῦµαί ϲε τοῖϲ θίοιϲ ὀνόµαϲι",
+   "protection petition (opening words): ἀξιῶ ϲε διαφύλαξόν µε ἀπὸ παντὸϲ κακοῦ πράγµατοϲ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:7a5868b3020f": {
+  "english": "you in the heart\ncircle\nsquare\ncloak-wearer\nHermes\nyou rule the elements, fire, air ...\nthe reins ... you are the helmsman of the world",
+  "translit": "enkardie\nkykle\ntetragōne\nchlamydēphore\nHermē\nstoicheiōn sy krateis pyros aeros ...\nhēnia pēdaliouchos ephys kosmoio",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Epithets of Hermes in the vocative. The last line (kosmos gar kosmou gegaōs) is left untranslated: its sense turns on the double meaning of kosmos (order, ornament, world) and the hymn's context.",
+  "_item": "GEMF 19 (PGM XVIIb): hexameter hymn to Hermes for prophetic skill (stichic version)",
+  "_original": [
+   "ἐνκάρδιε",
+   "κύκλε",
+   "τετράγωνε",
+   "χλαµυδηφόρε",
+   "Ἑρµῆ",
+   "ϲτοιχείων ϲὺ κρατεῖϲ πυρὸϲ ἀέρο[ϲ",
+   "ἡνία πηδαλιοῦχοϲ ἔφυϲ κόϲµοιο",
+   "κόϲµοϲ γὰρ κόϲµου γεγαὼϲ"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:87758a4d1d5d": {
+  "english": "Accomplish for me a perfect incantation.",
+  "translit": "telesate moi telean epaoidēn",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Only the closing line is translated. The other lines are fragmentary words and names (Nechepso is the name of the author).",
+  "_item": "GEMF 22 (P.Bingen 13): apotropaic fragment from Nechepso book 15 'when the Sun is in Virgo'",
+  "_original": [
+   "ανιευ βανιε[",
+   "εροµεδοψζα[",
+   "αϲπληξαν[",
+   "αριουχεµ̣̣ν[",
+   "µεµνθηνω[",
+   "ὑδροµ̣[έλιτι",
+   "τελέϲατ̣έ µοι τε̣[λέαν ἐπαοιδήν",
+   "Νεχεψοῦϲ",
+   "closing tag (opening words): τελέϲατέ µοι τελέαν ἐπαοιδήν"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:911b5b2af013": {
+  "english": "unable to conceive\neasily conceiving",
+  "translit": "asyllēmpton\neusyllēmpton",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Only the last two words are translated. The vowels and the other three words (thēraphion, alatribanon, koiamon) are left: they are rare or unknown words.",
+  "_item": "GEMF 29 (PGM LXIII): breast-pain vowel formula, sleep-talking confession, contraceptive and conception amulets",
+  "_original": [
+   "α [εηιουω]",
+   "θηράφιον",
+   "ἀλατρίβανον",
+   "κοίαµον",
+   "ἀϲύλληµπτον",
+   "εὐϲύνληµπτον"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:aa4b70039d16": {
+  "english": "You who sit upon a lotus and light up the whole inhabited world ...",
+  "translit": "ho kathēmenos epi lōtōi kai lampyrizōn tēn holēn oikoumenēn ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. The other lines are names, vowel series and a number written in letters.",
+  "_item": "GEMF 30.150-208 (PGM II 103-161): great prose invocation of the many-named solar god Kommes with four animal forms, the ",
+  "_original": [
+   "ναθµαµεωθ",
+   "µαϊραχαχθα",
+   "θαραα χ α χαχαν",
+   "ϲενϲενγεν βαρφαραγγηϲ",
+   "θ̅ϡϟ̅θ",
+   "χαβραχ φνεϲ κηρφι κροφι νυρωφωχωβωχ",
+   "αρϲαµωϲι νουχα ηι ηι ια ια ιε ηυ αβραϲαξ λερθεµινωθ",
+   "αρπον κνουφι",
+   "µιχαηλ",
+   "Κοµµηϲ",
+   "ιωε ηωα ηιεα ιαιαιε ιαιηεα",
+   "prose invocation of Kommes (opening words): ὁ καθήµενοϲ ἐπὶ λωτῷ καὶ λαµπυρίζων τὴν ὅλην οἰκουµένην"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:c69ec3d856de": {
+  "english": "Hail to the god who rises ...",
+  "translit": "chairetō ho theos anatellōn ...",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "The record holds only the opening words; only those are translated. Iaō and Adōneai are names.",
+  "_item": "GEMF 42.1-20 (P.Mich. 3404r): greeting to the rising sun as a favor logos (beauty, victory over opponents)",
+  "_original": [
+   "Ϊαω",
+   "Αδωνεαι",
+   "ΙΑΩ",
+   "ΑΔΩΝΕΑΙ",
+   "sunrise greeting (opening words): χαιρέτω ὁ θεὸϲ ἀνατέλλων"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:cbd20d6bb2e3": {
+  "english": "... whose name even the daimons, hearing it ...",
+  "translit": "hou kai hoi daimones akouontes to onoma",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. All the other lines are names and vowel series and are not translated.",
+  "_item": "GEMF 43 (PGM XXI): protective prayer to Agathos Daimon-Ocean with seven vowel-series and eight guardian names; phylacter",
+  "_original": [
+   "βαρβαριχ",
+   "βααλϲαµην",
+   "πτιδαιου",
+   "αρνεβουατ",
+   "αϲενπεµφθωουθ",
+   "βαρβαρα",
+   "ιωνη",
+   "οϲραρ",
+   "µεµψεχει",
+   "εηιουω αηιουω αειουω αεηουω αεηιυω αεηιοω αεηιου",
+   "Η Ω Χω Χουχ Νουν Ναυνι Αµουν Αµουνιο",
+   "φιριµνουν",
+   "αγοχ",
+   "ϲολβαϊ",
+   "ϲαναχαϲρω",
+   "νουϲι νουϲι",
+   "ϲιεθω ϲιεθω",
+   "βενου",
+   "praise hymn and prayer (opening words): οὗ καὶ οἱ δαίµονεϲ ἀκούοντεϲ τὸ ὄνοµα"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:de7de1d63931": {
+  "english": "I call upon you, lord, hear me ...",
+  "translit": "epikaloumai se, kyrie, klythi mou ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. Aiōn is the name of the god and is kept; the other lines are names.",
+  "_item": "GEMF 31.195-222 (PGM I 195-222): protective prayer of the first-born god to survive necessity; seven-region invocation o",
+  "_original": [
+   "χαω· χαω·χα·ουφ· χθεθωνϊµεεθηχρινϊαµερουµ ϊαλδαζαω βλαθαµµαχωθ φριξαηκε φυη ϊδρυµηωφερφριθω ϊαχθωψυχεωφιριθµεωρωϲερωθ θαµαϲτεκ φατιριταωχϊαλθεµεαχε",
+   "αθηζοφωιµ ζαδηαγηωβηφι αθεααµ βραµι αβρααµ θαλχιλθοε ελκωθωωηηαχθωνων ϲα ϊϲακ χωηϊουρθαϲιωϊωϲϊαϊχηµεωωωω αωαεϊ",
+   "Aἰών",
+   "protective prayer (opening words): ἐπικαλοῦµαί ϲε, κύριε, κλῦθί µου"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:e66322f175e3": {
+  "english": "Lord, hail, the favour-charm of the world ...",
+  "translit": "kyrie, chaire, to charitēsion tou kosmou ...",
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "The record holds only the opening words; only those are translated. The other lines are names (Kmēph, Arsenophrē and others).",
+  "_item": "GEMF 15.231-238 (PGM XII 182-189): favor formula to Arsenophrēs",
+  "_original": [
+   "αβλαναθαναβλα",
+   "ακραμμαχαμαρει",
+   "ϲανκανθαρα",
+   "ϲατραπερ Κμηφ",
+   "αθθαννου αθθαννου αϲτραφαι ιαϲτραφαι πακεπτωθ πα[ ]ηρινταϲκλιουθ ηφιω μαρμαραωθ",
+   "περταω μνηχ ϲακμηφ ιαωουεη ωηω ωηω ιεουωηιηιαηα ιηωυοει",
+   "Αρϲενοφρη",
+   "favor hymn (opening words): κύριε, χαῖρε, τὸ χαριτήσιον τοῦ κόσμου"
+  ]
+ },
+ "ARCHIVE-BOOK-PGM-0010:ecfa1663cc11": {
+  "english": "Lord Apollo, come with Paiēon ...",
+  "translit": "anax Apollōn, elthe syn Paiēoni ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. The other lines are names (Paiēon, Michael, Gabriel, Abrasax, Adōnai and others).",
+  "_item": "GEMF 31.262-347 (PGM I 262-347): Apollo oracle rite: seven laurel leaves with seven charaktēres, lamp on a wolf's head, ",
+  "_original": [
+   "αβεραµενθωουνερθεξαναξεθρενλυοω θνεµαραιβαϊ αεµινναεβαρωθερρεθωβαβεανιµεα",
+   "Παιήονι",
+   "Μιχαηλ",
+   "Γαβριηλ",
+   "Αβραϲαξ",
+   "Ἀδωναι",
+   "Ἐλώαιοϲ",
+   "Ἀδωναῖοϲ",
+   "hexameter Apollo invocation (opening words): ἄναξ Ἀπόλλων, ἐλθὲ ϲὺν Παιήονι"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0027:490f129ffbbe": {
+  "english": "The hills were covered with the shadow of it, and the boughs thereof were like the goodly cedars.",
+  "translit": null,
+  "basis": "King James Version, Ps 80:10",
+  "confidence": "high",
+  "note": "Ps 80:11 in the Hebrew numbering. Raziel and YHVH (the four-letter Name) are names and are not translated.",
+  "_item": "First contact with the archangel Raziel (sigil scan and name chant)",
+  "_original": [
+   "רזיאל",
+   "יהוה",
+   "כסו הרים צלה; וענפיה ארזי אל"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0027:e2c2916fe003": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Raziel, the name of the archangel",
+  "_item": "Pathworking contact with a Goetic spirit (author's Part IV method; no evocation)",
+  "_original": [
+   "רזיאל"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0040:a2316e48357d": {
+  "english": "For those possessed by daimons",
+  "translit": "pros daimonizomenous",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "A heading. The record prints \"δαιμονιξομένους\", a misreading of \"δαιμονιζομένους\".",
+  "_item": "PGM exorcism with Solomon's seal (Great Magical Papyrus of Paris)",
+  "_original": [
+   "Προς δαιμονιξομένους (as printed)"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0045:c2f76318d626": {
+  "english": "Almighty, everlasting, true and living God ...",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. \"viue\" is the old spelling of \"vive\".",
+  "_item": "Dee's morning and evening prayer for wisdom (Oratio pro Sapientia)",
+  "_original": [
+   "entire prayer (opening words): Omnipotens, Sempiterne, vere, et viue Deus"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0077:2b9d7ce9b613": {
+  "english": "You will sprinkle me, EHIEH, with hyssop, and I shall be made clean ...\nMay ADONAI kindle in us the fire of his love ...",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated. Line 1 is Psalm 51:7 (Vulgate 50:9) with the Name EHIEH put in; Ehieh and Adonai are divine names and are kept.",
+  "_item": "Ritual bath and consecration with Abramelin oil (purification and consecration formulas)",
+  "_original": [
+   "purification verse (opening words): Asperges me, EHIEH, hyssopo, et mundabor",
+   "consecration verse (opening words): Accendat in nobis ADONAI ignem sui amoris"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0078:5bfdad0900c2": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Raziel, and YHVH, the four-letter Name",
+  "_item": "First contact with the archangel Raziel (sigil scan and name chant)",
+  "_original": [
+   "רזיאל",
+   "יהוה"
+  ]
+ },
+ "ARCHIVE-BOOK-SOL-0080:3a94d868d3ce": {
+  "english": "The peace of our Lord Jesus Christ, so always ...",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "The record holds only the opening words; only those are translated.",
+  "_item": "Veronica image and the peace prayer (Pax Domini)",
+  "_original": [
+   "Prayer for peace (opening words): Pax Domini nostri Jesu Christi sic semper"
+  ]
+ },
+ "ARCHIVE-BOOK-THE-0014:c86b0003485b": {
+  "english": "I wash my hands in lustral water.",
+  "translit": "cherniptomai",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "One Greek verb: to purify oneself by washing the hands in holy water.",
+  "_item": "Theurgic purification: lustration and fumigation",
+  "_original": [
+   "Χερνίπτομαι"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:04f0a034d7ef": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 32 - Plea for mercy",
+  "_original": [
+   "Divine Name: והו עלם (V'hu Ilam)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:06fc97de5a3f": {
+  "english": "Thou art my hiding place; thou shalt preserve me from trouble; thou shalt compass me about with songs of deliverance. Selah.",
+  "translit": null,
+  "basis": "King James Version, Ps 32:7 (line 2)",
+  "confidence": "high",
+  "note": "Lines 1 and 4 are Names; line 3 is the verse with its words in reverse order and is not translated again.",
+  "_item": "Psalm 32:7 - Protect woman in labour",
+  "_original": [
+   "Line 1: אָדוֹן מָדוֹן נָדוֹן נַכְדָן נַשְׁטָן נַשְׁקַט (Adon Madon Nadon Nachudan Nash'tan Nash'kat)",
+   "Line 2: אתה סתר לי מצר תצרני רני פלט תסובבני סלה",
+   "Line 3: סלה תסובבני פלט רני תצרני מצר לי סתר אתה",
+   "Line 4: אזבוגה (Azbugah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:099d3972c1a8": {
+  "english": "... heal them and strengthen them, as You healed Hezekiah king of Judah from his sickness; heal them in the great Name Mahash.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record begins in the middle of the prayer. Mahash is a Name (the fifth triplet of the Name of 72) and is kept.",
+  "_item": "Psalm 30 - Health and healing",
+  "_original": [
+   "...רפאם וחזקם כאשר רפאת הזקיהו מלך יהודה מחליו רפאם בשם הגדול מהש",
+   "Divine Name: מהש (Mahash), the fifth triplet of the 72-Name"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:09e58536b090": {
+  "english": "my strength faileth because of mine iniquity, and my bones are consumed.\nI am forgotten as a dead man out of mind:",
+  "translit": null,
+  "basis": "King James Version, Ps 31:10 and 31:12 (parts)",
+  "confidence": "high",
+  "note": "Ps 31:11 and 31:13 in the Hebrew numbering. The English is of the words from whose initials the Names are made; Lekav is a Name.",
+  "_item": "Psalm 31:11 - Weakness and bone disease",
+  "_original": [
+   "כבכוע (initials of כשל בעוני כחי ועצמי עששו)",
+   "נכמ (initials of נשכחתי כמת מלב, Ps 31:13)",
+   "לכב (Lekav)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:10b9446f98df": {
+  "english": "thou preservest man and beast",
+  "translit": null,
+  "basis": "King James Version, Ps 36:6 (part)",
+  "confidence": "high",
+  "note": "Ps 36:7 in the Hebrew numbering. D'mei'ah is a Name.",
+  "_item": "Psalm 36:7 - Safety in a carriage / vehicle",
+  "_original": [
+   "דְמֵעָה (D'mei'ah)",
+   "Phrase: אדם ובהמה תושיע"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:14b25d562a69": {
+  "english": "The LORD is my shepherd; I shall not want.",
+  "translit": null,
+  "basis": "King James Version, Ps 23:1",
+  "confidence": "high",
+  "note": "Al'b'vi'el is an angel name and is not translated.",
+  "_item": "Psalm 23:1 - Calming storms at sea (Al'b'vi'el)",
+  "_original": [
+   "יהוה רעי לא אחסר (YHVH ro'i lo ech'sar)",
+   "עלבביאל (Al'b'vi'el)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1791d1d0574c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 30:11 and 30:4 - Amulet constructs (call for help; life; mental illness); Machi",
+  "_original": [
+   "שיו (Ps 30:11)",
+   "יהמהנחמב (Ps 30:4)",
+   "מחי (Machi)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1b2e52fa47f3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 24:5 - Amulet (v.5 related)",
+  "_original": [
+   "יהה (Yahah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1bb59be241e7": {
+  "english": "I have set the LORD always before me\nayin: nothing; ayin: eye; yesh: there is, being",
+  "translit": "shiviti YHVH l'negdi tamid",
+  "basis": "King James Version, Ps 16:8 (first half); line 2 translated for the app",
+  "confidence": "high",
+  "note": "Line 1 is the first half of the verse.",
+  "_item": "Psalm 16:8 / 121:1 - Meditation 'I see God before me always' (Rabbi Shneur Zalman of Lyadi)",
+  "_original": [
+   "שויתי יהוה לנגדי תמיד",
+   "אין (Ain/Ayin); עין (Ayin); יש (Yesh); mochin d'gadlut"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1bd7ada9efe2": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 38 - Protection against bad advice and defamation",
+  "_original": [
+   "אה (Aha [?]); Selig derives the letters from words in Psalm 39"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1d3737699aba": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The Name echoes Isaiah 9:6, \"Wonderful, Counsellor, The mighty God\"",
+  "_item": "Psalm 34 - Against every affliction",
+  "_original": [
+   "אל פלה יועץ גבור (El Peleh Yo'eitz Gibor)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:1f36b758b3f1": {
+  "english": "aromimcha: I will exalt you\nl'ma'an y'zamercha: so that ... may sing praise to you",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The words from which the letters of the Name El are taken. El is a divine name and is not translated.",
+  "_item": "Psalm 30 - Against every bad thing (Name El)",
+  "_original": [
+   "אל (El): Alef from ארוממך (aromim'cha, v.2); Lamed from למען יזמרך (l'ma'an y'zamer'cha, v.13)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:213c95e636bf": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letters drawn from the verses",
+  "_item": "Psalm 38:14-15 - Success before a judge",
+  "_original": [
+   "ישאע מאחו ישרא ענית"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:21f70aa48eb3": {
+  "english": "mazal: fortune, luck",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book already glosses the word.",
+  "_item": "Psalm 5 - Business beset by an evil Mazal (Selig)",
+  "_original": [
+   "Mazal: מזל ('fortune', 'luck')"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:2337beaac888": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 26:8 - Amulet to be saved from trouble",
+  "_original": [
+   "יאמב ומכ",
+   "מנד (Menad)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:2d53b13c817a": {
+  "english": "hasha mimeni: spare me\namarti: I said",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The words from which the letters of the Name are taken.",
+  "_item": "Psalm 39 - For one fasting",
+  "_original": [
+   "הי (Heh-Yod): Heh from השע ממני (hasha mimeni, v.14); Yod from אמרתי (amar'ti, v.2)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:36883636c7c2": {
+  "english": "There shall nothing cast their young, nor be barren, in thy land",
+  "translit": null,
+  "basis": "King James Version, Exod 23:26 (first half)",
+  "confidence": "high",
+  "note": "",
+  "_item": "Psalm 33 - Miscarriage / loss of infant sons (amulet)",
+  "_original": [
+   "Exodus 23:26: לא תהיה משכלה ועקרה בארצך"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:3873cdc46d60": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Triads of a Name of forty-two letters",
+  "_item": "Psalm 19:8, 19:15, 16:11 - Forty-two triad Divine Name for 'Opening of the Heart'",
+  "_original": [
+   "1: תית ולו ראד תגי יוע הינ",
+   "2: ורי הוא תצר מהח יוח מהי",
+   "3: היי מכמ שיש בנב תפע נלש",
+   "4: פימ שבח עלו דנת ווא תית",
+   "5: יגפ ההנ ווי היכ נפנ איע",
+   "6: מרמ נמו האת מנב חוי כצמ",
+   "7: ירי מלנ תוכ פינ תהצ ייח"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:3ab53674fbd8": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Pele means \"wonder\"",
+  "_item": "Psalm 34 - Favour with authorities; request granted; release a friend from pressure",
+  "_original": [
+   "פלא (Pele)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:3bddb64c0b4f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 41:5 - Control mental illness (v.5)",
+  "_original": [
+   "ייעדכמהב (Ps 41:4, as printed; full initials of the verse would give ייעעדכמהב)",
+   "יחרנ (Ps 41:5 opening)",
+   "רנכחל (Ps 41:5 last five words)",
+   "ביאימוהאא (Ps 41:14)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:43a21a08201f": {
+  "english": "I will wash mine hands in innocency: so will I compass thine altar, O LORD:",
+  "translit": null,
+  "basis": "King James Version, Ps 26:6",
+  "confidence": "high",
+  "note": "The book prints its own reading beside the Hebrew.",
+  "_item": "Psalm 26:6,8 - Fidelity to religion; synagogue recitation; hand-washing (v.6); well-being of orphans (seven times)",
+  "_original": [
+   "ארחץ בנקיון כפי ואסבבה את מזבחך יהוה (er'chatz b'nikayon kapai va'asov'va et miz'bachacha YHVH)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:44869d6076f1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 29 - Alignment with Achatri'el (angelic host of Water)",
+  "_original": [
+   "אכתריאל (Achatri'el)",
+   "Prefix variant: יה אכתריאל (Achatri'el Yah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:459066b2a5d7": {
+  "english": "the voice of the LORD",
+  "translit": null,
+  "basis": "King James Version, Ps 29:3 (part)",
+  "confidence": "high",
+  "note": "",
+  "_item": "Psalm 29:3-10 - Safe drinking of water at night (Talmud)",
+  "_original": [
+   "קול יהוה (kol YHVH, 'the voice of YHVH'), seven occurrences in vv.3-10"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:45e5d2a54641": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 6 - Labours and torments of the spirit",
+  "_original": [
+   "Intelligence: Issi Isi (Swart compares the Hebrew Name ישעי, Yish'i)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:463b5d48080b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 31 - Saved from imprisonment / escape from captivity (Yidavi)",
+  "_original": [
+   "Divine Name: ידוי (Yidavi)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:478ab488045b": {
+  "english": "Salvation belongeth unto the LORD: thy blessing is upon thy people. Selah.",
+  "translit": null,
+  "basis": "King James Version, Ps 3:8",
+  "confidence": "high",
+  "note": "Ps 3:9 in the Hebrew numbering. The construct that opens the incantation is a Name and is not translated.",
+  "_item": "Psalm 3:9 - Cure asthma / tuberculosis",
+  "_original": [
+   "Full construct: אהשומא אמש מאש",
+   "Complete incantation (Hebrew from page image): אהשומא אמש מאש ליהוה הישועה על עמך ברכתך סלה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:486da89a7859": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Agla is a Name made from the initials of \"Atah gibor le'olam Adonai\", \"You are mighty for ever, Lord\"",
+  "_item": "Psalm 10 - Expel spirit (coal ritual)",
+  "_original": [
+   "Divine Name: אגלא (Agala'a), stressed 'A-GAH-la-a'."
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:4b9ab96c0e29": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 2:1-9 - Relieve headache",
+  "_original": [
+   "Divine Name 1: אילה (Ilah)."
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:5238dbcc88f3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 31 - Escape slander (Selig)",
+  "_original": [
+   "Jah (יה)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:525a561ad29d": {
+  "english": "their portion is in life, and with your hidden treasure ...",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Words of Ps 17:14 cut short in the record (the verse goes on \"you fill their belly\"). Chavu is a Name.",
+  "_item": "Psalm 17:14 - Chavu (חבו), 68th triad of the Name of 72: freeing souls trapped by spilled seed",
+  "_original": [
+   "חבו (Chavu)",
+   "חלקם בחיים וצפונך"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:526cb7ece837": {
+  "english": "Thou shalt hide them in the secret of thy presence from the pride of man: thou shalt keep them secretly in a pavilion from the strife of tongues.",
+  "translit": null,
+  "basis": "King James Version, Ps 31:20",
+  "confidence": "high",
+  "note": "Ps 31:21 in the Hebrew numbering.",
+  "_item": "Psalm 31:21 - Invisibility (to see and not be seen)",
+  "_original": [
+   "Verse: תסתירם בסתר פניך מרכסי איש תצפנם בסכה מריב לשנות (Psalm 31:21)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:558cca1fa7dd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 9 - Further uses: salvation amulet (9:10), Byzantine, Key of Solomon, folk",
+  "_original": [
+   "ויימל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:58d50fdb8894": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Telata is the Aramaic word for \"three\"; here it stands as a word of the amulet",
+  "_item": "Psalm 10:17 - Amulet affording protection (v.17)",
+  "_original": [
+   "תלתא"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:595c6f72df30": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 33:6,18 - Success (v.6) and livelihood (v.18)",
+  "_original": [
+   "בישנופכץ (initials of Ps 33:6)",
+   "Ps 33:18 is aligned with ננא (Nena), 53rd triplet of the Shem Vayisa Vayet"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:5a97ea22fe4b": {
+  "english": "shav'ati: my cry\nl'ezrati chushah: make haste to help me",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The words from which the letters of the Name Yah are taken.",
+  "_item": "Psalm 40 - Rescue from an evil spirit",
+  "_original": [
+   "יה (Yah): Yod from שועתי (shav'ati, v.2); Heh from לעזרתי חושה (l'ez'rati chushah, v.14)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:60ba5ac28818": {
+  "english": "enemies who are on the sea\nWho hath measured the waters in the hollow of his hand",
+  "translit": null,
+  "basis": "King James Version, Isa 40:12 (line 2, opening words); line 1 translated for the app",
+  "confidence": "high",
+  "note": "Eishelim is a name and is not translated.",
+  "_item": "Psalm 18:1 - Eishelim (אשעלים), Prince of the Sea, against persistent enemies",
+  "_original": [
+   "אשעלים (Eishelim?)",
+   "אויבים שעל ים (oy'vim she'al yam)",
+   "מי מדד בשעלו [מים] (Isaiah 40:12)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:6d2f15cb3178": {
+  "english": "And he shall be like a tree planted by the rivers of water",
+  "translit": null,
+  "basis": "King James Version, Ps 1:3 (opening words)",
+  "confidence": "high",
+  "note": "The English is of the words from whose initials the construct is made. Shadai is a divine name.",
+  "_item": "Psalm 1:3 - Success / 'becoming a living kamea'",
+  "_original": [
+   "Six-letter construct: וכשעפמ (initials of והיה כעץ שתול על פלגי מים)",
+   "Centre Name: שדי (Shadai)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:6e062f0157bd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 38:11 - Heart and bone ailments",
+  "_original": [
+   "לסעכ (Ps 38:11)",
+   "אמב (Ps 38:4)",
+   "הנח (Ps 38:6)",
+   "Ps 38:22 aligned with ערי (Ari), 46th triplet"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:6f16895910d4": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 22 - Saved from an enemy",
+  "_original": [
+   "תעשש (Ta'eshashu); תישש (Tay'shashu)",
+   "ילי (Yeli)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:7a2b73586f08": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Elohai means \"my God\"",
+  "_item": "Psalm 26 - Shimmush use (danger)",
+  "_original": [
+   "אלהי (Elohai; Selig: Elohe)",
+   "אלהכי (printed editions)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:7b74ff746e73": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 29 - With Adiriron",
+  "_original": [
+   "אדירירון (Adiriron or Adir'yaron), said to mean 'the Mighty One sings'"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:7e30d6ef33fd": {
+  "english": "Thou openest thine hand",
+  "translit": null,
+  "basis": "King James Version, Ps 145:16 (opening words)",
+  "confidence": "high",
+  "note": "Chatach is a Name made from the final letters of these words and is not translated.",
+  "_item": "Psalm 4:7 - Livelihood (Name of Livelihood)",
+  "_original": [
+   "חתך (Chatach): final letters of פותח את ידך (Ps 145:16)."
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:7f5140158119": {
+  "english": "The LORD also will be a refuge for the oppressed, a refuge in times of trouble.",
+  "translit": null,
+  "basis": "King James Version, Ps 9:9",
+  "confidence": "high",
+  "note": "Ps 9:10 in the Hebrew numbering.",
+  "_item": "Psalm 9:10 - Escaping trouble and distress",
+  "_original": [
+   "Verse: ויהי יהוה משגב לדך משגב לעתות בצרה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:8231e8b83cfa": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Eli means \"my God\"",
+  "_item": "Psalm 25 - Unspecified Shimmush use with Name Eli",
+  "_original": [
+   "אלי (Eli)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:831fccf1aa40": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 37 - Against oppressors, anger, witchcraft, slander; nervous disorders; serpents; doubts of faith",
+  "_original": [
+   "Ps 37:4 is aligned with עמי (Ami), 63rd triplet of the Shem Vayisa Vayet"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:87c8382080cc": {
+  "english": "May it be Your will, You who hear prayers, to hear my prayer and my cry, and to have mercy on me, and save me, and rescue me from a bad dream.\nFor a good dream: ... strengthen it and fulfil it, as You fulfilled the dreams of Joseph son of Jacob.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The second line begins in the middle of its prayer.",
+  "_item": "Psalm 30 - Prayer to be heard",
+  "_original": [
+   "יהי רצון מלפניך שומע תפילות שישמע תפלתי וצעקתי וירחם עלי ויושיעני ויצילני מחלום רע",
+   "Good dream: ...חזקהו וקיימהו כאשר קיימת חלומות יוסף בן יעקב"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:8943d7514dd5": {
+  "english": "Rock, everlasting God, do not turn away from my cry; but hear my cry and my prayer, and save me from evil beasts, in the name Eilad.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Eilad is a divine name and is kept.",
+  "_item": "Psalm 36 - Protection from evil beasts",
+  "_original": [
+   "צור אלהי עולם מצעקתי אל תתעלם אך שמע צעקתי ותפילתי והצילני מחיות רעות בשם אֵלַד",
+   "Divine Name: אלד (Eilad)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:8a413c92bb92": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letter groups drawn from the psalm",
+  "_item": "Psalm 24 - Against Shedim (demons)",
+  "_original": [
+   "1 למל הות ובב העי יונ ימי",
+   "2 ביו יבק נבו לאל נלנ ונל",
+   "3 יבמ יומ יזד דמפ יסש שרו",
+   "4 פעו מהמ זמה יעו יגמ ששר",
+   "5 ופע ומה מהו מהי צהמ",
+   "6 הסלה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:8bca1ec14f44": {
+  "english": "to purify the thought\nI have set the LORD always before me",
+  "translit": null,
+  "basis": "King James Version, Ps 16:8 (first half, line 2); line 1 translated for the app",
+  "confidence": "high",
+  "note": "The other lines spell out the four-letter Name and its fillings (the Names of 72, 63, 45 and 52) and are not translated.",
+  "_item": "Psalm 16:8 - Purity of thought; contemplation (Shiviti)",
+  "_original": [
+   "לטהר המחשבה",
+   "שויתי יהוה לנגדי תמיד (shiviti YHVH l'neg'di tamid)",
+   "יוד / יוד הא / יוד הא ואו / יוד הא ואו הא",
+   "יהוה אהיה אדני",
+   "שם עב: יוד הי ויו הי",
+   "שם סג: יוד הי ואו הי",
+   "שם מה: יוד הא ואו הא",
+   "שם בן: יוד הה וו הה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:8cee79dbbaed": {
+  "english": "O taste and see that the LORD is good:",
+  "translit": null,
+  "basis": "King James Version, Ps 34:8 (first half)",
+  "confidence": "high",
+  "note": "Ps 34:9 in the Hebrew numbering.",
+  "_item": "Psalm 34 - Oral uses; wine preservation (Geoponika)",
+  "_original": [
+   "Hebrew of the verse: טעמו וראו כי טוב יהוה (ta'amu ur'u ki tov YHVH)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:9157289a2528": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 20:2,10 - Call for help",
+  "_original": [
+   "ייבץ ישאו",
+   "ישאו",
+   "יההיבק",
+   "היבק",
+   "יבק",
+   "קבי",
+   "בקי"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:97de053e1717": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letter constructs; the Sephirah labels are already in English letters",
+  "_item": "Psalm 20 - Protect women during childbirth (amulet/contemplation)",
+  "_original": [
+   "1 Keter: למלייבצ / היהוויה",
+   "2 Chochmah: ישאיועמ / ויהווהי",
+   "3 Binah: וייכמוי / הווהיהו",
+   "4 Chesed: סילכועי / הוהההו (small type; as read)",
+   "5 Gevurah: נבואניי / ויההוו (as read)",
+   "6 Tiferet: כמעיכהי / היהוהיו",
+   "7 Netzach: מימקביי / יוייוו (as read)",
+   "8 Hod: אבובובי / היהיהיו",
+   "9 Yesod: אנהכווק / הויההו (as read)",
+   "10 Malchut: ויהיבק / הוייוו"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:9c726105c0a9": {
+  "english": "I will give thee thanks in the great congregation: I will praise thee among much people.",
+  "translit": null,
+  "basis": "King James Version, Ps 35:18",
+  "confidence": "high",
+  "note": "Sha'ah is a Name.",
+  "_item": "Psalm 35:18 - Gazing at crowds (v.18)",
+  "_original": [
+   "אודך בקהל רב בעם עצום אהללך (od'cha b'kahal rav b'am atzum ahal'lekah)",
+   "Ps 35:24 is aligned with שאה (Sha'ah), 28th triplet of the Shem Vayisa Vayet"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:9daa0c8b3059": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letter constructs drawn from the verses",
+  "_item": "Psalm 34:18-19 - Heal the sick; trouble (v.18); salvation, heart and mental ailments (v.19)",
+  "_original": [
+   "צֻוָשׁוּצָהִ (Tzavasha'utzahi, Ps 34:18)",
+   "קיללוד (Ps 34:19)",
+   "שכע (Ps 34:21)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:9faabddaf276": {
+  "english": "and whatsoever he doeth shall prosper.",
+  "translit": null,
+  "basis": "King James Version, Ps 1:3 (last words)",
+  "confidence": "high",
+  "note": "The English is of the words from whose initials the Name is made.",
+  "_item": "Psalm 1:3 - Winning favour",
+  "_original": [
+   "ואיי (initials of וכל אשר יעשה יצליח)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:a471c47a72da": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 34:8-9 - Infants crying incessantly",
+  "_original": [
+   "חמיסלו (Ps 34:8)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:af592b10ee6c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 10 - Further uses: 10:1 Hakem, folk uses",
+  "_original": [
+   "הקם (Hakem)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:b02f2a2cb2a3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 6:2-5 - Amulet constructs for mental illness and bone ailments",
+  "_original": [
+   "יאבתובתחיכאא",
+   "ריכנע ונמ",
+   "שיחנ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:b121e388488f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letters drawn from the verse",
+  "_item": "Psalm 19:15 - Call for help (amulet construct)",
+  "_original": [
+   "ילאפולליצו (initials of Psalm 19:15)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:b2b893224ef3": {
+  "english": "The LORD is the portion of mine inheritance and of my cup:",
+  "translit": null,
+  "basis": "King James Version, Ps 16:5 (first half)",
+  "confidence": "high",
+  "note": "The Divine Name construct is not translated; the English is of the words from whose initials the second Name is made.",
+  "_item": "Psalm 16:5 - Requests granted (v.5)",
+  "_original": [
+   "Divine Name construct (pointed in source): יהי יהל יהור יהוהו מגנכת יחמלו קתיה ותכאויס",
+   "ימחו (initials of יהוה מנת חלקי וכוסי)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:b931abfdf645": {
+  "english": "I said, LORD, be merciful unto me: heal my soul; for I have sinned against thee.",
+  "translit": null,
+  "basis": "King James Version, Ps 41:4",
+  "confidence": "high",
+  "note": "Ps 41:5 in the Hebrew numbering. Yah, in the seal, is a divine name.",
+  "_item": "Psalm 41:5 - Stop a child crying",
+  "_original": [
+   "Verse: אני אמרתי יהוה חנני רפאה נפשי כי חטאתי לך (Psalm 41:5)",
+   "Seal: hexagram enclosing יה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:b9ddae80c66e": {
+  "english": "magen: shield\nki yarat haderech: because thy way is perverse",
+  "translit": null,
+  "basis": "King James Version, Num 22:32 (part, line 2); line 1 translated for the app",
+  "confidence": "high",
+  "note": "Yirata is a Name and is not translated.",
+  "_item": "Psalm 3:4 - Protective shield against any enemy",
+  "_original": [
+   "ירט (Yirata), Atbash of מגן; vowels from כי ירט הדרך (Num 22:32)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:ba48e6c0fda9": {
+  "english": "For thou art my rock and my fortress",
+  "translit": null,
+  "basis": "King James Version, Ps 31:3 (first half)",
+  "confidence": "high",
+  "note": "Ps 31:4 in the Hebrew numbering. The English is of the words from whose initials the Name is made.",
+  "_item": "Psalm 31:4 - Life and rescue (amulet)",
+  "_original": [
+   "כסוא (initials of כי סלעי ומצודתי אתה)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:bccdd5259923": {
+  "english": "I have set the LORD always before me: because he is at my right hand, I shall not be moved.",
+  "translit": null,
+  "basis": "King James Version, Ps 16:8",
+  "confidence": "high",
+  "note": "The English is of the verse from whose initials the Name is made; the Name itself is not translated. Shiviti means \"I have set\".",
+  "_item": "Psalm 16:8 - Call for help",
+  "_original": [
+   "שילת כמבא (initials of שויתי יהוה לנגדי תמיד כי מימיני בל אמוט)",
+   "שויתי (shiviti)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:bfc384761e9c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 11 - Further uses: 11:7 Chaho, Christian exorcism, Syrian (leaving home)",
+  "_original": [
+   "חהו (Chaho)",
+   "סצף"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:c01485569405": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 20:5-6 - Finding grace; favour with a king",
+  "_original": [
+   "יכולא תבכם נבלי ללעב בכצת",
+   "ייכמ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:c39cbcdf2d26": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 8:2, 8:10 - Requests granted (amulet construct)",
+  "_original": [
+   "מאשבה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:c5911d326749": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Letter pairs drawn from the verse",
+  "_item": "Psalm 33:1 - Countering miscarriage (simple)",
+  "_original": [
+   "רו צם בה לם נה תה (Ps 33:1)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:c7f6b313d021": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The words of this Name mean \"living God, dwelling in the heavens\"",
+  "_item": "Psalm 41 - Halt loss (variant)",
+  "_original": [
+   "Divine Name in the prayer: אל חי שוכן שחק (El Chai Shochein Shachak)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:cdcc96a17626": {
+  "english": "mine eye is consumed with grief, yea, my soul and my belly.",
+  "translit": null,
+  "basis": "King James Version, Ps 31:9 (part)",
+  "confidence": "high",
+  "note": "Ps 31:10 in the Hebrew numbering. The English is of the words from whose initials the Name is made.",
+  "_item": "Psalm 31:10 - Digestive ailments",
+  "_original": [
+   "עבענו (initials of עששה בכעס עיני נפשי ובטני, ash'sha v'cha'as eini naf'shi uvit'ni)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:ced2b1ba4617": {
+  "english": "Keep me as the apple of the eye, hide me under the shadow of thy wings,",
+  "translit": null,
+  "basis": "King James Version, Ps 17:8",
+  "confidence": "high",
+  "note": "The English is of the verse from whose initials the Name is made; the Name itself is not translated.",
+  "_item": "Psalm 17:8 - Success on the road",
+  "_original": [
+   "שכבע בכת (initials of שמרני כאישון בת עין בצל כנפיך תסתירני)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:cfbd9096743e": {
+  "english": "But as for me, I will come into thy house in the multitude of thy mercy: and in thy fear will I worship toward thy holy temple.",
+  "translit": null,
+  "basis": "King James Version, Ps 5:7",
+  "confidence": "high",
+  "note": "Ps 5:8 in the Hebrew numbering.",
+  "_item": "Psalm 5:8 - Free a person from an evil spirit (amulet)",
+  "_original": [
+   "Verse: ואני ברב חסדך אבוא ביתך אשתחוה אל היכל קדשך ביראתך"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:d4d338904c93": {
+  "english": "Ruach K'dushah: spirit of holiness; Ruach haKodesh: the holy spirit",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 1 (B'amah Chalchal) is a Name and is not translated.",
+  "_item": "Psalm 15:1 - Spiritual return (teshuvah)",
+  "_original": [
+   "Variant ending: ביאמה כלכל (B'amah Chalchal)",
+   "רוח קדושה (Ruach K'dushah); cf. רוח הקודש (Ruach haKodesh)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:debeed843bb5": {
+  "english": "The secret of the LORD is with them that fear him;",
+  "translit": null,
+  "basis": "King James Version, Ps 25:14 (first half)",
+  "confidence": "high",
+  "note": "Omem and Mich are Names.",
+  "_item": "Psalm 25 - Anxiety from enemies; occult intrigues; unjust accusations; illness; floods; forgiveness; visiting graves",
+  "_original": [
+   "עמם (Omem)",
+   "מיכ (Mich)",
+   "סוד יהוה ליראיו (Psalm 25:14)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:e0047fad1965": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Okiyarah is the name of a herb as the book gives it; the plant is not identified",
+  "_item": "Psalm 13 - Eye disease",
+  "_original": [
+   "אוקייארה (okiyarah) - herb name"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:e20d8863b778": {
+  "english": "He who makes peace in His heights,\nmay He make peace upon us\nand upon all Israel; and say: Amen.",
+  "translit": "oseh [ha]shalom bimromav\nhu ya'aseh shalom aleinu\nve'al kol Yisra'el, v'imru amen",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "",
+  "_item": "Psalm 18 context - 'Oseh shalom' steps at the close of the Kaddish (Yom Kippur liturgy)",
+  "_original": [
+   "עשה [ה]שלום במרומיו (as printed)",
+   "הוא יעשה שלום עלינו",
+   "ועל כל ישראל ואמרו אמן"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:e2678a5e84fb": {
+  "english": "Thou hast turned for me my mourning into dancing: thou hast put off my sackcloth, and girded me with gladness;",
+  "translit": null,
+  "basis": "King James Version, Ps 30:11 (line 2)",
+  "confidence": "high",
+  "note": "Ps 30:12 in the Hebrew numbering. Line 1 is the verse reversed letter by letter and is not translated.",
+  "_item": "Psalm 30:12 - Expel an evil spirit",
+  "_original": [
+   "Construct (Ps 30:12 reversed): החמש ינרזאתו יקש / תחתפ יל לוחמל ידפסמ / תכפה",
+   "Verse: הפכת מספדי למחול לי פתחת שקי ותאזרני שמחה (Psalm 30:12)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:f620cf5b7b2b": {
+  "english": "Look upon mine affliction and my pain; and forgive all my sins.\nHeal me, O LORD, and I shall be healed; save me, and I shall be saved: for thou art my praise.\nfor God hath heard the voice of the lad where he is.",
+  "translit": null,
+  "basis": "King James Version, Ps 25:18; Jer 17:14; Gen 21:17 (part)",
+  "confidence": "high",
+  "note": "The line on the Name Riv is not translated: it names the letters and the words they come from.",
+  "_item": "Psalm 41 - Healing",
+  "_original": [
+   "ראה עניי ועמלי ושא לכל חטאותי (Psalm 25:18)",
+   "רפאני יהוה וארפא הושיעני ואושעה כי תהלתי אתה (Jeremiah 17:14)",
+   "ריו (Riv): Resh from רפאני, Yod from יהוה, Vav from וארפא",
+   "כי שמע אלהים אל קול הנער באשר הוא שם (Genesis 21:17)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:f78b0eac3512": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Angel names",
+  "_item": "Psalm 30:12 - Favourable answer to prayer",
+  "_original": [
+   "Angels: חניאל (Chani'el), חסדיאל (Chasdi'el), רחמיאל (Rach'mi'el), אהביאל (Ahavi'el)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:f7f62709e467": {
+  "english": "My King and my God, in You I have taken refuge, that You help me and heal me and remove the spirit that is encamped upon me, in the name Yah Y'ho.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Yah and Y'ho are divine names and are kept.",
+  "_item": "Psalm 29 - Evil spirits (variant)",
+  "_original": [
+   "מלכי ואלהי בך חסיתי כי תעזרני ותרפאני ותסר הרוח אשר חונה עלי בשם יָהּ יְהוֹ",
+   "Divine Names: Yah, Y'h[o] (יה יהו)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-01:fcd822667561": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 27 - Safeguard from harm; perils; invading armies; feeling forsaken; mourning",
+  "_original": [
+   "שיקאוו (capitals of Psalm 27:7)",
+   "לאו (Lov)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:09327ac89c5f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 51 - Repentance from fornication, debauchery, heavy sin",
+  "_original": [
+   "Dam (דם)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:09476f9504e4": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. El Shadai, \"God Almighty\"",
+  "_item": "Psalm 80:20 - Mahash: safeguarding in trouble and when leaving a city",
+  "_original": [
+   "Mahash (מהש)",
+   "El Shadai (אל שדי)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:0d532b8e593b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 68 - Victory / grave danger",
+  "_original": [
+   "יאיא"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:36e3cc541cdd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 49 - Fever / malaria",
+  "_original": [
+   "Shadai (שדי)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:3a1c3eb1496a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Elohim, \"God\"",
+  "_item": "Psalm 47 - Repentance; Rosh Hashanah",
+  "_original": [
+   "Elohim (אלהים)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:41ed6f1451cb": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Chai means \"living\"",
+  "_item": "Psalm 50 - Escape enemies, robbers, bandits",
+  "_original": [
+   "Chai (חי)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:50be17315064": {
+  "english": "the Name of the Seraph",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Only the heading is translated; the rows are letter combinations.",
+  "_item": "Psalm 80:4,8,20 - Name of the Seraf",
+  "_original": [
+   "שם השרף (Shem Ha-Saraf)",
+   "row 1: אפ צפ לה / לנ בנ הא / הי אי יר",
+   "row 2: יכ וכ מפ / מו תו צנ / הנ הנ בי",
+   "row 3: שו שו אכ / יש יש וו / בע בע תנ",
+   "row 4: נה נה הו / וא וי שש / ול וה יע",
+   "row 5: הה הו בה / אי אה ני / רמ רא וה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:536667e2134d": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 48 - Make haters fear you (Name Zach)",
+  "_original": [
+   "Zach (זך)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:6ea8b22cb909": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 44:5 - Nelach and the hundred daily blessings",
+  "_original": [
+   "Nelach (נלך)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:71b3549bb0b3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 67:1-2 - Call for help; ward off trouble; head diseases; fever",
+  "_original": [
+   "לבמשאי ויפאס (Ps 67:1-2)",
+   "איויפאס (Ps 67:2)",
+   "ויפאסל (Ps 67:2 end + 67:3 first word)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:7df2191dc473": {
+  "english": "sham selah: there. Selah.\nzeh yulad: this one was born",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Words of Ps 87:4-6 used among Names; the other lines are divine names and are not translated.",
+  "_item": "Psalm 87 - Neutralise Lunar Mansion forces (Names)",
+  "_original": [
+   "Menak (מנק)",
+   "Iya (איע)",
+   "Yevu (יב)",
+   "Eh'yeh YHVH Adonai (אהיה יהוה אדני)",
+   "Elohim (אלהים)",
+   "sham selah (שם סלה)",
+   "zeh yulad (זה ילד)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:92b5b444cd1a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 71:9 - Saved from trouble (v.9 amulet)",
+  "_original": [
+   "אתלזככאת"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:9358b4b0be10": {
+  "english": "Ani Vaho, save, please!",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Ani and Vaho are divine names (as in the Sukkot liturgy) and are kept; hoshi'ah na means \"save, please\".",
+  "_item": "Psalm 60:7 - Ani Vaho Hoshi'ah Na segulah",
+  "_original": [
+   "אני והו הושיעה נא (Ani Vaho Hoshi'ah Na)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:a1120dd370b5": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 50:21 - Drive out an evil spirit (v.21 construct)",
+  "_original": [
+   "והדא אהדו"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:a17e0dc6e566": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 46:2 - Mum (מום) and Elohim",
+  "_original": [
+   "Mum (מום)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:aa45d53b5ce6": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 42 - Prayer answered forthwith",
+  "_original": [
+   "Shemu'el Metatron Yeho'el (שמועאל מטטרון יהואל)",
+   "Y'eih'hoveih'yeh (יאההויהה)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:b50eb469d225": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Chai means \"living\"",
+  "_item": "Psalm 57 - Success and good fortune",
+  "_original": [
+   "חי (Chai)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:b96f0bb96a9f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 68 - Counter an evil spirit",
+  "_original": [
+   "יה (Yah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:c72ff35f4368": {
+  "english": "pour out your heart before him:",
+  "translit": null,
+  "basis": "King James Version, Ps 62:8 (part)",
+  "confidence": "high",
+  "note": "Ps 62:9 in the Hebrew numbering. Shalal is a Name.",
+  "_item": "Psalm 62:9 - Heart amulet (שלל)",
+  "_original": [
+   "שלל",
+   "שפכו לפניו לבבכם (shif'chu l'fanav l'vav'chem)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:c9df9bc62a44": {
+  "english": "Teach me thy way, O LORD; I will walk in thy truth: unite my heart to fear thy name.",
+  "translit": null,
+  "basis": "King James Version, Ps 86:11",
+  "confidence": "high",
+  "note": "",
+  "_item": "Psalm 86:11 - Walking meditation (v.11)",
+  "_original": [
+   "הורני יהוה דרכך / אהלך באמתך / יחד לבבי ליראה שמך"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:cf84220651e1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 86:9 - Name construct for prayer in times of need",
+  "_original": [
+   "יולו (read from page image pdf 349)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:e93e593fef61": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 75 - Pardon of sins / eliminate pride",
+  "_original": [
+   "הד (Divine Name; letters read from page image)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:f59c2c85c982": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 72:1 - Petitionary prayers (v.1 construct)",
+  "_original": [
+   "אכך ללת המך ילל / מכב מתן שנם פול / טצך יד (three printed lines)",
+   "צדקיאל (Tzad'ki'el)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:fc5fc05f6609": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Ehyeh asher ehyeh is the Name given in Exodus 3:14, \"I AM THAT I AM\"; the other lines are names of angels and letter constructs",
+  "_item": "Psalm 68:2 - Against subterfuge, sabotage, corruption (v.2)",
+  "_original": [
+   "יאיאומם",
+   "אבגיתץ (Avgitatz)",
+   "דליאל, דיאל, ארפיאל / אחפיאל, סמאל, עניאל, חזקיאל, אדוניאל, זעירייואל, גבריאל",
+   "אהיה אשר אהיה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-02:fcd722c6c039": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 74:21 - Fear of an enemy (v.21 with Name Yichu)",
+  "_original": [
+   "Yichu (יחו)",
+   "dach (דך)",
+   "Azbogah / Azbugah (אזבוגה)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:00ce8cdf20d0": {
+  "english": "with good fortune\nAdam and Eve, Abraham and Sarah, Isaac and Rebecca, Jacob and Leah: inside\nThou shalt not suffer a witch to live.",
+  "translit": null,
+  "basis": "translated for the app; line 3 King James Version, Exod 22:18",
+  "confidence": "high",
+  "note": "Exod 22:17 in the Hebrew numbering. Shadai K'ra Satan and Sanoi, Sansanoi and Semangelof are Names; the last line's reading is uncertain in the record and is not translated.",
+  "_item": "Psalm 121 - Childbirth protection (Shir Lama'alot amulet)",
+  "_original": [
+   "במזל טוב",
+   "שדי קרע שטן",
+   "סנוי וסנסנוי וסמנגלוף",
+   "אדם וחוה אברהם ושרה יצחק ורבקה יעקב ולאה פנימה",
+   "מכשפה לא תחיה (three permutations each side)",
+   "לילית וכת ... דליה חוץ (reading of the last lines uncertain)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:04b3213205c1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The pairs of the Atbash letter exchange",
+  "_item": "Psalm 119 - Paralysis/pain in arms, one side, soles of feet",
+  "_original": [
+   "Atbash pairing: א-ת, ב-ש, ג-ר, ד-ק, ה-צ, ו-פ, ז-ע, ח-ס, ט-נ, י-מ, כ-ל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:054286b93494": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 110 - Illness; gift of speech",
+  "_original": [
+   "מבי עכי"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:09d0b9ed435d": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 109:7 - Win a lawsuit",
+  "_original": [
+   "פלל F'la'la",
+   "Ps 109:30 aligned with מיה (Mih), 48th triad of the 72 Names"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:16bc5843fb3d": {
+  "english": "A Song of degrees. Blessed is every one that feareth the LORD; that walketh in his ways.",
+  "translit": null,
+  "basis": "King James Version, Ps 128:1",
+  "confidence": "high",
+  "note": "The English is of the verse from whose initials the Name is made; the KJV prints \"A Song of degrees\" as the heading.",
+  "_item": "Psalm 128:1 - General protection (v.1 amulet); illness; fearful infant",
+  "_original": [
+   "שהאכייהב (from שיר המעלות אשרי כל ירא יהוה ההלך בדרכיו)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:1bb4e3a144b2": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 118:9-11 - Leaving home: Mezuzah and Toso Mis Nis",
+  "_original": [
+   "שדי (Shadai)",
+   "טס מס נס (Toso Mis' Nis')"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:1f1450c2309b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 111 - Good example; jealousy; justice; visiting graves",
+  "_original": [
+   "לכב (Lekav)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:1f3d96999979": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 100 - Gratitude; pride; injustice; honesty; perils",
+  "_original": [
+   "Ps 100:2 aligned with אשל (Eshal), 47th triad of the 72 Names"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:20ba35f48ea6": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 90 - Make a lion or evil spirit flee",
+  "_original": [
+   "שדי Shadai (Selig: Schaddei)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:235a06a46738": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:18 - Ga'eiv'nimi on the fingernails (opening the heart)",
+  "_original": [
+   "געונמ (Ga'eiv'nimi)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:26a88d8a928b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 111:1 - Child crying incessantly",
+  "_original": [
+   "האיבל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:28bca4249848": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 119:145-152 - Kof: travelling from town to town; anger; lost on the road",
+  "_original": [
+   "ראה (Ra'ah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:299ed0c08e98": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:105 - Good memory (seven times daily)",
+  "_original": [
+   "פהל (Pahal)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:2b2ea84bcd24": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 140:2 - v.2 linked to Yeret (27th of 72 Names)",
+  "_original": [
+   "ירת Yeret"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:2c08e870ef1a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 121 - Mourning; comfort; spiritual return",
+  "_original": [
+   "היי (Hayi)",
+   "מיך (Mich)",
+   "וול (Veval)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:2d307e9a8a51": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 114:1 - Success (72-triad construct)",
+  "_original": [
+   "בימ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:369256911e67": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 97:1-2 - v.1 Ha'a (26th of 72 Names); v.2 initials",
+  "_original": [
+   "עוס צומכ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:3876a261ac07": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 135 - Ten Days of Repentance with angel names",
+  "_original": [
+   "פתחיאל שמעיאל קשוביה אדוניאל יופיאל יהואל - Petachi'el Shemi'el Kashuv'yah Adoni'el Yofi'el Yeho'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:390e947c6023": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 106:4 - Disaster; ignorance; despair; grace; discoveries; seamen; malaria (v.4)",
+  "_original": [
+   "Ps 106:2 aligned with ילה (Yelah), 44th triad of the 72 Names"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:3a5f6cabfc29": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91 - Protection against assailant (garment amulet)",
+  "_original": [
+   "יוהך צמרכד כוזו - Yohach Tzamar'chad Kuzu"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:3a8597cdfbb9": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 146 - Wound from sword or weapon",
+  "_original": [
+   "ברקותיאל טופניאל נדריאל / דריאל / ריאל / יאל / אל / ל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:41ab353d3dcc": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:49 - Study (v.49)",
+  "_original": [
+   "זדל ררך זרד רלך"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:4633fa473cdf": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 143 - Answering prayer; out of trouble",
+  "_original": [
+   "הרקיאל והואל - Har'ki'el Veho'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:47ce25096d62": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 145:18 - Call for help (v.18); 72-Name links vv.3,17,19",
+  "_original": [
+   "קילכ",
+   "ריי Riyi",
+   "והו Vehu",
+   "נמם Nemem",
+   "יבם Yabam"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:49524fc0ebc3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 150 - Gratitude with angels",
+  "_original": [
+   "חפניאל שוניאל טופיאל טורניאל יה יה יה - Chaf'ni'el Shoni'el Tofi'el Tur'ni'el Yah Yah Yah"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:4b665f618192": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 119 - Opening the Heart (apple)",
+  "_original": [
+   "פדך יבפ תבי רית חרא מנאים (as read from the page image)",
+   "למדיאל זבדיאל [זכריאל] ידכרניאל (Lamadi'el, Zav'di'el [Zach'ri'el], Yidicheiranei'el)",
+   "פותה (Potah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:50b246a4f7ce": {
+  "english": "peace of the home",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book prints its own reading.",
+  "_item": "Psalm 119 - Shalom Bayit (peace of the home)",
+  "_original": [
+   "שלום בית (Shalom Bayit)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:54b3b0b95cca": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 144:2 - Divine Name construct for protection at sea",
+  "_original": [
+   "חומו למו חהעת"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:57be2c573923": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 147 - Snake bite",
+  "_original": [
+   "תמנייה יעשייה דריה - Tamaniyah Ya'ashi'yah Dar'yah"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:5b10a0bb4707": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 145:16 - Livelihood: open palm and the names Pai, Chatach, Sal",
+  "_original": [
+   "פאי Pai / Poi",
+   "חתך Chatach",
+   "סאל Sal (Atbash of חתך)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:5d1451d51c97": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 114 - Success in business",
+  "_original": [
+   "אה (Aha)",
+   "וה (Vav-Heh)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:5f236a1ee6f8": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 128:3 - Name 'Ekifov'bei Bakizei' whispered before intercourse",
+  "_original": [
+   "אכפבבב בכז - Ekifov'bei Bakizei"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:6138236bea5f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 119:33 - Increase one's mazal (luck)",
+  "_original": [
+   "הקם מקה (Heh-Kof-Mem Mem-Kof-Heh)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:61af268024bc": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 122:1 - Success (v.1 amulet)",
+  "_original": [
+   "שהלשבלבינ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:63df3304008a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 109:18-19 - Empower and heal the sick",
+  "_original": [
+   "Ps 109:18 construct: וימ ימבו לכקי בארת שבבו קתומ לווצ לובע הדשב כממנ",
+   "Ps 109:19 construct: תחת הזמ ימי ללד ווי כהח בתג גער דיה",
+   "אדני Adonai"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:6925b78ec018": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 103 - Against childlessness",
+  "_original": [
+   "אה Aha (Alef-Heh)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:72efe434c9a5": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 147:3 - Heart ailments (v.3)",
+  "_original": [
+   "הללול"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:731b79d23222": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "not translated: some of the words are recognisable (illem \"mute\", kardom \"axe\", shofar \"ram's horn\", hu \"he\"), but whether the line is a sentence or a string of Names is unclear",
+  "_item": "Psalm 91:2 - Speech for the dumb; Psalm 91 - against sword attack",
+  "_original": [
+   "אלם Ileim",
+   "אלם קורדום שופר הוא Ilem Kor'dom Shofar Hu",
+   "סיט Sit"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:749d69cf204b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Initials of the verse's words",
+  "_item": "Psalm 90:17 - Avert trouble; craftwork (v.17)",
+  "_original": [
+   "ונ\"א אע\"ו יכ\"ע וי\"כ (initials of the twelve words of Ps 90:17)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:7bab9aa840c0": {
+  "english": "the evil tongue (slander)",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book already glosses the words.",
+  "_item": "Psalm 90 - Night spirits; nightmares; insomnia; ghosts; haunted houses; general protection",
+  "_original": [
+   "לשון הרע lashon hara ('the evil tongue', slander)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:7c295eeac214": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 128 - To go on a Mitzvah journey unharmed (Ar'gi Mar'gi incantation)",
+  "_original": [
+   "ארגי מרגי נרגי סרגי - Ar'gi Mar'gi Nar'gi Sar'gi"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:7d8d7f6fb191": {
+  "english": "Let every thing that hath breath praise the LORD.",
+  "translit": null,
+  "basis": "King James Version, Ps 150:6 (first half)",
+  "confidence": "high",
+  "note": "The book prints its own reading.",
+  "_item": "Psalm 150:6 - Breath meditation",
+  "_original": [
+   "כל הנשמה תהלל יה - kol han'shamah t'haleil Yah"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:829d815421fd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. El Chai, \"living God\"",
+  "_item": "Psalm 148 - Fever",
+  "_original": [
+   "אליי אלה אל חי - Eiliyai Eileh El Chai"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:82ebbae7619c": {
+  "english": "mazikim: harmful spirits (\"those who do damage\")\nshedim: demons",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book prints its own reading.",
+  "_item": "Psalm 144 - Protection against Mazikim and Shedim",
+  "_original": [
+   "מזיקים Mazikim",
+   "שדים Shedim"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:83e6e9ff20ef": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 120:2 - v.2 linked to Hahah (41st of 72 Names)",
+  "_original": [
+   "ההה (Hahah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:854b68f55132": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 118 - Protection from people (verse amulet)",
+  "_original": [
+   "מילא (May'la)",
+   "צמרכד (Tzamar'chad / Tzemiroch'da)",
+   "ימהנ ההוי ויהא העלר לשיא יהבה ללעב איזש אארנ ידיא רםוי איא"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:867c01759d6b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. K'ra Satan means \"tear Satan\"",
+  "_item": "Psalm 90 - Amulet writing conditions",
+  "_original": [
+   "Header: שדי קרע שטן (Shadai Kera Satan)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:87d831398070": {
+  "english": "b'todah: with thanksgiving",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Vav-Heh is a Name.",
+  "_item": "Psalm 100 - Defeat enemies",
+  "_original": [
+   "וה Vav-Heh (variant recension)",
+   "Selig: from v.4 and 'Betodah' (בתודה) v.4 - questionable"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:896dc37d24a7": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:33-40 - Heh: against temptation / sinning; impure thoughts",
+  "_original": [
+   "יהוה vocalised YooHooVooHoo"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:8b39675fb477": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 105 - Against demonic practices / evil spells; illness",
+  "_original": [
+   "מיבון Meivon",
+   "Ps 105:1 aligned with לאו (Lav), 17th triad of the 72 Names"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:8b9185adbae3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Eli means \"my God\"",
+  "_item": "Psalm 116:6,9 - Against miscarriage and premature delivery (v.6); v.9 construct",
+  "_original": [
+   "אלי",
+   "ושר (Vesher)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:900bfd9c5865": {
+  "english": "Be not afraid of sudden fear,",
+  "translit": null,
+  "basis": "King James Version, Prov 3:25 (first words)",
+  "confidence": "high",
+  "note": "The English is of the four words from whose letters the constructs are made; the constructs are not translated.",
+  "_item": "Psalm 91:5,10 - Save a mother from witches",
+  "_original": [
+   "אתמף - capitals of the first four words of Proverbs 3:25 (אל תירא מפחד פתאם)",
+   "לאדם - final letters of the same four words",
+   "Full combination: אתמף לאדם לתארוליב אאדהצפם"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:9107b68100d1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. El Shadai, \"God Almighty\"",
+  "_item": "Psalm 126 - After a bad dream",
+  "_original": [
+   "חהו חהי חהו חהו אל שדי - Chaho Chahi Chaho Chaho El Shadai"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:92cd60e9949d": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Ehyeh, Elohim and Adonai are divine names",
+  "_item": "Psalm 110:4 - v.4 construct (Melchizedek)",
+  "_original": [
+   "ייק הנם",
+   "עהאם",
+   "זצתי",
+   "אבג יתץ Avige Yatotzi",
+   "Also hinted: אהיה, אלהים, אדני; Chesed"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:93f7d6698039": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 108 - Success / blessed coming and going",
+  "_original": [
+   "ון Vav-Nun",
+   "וה Vav-Heh",
+   "וי Vi (Selig)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:960d653c8dd6": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 92 - Victory in war",
+  "_original": [
+   "שדיאל ארגיאל מרגיאל נרגיאל עזרירון - Shadi'el Ar'gi'el Mar'gi'el Nar'gi'el Az'riron"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:96c70db9d594": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:18 - Correcting the Evil Inclination (v.18)",
+  "_original": [
+   "גבת לימ עטת יהו ננר יפת ולך אאו"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:96e4b23ff83a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 133 - Join forces with a companion to succeed",
+  "_original": [
+   "אל אל יה יה - El El Yah Yah"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:98e11e6a9bc6": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:10 - Miscarriage, epilepsy, plagues (v.10)",
+  "_original": [
+   "לתאר וליב",
+   "כהימימה וכת",
+   "וליב"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:9ab240c889e9": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 132 - Keep an oath (variant)",
+  "_original": [
+   "קיימיאל שבעתיאל - Keimi'el Shav'ati'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:9cede278c6fb": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:10 - Against Lilit / nocturnal emissions",
+  "_original": [
+   "לתארוליב (capitals of Ps 91:10)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:9ffc2379481e": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119:49-56 - Zayin: spleen pain",
+  "_original": [
+   "רפאל (Rafa'el)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:a1b1de804efa": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 102 - Illness; healing; joy when leaving the house (Christian)",
+  "_original": [
+   "ישת ואת"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:a29c4bb80dc7": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 119:9-16 - Bet: (egg procedure for memory / opening the heart)",
+  "_original": [
+   "פניאל שובניאל מופיאל (Pani'el Shov'ni'el Mupi'el)",
+   "חפניאל שובניאל סופיאל (Chaf'ni'el Shov'ni'el Sofi'el)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:a33a09929acc": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 142:8 - Strengthen an infant in difficult childbirth (v.8)",
+  "_original": [
+   "יה Yah",
+   "בזו, דגח, טהא"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:a4c9b5e52d2a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:10 - Escape from dangerous circumstances",
+  "_original": [
+   "ליעא אכלה תראל אעיך נהק הור אנב לגב (vowelled in the source)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:a99775f8f714": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:12-13 - Subduing the K'lipah of Anger",
+  "_original": [
+   "יפת בר עשו Yipeti Bara Ashava"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:aa28bbd2023e": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 132:13 - v.13 linked to Chavu (68th of 72 Names)",
+  "_original": [
+   "חבו Chavu"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:b14f6d2ce6e3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 115:11 - Call for help (amulet construct)",
+  "_original": [
+   "ייבב",
+   "ייז (Yeyiz)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:b1772eaebf6a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:5 - Road protection; 91:5-6 against evil spirits",
+  "_original": [
+   "ואאדה",
+   "לתמלמיי מבימיצ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:b2afed558c2c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 118:25 - Ay'hona Ay'hana (amulet strengtheners)",
+  "_original": [
+   "Ay'hona Ay'hana (initials א-י-ה-נ of each phrase)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:b94b92265d13": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 144:14 - Child steadfast in faith (v.14)",
+  "_original": [
+   "יאהמואה יאהפווה ייהווצה יבהרוחה"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:b9b0901f686d": {
+  "english": "Set thou a wicked man over him: and let Satan stand at his right hand.",
+  "translit": null,
+  "basis": "King James Version, Ps 109:6",
+  "confidence": "high",
+  "note": "",
+  "_item": "Psalm 109:6 - Exorcism (v.6 reversed)",
+  "_original": [
+   "הפקד עליו רשע ושטן יעמד על ימינו (Ps 109:6, biblical)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:c0b9040b4087": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. K'ra Satan is a Name; its words mean \"tear Satan\"",
+  "_item": "Psalm 119 - Tear Satan (shofar verses)",
+  "_original": [
+   "קרע שטן (K'ra Satan)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:c50e6be97e74": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Sanoi, Sansanoi and Semangelof are the three angels of the childbirth amulet",
+  "_item": "Psalm 126 - Protect newborns and infants against Lilit and evil forces",
+  "_original": [
+   "סנוי Sanoi",
+   "סנסנוי San'sanoi",
+   "סמנגלף Seman'gelof"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:c53d4b135fbe": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 149 - Raging fever ('fire of Geihinom')",
+  "_original": [
+   "נוריאל שרפיאל רפאל ישעיאל - Nuri'el Serafi'el Rafa'el Yishayi'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:c60016077a68": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 103 - Discovery of sources; crops, gardens, animals, hunting; storms, lightning, weather; seamen; gratitude",
+  "_original": [
+   "הלת",
+   "Ps 103:19 aligned with מבה (Mivah, 55th triad); Ps 103:21 with כלי (Keli, 18th triad)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:c7f8c0746364": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119 - New home: verses spelling Misha'ar (with Psalm 30)",
+  "_original": [
+   "מישער (Misha'ar)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:ca3247d5ffb9": {
+  "english": "Go out, go out, go out",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book prints its own reading.",
+  "_item": "Psalm 137:7 - Difficult labour (v.7)",
+  "_original": [
+   "צא צא צא - Tzei Tzei Tzei"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:cd93fdeb122a": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 141 - Heart ailment (amulet)",
+  "_original": [
+   "ברקותיאל טופניאל - Bar'kuti'el Tuf'ni'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:ce0b18e599fb": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 119 - Times of duress: angel Taftafiyah",
+  "_original": [
+   "טפטפיה (Taf'taf'yah / Tif'tuf'yah)",
+   "יהוה (in red on the angel's forehead)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d038dbc63bdd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 127 - Halt the evil tongue / lies against you",
+  "_original": [
+   "אמתיאל ווריאל - Amitei'el Vav'ri'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d2f72502473d": {
+  "english": "the harmful one (the injurious spirit)",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book already glosses the word.",
+  "_item": "Psalm 104 - Be rid of one's enemies; pests; perils",
+  "_original": [
+   "המזיק haMazik (Selig: 'Masick'), the injurious spirit; plural Mazikim"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d399308358a7": {
+  "english": "Mighty One, guard me",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Adir, \"Mighty\", is used as a divine name; yishmereini means \"He will guard me\" or \"may He guard me\".",
+  "_item": "Psalm 93:4 - Control storms (v.4)",
+  "_original": [
+   "אדיר ישמרני Adir yish'm'reini"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d61fbae2b381": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 125 - Four amulets for a residence",
+  "_original": [
+   "וכע הכשי נע ומ"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d863618fd1e1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 90 - Over a person tormented by an evil spirit or incurable illness",
+  "_original": [
+   "שדי Shadai"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:d9b4da430c65": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 144 - Broken or dislocated hand/arm",
+  "_original": [
+   "שבריריאל נגפיאל - Shab'riri'el Nag'fi'el"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:da00005e555f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 113:2-3 - Sunrises/sunsets (v.3); v.2 linked to Yeyil (72-Name triad)",
+  "_original": [
+   "ייל (Yeyil)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:dd320a35f9c1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 119:20 - Yah Yah and Y'fifiyah: making a demand",
+  "_original": [
+   "יה יה (Yah Yah)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:e2c546c9ec5e": {
+  "english": "neshamah: soul",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "K'ra Satan is a Name; its words mean \"tear Satan\".",
+  "_item": "Psalm 119 - Spelling names: naming, the sick, the deceased",
+  "_original": [
+   "נשמה (Neshamah)",
+   "קרע שטן (K'ra Satan)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:e6dd4cb9eb10": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 142 - Deliverance from distress / captives",
+  "_original": [
+   "אזבונה תורכוסיה - Az'bunah [Azbugah (?)] Tor'chus'yah"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:ef57a827892c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 143:1 - Epilepsy (v.1)",
+  "_original": [
+   "מלישתהאת"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:ef6973fc53d8": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 95 - Gratitude; gardens and fields",
+  "_original": [
+   "Ps 95:6 aligned with חהו (Chaho), 24th triad of the 72 Names"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:f2c2742ba920": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 118:15 - Newborn protection (Lilit name)",
+  "_original": [
+   "קקש"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:f779fbf80b4b": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 118:14 - Amulet to save from trouble",
+  "_original": [
+   "עויולל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:f85fd01bb8f3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The book's transliterated prayer is not translated here",
+  "_item": "Psalm 122 - Torah learning / success",
+  "_original": [
+   "חנה חניאל רחמיאל אהביאל צדקיאל אוריאל ברכיאל בואל אופניאל"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-03:fa17b735931c": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Psalm 91:11 - Call for help (v.11)",
+  "_original": [
+   "כמיל לבד Ch'mil L'vad",
+   "יוהך כלך Yohach Kalach",
+   "כאימעשמ",
+   "חעם Cha'am",
+   "יועב"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-08:826532b7f7b3": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Agla is a Name made from the initials of \"Atah gibor le'olam Adonai\", \"You are mighty for ever, Lord\"",
+  "_item": "Chanting the Seventy-two Names framed by Agala'a",
+  "_original": [
+   "Agala'a (אגלא)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-08:b4fab14c2319": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate",
+  "_item": "Call for rescue from drowning",
+  "_original": [
+   "N'oriyiro'un / Noriyiro'un (נעורירון)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026C-08:dba80e38debf": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. The word also means \"tear\"; here it is used as a Name",
+  "_item": "Kra on parchment in a corpse's nostril (custom against Chibut ha-Kever)",
+  "_original": [
+   "קרע (KaRo')"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:01805b6e3dcd": {
+  "english": "In the name of God.\nBy God.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "Opening of the ḥijāb (title formula)",
+  "_original": [
+   "بسم الله  ||  Bismi Allāh  [p7]",
+   "بالله  ||  Bi-Allāh  [p7]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:2c1e03c8d1eb": {
+  "english": "May God bless him and grant him peace.\nWhoever performs the ritual ablution is in safety.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 1 is the standard blessing said after the Prophet's name. The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "Carrying the ḥijāb in complete purity (Chapter 1)",
+  "_original": [
+   "صلى الله عليه وسلم  ||  Ṣallā Allāhu ʿalayhi wa-sallam  [p8]",
+   "من توضى كان في امان  ||  Man tawaḍḍā kāna fī amān  [p8]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:32d52ab8c3af": {
+  "english": "Rather, those who disbelieve are in denial. (Qur'an 85:19)\nAnd God encompasses them from behind. (Qur'an 85:20)",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 1 (Anāsī Maḥlūḥālah) is a name or unknown words and is not translated. The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "The Working of al-Fard - the complete ḥijāb (Chapter 4)",
+  "_original": [
+   "اناسى محلوحاله || Anāsī Maḥlūḥālah [p17]",
+   "بل الذين كفروا في تكذيب  ||  Bal alladhīna kafarū fī takdhīb.  [p23, Qur'an 85:19]",
+   "والله من ورائهم محيط  ||  Wa-Allāhu min warāʾihim muḥīṭ.  [p23, Qur'an 85:20]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:395a02d79068": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Dāniyānāt is a name of power; the book gives its reading. The book's transliterated opening words are not translated here",
+  "_item": "Invocation of the Creator of the Names (Chapter 20)",
+  "_original": [
+   "دانيانات || Dāniyānāt [p84]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:456e18fb64cd": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "not translated: the line (Manzilah Ṭalqīfah ʿUmrah) is read in the book as names; whether any of it is an ordinary word is uncertain",
+  "_item": "Blessing by the right of the magic squares (Chapter 9)",
+  "_original": [
+   "منزلة طلقيفه عمره || Manzilah Ṭalqīfah ʿUmrah [p43]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:847ca10cd18d": {
+  "english": "My Lord, bless the guide, Muhammad.\nOn the day the sky sways with a swaying (Qur'an 52:9)\nand the mountains move with a moving, (Qur'an 52:10)\nthen woe on that day to those who deny, (Qur'an 52:11)\nwho amuse themselves in idle talk. (Qur'an 52:12)",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Najiyā, al-Ṭā and Ḍābiṭ are names and are not translated. The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "Supplication through the Prophet Muḥammad and the noble ḥirz (Chapter 8)",
+  "_original": [
+   "نجيا || Najiyā [p39]",
+   "الطا || al-Ṭā [p39]",
+   "ضابط || Ḍābiṭ [p38]",
+   "ربي صل على الهادي محمد  ||  Rabbī ṣalli ʿalā al-hādī Muḥammad.  [p35]",
+   "يوم تمور السماء مورا  ||  Yawma tamūru al-samāʾu mawran  [p38, Qur'an 52:9]",
+   "وتسير الجبال سيرا  ||  Wa-tasīru al-jibālu sayran  [p38, Qur'an 52:10]",
+   "فويل يومئذ للمكذبين  ||  Fa-waylun yawmaʾidhin lil-mukadhdhibīn  [p38, Qur'an 52:11]",
+   "الذين هم في خوض يلعبون  ||  Alladhīna hum fī khawḍin yalʿabūn  [p38, Qur'an 52:12]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-03:a00f44997de1": {
+  "english": "In the name of God, the Most Great.\n... by intentions, and every person has only what he intended.\nAnd to God belong the most beautiful names, (Qur'an 7:180)\nso call upon Him by them. (Qur'an 7:180)",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 2 is the middle of the well-known saying \"Actions are only by intentions\"; the record holds only these words. The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "The Greatest Name carried in purity (Chapter 2)",
+  "_original": [
+   "بسم الله الأعظم  ||  Bismi Allāh al-aʿẓam  [p10]",
+   "بالنيات وإنما لكل امرئ ما نوى  ||  Bi-al-niyyāti wa-innamā li-kulli imriʾin mā nawā  [p11]",
+   "ولله الأسماء الحسنى  ||  Wa-lillāhi al-asmāʾ al-ḥusná  [p12, Qur'an 7:180]",
+   "فادعوه بها  ||  Fa-udʿūhu bihā  [p12, Qur'an 7:180]"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-05:a2cc45eb5ded": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Kharqamānqā is a barbarous name",
+  "_item": "Ch. IX Praise of the Beautiful, Exalted One (morning-evening litany with the Divine Names)",
+  "_original": [
+   "Barbarous name as printed: Kharqamānqā (Arabic خرقمانقا, pdf 57)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-05:e111a21d3eca": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. These are the disjointed letters that open Qur'an 19 and Qur'an 42; they have no translation",
+  "_item": "Ch. XI The Name al-Razzaq (provision litany)",
+  "_original": [
+   "Letter-openings: Kaf Ha Ya 'Ayn Sad; Ha Mim 'Ayn Sin Qaf (Arabic كهيعص حم عسق)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:02417fb42560": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Fattāḥ and al-Razzāq are divine names, \"the Opener\" and \"the Provider\"",
+  "_item": "al-Fattāḥ with al-Razzāq for provision",
+  "_original": [
+   "al-Fattāḥ (الفتاح)",
+   "al-Razzāq (الرزاق)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:1223251af61f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Māniʿ is a divine name, \"the Withholder\"",
+  "_item": "Evil eye removal water",
+  "_original": [
+   "al-Māniʿ (المانع)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:20829a4b4411": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Quddūs is a divine name, \"the Holy\"",
+  "_item": "al-Quddūs purification of spaces and objects",
+  "_original": [
+   "al-Quddūs (القدوس)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:2cf1f686a93d": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Malik is a divine name, \"the King\"",
+  "_item": "al-Malik at sunrise",
+  "_original": [
+   "al-Malik (الملك)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:309eccf199d1": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Wadūd is a divine name, \"the Loving\"",
+  "_item": "al-Wadūd on Friday nights",
+  "_original": [
+   "al-Wadūd (الودود)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:3daa54f539d1": {
+  "english": "In the name of God, the Compassionate, the Merciful.",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The basmala. The book prints its own reading beside the Arabic, so the app adds none.",
+  "_item": "General conditions and opening of every operation",
+  "_original": [
+   "Bismi Allāh al-Raḥmān al-Raḥīm (بسم الله الرحمن الرحيم)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:43170257d8ef": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-ʿAzīz is a divine name, \"the Mighty\"",
+  "_item": "al-ʿAzīz after the dawn prayer",
+  "_original": [
+   "al-ʿAzīz (العزيز)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:45619cf9d954": {
+  "english": "God is gentle with His servants. (Qur'an 42:19)",
+  "translit": "Allāhu laṭīfun bi-ʿibādihi",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 1 is the divine name al-Laṭīf, \"the Subtle, the Gentle\", and is not translated.",
+  "_item": "al-Laṭīf with Q 42:19 at dawn",
+  "_original": [
+   "al-Laṭīf (اللطيف)",
+   "الله لطيف بعباده"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:677c1b8cc0fe": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Bāsiṭ is a divine name, \"the Expander\"",
+  "_item": "al-Bāsiṭ for provision after dawn",
+  "_original": [
+   "al-Bāsiṭ (الباسط)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:8c5736196d27": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Bāriʾ is a divine name, \"the Maker\"",
+  "_item": "Seven-day recitation of al-Bāriʾ",
+  "_original": [
+   "al-Bāriʾ (البارئ)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:aa9f1731b656": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Ākhir and al-Awwal are divine names, \"the Last\" and \"the First\"",
+  "_item": "al-Ākhir at the conclusion of undertakings",
+  "_original": [
+   "al-Ākhir (الآخر)",
+   "al-Awwal (الاول)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:d63c6605916f": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Allāh, \"God\"",
+  "_item": "Dhikr of the name Allāh (Chapter Eighteen)",
+  "_original": [
+   "Allāh (الله)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:f7cc334770af": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Mujīb is a divine name, \"the Answerer\"",
+  "_item": "al-Mujīb before supplication",
+  "_original": [
+   "al-Mujīb (المجيب)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-09:fec14d9d9f77": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. al-Rāfiʿ is a divine name, \"the Exalter\"",
+  "_item": "al-Rāfiʿ for rank",
+  "_original": [
+   "al-Rāfiʿ (الرافع)"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:0564c3fe06b5": {
+  "english": "O God, You are my Master; bring me to what I desire ...",
+  "translit": "Allāhumma anta mawlāya, ablighnī mā urīd ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated.",
+  "_item": "Invocation of al-Latif",
+  "_original": [
+   "al-Latif invocation (opening words): اللهم أنت مولاي أبلغني ما أريد"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:1243c3026e88": {
+  "english": "O God, I ask You; Yours is the praise ...\nO God, I ask You by my bearing witness ...",
+  "translit": "Allāhumma innī asʾaluka laka al-ḥamd ...\nAllāhumma innī asʾaluka bi-annī ashhadu ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated.",
+  "_item": "Invocations of Power: the Greatest Name",
+  "_original": [
+   "Prophetic supplication (opening words): اللهم إني أسألك لك الحمد",
+   "Greatest-Name invocation (opening words): اللهم إني أسألك بأني أشهد"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:86665badc59a": {
+  "english": "Praise be to God, Lord of the worlds, abundant praise ...",
+  "translit": "Al-ḥamdu lillāhi rabbi al-ʿālamīna ḥamdan kathīran ...",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated.",
+  "_item": "Opening praise (khutba)",
+  "_original": [
+   "Opening praise (opening words): الحمد لله رب العالمين حمداً كثيراً"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:8c3ec425b47e": {
+  "english": "In the name of God, the Compassionate, the Merciful.",
+  "translit": "Bismi Allāhi al-Raḥmāni al-Raḥīm",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The basmala.",
+  "_item": "Basmala 786 and the Seal of Wisdom",
+  "_original": [
+   "[Arabic, pdf 64] بسم الله الرحمن الرحيم",
+   "Basmala (opening words): بسم الله الرحمن الرحيم"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:afd7e0c0ff50": {
+  "english": "God is most great, God is most great.",
+  "translit": "Allāhu akbar, Allāhu akbar",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Both lines hold the same words.",
+  "_item": "Takbir 711",
+  "_original": [
+   "[Arabic, pdf 65] الله أكبر الله أكبر",
+   "Takbir (opening words): الله أكبر الله أكبر"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:cc17e640fc09": {
+  "english": "Say: He is God, One. (Qur'an 112:1)",
+  "translit": "Qul huwa Allāhu aḥad",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The record holds only the opening words; only those are translated.",
+  "_item": "Surat al-Ikhlas (Qur'an 112) composition",
+  "_original": [
+   "Surat al-Ikhlas (opening words): قل هو الله أحد"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-11:cfcf25e90964": {
+  "english": "In the name of God, the Compassionate, the Merciful; in the name of God, the Compassionate, the Merciful.",
+  "translit": "Bismi Allāhi al-Raḥmāni al-Raḥīm, bismi Allāhi al-Raḥmāni al-Raḥīm",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "The basmala said twice; the second line holds the same words cut short.",
+  "_item": "Mentioning of the Lord (double basmala, 21 times)",
+  "_original": [
+   "[Arabic, pdf 78] بسم الله الرحمن الرحيم بسم الله الرحمن الرحيم",
+   "Double basmala (opening words): بسم الله الرحمن الرحيم بسم الله"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-13:f01a5ac5c4df": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "names only; nothing to translate. Words of a seal as printed; \"yā\" before the last name means \"O\"",
+  "_item": "Seal of the possessed (afflicted person)",
+  "_original": [
+   "[Arabic as printed, pdf 84] كشفوش الاكسرين يا يلموف"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-13:f4351bff6d1f": {
+  "english": "the Mighty, the Wise\nGod: upon Him those who trust put their trust.",
+  "translit": "al-ʿAzīz al-Ḥakīm\nAllāhu ʿalayhi yatawakkalu al-mutawakkilūn",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "Line 2 holds the close of Qur'an 39:38.",
+  "_item": "Closing command of the fifth conjuration (Q 39:38)",
+  "_original": [
+   "[Arabic as printed, pdf 69] العزيز الحكيم",
+   "[Arabic as printed, pdf 69] الله عليه يتوكل المتوكلون"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-14:05d990edfb39": {
+  "english": null,
+  "translit": null,
+  "basis": null,
+  "confidence": null,
+  "note": "not translated: the line as recorded seems to lack a word (a verb such as \"remove\" before \"abasement from me\"); translating it would mean guessing",
+  "_item": "Provision: Q5:114 (66 times) and Ilahi ya 'Aziz",
+  "_original": [
+   "الهي يا عزيز الذل عني لم ازل بعزي يا جبار بحق محمد"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-14:08d0784e6f1e": {
+  "english": "You alone we worship, and You alone we ask for help. (Qur'an 1:5)",
+  "translit": "Iyyāka naʿbudu wa-iyyāka nastaʿīn",
+  "basis": "translated for the app",
+  "confidence": "high",
+  "note": "",
+  "_item": "Wird - litany of Iyyaka na'budu",
+  "_original": [
+   "اياك نعبد واياك نستعين"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-14:0cecaa37529e": {
+  "english": "Sending forth and outpouring of needs",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Line 1 is the title of the working. Lines 2 and 3 are names (voces) and are not translated.",
+  "_item": "Irsal wa-Fayd Hawa'ij - overflow of needs (134)",
+  "_original": [
+   "ارسال وفيض حوائج",
+   "برشنشلش بطلطلل حتى",
+   "طبلكلاب بفكالال لنع"
+  ]
+ },
+ "ARCHIVE-UPLD-2026D-14:a6640567bdb2": {
+  "english": "A find of benefit\nHardship",
+  "translit": null,
+  "basis": "translated for the app",
+  "confidence": "medium",
+  "note": "Two headings as the book prints them.",
+  "_item": "Laqata al-Fa'ida - prayer of Imam 'Ali; 'Usra (hardship)",
+  "_original": [
+   "لقطة الفائدة",
+   "عسرة"
+  ]
+ }
+}

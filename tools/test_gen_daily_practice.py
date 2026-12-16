@@ -132,5 +132,65 @@ class Build(unittest.TestCase):
             self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
             self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
 
+class AppTranslations(unittest.TestCase):
+    """The app's own translations (owner's ruling, 15 Dec 2026): merged into their own columns, never over the book's."""
+    def base(self, **kw):
+        r = dict(archive_id='ARCHIVE-TEST-0001', original=['יהוה רעי לא אחסר'], english=[], translit=[]); r.update(kw); return r
+    def test_key_is_stable_and_follows_the_text(self):
+        k = g.app_key('ARCHIVE-TEST-0001', ['a', 'b'])
+        self.assertEqual(k, g.app_key('ARCHIVE-TEST-0001', ['a', 'b'])); self.assertTrue(k.startswith('ARCHIVE-TEST-0001:'))
+        self.assertNotEqual(k, g.app_key('ARCHIVE-TEST-0001', ['a', 'c'])); self.assertNotEqual(k, g.app_key('ARCHIVE-TEST-0002', ['a', 'b']))
+    def test_merge_and_never_over_the_book(self):
+        r = self.base(); k = g.app_key(r['archive_id'], r['original'])
+        tr = {k: {'english': "The LORD is my shepherd; I shall not want.", 'translit': None, 'basis': 'King James Version, Ps 23:1', 'confidence': 'high', 'note': ''}}
+        self.assertTrue(g.apply_translation(r, tr))
+        self.assertEqual((r['english_app'], r['translit_app'], r['app_basis']), ("The LORD is my shepherd; I shall not want.", '', 'King James Version, Ps 23:1'))
+        b = self.base(english=['The book\'s English']); self.assertFalse(g.apply_translation(b, tr))
+        self.assertEqual((b['english'], b['english_app'], b['app_note']), (['The book\'s English'], '', ''))   # the book's own English wins; nothing added
+        c = self.base(original=['changed text']); self.assertFalse(g.apply_translation(c, tr)); self.assertEqual(c['english_app'], '')
+    def test_names_only_low_and_unconfident(self):
+        r = self.base(); k = g.app_key(r['archive_id'], r['original'])
+        self.assertFalse(g.apply_translation(r, {k: {'english': None, 'translit': None, 'basis': None, 'confidence': None, 'note': 'names only; nothing to translate'}}))
+        self.assertEqual((r['english_app'], r['app_basis'], r['app_note']), ('', '', 'names only; nothing to translate'))
+        for conf in ('low', None):
+            r = self.base(); self.assertFalse(g.apply_translation(r, {k: {'english': 'x', 'basis': 'translated for the app', 'confidence': conf, 'note': ''}}))
+            self.assertEqual(r['english_app'], '')
+    def test_build_writes_the_columns(self):
+        with tempfile.TemporaryDirectory() as d:
+            orig = 'ΧΕΡΝΙΠΤΟΜΑΙ'
+            rec = {'archive_id': 'ARCHIVE-TEST-0003', 'title': 'An Invented Rite', 'author': 'A. Nobody', 'public_domain': True, 'status': 'complete',
+                   'practices': [{'name': 'Morning prayer of washing', 'type': 'devotion', 'steps': ['Wash the hands and pray.'], 'words': [orig], 'page': '5'}]}
+            with open(os.path.join(d, 'ARCHIVE-TEST-0003.json'), 'w') as h: json.dump(rec, h)
+            tr = {g.app_key('ARCHIVE-TEST-0003', [orig]): {'english': 'I wash my hands in lustral water.', 'translit': 'cherniptomai', 'basis': 'translated for the app',
+                                                           'confidence': 'high', 'note': 'One verb.'}}
+            db = os.path.join(d, 'core.sqlite'); g.build(d, db, set(), quiet=True, translations=tr)
+            con = sqlite3.connect(db)
+            self.assertEqual(con.execute('SELECT english, english_app, translit_app, app_basis, app_note FROM daily_practice').fetchall(),
+                             [('[]', 'I wash my hands in lustral water.', 'cherniptomai', 'translated for the app', 'One verb.')]); con.close()
+
+class TranslationFile(unittest.TestCase):
+    """The shipped file itself: well formed, no low confidence, counts in the header true, no email address."""
+    def test_file(self):
+        if not os.path.exists(g.TRANSLATIONS): self.skipTest('no translations file')
+        with open(g.TRANSLATIONS, encoding='utf-8') as h: raw = h.read()
+        self.assertNotRegex(raw, r'[\w.+-]+@[\w-]+\.[\w.]+')
+        d = json.loads(raw); ents = {k: v for k, v in d.items() if not k.startswith('_')}
+        self.assertTrue(d.get('_scheme'))
+        n = dict(translated=0, kjv_matched=0, names_only=0, declined=0)
+        for k, e in ents.items():
+            self.assertRegex(k, r'^ARCHIVE-[A-Z0-9-]+:[0-9a-f]{12}$')
+            self.assertEqual(k, g.app_key(k.split(':')[0], e['_original']))   # the key is the hash of the text it was made for
+            self.assertTrue(e['note'] is not None)
+            if e['english']:
+                self.assertIn(e['confidence'], ('high', 'medium'))
+                self.assertTrue(e['basis'] == 'translated for the app' or e['basis'].startswith('King James Version') or e['basis'].startswith('translated for the app; line'))
+                n['kjv_matched' if e['basis'].startswith('King James Version') else 'translated'] += 1
+            else:
+                self.assertEqual((e['confidence'], e['basis'], e['translit']), (None, None, None))
+                n['names_only' if e['note'].startswith('names only') else 'declined'] += 1
+                if not e['note'].startswith('names only'): self.assertTrue(e['note'].startswith('not translated: '))
+        c = d['_counts']; self.assertEqual(c['items'], len(ents))
+        self.assertEqual({k: c[k] for k in n}, n)
+
 if __name__ == '__main__':
     unittest.main(verbosity=1)

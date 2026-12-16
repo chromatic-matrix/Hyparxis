@@ -183,4 +183,41 @@ class DailyPracticeTest {
         assertEquals(listOf("prayer-3"), DailyPractice.filter(lib, DailyPractice.Filter(matchingIds = setOf("prayer-3"))).map { it.id })
         assertEquals(setOf("new", "waxing"), DailyPractice.moonPhases("New", true)); assertEquals(setOf("waning"), DailyPractice.moonPhases("Last quarter / waning crescent", false))
     }
+
+    @Test fun theAppsTranslationShowsBeneathTheBooksAndSaysWhereItComesFrom() {
+        val kjv = DailyPractice.Item("ps23", "prayer", "psalm by need", "Psalm 23:1", original = listOf("יהוה רעי לא אחסר"), languages = setOf("Hebrew"),
+            englishApp = DailyPractice.appLines("The LORD is my shepherd; I shall not want.\n"), appBasis = "King James Version, Ps 23:1", appNote = "Al'b'vi'el is an angel name.")
+        assertEquals("English (King James Version, Ps 23:1)", DailyPractice.blocks(kjv, DailyPractice.Tongue.ENGLISH).first().label)
+        assertEquals(listOf("English (King James Version, Ps 23:1)", DailyPractice.APP_NOTE_LABEL), DailyPractice.blocks(kjv, DailyPractice.Tongue.ENGLISH).map { it.label })
+        assertEquals(listOf("Original (Hebrew)"), DailyPractice.blocks(kjv, DailyPractice.Tongue.ORIGINAL).map { it.label })   // no app reading: no note either
+        val app = DailyPractice.Item("gr", "prayer", "unclear", "Lustration", original = listOf("Χερνίπτομαι"), translit = listOf("book: cherniptomai"), english = listOf("book's English"),
+            languages = setOf("Greek"), englishApp = listOf("I wash my hands in lustral water."), translitApp = listOf("cherniptomai"), appBasis = "translated for the app", appNote = "One verb.")
+        assertEquals(listOf("Original (Greek)", DailyPractice.TRANSLIT_LABEL, DailyPractice.ENGLISH_LABEL, "English (translated for the app; not from the book)",
+            DailyPractice.APP_TRANSLIT_LABEL, DailyPractice.APP_NOTE_LABEL), DailyPractice.blocks(app, DailyPractice.Tongue.BOTH).map { it.label })
+        assertEquals(listOf("Original (Greek)", DailyPractice.TRANSLIT_LABEL, DailyPractice.APP_TRANSLIT_LABEL, DailyPractice.APP_NOTE_LABEL),
+            DailyPractice.blocks(app, DailyPractice.Tongue.ORIGINAL).map { it.label })
+        assertEquals("Transliteration (the app's, not from the book)", DailyPractice.APP_TRANSLIT_LABEL)
+        assertEquals("English (King James Version, Ps 16:8 (first half); line 2 translated for the app)", DailyPractice.appEnglishLabel("King James Version, Ps 16:8 (first half); line 2 translated for the app"))
+        assertEquals("English (translated for the app; line 3 King James Version, Exod 22:18; not from the book)", DailyPractice.appEnglishLabel("translated for the app; line 3 King James Version, Exod 22:18"))
+        // names only: no English, the note alone says why
+        val names = DailyPractice.Item("nm", "chant", "divine names", "al-Malik", original = listOf("al-Malik (الملك)"), languages = setOf("Arabic"), appNote = "names only; nothing to translate")
+        assertEquals(listOf(DailyPractice.APP_NOTE_LABEL), DailyPractice.blocks(names, DailyPractice.Tongue.ENGLISH).map { it.label })
+        // read aloud: the app's English is spoken, original letters never; the app's reading only when asked
+        val say = DailyPractice.speakable(app)
+        assertTrue(say.contains("I wash my hands in lustral water.")); assertFalse(say.contains("Χ")); assertFalse(say.contains("cherniptomai"))
+        assertTrue(DailyPractice.speakable(app, withTranslit = true).endsWith("cherniptomai"))
+        // an item with no original never shows app blocks, whatever is stored
+        val plain = DailyPractice.Item("pl", "prayer", "unclear", "Plain", words = listOf("Praise be"), englishApp = listOf("stray"))
+        assertEquals(listOf(DailyPractice.WORDS_LABEL), DailyPractice.blocks(plain, DailyPractice.Tongue.BOTH).map { it.label })
+    }
+
+    @Test fun hasEnglishFilterCountsTheBooksAndTheAppsEnglish() {
+        val a = DailyPractice.Item("a", "prayer", "unclear", "A", languages = setOf("Hebrew"), englishInDb = true)          // known from the list query
+        val b = DailyPractice.Item("b", "prayer", "unclear", "B", languages = setOf("Hebrew"))
+        val c = DailyPractice.Item("c", "prayer", "unclear", "C", languages = setOf("Arabic"), englishApp = listOf("In the name of God."))
+        val d = DailyPractice.Item("d", "prayer", "unclear", "D", languages = setOf("Greek"), english = listOf("book"))
+        assertEquals(listOf("a", "c", "d"), DailyPractice.filter(listOf(a, b, c, d), DailyPractice.Filter(hasEnglish = true)).map { it.id })
+        assertEquals(4, DailyPractice.filter(listOf(a, b, c, d), DailyPractice.Filter()).size)
+        assertEquals(listOf("In the name of God.", "two"), DailyPractice.appLines(" In the name of God.\n\n two \n"))
+    }
 }

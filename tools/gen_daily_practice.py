@@ -18,7 +18,8 @@ Safety fields (law 3) for every physical item and every item a plain rule flags:
 The record's own cautions are kept as "From the record"; the rule-based lines are marked as common caution or as the app's.
 
 Usage: python3 -I tools/gen_daily_practice.py RECORDS_DIR CORE_SQLITE [EXCLUDED_JSON]
-Writes table daily_practice into CORE_SQLITE (dropped and rebuilt each run).
+Writes table daily_practice into CORE_SQLITE (dropped and rebuilt each run), merging the app's translations from
+tools/data/practice_translations.json into english_app / translit_app / app_basis / app_note (see apply_translation).
 """
 import collections, glob, hashlib, json, os, re, sqlite3, sys
 
@@ -560,11 +561,42 @@ def work_of(d):
 def stable_id(aid, title, page, steps):
     return 'DP-' + hashlib.sha1('|'.join([aid, title.lower(), page, ' '.join(steps)[:200].lower()]).encode()).hexdigest()[:12]
 
+# ------------------------------------------------------------------------------------------------ the app's translations (owner, 15 Dec 2026)
+# tools/data/practice_translations.json holds the app's own English and transliteration for items whose original-tongue text the book leaves
+# untranslated. The row id hangs on the steps' wording, so entries are keyed by the record and the original text itself: a rebuild that keeps
+# the text keeps the translation, and a changed text drops it (it is never shown against words it was not made for).
+# The book's own english / translit columns are never touched; the app's go in english_app, translit_app, app_basis, app_note.
+TRANSLATIONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'practice_translations.json')
+
+def app_key(aid, original):
+    return aid + ':' + hashlib.sha1('\n'.join(original).encode('utf-8')).hexdigest()[:12]
+
+def load_translations(path=TRANSLATIONS):
+    if not path or not os.path.exists(path): return {}
+    return {k: v for k, v in read_json(path).items() if not k.startswith('_') and isinstance(v, dict)}
+
+def apply_translation(r, tr):
+    """Fill the app's columns of row [r] from [tr] (key -> entry). Only rows with original text and no English from the book take one; an
+    entry whose english is null still gives its note (names only, or why it was not translated)."""
+    r.update(english_app='', translit_app='', app_basis='', app_note='')
+    if not r.get('original') or r.get('english'): return False
+    e = tr.get(app_key(r['archive_id'], r['original']))
+    if not e: return False
+    if e.get('confidence') not in ('high', 'medium', None) or (e.get('english') and e.get('confidence') is None): return False   # no "low" entries
+    r.update(english_app=clean_lines(e.get('english')), translit_app=clean_lines(e.get('translit')), app_basis=clean(e.get('basis')) if e.get('english') else '',
+             app_note=clean(e.get('note')))
+    return bool(r['english_app'])
+
+def clean_lines(v):
+    return '\n'.join(clean(x) for x in str(v or '').split('\n') if clean(x))
+
 COLS = ['id', 'kind', 'family', 'source_kind', 'title', 'purpose', 'steps', 'words', 'time_of_day', 'length_min', 'length_note', 'count', 'saying', 'posture', 'breath',
         'planet', 'weekday', 'element', 'sign', 'sephirah', 'lunar_phase', 'archive_id', 'work', 'book_title', 'author', 'page', 'page_basis', 'page_as_recorded', 'rights',
-        'tradition', 'section', 'flags', 'safety_level', 'safety_loads', 'safety_not_for', 'safety_gentler', 'safety_notes', 'withheld_note', 'original', 'translit', 'english', 'languages']
+        'tradition', 'section', 'flags', 'safety_level', 'safety_loads', 'safety_not_for', 'safety_gentler', 'safety_notes', 'withheld_note', 'original', 'translit', 'english', 'languages',
+        'english_app', 'translit_app', 'app_basis', 'app_note']
 
-def build(rdir, core, excluded, quiet=False):
+def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
+    tr = load_translations(translations) if isinstance(translations, (str, type(None))) else translations
     rows = []; stats = collections.Counter(); seen = set(); left_out = collections.Counter(); skipped = collections.Counter()
     for d in load_records(rdir):
         aid = d['archive_id']
@@ -594,13 +626,16 @@ def build(rdir, core, excluded, quiet=False):
     ids = collections.Counter(r['id'] for r in rows)
     for r in rows:
         if ids[r['id']] > 1: r['id'] = r['id'] + '-' + hashlib.sha1((r['section'] + r['purpose']).encode()).hexdigest()[:4]
+    for r in rows:
+        if apply_translation(r, tr): stats['translated for the app'] += 1
+        elif r['app_note']: stats['app note only (names, or not translated)'] += 1
     db = sqlite3.connect(core)
     db.execute('DROP TABLE IF EXISTS daily_practice')
     db.execute('''CREATE TABLE daily_practice(id TEXT PRIMARY KEY, kind TEXT NOT NULL, family TEXT NOT NULL, source_kind TEXT NOT NULL, title TEXT NOT NULL, purpose TEXT,
         steps TEXT, words TEXT, time_of_day TEXT, length_min INT, length_note TEXT, count INT, saying TEXT, posture TEXT, breath TEXT, planet TEXT, weekday TEXT, element TEXT, sign TEXT,
         sephirah TEXT, lunar_phase TEXT, archive_id TEXT, work TEXT, book_title TEXT, author TEXT, page TEXT NOT NULL, page_basis TEXT, page_as_recorded TEXT, rights TEXT,
         tradition TEXT, section TEXT, flags TEXT, safety_level TEXT, safety_loads TEXT, safety_not_for TEXT, safety_gentler TEXT, safety_notes TEXT, withheld_note TEXT,
-        original TEXT, translit TEXT, english TEXT, languages TEXT)''')
+        original TEXT, translit TEXT, english TEXT, languages TEXT, english_app TEXT, translit_app TEXT, app_basis TEXT, app_note TEXT)''')
     def val(r, c):
         v = r.get(c)
         if c in ('steps', 'words', 'original', 'translit', 'english'): return json.dumps(v or [], ensure_ascii=False)
