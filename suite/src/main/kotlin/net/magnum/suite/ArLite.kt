@@ -119,7 +119,7 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
 
     // ---- choices (shared with full AR, so both open as you left them) ----
     var tab by remember { mutableStateOf("Circle") }; var showPanel by remember { mutableStateOf(true) }
-    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }
+    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }; var skyShift by remember { mutableIntStateOf(0) }   // minutes from now for the sky ring
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }; var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }
     var quarters by remember { mutableStateOf(sp.getString("quarters", "none") ?: "none") }; var rite by remember { mutableStateOf(sp.getString("rite", "lesser") ?: "lesser") }; var invoking by remember { mutableStateOf(sp.getBoolean("invoking", false)) }
     var element by remember { mutableStateOf(sp.getString("element", "Fire") ?: "Fire") }; var planet by remember { mutableStateOf(sp.getString("planet", "Saturn") ?: "Saturn") }
@@ -147,7 +147,7 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
     // ---- the circle at your feet ----
     LaunchedEffect(circle, feet, triangle, east) { val out = withContext(Dispatchers.Default) { synchronized(cache) { cache.keys.filter { it.startsWith("c:") && it != "c:$circle" }.forEach { cache.remove(it) } }
         val bmp = when (circle) { "art" -> art("c:art") { CircleOfArt.bitmap(ctx, 2048) }; "heptameron" -> art("c:heptameron") { heptameronBitmap(ctx, 2048) }; "nova" -> art("c:nova") { asset(ctx, "ar/nova_genesis.webp", 2048) }
-            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> null }
+            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { asset(ctx, e.file, 2048) } } }
         val ext = when (circle) { "goetia" -> ArCircles.GOETIA_EXTENT; "kos" -> ArCircles.KEY_EXTENT; else -> 1f }; val m = feet * 0.3048f * ext
         val list = mutableListOf<Quad>(); if (bmp != null) list += Quad(listOf(bmp), ArLens.floor(0f, 0f, m, m, east), 12, true)
         if (circle == "goetia" && triangle >= 0) art("tri") { ArCircles.goetiaTriangle(1024) }?.let { t -> val u = feet / 9f * 0.3048f; val side = 3f * u; val b = east + 90.0 * triangle; val (e, n) = dirE(b, feet / 2f * 0.3048f + 2f * u + side * 0.2887f)
@@ -169,8 +169,8 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
                 listOf(0xFFF2D94E, 0xFFE0402E, 0xFF3B6FE0, 0xFF8C8A3A)[k], 640, 300) }?.let { nb -> list += Quad(listOf(nb), ArLens.upright(ce, cn, 2.15f, 0.9f, 0.9f * nb.height / nb.width, b + 180.0), 1, false) } }
         list }; layers["quarters"] = out }
     // ---- the zodiac ring of the real sky, round the circle, true North at its top; redrawn each minute ----
-    LaunchedEffect(sky, feet, east) { if (!sky) { layers.remove("sky"); return@LaunchedEffect }
-        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(Settings.current, java.time.ZonedDateTime.now(Settings.current.zone)), 2048) }.getOrNull() }
+    LaunchedEffect(sky, feet, east, skyShift) { if (!sky) { layers.remove("sky"); return@LaunchedEffect }
+        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(Settings.current, java.time.ZonedDateTime.now(Settings.current.zone).plusMinutes(skyShift.toLong())), 2048) }.getOrNull() }
             val size = (feet * 0.3048f + 0.3f) / 0.67f                          // the clear middle of the ring is 0.67 of its width: the circle fits inside with 15 cm to spare
             if (bmp != null) layers["sky"] = listOf(Quad(listOf(bmp), ArLens.floor(0f, 0f, size, size, east - 90.0), 12, true))
             delay(60_000) } }
@@ -254,7 +254,14 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
             Chips(listOf("Circle", "Quarters", "Tree", "Tarot", "Vision", "Adjust").map { it to it }, tab) { tab = it }
             when (tab) {
                 "Circle" -> { Chips(listOf(false to "No sky ring", true to "Sky ring: zodiac and planets as they stand now"), sky) { sky = it; sp.edit().putBoolean("sky", it).apply() }
+                    if (sky) { val z = net.magnum.core.Settings.current.zone; val at = java.time.ZonedDateTime.now(z).plusMinutes(skyShift.toLong())
+                        Text(if (skyShift == 0) "Sky ring shows the sky now. Slide to see it earlier or later today." else "Sky ring shows %s (%s%d h %02d min). It is not the sky now.".format(at.format(java.time.format.DateTimeFormatter.ofPattern("EEE HH:mm")), if (skyShift < 0) "-" else "+", kotlin.math.abs(skyShift) / 60, kotlin.math.abs(skyShift) % 60), color = if (skyShift == 0) Color.White else Color(0xFFFFC107), fontSize = 13.sp)
+                        Slider(skyShift.toFloat(), { skyShift = (Math.round(it / 10f) * 10) }, valueRange = -720f..720f)
+                        if (skyShift != 0) TextButton({ skyShift = 0 }) { Text("Back to now") } }
                     Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
+                    run { val extra = remember { ArExtra.list(ctx) }; if (extra.isNotEmpty()) { Text("More circles: your own versions, and plates from old books", color = Color.White, fontSize = 13.sp)
+                        Chips(extra.map { it.key to it.title }, circle) { circle = it }
+                        extra.firstOrNull { it.key == circle }?.let { e -> Text(e.source + (if (e.note.isNotBlank()) ". " + e.note else "") + (if (e.key.startsWith("plate:")) ". A printed plate, shown as printed: nothing redrawn." else ""), color = Color(0xFFD8CFA8), fontSize = 12.sp) } } }
                     Chips(listOf(6f, 7f, 9f, 11f).map { it to "${it.toInt()} ft" }, feet) { feet = it }
                     if (circle == "goetia") Chips(listOf(0 to "Triangle East", 1 to "South", 2 to "West", 3 to "North", -1 to "No triangle"), triangle) { triangle = it } }
                 "Quarters" -> { Chips(listOf("none" to "None", "pentagram" to "Pentagrams", "hexagram" to "Hexagrams", "lesserhex" to "Lesser hexagram forms"), quarters) { quarters = it }

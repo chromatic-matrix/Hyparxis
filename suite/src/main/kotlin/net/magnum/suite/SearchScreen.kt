@@ -75,10 +75,13 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         delay(250); busy = true
         val t = q.trim()
         hits = withContext(Dispatchers.IO) { CoreDb.get(ctx).searchAll(t) }
-        withContext(Dispatchers.IO) { runCatching { val core = CoreDb.get(ctx)
-            gloss = core.bookTables(GLOSSARY_ID).firstOrNull { it.title.contains("Glossary", true) }?.let { glossEntries(it) }
+        // Built on the IO thread, but assigned here on the main thread: a state the LazyColumn's items() read must not change from another
+        // thread between composition and measure (that left the lazy list's item count out of step: IndexOutOfBounds in IntervalList).
+        val found = withContext(Dispatchers.IO) { runCatching { val core = CoreDb.get(ctx)
+            val g = core.bookTables(GLOSSARY_ID).firstOrNull { it.title.contains("Glossary", true) }?.let { glossEntries(it) }
                 ?.filter { it.term.contains(t, true) || it.definition.contains(t, true) }?.sortedBy { if (it.term.startsWith(t, true)) 0 else if (it.term.contains(t, true)) 1 else 2 }?.take(12) ?: emptyList()
-            rows = core.bookRowSearch(t, 12, setOf(GLOSSARY_ID)) } }
+            g to core.bookRowSearch(t, 12, setOf(GLOSSARY_ID)) }.getOrNull() }
+        gloss = found?.first ?: emptyList(); rows = found?.second ?: emptyList()
         meaning = withContext(Dispatchers.Default) { runCatching { net.magnum.core.Meaning.get(ctx).search(t, 20) }.getOrDefault(emptyList()) }
         figs = FigureAtlas.all(ctx).filter { f -> f.caption.contains(t, true) || f.entities.any { it.contains(t, true) } || f.text.contains(t, true) }.take(24)
         busy = false

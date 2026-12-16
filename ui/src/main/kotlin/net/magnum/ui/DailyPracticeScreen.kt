@@ -25,11 +25,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import net.magnum.core.AstroEngine
 import net.magnum.core.CoreDb
+import net.magnum.core.CourseOfPractice
 import net.magnum.core.DailyPractice
 import net.magnum.core.PracticeLog
 import net.magnum.core.Settings
 import java.time.LocalDate
 import java.time.ZonedDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** Opens the Daily practice place (from the Today card, the command palette). */
 object DailyPracticeState { val open = mutableStateOf(false) }
@@ -66,6 +69,35 @@ object DailyPracticeStore {
     fun setReadTranslit(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("read_translit", on).apply()
     fun setBudget(ctx: Context, b: Int) = p(ctx).edit().putInt("budget", b).apply()
 
+    // --- Courses (one per book): "course:<archive id>:budget" the daily minutes chosen at the start; "course:<archive id>:done" the days
+    // done as "n@date,n@date"; "course_last" the book last worked on. [courseTick] changes when any of them does.
+    val courseTick = mutableIntStateOf(0)
+    /** The daily minutes of the book's course, or null when no course of it is started. */
+    fun courseBudget(ctx: Context, aid: String): Int? = p(ctx).getInt("course:$aid:budget", 0).takeIf { it in DailyPractice.BUDGETS }
+    fun startCourse(ctx: Context, aid: String, budget: Int) {
+        p(ctx).edit().putInt("course:$aid:budget", budget).remove("course:$aid:done").putString("course_last", aid).apply(); courseTick.intValue++ }
+    /** Days done in the book's course, with the date each was marked. */
+    fun courseDone(ctx: Context, aid: String): Map<Int, LocalDate> = (p(ctx).getString("course:$aid:done", "") ?: "").split(',').mapNotNull { e ->
+        val n = e.substringBefore('@').toIntOrNull(); val d = runCatching { LocalDate.parse(e.substringAfter('@')) }.getOrNull()
+        if (n != null && d != null) n to d else null }.toMap()
+    fun markDayDone(ctx: Context, aid: String, n: Int, date: LocalDate) {
+        val now = courseDone(ctx, aid) + (n to date)
+        val dates = (p(ctx).getStringSet("course_dates", emptySet()) ?: emptySet()) + date.toString()
+        p(ctx).edit().putString("course:$aid:done", now.entries.sortedBy { it.key }.joinToString(",") { "${it.key}@${it.value}" }).putString("course_last", aid)
+            .putStringSet("course_dates", dates).apply()
+        courseTick.intValue++
+    }
+    fun resetCourse(ctx: Context, aid: String) {
+        p(ctx).edit().remove("course:$aid:budget").remove("course:$aid:done").apply(); courseTick.intValue++ }
+    /** Archive ids of the books with a course started, the one last worked on first. */
+    fun startedCourses(ctx: Context): List<String> {
+        val last = p(ctx).getString("course_last", null)
+        val ids = p(ctx).all.keys.filter { it.startsWith("course:") && it.endsWith(":budget") }.map { it.removePrefix("course:").removeSuffix(":budget") }.sorted()
+        return ids.sortedBy { if (it == last) 0 else 1 }
+    }
+    /** Every date on which a course day was marked done, in any book (for the streak; kept when a course is reset). */
+    fun allDoneDates(ctx: Context): List<LocalDate> = (p(ctx).getStringSet("course_dates", emptySet()) ?: emptySet()).mapNotNull { runCatching { LocalDate.parse(it) }.getOrNull() }
+
     /** The [set] for [day]: the one chosen earlier today for this budget and switch if there is one, else a new choice, which is kept. */
     fun setFor(ctx: Context, items: List<DailyPractice.Item>, day: DailyPractice.Day, set: DailyPractice.SetKind, budget: Int, adult: Boolean): List<DailyPractice.Chosen> {
         val key = "set:${set.name}:${day.date}:$budget:$adult"; val ratings = ratings(ctx); val favs = favourites(ctx)
@@ -94,6 +126,7 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     var openWhy by rememberSaveable { mutableStateOf("") }
     var counterFor by remember { mutableStateOf<DailyPractice.Item?>(null) }
+    var courseFor by rememberSaveable { mutableStateOf<String?>(null) }
     val items by produceState<List<DailyPractice.Item>?>(null) { value = withContext(Dispatchers.IO) { runCatching { core.dailyPracticeItems() }.getOrDefault(emptyList()) } }
     val today by produceState<DailyPractice.Day?>(null) { value = withContext(Dispatchers.Default) { runCatching {
         val now = ZonedDateTime.now(Settings.current.zone); val m = AstroEngine().moon(now); DailyPractice.day(now.toLocalDate(), m.phaseName, m.waxing) }.getOrNull() } }
@@ -103,18 +136,29 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     openId?.let { id -> BackHandler { openId = null }
         DailyPracticeItemScreen(core, id, openWhy.split('\n').filter { it.isNotBlank() }, accent, onCounter = { counterFor = it }) { openId = null }; return }
     fun open(id: String, why: List<String>) { openWhy = why.joinToString("\n"); openId = id }
+    val loaded = items
+    if (courseFor != null && loaded != null) { val aid = courseFor!!; BackHandler { courseFor = null }
+        CourseScreen(loaded, aid, accent, onOpen = { open(it, emptyList()) }) { courseFor = null }; return }
 
     val set = if (tab == "bedtime") DailyPractice.SetKind.BEDTIME else DailyPractice.SetKind.MORNING
     val all = items; val d = today
     val favTick by DailyPracticeStore.favTick
     val favs = remember(favTick) { DailyPracticeStore.favourites(ctx) }
-    val chosen = remember(all, d, set, budget, adult, tab) { if (all.isNullOrEmpty() || d == null || tab == "browse") emptyList() else DailyPracticeStore.setFor(ctx, all, d, set, budget, adult) }
+    val chosen = remember(all, d, set, budget, adult, tab) { if (all.isNullOrEmpty() || d == null || tab == "browse" || tab == "books") emptyList() else DailyPracticeStore.setFor(ctx, all, d, set, budget, adult) }
+    val courseTick by DailyPracticeStore.courseTick
+    /** The course to continue: the book last worked on first; (archive id, book, day). */
+    val cont = remember(all, courseTick) { if (all.isNullOrEmpty()) null else DailyPracticeStore.startedCourses(ctx).firstNotNullOfOrNull { aid ->
+        val b = DailyPracticeStore.courseBudget(ctx, aid) ?: return@firstNotNullOfOrNull null
+        val c = CourseOfPractice.course(all.filter { it.archiveId == aid }, b)
+        CourseOfPractice.currentDay(c, DailyPracticeStore.courseDone(ctx, aid).keys)?.let { n -> Triple(aid, c.book.ifBlank { aid }, n) } } }
+    val bookStats = remember(all, adult, tab == "books") { if (tab != "books" || all == null) emptyList() else CourseOfPractice.bookStats(all, adult) }
+    val streak = remember(courseTick) { CourseOfPractice.streak(DailyPracticeStore.allDoneDates(ctx), LocalDate.now(Settings.current.zone)) }
     Column(Modifier.fillMaxSize()) {
         TopBar("Daily practice", "Things to say, pray, breathe and do, from your books", accent, onBack)
         LazyColumn(Modifier.fillMaxSize()) {
             item { Text(DailyPractice.NOTICE, color = Soft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
             item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
-                listOf("morning" to "Morning", "bedtime" to "Bedtime", "browse" to "Browse the library").forEach { (k, l) ->
+                listOf("morning" to "Morning", "bedtime" to "Bedtime", "browse" to "Browse the library", "books" to "Books").forEach { (k, l) ->
                     FilterChip(tab == k, { tab = k }, { Text(l) }, Modifier.padding(3.dp)) } } }
             item { Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Show sexual practices (adult)", color = Soft, fontSize = 13.sp, modifier = Modifier.weight(1f))
@@ -123,6 +167,15 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
                 all == null -> item { OuroborosLoader("Opening the library…") }
                 all.isEmpty() -> item { Text("This build carries no daily practice table (tools/gen_daily_practice.py has not been run).", color = DpWarn, modifier = Modifier.padding(16.dp)) }
                 tab == "browse" -> item { DailyPracticeBrowser(core, all, adult, accent) { open(it, emptyList()) } }
+                tab == "books" -> {
+                    val stats = bookStats
+                    item(key = "books:head") { Text("${stats.size} books. ${CourseOfPractice.RATING_NOTE} Tap a book for its course." +
+                        (if (streak > 0) " Course streak: $streak day${if (streak == 1) "" else "s"} in a row." else ""),
+                        color = Dim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+                    items(stats, key = { "book:" + it.archiveId }) { b ->
+                        val started = DailyPracticeStore.courseBudget(ctx, b.archiveId)?.let { m -> "course started, $m min a day, ${DailyPracticeStore.courseDone(ctx, b.archiveId).size} days done" }
+                        BookRow(b, started, accent) { courseFor = b.archiveId } }
+                }
                 else -> {
                     item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
                         Text("Time you have:", color = Soft, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterVertically).padding(end = 6.dp))
@@ -132,6 +185,9 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
                         item { Text("${set.label} set for ${DailyPractice.weekdayName(d.date.dayOfWeek)}, day of ${d.ruler}; the Moon is ${d.moonWords}. " +
                             "${chosen.size} item${if (chosen.size == 1) "" else "s"}, ${DailyPractice.total(chosen)} of $budget min. The set stays the same all day; nothing in it comes back tomorrow.",
                             color = Dim, fontSize = 12.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) }
+                        if (set == DailyPractice.SetKind.MORNING && cont != null) item(key = "continue") {
+                            Text("Continue: ${cont.second}, day ${cont.third}", color = accent, fontSize = 15.sp,
+                                modifier = Modifier.fillMaxWidth().clickable { courseFor = cont.first }.padding(horizontal = 16.dp, vertical = 8.dp)) }
                         if (chosen.isEmpty()) item { Text("Nothing in the library fits $budget minutes for this set today. Try a longer time.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
                         if (chosen.isNotEmpty()) item(key = "voice:${set.name}") { MyVoiceSetPlayer(chosen.map { it.item.id }, bedtime = set == DailyPractice.SetKind.BEDTIME, accent) }
                         items(chosen, key = { it.item.id }) { c -> DpRow(c.item, c.minutes.note, c.why.firstOrNull(), accent, c.item.id in favs) { open(c.item.id, c.why) } }
@@ -154,6 +210,96 @@ private fun DpRow(it: DailyPractice.Item, minutes: String, why: String?, accent:
         if (it.hasOriginal) Text("Original tongue: ${it.languages.joinToString(", ")}", color = Dim, fontSize = 12.sp)
         HorizontalDivider(Modifier.padding(top = 8.dp), color = Dim.copy(alpha = 0.25f))
     }
+}
+
+@Composable
+private fun BookRow(b: CourseOfPractice.BookStats, started: String?, accent: Color, onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp)) {
+        Text(b.book.ifBlank { b.archiveId }, color = Ink, fontSize = 16.sp)
+        if (b.author.isNotBlank()) Text(b.author, color = Dim, fontSize = 12.sp, maxLines = 1)
+        Text("Usable in Morning or Bedtime sets: ${b.usable} of ${b.total} items", color = accent, fontSize = 14.sp)
+        Text(b.byKind.joinToString(" · ") { (k, n) -> "${DailyPractice.kindLabel(k)} $n" }, color = Soft, fontSize = 12.sp)
+        Text("Original tongue: ${b.withOriginal} · flagged adult: ${b.adult} · withheld: ${b.withheld} · rights as recorded: " +
+            b.rights.joinToString("; ") { CourseOfPractice.rightsWords(it) }, color = Dim, fontSize = 12.sp)
+        Text("Course: ${b.inCourse} items" + (started?.let { "; $it" } ?: ""), color = Dim, fontSize = 12.sp)
+        HorizontalDivider(Modifier.padding(top = 8.dp), color = Dim.copy(alpha = 0.25f))
+    }
+}
+
+private val DayFmt = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
+
+/** One book's course: its items in book order, a few each day (CourseOfPractice). Progress is kept on this phone. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun CourseScreen(all: List<DailyPractice.Item>, aid: String, accent: Color, onOpen: (String) -> Unit, onBack: () -> Unit) {
+    val ctx = LocalContext.current
+    val tick by DailyPracticeStore.courseTick
+    val bookItems = remember(all, aid) { all.filter { it.archiveId == aid } }
+    val budget = remember(tick, aid) { DailyPracticeStore.courseBudget(ctx, aid) }
+    var pick by rememberSaveable(aid) { mutableIntStateOf(DailyPracticeStore.budget(ctx)) }
+    val b = budget ?: pick
+    val course = remember(bookItems, b) { CourseOfPractice.course(bookItems, b) }
+    val done = remember(tick, aid) { DailyPracticeStore.courseDone(ctx, aid) }
+    val today = remember { LocalDate.now(Settings.current.zone) }
+    val streak = remember(tick) { CourseOfPractice.streak(DailyPracticeStore.allDoneDates(ctx), today) }
+    val cur = if (budget == null) null else CourseOfPractice.currentDay(course, done.keys)
+    val dayOf = remember(course) { course.days.flatMap { d -> d.items.map { it.id to d.n } }.toMap() }
+    var shown by rememberSaveable(aid) { mutableStateOf<Int?>(null) }
+    var askReset by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxSize()) {
+        TopBar("Course", course.book.ifBlank { aid }, accent, onBack)
+        LazyColumn(Modifier.fillMaxSize()) {
+            item(key = "intro") { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                Text("The book's practices in the book's own order, a few each day. Every ${CourseOfPractice.REVIEW_EVERY}th day begins with a short look back at earlier items.",
+                    color = Soft, fontSize = 13.sp)
+                Text("${course.itemCount} items in ${course.days.size} days, up to $b min a day (an item longer than that has a day to itself). " +
+                    "Lengths the book does not give are the app's estimate.", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+                Text("Not in the course: ${course.outCount}" + (if (course.out.isEmpty()) "" else " (" + course.out.entries.joinToString(", ") { "${it.key} ${it.value}" } + "); " +
+                    "they stay in Browse the library."), color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 2.dp))
+            } }
+            if (budget == null) {
+                item(key = "pick") { FlowRow(Modifier.padding(horizontal = 12.dp)) {
+                    Text("Time each day:", color = Soft, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterVertically).padding(end = 6.dp))
+                    DailyPractice.BUDGETS.forEach { m -> FilterChip(pick == m, { pick = m }, { Text("$m min") }, Modifier.padding(3.dp)) } } }
+                item(key = "start") {
+                    if (course.days.isEmpty()) Text("Nothing in this book can go in a course.", color = DpWarn, modifier = Modifier.padding(16.dp))
+                    else Button({ DailyPracticeStore.startCourse(ctx, aid, pick) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) { Text("Start the course") } }
+            } else {
+                item(key = "status") { Text((if (cur == null) "All ${course.days.size} days done." else "Day $cur of ${course.days.size}. ${done.size} day${if (done.size == 1) "" else "s"} done.") +
+                    " Streak: $streak day${if (streak == 1) "" else "s"} in a row with a course day done (any book).",
+                    color = accent, fontSize = 14.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            }
+            course.days.forEach { d ->
+                val isCur = d.n == cur
+                val open = isCur || shown == d.n || (budget == null && d.n == 1 && shown == null)
+                item(key = "day:${d.n}") {
+                    Text("Day ${d.n} · ${d.items.size} item${if (d.items.size == 1) "" else "s"} · ${d.minutes} min" +
+                        (done[d.n]?.let { " · done ${it.format(DayFmt)}" } ?: "") + (if (CourseOfPractice.isReviewDay(d.n)) " · begins with a review" else "") +
+                        (if (isCur) " · today" else ""),
+                        color = if (isCur) accent else Soft, fontSize = 14.sp,
+                        modifier = Modifier.fillMaxWidth().clickable { shown = if (shown == d.n) null else d.n }.padding(horizontal = 16.dp, vertical = 8.dp)) }
+                if (open) {
+                    val rev = CourseOfPractice.review(course, d.n)
+                    if (rev.isNotEmpty()) {
+                        item(key = "revhead:${d.n}") { Text("Review first: look back over these from earlier days.", color = Soft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
+                        items(rev, key = { "rev:${d.n}:${it.id}" }) { x -> DpRow(x, DailyPractice.minutesFor(x).note, "From day ${dayOf[x.id] ?: "?"}", accent) { onOpen(x.id) } }
+                    }
+                    items(d.items, key = { "item:${d.n}:${it.id}" }) { x -> DpRow(x, DailyPractice.minutesFor(x).note, null, accent) { onOpen(x.id) } }
+                    if (isCur) item(key = "done:${d.n}") {
+                        val already = done.values.any { it == today }
+                        Button({ DailyPracticeStore.markDayDone(ctx, aid, d.n, today) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
+                            Text(if (already) "Mark day ${d.n} done too" else "Done for today") } }
+                }
+            }
+            if (budget != null) item(key = "reset") { TextButton({ askReset = true }, Modifier.padding(horizontal = 8.dp)) { Text("Reset this course", color = DpWarn) } }
+            item(key = "end") { Spacer(Modifier.height(32.dp)) }
+        }
+    }
+    if (askReset) AlertDialog(onDismissRequest = { askReset = false },
+        title = { Text("Reset this course?") },
+        text = { Text("The days marked done in this book are cleared, and you choose the daily time again. The streak is kept.") },
+        confirmButton = { TextButton({ DailyPracticeStore.resetCourse(ctx, aid); askReset = false; shown = null }) { Text("Reset") } },
+        dismissButton = { TextButton({ askReset = false }) { Text("Keep it") } })
 }
 
 @OptIn(ExperimentalLayoutApi::class)

@@ -412,7 +412,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
     var headingText by remember { mutableStateOf("") }
     val sp = remember { ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE) }      // the studio opens as you left it
     var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }           // the Goetia's triangle: quarter it lies towards (0 East .. 3 North), -1 none
-    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }
+    var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }; var skyShift by remember { mutableIntStateOf(0) }   // minutes from now for the sky ring
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }
     var quarters by remember { mutableStateOf(sp.getString("quarters", "none") ?: "none") }; var rite by remember { mutableStateOf(sp.getString("rite", "lesser") ?: "lesser") }; var invoking by remember { mutableStateOf(sp.getBoolean("invoking", false)) }
     var element by remember { mutableStateOf(sp.getString("element", "Fire") ?: "Fire") }; var planet by remember { mutableStateOf(sp.getString("planet", "Saturn") ?: "Saturn") }; var reach by remember { mutableFloatStateOf(sp.getFloat("reach", 1.3f)) }; var names by remember { mutableStateOf(sp.getBoolean("names", true)) }
@@ -462,8 +462,8 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
 
     // ---- circle on the floor ----
     // the zodiac ring of the real sky round the circle; in pivot space East is bearing 0, so true North is at minus 90; redrawn each minute
-    LaunchedEffect(pivot, sky, feet) { val p = pivot; if (p == null || !sky) { clearLayer("sky"); return@LaunchedEffect }
-        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(net.magnum.core.Settings.current, java.time.ZonedDateTime.now(net.magnum.core.Settings.current.zone)), 2048) }.getOrNull() }
+    LaunchedEffect(pivot, sky, feet, skyShift) { val p = pivot; if (p == null || !sky) { clearLayer("sky"); return@LaunchedEffect }
+        while (true) { val bmp = withContext(Dispatchers.Default) { runCatching { ArArt.skyRing(net.magnum.core.Sky.ring(net.magnum.core.Settings.current, java.time.ZonedDateTime.now(net.magnum.core.Settings.current.zone).plusMinutes(skyShift.toLong())), 2048) }.getOrNull() }
             val size = (feet * 0.3048f + 0.3f) / 0.67f
             if (bmp != null) setLayer("sky", p, listOf(flat(bmp, size, size, 0f, 0f, -90.0, 0.006f, 1)))
             delay(60_000) } }
@@ -471,7 +471,7 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
         synchronized(cache) { cache.keys.filter { it.startsWith("c:") && it != "c:$circle" }.forEach { cache.remove(it) } }
         val bmp = withContext(Dispatchers.Default) { when (circle) { "art" -> art("c:art") { CircleOfArt.bitmap(ctx, 2048) }; "heptameron" -> art("c:heptameron") { heptameronBitmap(ctx) }
             "nova" -> art("c:nova") { asset(ctx, "ar/nova_genesis.webp", 2048) }
-            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> null } }
+            "goetia" -> art("c:goetia") { ArCircles.goetiaCircle(2048) }; "kos" -> art("c:kos") { ArCircles.keyOfSolomonCircle(2048) }; else -> ArExtra.find(ctx, circle)?.let { e -> art("c:$circle") { asset(ctx, e.file, 2048) } } } }
         val tri = if (circle == "goetia" && triangle >= 0) withContext(Dispatchers.Default) { art("tri") { ArCircles.goetiaTriangle(1024) } } else null
         val ext = when (circle) { "goetia" -> ArCircles.GOETIA_EXTENT; "kos" -> ArCircles.KEY_EXTENT; else -> 1f }
         clearLayer("circle"); val m = feet * 0.3048f * ext
@@ -712,7 +712,14 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
                 Text("or tap the floor where you will stand. No surface has to be found first.", color = Color.White, fontSize = 12.sp, modifier = Modifier.padding(4.dp)) }
             when (tab) {
                 "Circle" -> { Chips(listOf(false to "No sky ring", true to "Sky ring: zodiac and planets as they stand now"), sky) { sky = it; sp.edit().putBoolean("sky", it).apply() }
+                    if (sky) { val z = net.magnum.core.Settings.current.zone; val at = java.time.ZonedDateTime.now(z).plusMinutes(skyShift.toLong())
+                        Text(if (skyShift == 0) "Sky ring shows the sky now. Slide to see it earlier or later today." else "Sky ring shows %s (%s%d h %02d min). It is not the sky now.".format(at.format(java.time.format.DateTimeFormatter.ofPattern("EEE HH:mm")), if (skyShift < 0) "-" else "+", kotlin.math.abs(skyShift) / 60, kotlin.math.abs(skyShift) % 60), color = if (skyShift == 0) Color.White else Color(0xFFFFC107), fontSize = 13.sp)
+                        Slider(skyShift.toFloat(), { skyShift = (Math.round(it / 10f) * 10) }, valueRange = -720f..720f)
+                        if (skyShift != 0) TextButton({ skyShift = 0 }) { Text("Back to now") } }
                     Chips(listOf("art" to "Circle of art", "heptameron" to "Heptameron, this hour", "nova" to "Nova Genesis (yours)", "goetia" to "Goetia (1904 plate)", "kos" to "Key of Solomon (fig. 2)", "none" to "None"), circle) { circle = it }
+                    run { val extra = remember { ArExtra.list(ctx) }; if (extra.isNotEmpty()) { Text("More circles: your own versions, and plates from old books", color = Color.White, fontSize = 13.sp)
+                        Chips(extra.map { it.key to it.title }, circle) { circle = it }
+                        extra.firstOrNull { it.key == circle }?.let { e -> Text(e.source + (if (e.note.isNotBlank()) ". " + e.note else "") + (if (e.key.startsWith("plate:")) ". A printed plate, shown as printed: nothing redrawn." else ""), color = Color(0xFFD8CFA8), fontSize = 12.sp) } } }
                     if (circle == "goetia") { Chips(listOf(0 to "Triangle East", 1 to "South", 2 to "West", 3 to "North", -1 to "No triangle"), triangle) { triangle = it }
                         Text("Mathers and Crowley, The Goetia, figures 153 and 154, in the book's colours. The size is the circle's own width (9 ft in the book); the pentagrams, where the candles stand, lie outside it. The triangle goes towards the quarter the spirit belongs to. The names run along the serpent in English letters as Mathers's note gives them.", color = Color(0xFFCFC6A8), fontSize = 12.sp) }
                     if (circle == "kos") Text("Mathers, The Key of Solomon, Book I ch. III and Figure 2, with the plate's Hebrew. The size is the ring's width; the squares and the four censer circles lie outside it, so it needs a room about ${"%.0f".format(feet * ArCircles.KEY_EXTENT)} ft across. The Key itself strikes the circle with a nine-foot cord.", color = Color(0xFFCFC6A8), fontSize = 12.sp)

@@ -50,7 +50,9 @@ object DailyPractice {
          *  translated: names only, or a damaged text). Filled only when one item is opened. */
         val englishApp: List<String> = emptyList(), val translitApp: List<String> = emptyList(), val appBasis: String = "", val appNote: String = "",
         /** Whether the database holds any English for the item (the book's or the app's); known in the browse list, before an item is opened. */
-        val englishInDb: Boolean = false) {
+        val englishInDb: Boolean = false,
+        /** The row's place in the table (the generator writes each book's items in the record's order): breaks ties within one page. */
+        val seq: Int = 0) {
         val hasOriginal get() = languages.isNotEmpty()
         /** English lines from the book or from the app's translation. */
         val hasEnglish get() = englishInDb || english.isNotEmpty() || englishApp.isNotEmpty()
@@ -58,7 +60,10 @@ object DailyPractice {
         val withheld get() = "withheld" in flags
         /** Physical items show their safety fields before anything else (law 3). */
         val physical get() = kind in PHYSICAL || safetyLevel.isNotBlank() || withheld
-        val pageLabel: String get() = if (pageBasis == "printed") "p. $page (printed)" else "pdf p. $page"
+        val pageLabel: String get() = when {
+            pageBasis == "txt" || page.startsWith("txt", ignoreCase = true) -> if (page.startsWith("txt", ignoreCase = true)) page else "txt line $page"
+            pageBasis == "printed" -> "p. $page (printed)"
+            else -> "pdf p. $page" }
         val sourceLine: String get() = listOf(book, author).filter { it.isNotBlank() }.joinToString(", ") + " · " + pageLabel
     }
 

@@ -319,18 +319,20 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
     private val dpCols get() = """id,kind,family,title,purpose,time_of_day,length_min,length_note,count,posture,breath,planet,weekday,element,sign,sephirah,lunar_phase,
         archive_id,book_title,author,page,page_basis,rights,tradition,section,flags,safety_level,safety_loads,safety_not_for,safety_gentler,safety_notes,withheld_note,
         """ + (if (dpTongues) "LENGTH(steps)+LENGTH(words)+LENGTH(english)-6, saying, languages" else "LENGTH(steps)+LENGTH(words)-4, '', ''") +
-        ", " + (if (dpApp) "(english<>'[]' OR COALESCE(english_app,'')<>'')" else if (dpTongues) "(english<>'[]')" else "0")
+        ", " + (if (dpApp) "(english<>'[]' OR COALESCE(english_app,'')<>'')" else if (dpTongues) "(english<>'[]')" else "0") + ", rowid"
     private val dpFull get() = (if (dpTongues) "steps, words, original, translit, english" else "steps, words, '[]', '[]', '[]'") +
         (if (dpApp) ", english_app, translit_app, app_basis, app_note" else ", '', '', '', ''")
     private fun dpRow(c: android.database.Cursor, full: Boolean): DailyPractice.Item {
         fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
         fun n(i: Int) = if (c.isNull(i)) null else c.getInt(i)
         fun lines(i: Int) = if (full) DailyPractice.appLines(s(i)) else emptyList()
-        return DailyPractice.Item(s(0), s(1), s(2), s(3), s(4), if (full) jsonList(s(36)) else emptyList(), if (full) jsonList(s(37)) else emptyList(),
+        // columns 0..35 as in dpCols, 36 the rowid (book order), 37.. the full columns (dpFull)
+        return DailyPractice.Item(s(0), s(1), s(2), s(3), s(4), if (full) jsonList(s(37)) else emptyList(), if (full) jsonList(s(38)) else emptyList(),
             csv(s(5)), n(6), s(7), n(8)?.takeIf { it > 0 }, s(9), s(10), csv(s(11)), csv(s(12)), s(13), s(14), s(15), csv(s(16)), s(17), s(18), s(19), s(20), s(21).ifBlank { "pdf" },
             s(22), s(23), s(24), csv(s(25)), s(26), s(27), s(28), s(29), s(30), s(31), (n(32) ?: 0).coerceAtLeast(0), s(33),
-            if (full) jsonList(s(38)) else emptyList(), if (full) jsonList(s(39)) else emptyList(), if (full) jsonList(s(40)) else emptyList(), csv(s(34)),
-            englishApp = lines(41), translitApp = lines(42), appBasis = if (full) s(43) else "", appNote = if (full) s(44) else "", englishInDb = (n(35) ?: 0) != 0)
+            if (full) jsonList(s(39)) else emptyList(), if (full) jsonList(s(40)) else emptyList(), if (full) jsonList(s(41)) else emptyList(), csv(s(34)),
+            englishApp = lines(42), translitApp = lines(43), appBasis = if (full) s(44) else "", appNote = if (full) s(45) else "", englishInDb = (n(35) ?: 0) != 0,
+            seq = n(36) ?: 0)
     }
     /** Every item without its steps and words (enough to browse and to build the day's sets). */
     fun dailyPracticeItems(): List<DailyPractice.Item> = if (!hasDailyPractice()) emptyList() else

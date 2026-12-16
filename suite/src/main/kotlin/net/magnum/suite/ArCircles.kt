@@ -132,3 +132,19 @@ object ArCircles {
         return bmp
     }
 }
+
+
+/** Circles beyond the built-in five: every version of the owner's Nova Genesis cloth (assets ar/ng) and plates cut from old printed books (assets ar/plates, with a manifest that names book, year and page). */
+internal data class ExtraCircle(val key: String, val title: String, val file: String, val source: String, val note: String)
+internal object ArExtra {
+    @Volatile private var cached: List<ExtraCircle>? = null
+    fun list(ctx: android.content.Context): List<ExtraCircle> = cached ?: run {
+        val out = ArrayList<ExtraCircle>()
+        runCatching { (ctx.assets.list("ar/ng") ?: emptyArray()).filter { it.endsWith(".webp") }.sorted().forEach { f -> val n = f.removeSuffix(".webp")
+            out += ExtraCircle("ng:$n", "Nova Genesis ${n.removePrefix("NG-00").trimStart('0')} (yours)", "ar/ng/$f", "Your own design, $n, from your Drive", "") } }
+        runCatching { val a = org.json.JSONArray(ctx.assets.open("ar/plates/manifest.json").bufferedReader().use { it.readText() })
+            for (i in 0 until a.length()) { val o = a.getJSONObject(i); val id = o.getString("id")
+                out += ExtraCircle("plate:$id", o.optString("title", id), "ar/plates/$id.webp", o.optString("source"), listOf(o.optString("tradition"), o.optString("note")).filter { it.isNotBlank() && it != "null" }.joinToString(". ")) } }
+        out.also { cached = it } }
+    fun find(ctx: android.content.Context, key: String): ExtraCircle? = if (key.startsWith("ng:") || key.startsWith("plate:")) list(ctx).firstOrNull { it.key == key } else null
+}

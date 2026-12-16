@@ -80,6 +80,11 @@ class Text(unittest.TestCase):
     def test_pages(self):
         self.assertEqual(g.single_page('182-184'), '182'); self.assertEqual(g.single_page('printed 12-13 [pdf 30-31]'), '30'); self.assertEqual(g.single_page('pdf 7 (book 5)'), '7')
         self.assertEqual(g.single_page(''), ''); self.assertEqual(g.single_page('xii'), 'xii')
+    def test_txt_lines(self):
+        raw = 'txt lines 578-604 (HOW TO TEACH); txt lines 3027-3049 (NOTES)'
+        self.assertEqual(g.txt_lines(raw), 'txt lines 578-604'); self.assertEqual(g.txt_lines('txt line 12'), 'txt line 12')
+        self.assertEqual(g.txt_lines('44-45 (lines read from image)'), ''); self.assertEqual(g.txt_lines('pdf 7'), '')
+        self.assertEqual(g.page_basis({}, raw), 'txt'); self.assertEqual(g.single_page(raw), '578')   # the id still hangs on the first number
     def test_quotation_rule(self):
         long = '"' + ' '.join(['word'] * 20) + '"'
         self.assertEqual(g.classify('practices', {'name': 'Prayer of the heart', 'type': 'devotion', 'steps': ['Say ' + long], 'page': '1'})[0], 'drop')

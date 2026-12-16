@@ -61,7 +61,16 @@ def single_page(p):
     m = re.match(r'^([ivxlc]+)\b', p, re.I)
     return m.group(1).lower() if m else ''
 
+TXT_LINES = re.compile(r'^txt\s+lines?\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?', re.I)
+def txt_lines(raw):
+    """'txt lines a-b' (or 'txt line a') when the record's page field names lines of a plain-text copy rather than a page, else ''. Only the
+    first range is kept; the row id still hangs on the first number, so ids do not change."""
+    m = TXT_LINES.match(clean(raw))
+    if not m: return ''
+    return f'txt lines {m.group(1)}-{m.group(2)}' if m.group(2) else f'txt line {m.group(1)}'
+
 def page_basis(rec, raw):
+    if txt_lines(raw): return 'txt'
     notes = ' '.join(str(rec.get(k) or '') for k in ('edition_note', 'page_note', 'page_convention', 'pagination_note'))
     if re.search(r'pdf', raw, re.I): return 'pdf'
     if re.search(r'Page refs are PRINTED pages', notes): return 'printed'
@@ -620,7 +629,7 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 sig = (work, r['title'].lower(), page, r['kind'])
                 if sig in seen: stats['duplicate copy'] += 1; continue
                 seen.add(sig)
-                r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=page,
+                r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
                          page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'paraphrase', section=sec)
                 rows.append(r)
     ids = collections.Counter(r['id'] for r in rows)

@@ -41,6 +41,7 @@ class NewScreensShotTest {
             rule.onNodeWithText("Bedtime").performClick(); shot("daily_bedtime"); rule.onNodeWithText("Browse the library").performClick(); shot("daily_browse")
             rule.onNodeWithText("Morning").performClick(); rule.waitForIdle(); shot("daily_morning"); rule.onNodeWithText("Bedtime").performClick(); rule.waitForIdle(); shot("daily_bedtime")
             // one item of the set (if the set is not empty): tongues, favourite star, own-voice section
+            runCatching { rule.onNodeWithText("Books").performClick(); rule.waitForIdle(); shot("daily_books"); rule.onNodeWithText("Morning").performClick(); rule.waitForIdle() }
             runCatching { rule.onAllNodesWithText("From a book:", substring = true)[0].performClick(); rule.waitForIdle(); shot("daily_item") }
             rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = false } }
         step("desk") { rule.runOnUiThread { DataDeskState.open.value = true }; shot("desk") }
