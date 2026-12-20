@@ -64,7 +64,7 @@ fun CorrespondenceGraphScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     val edges = remember(cat) { CorrGraph.edges(data, cat) }
     val clip = LocalClipboardManager.current
     var copied by remember { mutableStateOf("") }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Correspondence graph", "Where the planets' tables share a word", accent, onBack) }
         item { LazyRow(contentPadding = PaddingValues(horizontal = 12.dp)) { items(CorrGraph.CATEGORIES) { c ->
             FilterChip(c == cat, { cat = c }, { Text(c.substringBefore(':').substringBefore(" /")) }, Modifier.padding(end = 6.dp)) } } }

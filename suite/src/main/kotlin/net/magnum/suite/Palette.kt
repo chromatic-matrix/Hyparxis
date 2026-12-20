@@ -82,7 +82,7 @@ fun CommandPalette() {
                 label = { Text("Go to, do, or find: mansions · Mars hour · Bael · LBRP") }, trailingIcon = { TextButton(close) { Text("Close") } })
             LaunchedEffect(Unit) { fr.requestFocus() }
             val ranked = remember(q) { if (q.isBlank()) actions.take(12) else Palette.rank(q, actions) }
-            LazyColumn(Modifier.fillMaxSize().padding(top = 6.dp)) {
+            LazyColumn(Modifier.fillMaxSize().padding(top = 6.dp), state = net.magnum.ui.rememberKeptListState()) {
                 if (ranked.isNotEmpty()) item { Text(if (q.isBlank()) "Places and actions" else "Go and do", Modifier.padding(top = 8.dp), color = Gold, fontSize = 13.sp) }
                 items(ranked.take(14)) { it -> PaletteRow(it) { close(); it.go() } }
                 if (found.isNotEmpty()) item { Text("In the archive", Modifier.padding(top = 12.dp), color = Gold, fontSize = 13.sp) }

@@ -50,7 +50,7 @@ fun PdLibraryScreen(core: PdSource, onBack: () -> Unit) {
         val (text, page) = remember(w.work, sq) { core.text(w.work, sq) } ?: ("" to 0)
         val secs = remember(w.work) { core.sections(w.work) }
         val title = secs.firstOrNull { it.first == sq }?.second ?: ""
-        LazyColumn {
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(title, "${w.title} · ${w.author}, ${w.year} · public domain, full text", onBack = { seq = null }) }
             item { Row(Modifier.padding(horizontal = 12.dp)) { TextButton({ size = (size - 1).coerceAtLeast(12f) }) { Text("A−") }; TextButton({ size = (size + 1).coerceAtMost(26f) }) { Text("A+") }
                 TextButton({ copyText(ctx, title, text) }) { Text("Copy") }; OpenMyCopy(w.work, w.title, page.coerceAtLeast(1)) } }
@@ -65,16 +65,16 @@ fun PdLibraryScreen(core: PdSource, onBack: () -> Unit) {
     if (w != null) {
         androidx.activity.compose.BackHandler { work = null }
         val secs = remember(w.work) { core.sections(w.work) }
-        LazyColumn {
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(w.title, "${w.author}, ${w.year} · ${secs.size} sections", onBack = { work = null }) }
             items(secs) { (n, t) -> Text(t, Modifier.fillMaxWidth().clickable { seq = n }.padding(horizontal = 16.dp, vertical = 10.dp), fontSize = 15.sp, color = Ink) }
         }
         return
     }
     val hits = remember(q) { if (q.length >= 3) core.search(q) else emptyList() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Full texts", "Public-domain books, complete and unaltered", onBack = onBack) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search all full texts") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search all full texts") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         if (hits.isNotEmpty()) items(hits) { (wk, n, t) -> val ww = works.firstOrNull { it.work == wk }
             Column(Modifier.fillMaxWidth().clickable { work = ww; seq = n }.padding(horizontal = 16.dp, vertical = 8.dp)) { Text(t, fontSize = 14.sp, color = Ink); Text(ww?.title ?: wk, fontSize = 12.sp, color = Dim) } }
         else items(works) { wk -> Section(wk.title) { Text("${wk.author}, ${wk.year} · ${wk.sections} sections", fontSize = 12.sp, color = Dim); TextButton({ work = wk }) { Text("Open") } } }

@@ -23,13 +23,13 @@ fun MateriaScreen(core: CoreDb, onBack: () -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
     val perf = remember { core.skinnerTable("N20").groupBy { it[1] } }
     val albertus = remember { core.skinnerTable("N7").groupBy { it[1] } }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Materia", "Incense, resins and plants · Skinner N", onBack = onBack) }
         item { Text("Historical correspondences only. Several of these plants are poisonous (mandrake, hellebore, henbane, belladonna among them): nothing here is advice to burn, eat or apply anything.",
             Modifier.padding(horizontal = 14.dp, vertical = 4.dp), fontSize = 12.sp, color = net.magnum.ui.Warn) }
         item { Row(Modifier.padding(horizontal = 10.dp)) { listOf("Perfumes", "Albertus plants").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(2.dp)) } } }
         if (tab == 0) {
-            item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Find a perfume or plant") }, singleLine = true) }
+            item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Find a perfume or plant") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
             items(perf.entries.filter { q.isBlank() || it.key.contains(q, true) || it.value.any { r -> r[3].contains(q, true) } }.toList()) { (ent, rows) ->
                 val name = ent.removePrefix("Perfume ")
                 val uses = remember(name) { core.skinnerSearch(name.substringBefore(" or ").substringBefore(" (")).filter { it[0].startsWith("N1") && it[0] != "N20" }.take(8) }

@@ -65,8 +65,10 @@ fun AstraApp(route: MutableState<String?> = mutableStateOf(null)) {
             delay(60_000)
         }
     }
-    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }            // kept when the owner goes to another area and back
-    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var tab by net.magnum.ui.rememberKeptInt("cos:tab", 0)            // kept when the owner goes to another area and back, and when the app is closed
+    var open by net.magnum.ui.rememberKept("cos:open")
+    LaunchedEffect(open) { open?.let { id -> kotlinx.coroutines.withContext(Dispatchers.IO) { runCatching { core.ritual(id)?.name } }.getOrNull()?.let { net.magnum.ui.RecentsState.opened(ctx, "ritual", "g:" + net.magnum.core.Kept.stackJson(listOf(listOf("Rit", id))), it) } } }
+    LaunchedEffect(tab) { if (tab != 4 && tab != 0) net.magnum.ui.RecentsState.opened(ctx, "chart", "c:" + TABS[tab.coerceIn(0, TABS.lastIndex)], "Cosmos: " + listOf("Today", "Hours", "Moon", "Elect", "Rituals", "Ledger")[tab.coerceIn(0, 5)]) }
     LaunchedEffect(route.value) { route.value?.let { r -> TABS.indexOf(r).takeIf { it >= 0 }?.let { tab = it; open = null }; route.value = null } }
     LaunchedEffect(RitualLink.id.value) { RitualLink.id.value?.let { open = it; RitualLink.id.value = null } }
     var settingsTick by remember { mutableIntStateOf(0) }
@@ -111,14 +113,14 @@ fun AstraApp(route: MutableState<String?> = mutableStateOf(null)) {
                 Box(Modifier.padding(pad)) {
                     val c = codex
                     if (c == null) Text("Calculating the sky…", Modifier.padding(24.dp))
-                    else tabStates.SaveableStateProvider("tab$tab") { when (tab) {
+                    else tabStates.SaveableStateProvider("tab$tab") { CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "c:tab$tab") { when (tab) {
                         0 -> Today(c, accent) { open = it }
                         1 -> Hours(c, accent)
                         2 -> MoonScreen(c, accent)
                         3 -> ElectionScreen(c, accent)
                         4 -> RitualList(core) { open = it }
                         else -> LedgerScreen(c, accent)
-                    } }
+                    } } }
                 }
             }
         }
@@ -127,7 +129,7 @@ fun AstraApp(route: MutableState<String?> = mutableStateOf(null)) {
 
 @Composable
 fun Today(c: Codex, accent: Color, onRitual: (String) -> Unit) {
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+    Column(Modifier.verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(bottom = 24.dp)) {
         net.magnum.ui.ChapterHero("Cosmos", "${GLYPH[c.dayRuler]} ${c.dayRuler} day · ${c.now.format(DAY)}", "Astra inclinant, non necessitant · the stars incline, they do not compel", c.dayRuler)
         CrashNotice()
         net.magnum.ui.CoronaStellarum(accent) { BehenianState.open.value = true }
@@ -265,7 +267,7 @@ fun Hours(c: Codex, accent: Color) {
     val angels = remember { core.hourAngels() }
     val hygro = remember(c.date) { core.hygroHours(c.date.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH)) }
     var open by remember { mutableStateOf<Int?>(null) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Planetary hours", "${c.dayRuler} day · sunrise ${c.sunrise.format(HM)}", accent) }
         item { net.magnum.ui.PlanetFigureHero(c.dayRuler, accent, "${c.dayRuler} day · exact figure from your public-domain books") }
         items(c.hours) { h ->
@@ -305,7 +307,7 @@ fun MoonScreen(c: Codex, accent: Color) {
     val save = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/calendar")) { uri ->
         val bytes = pending; if (uri != null && bytes != null) runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { it.write(bytes) } }; pending = null }
     val D = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
-    Column(Modifier.verticalScroll(rememberScrollState())) {
+    Column(Modifier.verticalScroll(net.magnum.ui.rememberKeptScrollState())) {
         TopBar("☽ ${m.phaseName}", WidgetText.moonSubtitle(m), accent)
         net.magnum.ui.PortalGallery("Rooms of the Moon and the stars", listOf(
             net.magnum.ui.Portal("Year ahead", "Phases, ingresses, stations and eclipses", "☉", 12, motto = "Annus · the year") { YearState.open.value = true },
@@ -384,7 +386,7 @@ fun LedgerScreen(c: Codex, accent: Color) {
     var entries by remember { mutableStateOf(udb.list()) }
     var title by rememberSaveable { mutableStateOf("") }; var intent by rememberSaveable { mutableStateOf("") }; var notes by rememberSaveable { mutableStateOf("") }
     var kind by rememberSaveable { mutableStateOf("Ritual") }
-    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
+    Column(Modifier.verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(bottom = 24.dp)) {
         TopBar("Ledger", "Practice record · ${c.date}", accent)
         Section("Today's slots", accent) {
             SLOTS.forEach { s ->
@@ -438,7 +440,7 @@ fun ElectionScreen(c: Codex, accent: Color) {
             .onSuccess { res = it; if (ElectState.kept.size > 24) ElectState.kept.clear(); ElectState.kept[key] = it }.onFailure { err = "${it.javaClass.simpleName}: ${it.message}" }
     }
     val F = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Elections", "Best $planet hours in the next 14 days", accent) }
         item {
             androidx.compose.foundation.lazy.LazyRow(Modifier.padding(horizontal = 8.dp)) { items(CHALDEAN) { p -> FilterChip(planet == p, { planet = p }, { Text("${GLYPH[p] ?: ""} $p") }, Modifier.padding(2.dp)) } }
@@ -590,7 +592,7 @@ fun ChartScreen(c: Codex, accent: Color, onBack: () -> Unit) {
     var showTransits by rememberSaveable { mutableStateOf(true) }
     val SG = listOf("♈\uFE0E", "♉\uFE0E", "♊\uFE0E", "♋\uFE0E", "♌\uFE0E", "♍\uFE0E", "♎\uFE0E", "♏\uFE0E", "♐\uFE0E", "♑\uFE0E", "♒\uFE0E", "♓\uFE0E")
     val ASPC = mapOf("conjunct" to Color(0xFFE3C169), "sextile" to Color(0xFF6FA8DC), "square" to Color(0xFFE06666), "trine" to Color(0xFF93C47D), "opposite" to Color(0xFFE06666))
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Natal chart", Natal.summary() + " · tropical · whole sign", accent, onBack = onBack) }
         item {
             androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp)) {
@@ -669,7 +671,7 @@ fun YearScreen(c: Codex, accent: Color, onBack: () -> Unit) {
     val save = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.CreateDocument("text/calendar")) { uri ->
         val b = pending; if (uri != null && b != null) runCatching { ctx.contentResolver.openOutputStream(uri)!!.use { it.write(b) } }; pending = null }
     val M = DateTimeFormatter.ofPattern("MMMM yyyy"); val D = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Year ahead", "From ${c.date} · geocentric, tropical", accent, onBack = onBack) }
         item { androidx.compose.foundation.lazy.LazyRow(Modifier.padding(horizontal = 8.dp)) { items(kinds) { (k, l) -> FilterChip(k in on, { on = if (k in on) on - k else on + k }, { Text(l) }, Modifier.padding(2.dp)) } } }
         val e = ev

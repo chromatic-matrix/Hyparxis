@@ -35,9 +35,9 @@ fun WordsOfPowerScreen(accent: Color, onBack: () -> Unit) {
     val all by produceState(emptyList<JSONObject>()) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { asset(ctx, "words_of_power.json", "words") } }
     var q by rememberSaveable { mutableStateOf("") }
     val hits = remember(q, all) { val n = q.trim().lowercase(); if (n.length < 2) emptyList() else all.filter { it.optString("w").lowercase().contains(n) || it.optString("u").lowercase().contains(n) || it.optString("r").lowercase().contains(n) }.take(120) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Words of power", "Voces magicae of the papyri · ${all.size} entries", accent, onBack) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp).semantics { contentDescription = "Search words of power" }, label = { Text("A word, a god's name, or a purpose") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp).semantics { contentDescription = "Search words of power" }, label = { Text("A word, a god's name, or a purpose") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         if (q.trim().length < 2) item { Column(Modifier.padding(horizontal = 14.dp)) {
             Text("Type at least two letters. Try a formula or a purpose:", fontSize = 13.sp, color = Dim)
             FlowRow { listOf("IAŌ", "ABRASAX", "ABLANATHANALBA", "SABAŌTH", "dream", "headache", "protection", "love").forEach { s -> AssistChip({ q = s }, { Text(s) }, Modifier.padding(2.dp)) } }
@@ -60,7 +60,7 @@ fun SolomonSpiritsScreen(accent: Color, onBack: () -> Unit) {
     val all = remember { asset(ctx, "solomon_spirits.json", "spirits") }
     var q by rememberSaveable { mutableStateOf("") }
     val hits = remember(q) { val n = q.trim().lowercase(); if (n.isEmpty()) all else all.filter { s -> listOf("n", "o", "s", "t").any { s.optString(it).lowercase().contains(n) } } }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Solomon's spirits", "What afflicts, under which star, and what thwarts it", accent, onBack) }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp).semantics { contentDescription = "Search Solomon's spirits" }, label = { Text("A complaint, a spirit, an angel or a sign") }, singleLine = true) }
         item { Text("${hits.size} of ${all.size}. Try: fever, sleep, child, quarrel, Michael, Raphael.", Modifier.padding(horizontal = 14.dp), fontSize = 12.sp, color = Dim) }
@@ -85,7 +85,7 @@ fun OperationPlannerScreen(accent: Color, onBack: () -> Unit) {
     fun save(r: LongOperation.Run) { sp.edit().putString(r.id, LongOperation.encode(r)).apply(); runs = load() }
     val today = remember { LocalDate.now() }; val F = remember { DateTimeFormatter.ofPattern("EEE d MMM yyyy") }
     var adding by rememberSaveable { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Long operations", "Works of many days: count, phase, days kept", accent, onBack) }
         if (runs.isEmpty() && !adding) item { Text("Nothing under way. Begin a novena, a nine-day preparation, a lunar month, the six moons of Abramelin, or a work of your own length.", Modifier.padding(14.dp), color = Dim) }
         items(runs, key = { it.id }) { r -> val t = LongOperation.template(r); val s = LongOperation.status(r, today)

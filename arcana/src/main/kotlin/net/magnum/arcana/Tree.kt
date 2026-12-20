@@ -89,7 +89,7 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
     val notes = remember(sel) { core.treeNotes(sel) }
     val xs = remember(sel) { if (sel in 1..32) core.xsourceForRow(sel.toString()) else emptyList() }
     val title = if (sel == 0) "Daath (Knowledge)" else if (sel <= 10) "${sel}. ${TreeOfLife.SEPHIROTH[sel - 1]}" else "Path $sel · ${TreeOfLife.letter(sel)}"
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Tree of Life", "Tap a Sephirah or a path · Liber 777 colour scales", onBack = onBack) }
         item { LazyRow(Modifier.padding(horizontal = 8.dp)) {
             items(TreeOfLife.SCALES) { (c, l) -> FilterChip(scale == c, { scale = c }, { Text(l, fontSize = 12.sp) }, Modifier.padding(2.dp)) }
@@ -227,7 +227,7 @@ fun TreasureScreen(core: CoreDb, onBack: () -> Unit) {
     val fg = pair.getOrNull(0)?.let { TreeOfLife.colour(it) }?.let { Color(it) } ?: Gold
     val bg = pair.getOrNull(1)?.let { TreeOfLife.colour(it) }?.let { Color(it) } ?: Raised
     val verses = remember(key) { runCatching { org.json.JSONArray(ch?.get(2) ?: "[]").let { a -> (0 until a.length()).map { a.getString(it) } } }.getOrDefault(emptyList()) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Treasure-House of Images", "Liber 963 · Crowley and Fuller, 1910", onBack = onBack) }
         item { LazyRow(Modifier.padding(horizontal = 8.dp)) {
             item { FilterChip(sign == rising, { sign = rising }, { Text("Rising: $rising") }, Modifier.padding(2.dp)) }

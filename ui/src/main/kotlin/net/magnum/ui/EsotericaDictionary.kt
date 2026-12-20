@@ -59,7 +59,7 @@ fun EsotericaDictionaryScreen(accent: Color = Color(0xFFC2CBD7), onBack: () -> U
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     val shown = remember(all, q, kind) { all?.filter { a -> (kind == null || (if (kind == "full") a.depth.startsWith("full") else a.type.equals(kind, true))) &&
         (q.isBlank() || a.headword.contains(q, true) || a.field.contains(q, true) || a.summary.contains(q, true)) } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Dictionary of Esotericism", "Hanegraaff (ed.), Brill 2006 · the scholars' view · paraphrased", onBack = onBack) }
         item { SourceBadge("W. J. Hanegraaff (ed.), Dictionary of Gnosis and Western Esotericism (Brill 2006)", "", "extracted facts, private study", accent) }
         item { Text("Historians' summaries of people, currents and ideas: useful beside the practitioners' books, and sometimes in disagreement with them.",

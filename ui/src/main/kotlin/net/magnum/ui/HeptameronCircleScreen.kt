@@ -61,7 +61,7 @@ fun HeptameronCircleScreen(accent: Color, onBack: () -> Unit, now: ZonedDateTime
     val cur = remember(now) { runCatching { eng.currentHour(now) }.getOrNull() }
     val dayRuler = remember(cur) { cur?.let { h -> eng.dayRuler(if (h.isDay || h.start.toLocalTime().hour >= 12) h.start.toLocalDate() else h.start.toLocalDate().minusDays(1)) } }
     val sunLon = remember(now) { eng.longitude("Sun", eng.time(now)) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Heptameron circle", "The circle for the hour, from Barrett's Magus (1801)", accent, onBack) }
         if (t == null) { item { Section("Not available", accent) { Text("The circle tables are missing from this build.") } }; return@LazyColumn }
         val p = planet ?: (dayRuler ?: "Sun"); val h = hour ?: (cur?.index ?: 1)

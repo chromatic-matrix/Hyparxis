@@ -118,7 +118,8 @@ fun ArLiteScreen(onBack: () -> Unit, onFull: () -> Unit) {
         val size = ch.get(CameraCharacteristics.SENSOR_INFO_PHYSICAL_SIZE)!!; ch.get(CameraCharacteristics.LENS_INFO_AVAILABLE_FOCAL_LENGTHS)!![0] to maxOf(size.width, size.height) }.getOrDefault(5.4f to 7.3f) }
 
     // ---- choices (shared with full AR, so both open as you left them) ----
-    var tab by remember { mutableStateOf("Circle") }; var showPanel by remember { mutableStateOf(true) }
+    var tab by remember { mutableStateOf(sp.getString("tab_lite", "Circle") ?: "Circle") }; var showPanel by remember { mutableStateOf(true) }
+    LaunchedEffect(tab) { sp.edit().putString("tab_lite", tab).apply() }   // the studio opens on the tab it was left on
     var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }; var skyShift by remember { mutableIntStateOf(0) }   // minutes from now for the sky ring
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }; var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }
     var quarters by remember { mutableStateOf(sp.getString("quarters", "none") ?: "none") }; var rite by remember { mutableStateOf(sp.getString("rite", "lesser") ?: "lesser") }; var invoking by remember { mutableStateOf(sp.getBoolean("invoking", false)) }

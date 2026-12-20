@@ -58,7 +58,7 @@ fun LanguageScreen(core: CoreDb, onBack: () -> Unit, onCard: (String) -> Unit) {
     var input by rememberSaveable { mutableStateOf("אגיאל") }
     var greek by rememberSaveable { mutableStateOf("ΑΒΡΑΣΑΞ") }
     var plain by rememberSaveable { mutableStateOf("Abrasax") }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Languages", "Hebrew · Enochian · Latin · Greek · Arabic · Coptic · Egyptian", onBack = onBack) }
         item { Row(Modifier.padding(horizontal = 8.dp).horizontalScroll(rememberScrollState())) { listOf("Start", "Hebrew", "Enochian", "Latin", "Greek", "Arabic", "Coptic", "Egyptian", "Scripts", "English", "Alphabets", "Tools", "Practice").forEach { t ->
             FilterChip(tab == t, { tab = t }, { Text(t) }, Modifier.padding(2.dp)) } } }
@@ -311,7 +311,7 @@ private fun AngelicalLexicon(core: CoreDb) {
     var q by rememberSaveable { mutableStateOf("") }
     if (words.isEmpty()) return
     Section("Angelical words (Leitch, Lexicon)") {
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Angelical word or English meaning") }, singleLine = true)
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Angelical word or English meaning") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         val hits = if (q.length < 2) emptyList() else words.entries.filter { (w, rows) -> w.contains(q, true) || rows.any { it[1].startsWith("meaning") && it[2].contains(q, true) } }.take(25)
         hits.forEach { (w, rows) ->
             Text(w, Modifier.padding(top = 8.dp), fontSize = 16.sp, color = Gold)

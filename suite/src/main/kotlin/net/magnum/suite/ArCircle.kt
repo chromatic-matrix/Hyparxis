@@ -407,10 +407,11 @@ private fun ArStudioBody(onBack: () -> Unit, note: String, recover: Boolean, onL
     var eastBy by remember { mutableStateOf("") }
     val layers = remember { mutableMapOf<String, List<Node>>() }
     val items = remember { mutableStateListOf<AnchorNode>() }
-    var tab by remember { mutableStateOf("Circle") }; var showPanel by remember { mutableStateOf(true) }
     var status by remember { mutableStateOf(note.ifBlank { "Move the phone slowly over the floor until it is found, then tap the spot where you will stand." }) }
     var headingText by remember { mutableStateOf("") }
     val sp = remember { ctx.getSharedPreferences("ar_studio", Context.MODE_PRIVATE) }      // the studio opens as you left it
+    var tab by remember { mutableStateOf(sp.getString("tab_full", "Circle") ?: "Circle") }; var showPanel by remember { mutableStateOf(true) }
+    LaunchedEffect(tab) { sp.edit().putString("tab_full", tab).apply() }   // the studio opens on the tab it was left on
     var triangle by remember { mutableIntStateOf(sp.getInt("triangle", 0)) }           // the Goetia's triangle: quarter it lies towards (0 East .. 3 North), -1 none
     var sky by remember { mutableStateOf(sp.getBoolean("sky", false)) }; var skyShift by remember { mutableIntStateOf(0) }   // minutes from now for the sky ring
     var circle by remember { mutableStateOf(sp.getString("circle", "art") ?: "art") }; var feet by remember { mutableFloatStateOf(sp.getFloat("feet", CircleOfArt.FEET.toFloat())) }

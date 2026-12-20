@@ -80,7 +80,7 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
     val scores = remember(shown, sky) { val s = sky ?: return@remember emptyMap<String, RitualTiming.Score>()
         shown.take(400).associate { sp -> (sp.name + sp.page) to RitualTiming.score(sp.name, sp.chapter, sp.timing, sp.purpose, s) } }
     val ordered = if (best) shown.sortedByDescending { scores[it.name + it.page]?.total ?: 0 } else shown
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Formularium", "The spellbook · Illes, 5,000 Spells · ${all?.size ?: "…"} spells in ${chapters.size} chapters", onBack = onBack) }
         item {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(RoundedCornerShape(topStart = 70.dp, topEnd = 70.dp, bottomStart = 10.dp, bottomEnd = 10.dp))

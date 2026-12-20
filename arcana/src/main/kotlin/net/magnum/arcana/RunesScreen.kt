@@ -93,7 +93,7 @@ fun RunesScreen(core: CoreDb, onBack: () -> Unit) {
     var tab by remember { mutableIntStateOf(0) }
     var younger by rememberSaveable { mutableStateOf(false) }
     val yRows = remember { runCatching { core.minedCorrespondences("ARCHIVE-BOOK-NOR-0017", "Rune (Younger) ") }.getOrDefault(emptyList()) }
-    LazyColumn(Modifier.fillMaxSize().background(Base)) {
+    LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Runes", "Elder Futhark · Skinner L35-L40 first, then Thorsson", onBack = onBack) }
         item { TabRow(tab, containerColor = Color.Transparent) { listOf("Wheel", "Cast", "Write").forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t) }) } } }
         if (tab == 0) item { RunicAstrologySection() }      // on the Wheel tab only, so the Cast and Write tabs keep their layout
@@ -185,7 +185,7 @@ fun StatementSigilScreen(onBack: () -> Unit) {
     val still = Settings.effects != "full" || reducedMotion()
     val draw by if (still) remember { mutableFloatStateOf(1f) } else rememberInfiniteTransition(label = "sig").animateFloat(0f, 1f, infiniteRepeatable(tween(4000, easing = LinearEasing), RepeatMode.Restart), label = "d")
     val tint = LocalCosmos.current.let { if (it.on) Color(net.magnum.core.Palette.hourColour(it.hour, it.next, it.fraction).toInt()) else Gold }
-    LazyColumn(Modifier.fillMaxSize().background(Base)) {
+    LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Statement sigil", "Modern letter method · not a historical seal", onBack = onBack) }
         item { Section("Your statement") {
             OutlinedTextField(text, { text = it; saved = false }, Modifier.fillMaxWidth(), label = { Text("e.g. My will is strong") })

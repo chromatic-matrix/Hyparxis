@@ -49,7 +49,7 @@ fun LiberReshScreen(accent: Color, onBack: () -> Unit) {
     var on by remember { mutableStateOf(ReshAlerts.enabled(ctx)) }
     val perm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
     val hm = remember { DateTimeFormatter.ofPattern("h:mm a") }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Liber Resh", "The four adorations of the Sun · ${Settings.current.name}", accent, onBack) }
         if (err.isNotBlank()) item { Text(err, Modifier.padding(14.dp), color = Warn, fontSize = 13.sp) }
         next?.let { n -> item { Section("Next: ${n.name}, facing ${n.facing}", accent, Modifier.semantics { contentDescription = "Next station ${n.name}" }) {

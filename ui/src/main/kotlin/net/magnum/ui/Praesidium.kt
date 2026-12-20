@@ -47,7 +47,7 @@ fun PraesidiumScreen(accent: Color = Color(0xFFB9C8E8), onMesopotamia: () -> Uni
     val tables by produceState<List<CoreDb.BookTable>?>(null) { value = withContext(Dispatchers.IO) { runCatching { CoreDb.get(ctx).bookTables(PRAESIDIUM_ID) }.getOrDefault(emptyList()) } }
     val sky by produceState<RitualTiming.Sky?>(null) { value = withContext(Dispatchers.Default) { runCatching { RitualTiming.skyAt(AstroEngine(), ZonedDateTime.now(Settings.current.zone)) }.getOrNull() } }
     var bestFirst by rememberSaveable { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Praesidium", "Protection, warding and cleansing · as the book gives them", onBack = onBack) }
         item {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(RoundedCornerShape(topStart = 70.dp, topEnd = 70.dp, bottomStart = 10.dp, bottomEnd = 10.dp))

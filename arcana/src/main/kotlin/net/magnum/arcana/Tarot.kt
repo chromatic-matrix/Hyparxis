@@ -147,7 +147,7 @@ fun TarotHome(core: CoreDb, onBack: () -> Unit, onGallery: () -> Unit, onKey: ()
     fun img(card: String) = deckTick.let { Decks.image(ctx, card) ?: gsFor(card, alts, byName)?.image ?: "" }
     fun gist(card: String, rev: Boolean): String { val c = deck.firstOrNull { it[0] == card } ?: return ""
         return firstPara(if (rev) c[5].ifBlank { c[4] } else c[4]) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Tarot", "78 cards · Golden Serpent · Waite · Golden Dawn · Thoth", onBack = onBack) }
         item {
             Section("Today's card") {
@@ -324,7 +324,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
     val udb = remember { UserDb(ctx) }
     var note by remember(name) { mutableStateOf("") }
     var noted by remember(name) { mutableStateOf(false) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(c[0] + if (reversed) " · reversed" else "", listOfNotNull(c[1], alt?.thoth?.let { "Thoth: $it" }).joinToString(" · "), onBack = onBack) }
         item { Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) { (Decks.image(ctx, name) ?: gs?.image)?.let { CardImage(it, reversed, 440.dp) } } }
         gs?.let { g -> item { Text("Tarot of the Golden Serpent: ${g.gsName}${if (g.gsSubtitle.isNotBlank()) " — “${g.gsSubtitle}”" else ""}", Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -498,7 +498,7 @@ fun OpeningKeyScreen(core: CoreDb, onBack: () -> Unit, onCard: (String) -> Unit)
         if (o == 0 || o == 3) chosen = if (o == 3) 0 else packs.indexOfFirst { sig in it }
     }
     val labels = when (op) { 0 -> OpeningKey.STACK_NAMES; 1 -> OpeningKey.HOUSES; 2 -> OpeningKey.SIGNS; 4 -> OpeningKey.SEPHIROTH; else -> listOf("Ring of 37") }
-    LazyColumn(Modifier.stirTouches(rnd)) {
+    LazyColumn(Modifier.stirTouches(rnd), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Opening of the Key", "Golden Dawn method · Book T and Liber 78", onBack = onBack) }
         item {
             Section("Before you begin") {

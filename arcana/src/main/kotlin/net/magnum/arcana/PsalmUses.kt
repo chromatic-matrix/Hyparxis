@@ -55,7 +55,7 @@ fun PsalmFinder(onBack: () -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
     val hits = remember(q) { if (q.length < 3) emptyList() else (bs.map { Triple(it.psalm, it.purpose, "Baal-Shem p. ${it.page}" + if (it.historical) " · historical only" else "") } +
         sw.map { Triple(it.first, it.second, "Swart" + if (it.third) " · historical only" else "") }).filter { it.second.contains(q, true) }.sortedBy { it.first } }
-    androidx.compose.foundation.lazy.LazyColumn {
+    androidx.compose.foundation.lazy.LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Psalm finder", "Search ${bs.size + sw.size} uses by purpose (Swart, Baal-Shem)", Gold, onBack) }
         item { androidx.compose.material3.OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Purpose, e.g. travel, sleep, protection") }, singleLine = true) }
         item { Text(if (q.length < 3) "Type at least three letters." else "${hits.size} uses in ${hits.map { it.first }.toSet().size} psalms", Modifier.padding(horizontal = 16.dp), fontSize = 12.sp, color = Dim) }

@@ -41,8 +41,8 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
         if (tabs[tab].first == "reading") { NatalReadingTab(accent); return@Column }
         if (tabs[tab].first == "techniques") { PlacementLoreTab(accent); return@Column }
         if (j == null) { Text("Chart data not in this build.", Modifier.padding(16.dp)); return@Column }
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search") }, singleLine = true)
-        LazyColumn {
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             items(rows.filter { q.isBlank() || it.toString().contains(q, true) }.take(400)) { o -> Section(title(tabs[tab].first, o), accent) { fields(tabs[tab].first, o)
                 interpKey(tabs[tab].first, o)?.let { k -> interp?.optJSONObject(k) }?.let { e -> InterpBlock(e, accent) }
                 if (tabs[tab].first == "lots") o.optString("name").takeIf { it.isNotBlank() }?.let { LotBooksBlock(it, accent) } } }
@@ -83,7 +83,7 @@ private fun NatalReadingTab(accent: Color) {
             p.pairs.flatMap { (asp, other) -> net.magnum.core.NatalReading.aspectEntities(p.name, asp, other).flatMap { e -> core.minedReadings(e).map { r -> listOf(r[0], "$asp $other", r[2], r[3]) } } }.distinct()) } }.getOrDefault(emptyList()) } }
     val more by produceState<NatalExtras?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { natalExtras() }.getOrNull() } }
     val d = data
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { Text("Each planet as it stands in your chart: its place and condition, what each of your books says of it in that sign (kept apart, with page), its correspondences in magic, and how to work with it. Whole-sign houses from your Ascendant; day or night chart by the Sun.", Modifier.padding(14.dp), fontSize = 13.sp, color = Dim, lineHeight = 18.sp) }
         if (d == null) item { net.magnum.ui.OuroborosLoader("Reading your chart…") }
         else items(d) { (p, books) -> val pc = (net.magnum.ui.PLANET_COLOR[p.name] ?: accent)

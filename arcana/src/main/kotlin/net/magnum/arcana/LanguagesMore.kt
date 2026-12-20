@@ -79,7 +79,7 @@ fun ArabicTab() {
     val counted = remember(text, rules) { Arabic.count(text, rules) }
     Section("Abjad: the number of a word") {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text("كلمة · word or name in Arabic letters") }, textStyle = LocalTextStyle.current.copy(fontSize = 24.sp, textDirection = TextDirection.Rtl))
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth(), label = { Text("كلمة · word or name in Arabic letters") }, textStyle = LocalTextStyle.current.copy(fontSize = 24.sp, textDirection = TextDirection.Rtl), trailingIcon = { net.magnum.ui.ClearButton(text) { text = "" } })
         }
         Text("= ${counted.sumOf { it.value }}", fontSize = 26.sp, color = Gold, modifier = Modifier.semantics { contentDescription = "Abjad value ${counted.sumOf { it.value }}" })
         FlowRow { counted.forEach { c -> Column(Modifier.padding(4.dp), horizontalAlignment = Alignment.CenterHorizontally) { Text(c.written.toString(), fontSize = 22.sp); Text(c.value.toString(), fontSize = 12.sp, color = if (c.asLetter == null) net.magnum.ui.Warn else Dim) } } }

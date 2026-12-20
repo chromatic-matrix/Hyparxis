@@ -40,7 +40,7 @@ internal fun PlacementLoreTab(accent: Color) {
         val stmts = core.placementStatements(PlacementLore.allKeys(ps))
         ps.map { PlacementLore.read(it, stmts) } to core.hasPlacementReadings() }.getOrNull() } }
     val d = data
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { Text(TRADITION_NOT_PREDICTION, Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp), fontSize = 14.sp, color = Soft, lineHeight = 19.sp) }
         item { Text("Tropical zodiac, whole-sign places counted from the rising sign, Hellenistic method. Values in each heading are computed by the app; the readings under them are your books'.",
             Modifier.padding(horizontal = 14.dp, vertical = 6.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }

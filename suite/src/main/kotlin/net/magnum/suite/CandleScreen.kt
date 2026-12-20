@@ -83,7 +83,7 @@ fun CandleScreen(onBack: () -> Unit) {
                 drawPath(flame(1f), Brush.verticalGradient(listOf(Color(0xFFFFE9A8), Color(0xFFFFB03A), Color(0xFFE2571C)), fy - fh, fy + 4f)); drawPath(flame(0.52f), Brush.verticalGradient(listOf(Color(0xFFFFFBEA), Color(0xFFFFE08A)), fy - fh * 0.52f, fy)); drawCircle(Color(0xFF3F6BD8).copy(alpha = 0.32f), fw * 0.16f, Offset(cx, fy - fh * 0.06f)) }
             drawLine(Color(0x33FFFFFF), Offset(cx - w * 0.3f, base), Offset(cx + w * 0.3f, base), 2f)
         }
-        if (panel) Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.46f).background(Color(0xE60A0A14)).verticalScroll(rememberScrollState()).padding(12.dp)) {
+        if (panel) Column(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).fillMaxWidth().fillMaxHeight(0.46f).background(Color(0xE60A0A14)).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(12.dp)) {
             Row { Text("Candle", color = Gold, fontSize = 18.sp, modifier = Modifier.weight(1f)); TextButton(onBack) { Text("Close") } }
             val left = ((1f - burned) * minutes).toInt()
             Text(when { litAt <= 0L -> "Not lit. Tap the candle to hide these controls for gazing."; burned >= 1f -> "Burned out after ${span(minutes)}."

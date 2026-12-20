@@ -123,9 +123,11 @@ fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) 
 
     Column {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(st.query.text, { setQuery(st.query.copy(text = it)) }, Modifier.weight(1f), label = { Text("Search rituals") }, singleLine = true)
+            OutlinedTextField(st.query.text, { setQuery(st.query.copy(text = it)) }, Modifier.weight(1f), label = { Text("Search rituals") }, singleLine = true,
+                trailingIcon = { ClearButton(st.query.text) { setQuery(st.query.copy(text = "")) } })
             TextButton({ filtersOpen = !filtersOpen }, Modifier.heightIn(min = 48.dp)) { Text(if (filtersOpen) "Hide filters" else "Filters") }
         }
+        RememberSearch("rituals", st.query.text); SearchHistoryChips("rituals", st.query.text.isEmpty()) { setQuery(st.query.copy(text = it)) }
         if (filtersOpen) Column(Modifier.padding(horizontal = 8.dp)) {
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 FilterChip(st.query.fullOnly, { setQuery(st.query.copy(fullOnly = !st.query.fullOnly)) }, { Text("Full text") }, Modifier.padding(2.dp))
@@ -183,7 +185,7 @@ fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) 
     if (bestOpen) Dialog(onDismissRequest = { bestOpen = false }) {
         Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), color = Color(0xFF14121F)) {
             val top = remember(scores) { all.filter { net.magnum.core.RitualTaxonomy.categoryOf(it) != "historical" }.sortedByDescending { scores[it.id]?.total ?: 0 }.take(40) }
-            LazyColumn(Modifier.padding(vertical = 10.dp)) {
+            LazyColumn(Modifier.padding(vertical = 10.dp), state = net.magnum.ui.rememberKeptListState()) {
                 item { Text("Best aligned now", Modifier.padding(horizontal = 18.dp, vertical = 6.dp), color = accent, fontSize = 17.sp, fontFamily = TitleFont)
                     Text("Scored for this hour: the rite's planet and its day and hour, its own timing line, the Moon's phase and void, and transits to your chart. Baneful rites are left out of this list.",
                         Modifier.padding(horizontal = 18.dp), fontSize = 12.sp, color = Dim) }
@@ -197,7 +199,7 @@ fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) 
     }
     if (indexOpen) Dialog(onDismissRequest = { indexOpen = false }) {
         Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), color = Color(0xFF14121F)) {
-            LazyColumn(Modifier.padding(vertical = 10.dp)) {
+            LazyColumn(Modifier.padding(vertical = 10.dp), state = net.magnum.ui.rememberKeptListState()) {
                 item { Text("Jump to a section", Modifier.padding(horizontal = 18.dp, vertical = 8.dp), color = accent, fontSize = 16.sp) }
                 items(sections.size) { i -> val s = sections[i]
                     Column(Modifier.fillMaxWidth().clickable { indexOpen = false; jump(i) }.heightIn(min = 48.dp).padding(horizontal = 18.dp, vertical = 8.dp)) {

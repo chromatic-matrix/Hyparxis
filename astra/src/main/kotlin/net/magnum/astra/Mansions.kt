@@ -61,7 +61,7 @@ fun MansionScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     val pulse by rememberInfiniteTransition(label = "m").animateFloat(0.5f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label = "mp")
     val F = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
     fun v(src: String, k: String) = rows.firstOrNull { it[0] == src && it[1].startsWith(k) }?.get(2) ?: ""
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Lunar mansions", "28 stations of the Moon · al-Būnī, Picatrix, Jackson", accent, onBack = onBack) }
         item { Row(Modifier.padding(horizontal = 8.dp)) {
             FilterChip(!sidereal, { sidereal = false }, { Text("Tropical (as Picatrix prints)") }, Modifier.padding(2.dp))

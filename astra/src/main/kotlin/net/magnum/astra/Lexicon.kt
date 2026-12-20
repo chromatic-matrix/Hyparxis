@@ -26,9 +26,9 @@ fun LexiconScreen(accent: Color, onBack: () -> Unit) {
     val heads = remember(all) { all.groupBy { it[0] } }
     var q by rememberSaveable { mutableStateOf("") }; var open by remember { mutableStateOf<String?>(null) }
     val shown = remember(q, heads) { heads.keys.filter { q.isBlank() || it.contains(q, true) || heads.getValue(it).any { r -> r[2].contains(q, true) } }.sorted() }
-    LazyColumn(Modifier.fillMaxSize().background(Base)) {
+    LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Astrology lexicon", "Devore, Encyclopedia of Astrology · ${heads.size} headwords", accent, onBack = onBack) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search: term, star, part, aspect…") }) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search: term, star, part, aspect…") }, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         open?.let { h -> item { Section(h, accent) {
             heads[h].orEmpty().forEach { KV(it[1], it[2]) }
             Text("Devore 1947 (retyped edition), paraphrased; pdf pp. ${heads[h].orEmpty().map { it[3] }.distinct().take(5).joinToString(", ")}. Devore's usage can differ from Hellenistic practice (e.g. Fortuna without day/night reversal).", fontSize = 12.sp, color = Dim)

@@ -86,15 +86,21 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         figs = FigureAtlas.all(ctx).filter { f -> f.caption.contains(t, true) || f.entities.any { it.contains(t, true) } || f.text.contains(t, true) }.take(24)
         busy = false
     }
-    LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = net.magnum.ui.rememberKeptListState()) {
         item { HallHero("Archive", "Search every rite, name, figure, text and note. Ask your books. Keep your journals.", 8) }
         item { androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 12.dp)) {
             androidx.compose.material3.FilterChip(true, {}, { Text("Search") }, Modifier.padding(end = 6.dp))
             androidx.compose.material3.FilterChip(false, { askMode = true }, { Text("Ask your books") }) } }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), singleLine = true, label = { Text("Search everything (any spelling: Hebrew, Greek, Latin)") },
-            trailingIcon = { androidx.compose.material3.TextButton({ runCatching { voice.launch(android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+            trailingIcon = { androidx.compose.foundation.layout.Row { net.magnum.ui.ClearButton(q) { q = "" }; androidx.compose.material3.TextButton({ runCatching { voice.launch(android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Search your books")) } }) { Text("🎙︎") } }) }
+                .putExtra(android.speech.RecognizerIntent.EXTRA_PREFER_OFFLINE, true).putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Search your books")) } }) { Text("🎙︎") } } }) }
+        item { net.magnum.ui.RememberSearch("archive", q); net.magnum.ui.SearchHistoryChips("archive", q.isEmpty()) { q = it } }
+        if (q.isEmpty()) item { androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 8.dp)) {
+            androidx.compose.material3.TextButton({ net.magnum.ui.RecentsState.open.value = true }) { Text("Recently opened") }
+            androidx.compose.material3.TextButton({ net.magnum.ui.FavState.open.value = true }) { Text("Favourites") } } }
+        if (!busy && q.trim().length >= 2 && hits.isEmpty() && figs.isEmpty() && gloss.isEmpty() && rows.isEmpty() && meaning.isEmpty())
+            item { net.magnum.ui.EmptyLine("Nothing found for \"${q.trim()}\". Try a shorter word, another spelling, or \"Ask your books\".") }
         if (busy) item { Text("Searching…", Modifier.padding(horizontal = 16.dp), color = Dim) }
         if (figs.isNotEmpty()) item { Section("Figures (${figs.size})", Gold) { FigureStrip(figs, Gold) } }
         hits.groupBy { it.kind }.forEach { (kind, list) ->

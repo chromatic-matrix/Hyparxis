@@ -23,6 +23,15 @@ fun rememberKeptText(key: String, default: String = ""): MutableState<String> {
     return s
 }
 
+/** A number kept the same way (a tab). */
+@Composable
+fun rememberKeptInt(key: String, default: Int): MutableIntState {
+    val ctx = LocalContext.current; val st = remember { Kept.Store(ctx) }
+    val s = rememberSaveable(key) { mutableIntStateOf(st.string(key)?.toIntOrNull() ?: default) }
+    LaunchedEffect(s.intValue) { st.putString(key, s.intValue.toString()) }
+    return s
+}
+
 /** "Done today" marks on daily practice items; [tick] changes when one is toggled. */
 object DoneToday {
     val tick = mutableIntStateOf(0)

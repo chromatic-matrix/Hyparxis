@@ -23,7 +23,7 @@ private val OlPaper = Color(0xFFFDFAF2)
 fun OlympicScreen(core: CoreDb, onBack: () -> Unit) {
     val rows = remember { core.olympic() }
     val today = remember { listOf("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")[java.time.LocalDate.now().dayOfWeek.value % 7] }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Olympic spirits", "Arbatel 1575 · Turner 1655", onBack = onBack) }
         item { Text("Each governor appears in the first hour of his planet's day (Aphorism 17). Today is a $today day.", Modifier.padding(horizontal = 14.dp, vertical = 4.dp), fontSize = 12.sp, color = OlDim) }
         item { val now = java.time.ZonedDateTime.now(Settings.current.zone); val age = remember { OlympicTime.age(now.year) }

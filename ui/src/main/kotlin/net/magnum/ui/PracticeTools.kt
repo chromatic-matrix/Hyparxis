@@ -59,7 +59,7 @@ fun HabitsScreen(accent: Color, onBack: () -> Unit) {
     var day by rememberSaveable { mutableStateOf(today.toString()) }
     val h = remember(tick) { Habits.all(ctx) }
     val d = LocalDate.parse(day)
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Habits", "The thirteen daily practices · streaks · analytics", accent, onBack) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { listOf("Day", "90 days", "Analytics").forEachIndexed { i, l -> FilterChip(tab == i, { tab = i }, { Text(l) }, Modifier.padding(end = 6.dp)) } } }
         when (tab) {
@@ -175,7 +175,7 @@ fun PalaceScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     var locus by rememberSaveable { mutableStateOf("") }; var itemT by rememberSaveable { mutableStateOf("") }; var img by rememberSaveable { mutableStateOf("") }
     var newName by rememberSaveable { mutableStateOf("") }
     val loci = if (name == null) emptyList() else Palaces.loci(all, name)
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Memory palace", "The method of loci: rooms, items, images, and a walk to recall them", accent, onBack) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { names.forEach { n -> FilterChip(n == name, { cur = n; walk = -1 }, { Text(n.take(22)) }, Modifier.padding(end = 6.dp)) } } }
         item { Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -232,7 +232,7 @@ fun HourFinderScreen(accent: Color, onBack: () -> Unit) {
     LaunchedEffect(timerEnd) { val e = timerEnd?.let(ZonedDateTime::parse) ?: return@LaunchedEffect
         while (true) { val s = Duration.between(ZonedDateTime.now(e.zone), e).seconds; if (s <= 0) { left = "The hour has ended."; timerEnd = null; break }
             left = "%d:%02d left in this study block".format(s / 60, s % 60); delay(1000) } }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Find an hour", "The next hours of a planet, and a study timer to the end of this hour", accent, onBack) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { CHALDEAN.forEach { p -> FilterChip(p == planet, { planet = p }, { Text(GLYPH[p] ?: p) }, Modifier.padding(end = 4.dp)) } } }
         val hs = hours
@@ -260,7 +260,7 @@ fun TimelineScreen(accent: Color, onBack: () -> Unit) {
     val kinds = listOf("Election", "Lunation", "Lunar month", "Ingress", "Station", "Transit", "Moon", "Void")
     var off by remember { mutableStateOf(setOf("Moon", "Void")) }
     val items by produceState<List<Timeline.Item>?>(null, days) { value = withContext(Dispatchers.Default) { Timeline.events(AstroEngine(), ZonedDateTime.now(Settings.current.zone), days) } }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Timeline", "Elections, lunations, ingresses, stations, Moon signs and void of course", accent, onBack) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { listOf(14, 30, 90).forEach { d -> FilterChip(days == d, { days = d }, { Text("$d days") }, Modifier.padding(end = 6.dp)) } } }
         item { Row(Modifier.padding(horizontal = 12.dp)) { kinds.forEach { k -> FilterChip(k !in off, { off = if (k in off) off - k else off + k }, { Text(k, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) } } }
@@ -283,7 +283,7 @@ fun TimelineScreen(accent: Color, onBack: () -> Unit) {
 fun SevenPlanetsScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val md = remember { runCatching { JSONObject(ctx.assets.open("magus_day.json").bufferedReader().use { it.readText() }).getJSONObject("P") }.getOrNull() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("The seven planets", "Each day's theme, intent, prayer, mantra, mudra and practices", accent, onBack) }
         item { SevenRealmsStrip(DAY_RULER[LocalDate.now(Settings.current.zone).dayOfWeek] ?: "Sun", Modifier.padding(vertical = 8.dp)) }
         CHALDEAN.forEach { p -> val o = md?.optJSONObject(p) ?: return@forEach
@@ -320,7 +320,7 @@ fun WebImportScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
     var msg by remember { mutableStateOf(WebImport.summary(ctx)) }
     var paste by rememberSaveable { mutableStateOf("") }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Data from the old pages", "Habits, minutes, memory palaces and the results ledger", accent, onBack) }
         item { Section("On this phone", accent) {
             Text(if (msg.isBlank()) "Not moved yet." else "Last move: $msg", color = Ink, fontSize = 14.sp)

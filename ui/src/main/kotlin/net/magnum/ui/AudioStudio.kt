@@ -61,7 +61,7 @@ private fun PracticeTimer(accent: Color) {
             if (el >= plan[next]) { val last = next == plan.size - 1; scope.launch { strikeBell(BELL_NOTES[note].second, vol.toDouble()); if (last) { delay(1500); strikeBell(BELL_NOTES[note].second, vol.toDouble()) } }; next++ }
             delay(250) }
         running = false }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text(if (running) "%d:%02d".format(left / 60, left % 60) else "$minutes minutes", fontSize = 44.sp, color = accent, modifier = Modifier.padding(vertical = 12.dp)) }
         if (!running) item {
             Text("Length: $minutes min"); Slider(minutes.toFloat(), { minutes = it.toInt() }, valueRange = 1f..90f)
@@ -82,7 +82,7 @@ private fun Soundscapes(accent: Color) {
         withContext(Dispatchers.Default) { val buf = ShortArray(AudioSynth.RATE / 10); val t = track(buf.size * 4, true); val sc = AudioSynth.Scape(); t.play()
             try { while (isActive) { sc.fill(buf, cur.value); t.write(buf, 0, buf.size) } } finally { runCatching { t.stop(); t.release() } } } }
     DisposableEffect(Unit) { onDispose { on = false } }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Button({ on = !on }, Modifier.padding(vertical = 10.dp)) { Text(if (on) "■ Stop" else "▶ Play") } }
         item {
             Text("Temple drone"); Slider(mix.drone, { mix = mix.copy(drone = it) })
@@ -98,13 +98,13 @@ private fun Soundscapes(accent: Color) {
 @Composable
 private fun Recordings(accent: Color) {
     val ctx = LocalContext.current; val dir = remember { File(ctx.filesDir, "recordings").apply { mkdirs() } }
-    var files by remember { mutableStateOf(dir.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList()) }
+    var files by remember { mutableStateOf(dir.listFiles()?.filter { !it.name.endsWith(".undo") }?.sortedByDescending { it.lastModified() } ?: emptyList()) }
     var label by rememberSaveable { mutableStateOf("") }; var rec by remember { mutableStateOf<MediaRecorder?>(null) }; var player by remember { mutableStateOf<MediaPlayer?>(null) }
     var granted by remember { mutableStateOf(ctx.checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) }
     val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { granted = it }
     DisposableEffect(Unit) { onDispose { runCatching { rec?.stop() }; rec?.release(); player?.release() } }
-    fun refresh() { files = dir.listFiles()?.sortedByDescending { it.lastModified() } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    fun refresh() { files = dir.listFiles()?.filter { !it.name.endsWith(".undo") }?.sortedByDescending { it.lastModified() } ?: emptyList() }
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { OutlinedTextField(label, { label = it }, Modifier.fillMaxWidth(), label = { Text("What you will say (e.g. a divine name, a call)") }, singleLine = true)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (!granted) Button({ ask.launch(android.Manifest.permission.RECORD_AUDIO) }) { Text("Allow the microphone") }
@@ -113,9 +113,10 @@ private fun Recordings(accent: Color) {
                         setAudioSamplingRate(44100); setAudioEncodingBitRate(96000); setOutputFile(File(dir, name).absolutePath); prepare(); start() }; rec = r }) { Text("● Record") }
                 else Button({ runCatching { rec?.stop() }; rec?.release(); rec = null; refresh() }) { Text("■ Stop") } }
             Text("Recordings stay in the app's private storage on this phone.", fontSize = 12.sp, color = Dim) }
+        if (files.isEmpty()) item { EmptyLine("No recordings yet. Tap Record above to make one.") }
         items(files.size) { i -> val f = files[i]
             Row(verticalAlignment = Alignment.CenterVertically) { Text(f.nameWithoutExtension, Modifier.weight(1f), fontSize = 13.sp)
                 TextButton({ player?.release(); player = MediaPlayer().apply { setDataSource(f.absolutePath); prepare(); start() } }) { Text("▶") }
-                TextButton({ f.delete(); refresh() }) { Text("Delete") } } }
+                TextButton({ val bin = java.io.File(f.path + ".undo"); bin.delete(); f.renameTo(bin); refresh(); UndoState.offer(expire = { bin.delete() }) { bin.renameTo(f); refresh() } }) { Text("Delete") } } }
     }
 }

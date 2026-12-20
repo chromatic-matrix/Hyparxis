@@ -58,7 +58,7 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
         if (err != null) msg = err else { Settings.savePlace(ctx, pl); msg = "Using your phone's location (%.2f, %.2f) and time zone ${pl.zone.id}.".format(pl.lat, pl.lon); changed() }
     }
     val perm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) usePhone() else msg = "Location permission was not granted; enter coordinates instead." }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 40.dp)) {
+    Column(Modifier.fillMaxSize().verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(bottom = 40.dp)) {
         TopBar("Settings", "Location, astrology, free time, theme", onBack = onBack)
         Section("Location for hours, Moon and elections") {
             Text("Now: ${s.current.name} · %.4f, %.4f · ${s.current.zone.id}".format(s.current.lat, s.current.lon), fontSize = 13.sp)
@@ -78,8 +78,11 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
         }
         Section("Comfort and privacy") {
             Text("Text size", fontSize = 13.sp)
-            Row(Modifier.horizontalScroll(rememberScrollState())) { listOf(1.0f to "Normal", 1.15f to "Larger", 1.3f to "Large", 1.5f to "Largest").forEach { (v, l) ->
-                FilterChip(Settings.textScale == v, { Settings.putFloat(ctx, "text_scale", v); changed() }, { Text(l) }, Modifier.padding(end = 4.dp)) } }
+            // one size for the whole app: it scales every letter through the theme (owner, 20 Dec 2026); an older choice shows as the nearest
+            val sizes = listOf(0.9f to "Small", 1.0f to "Normal", 1.2f to "Large", 1.4f to "Very large")
+            val near = sizes.minByOrNull { kotlin.math.abs(it.first - Settings.textScale) }?.first
+            Row(Modifier.horizontalScroll(rememberScrollState())) { sizes.forEach { (v, l) ->
+                FilterChip(near == v, { Settings.putFloat(ctx, "text_scale", v); changed() }, { Text(l) }, Modifier.padding(end = 4.dp)) } }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Text("Lock journals with fingerprint, face or screen lock", Modifier.weight(1f), fontSize = 13.sp)
                 Switch(Settings.journalLock, { Settings.putBool(ctx, "journal_lock", it); changed() }) }

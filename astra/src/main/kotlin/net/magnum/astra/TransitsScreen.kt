@@ -60,7 +60,7 @@ fun TransitsScreen(accent: Color, onBack: () -> Unit) {
     val date = LocalDate.now(Settings.current.zone).plusDays(offset.toLong())
     val data by produceState<TransitDay?>(null, offset, Natal.isSet) { value = null
         if (Natal.isSet) value = withContext(Dispatchers.Default) { runCatching { computeDay(date, offset == 0) }.getOrNull() } }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Transits to your chart", "Ranked by weight · whole-sign houses from your Ascendant · tropical", accent, onBack) }
         if (!Natal.isSet) {
             item { Section("Your chart is not set", accent) {

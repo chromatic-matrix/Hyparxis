@@ -42,7 +42,7 @@ fun LuckScreen(accent: Color, onBack: () -> Unit) {
     val today = remember { LocalDate.now() }
     val sunHours = remember { runCatching { AstroEngine().planetaryHours(today).filter { it.ruler == "Sun" } }.getOrDefault(emptyList()) }
     val hm = DateTimeFormatter.ofPattern("HH:mm"); val dd = DateTimeFormatter.ofPattern("EEE d MMM")
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Luck and games of chance", "Folk tables, hours of the Sun, charms and seals", accent, onBack) }
         if (d == null) { item { Section("Not available", accent) { Text("The luck tables are missing from this build.") } }; return@LazyColumn }
         item { Section("Your sign's lucky day", accent) {

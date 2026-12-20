@@ -79,7 +79,7 @@ fun AftercareScreen(accent: Color, onBack: () -> Unit) {
     val F = remember { DateTimeFormatter.ofPattern("EEE d MMM, h:mm a") }
     var book by rememberSaveable { mutableStateOf(Aftercare.BOOKS.first()) }; var pick by rememberSaveable { mutableStateOf("") }
     val pending = AftercareState.pending.value.mapNotNull(Aftercare::plan)
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Resting until", "Rest periods and warning signs after a rite, from the books", accent, onBack) }
         if (pending.isNotEmpty()) { item { Text("For the rite just logged", Modifier.padding(horizontal = 14.dp, vertical = 4.dp), color = accent, fontSize = 14.sp) }
             items(pending, key = { "p" + it.key }) { AftercarePlanCard(it, accent) }

@@ -106,7 +106,7 @@ fun CardPeek(sp: List<Tarot.Drawn>, at: Int, positions: List<Pair<String, String
     val c = sp[at]; val pos = positions.getOrNull(at)
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxWidth(0.94f), shape = RoundedCornerShape(18.dp), color = Color(0xFF14121F)) {
-            Column(Modifier.padding(14.dp).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.padding(14.dp).verticalScroll(net.magnum.ui.rememberKeptScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("${at + 1} of ${sp.size}" + (pos?.first?.let { " · $it" } ?: ""), fontSize = 12.sp, color = Gold)
                 Text(c.card, fontSize = 20.sp, color = Ink, textAlign = TextAlign.Center)
                 Text(if (c.reversed) "reversed" else "upright", fontSize = 12.sp, color = Dim)

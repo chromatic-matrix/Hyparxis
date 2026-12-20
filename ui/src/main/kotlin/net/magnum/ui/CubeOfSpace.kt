@@ -58,7 +58,7 @@ fun CubeOfSpaceScreen(accent: Color, onBack: () -> Unit) {
     val cube = remember { loadCube(ctx) }
     var sel by CubeState.sel
     var yaw by remember { mutableFloatStateOf(0.6f) }; var pitch by remember { mutableFloatStateOf(0.45f) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Cube of Space", "The 22 letters on the cube (Townley, after Sefer Yetzirah)", accent, onBack) }
         if (cube.isEmpty()) { item { Section("Not available", accent) { Text("The cube table is missing from this build.") } }; return@LazyColumn }
         item { Section("The cube", accent) {

@@ -86,7 +86,8 @@ fun MyVoiceSection(itemId: String, accent: Color) {
                             setOnCompletionListener { mp -> mp.release(); if (player === mp) player = null }; prepare(); start() } }
                             .onFailure { note = "This recording could not be played." }.getOrNull() }, Modifier.padding(2.dp)) { Text("▶ Play") }
                     else OutlinedButton({ stopPlaying() }, Modifier.padding(2.dp)) { Text("■ Stop") }
-                    TextButton({ confirmDelete = true }, Modifier.padding(2.dp)) { Text("Delete") }
+                    TextButton({ stopPlaying(); val bin = java.io.File(file.path + ".undo"); bin.delete(); file.renameTo(bin); exists = false; PracticeVoiceFiles.tick.intValue++
+                        UndoState.offer(expire = { bin.delete() }) { if (bin.renameTo(file)) { exists = true; PracticeVoiceFiles.tick.intValue++ } } }, Modifier.padding(2.dp)) { Text("Delete") }
                 }
             }
         }

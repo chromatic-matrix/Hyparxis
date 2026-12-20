@@ -52,16 +52,16 @@ fun AngelSquaresScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     if (e != null) {
         androidx.activity.compose.BackHandler { sel = null }
         val sq = remember(e) { core.squares(e) }
-        LazyColumn {
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(e, "${sq.firstOrNull()?.role ?: ""} · value ${sq.firstOrNull()?.value ?: ""}", accent) { sel = null } }
             item { Section("Squares", accent) { SquarePicker(sq, accent) } }
             item { Text("Numbers as printed in Nineveh Shadrach, Occult Encyclopedia of Magic Squares (data, re-checked by the app). Elements in the book's own order Fire–Earth–Air–Water. The book gives no tracing method; sigils are not drawn here.", Modifier.padding(14.dp), fontSize = 12.sp, color = Dim) }
         }
         return
     }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Angel squares", "Shadrach · ${ents.size} beings · name-valued squares", accent, onBack) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search a name or role") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search a name or role") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         items(ents.filter { q.isBlank() || it.first.contains(q, true) || it.second.contains(q, true) }) { (name, role, v) ->
             Column(Modifier.fillMaxWidth().clickable { sel = name }.padding(horizontal = 16.dp, vertical = 8.dp)) { Text("$name ($v)", fontSize = 15.sp, color = Ink); Text(role, fontSize = 12.sp, color = Dim) } }
     }

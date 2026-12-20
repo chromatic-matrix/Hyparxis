@@ -40,7 +40,7 @@ fun IChingScreen(core: CoreDb, onBack: () -> Unit) {
         else { val c = Casting.coinLine(pool); built += c.value; how += "Line ${built.size}: ${c.heads.joinToString(", ") { if (it) "heads" else "tails" }} = ${c.value}" }
         if (built.size == 6) { lines = built.toList(); saved = false }
     }
-    LazyColumn(Modifier.stirTouches(pool)) {
+    LazyColumn(Modifier.stirTouches(pool), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("I Ching", "Coins or yarrow stalks · Skinner Y1", onBack = onBack) }
         item { Column(Modifier.padding(horizontal = 14.dp)) {
             OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth(), label = { Text("Your question (optional)") })

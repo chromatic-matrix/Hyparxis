@@ -31,9 +31,9 @@ fun SkinnerScreen(core: CoreDb, onBack: () -> Unit, onTable: (String) -> Unit, o
     var sec by rememberSaveable { mutableStateOf("All") }
     var query by rememberSaveable { mutableStateOf("") }
     val hits = remember(query) { if (query.length >= 3) core.skinnerSearch(query) else emptyList() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Complete Magician's Tables", "Skinner 2006 · ${tables.size} tables · ${tables.sumOf { it.third }} cells", onBack = onBack) }
-        item { OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search every cell (3+ letters)") }, singleLine = true) }
+        item { OutlinedTextField(query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search every cell (3+ letters)") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(query) { query = "" } }) }
         item { TextButton(onClick = onDiffs, Modifier.padding(horizontal = 8.dp)) { Text("Where Skinner and Liber 777 differ →") } }
         if (query.length >= 3) {
             item { Text("${hits.size}${if (hits.size == 300) "+" else ""} cells", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Dim4, fontSize = 12.sp) }
@@ -64,7 +64,7 @@ fun SkinnerTableScreen(core: CoreDb, code: String, onBack: () -> Unit) {
     val rows = remember(cells) { cells.groupBy { it[0] to it[1] }.toList() }
     val pages = cells.map { it[5] }.filter { it.isNotBlank() }.distinct()
     val cmp = remember(code) { core.xsourceForTable(code).associateBy { it[1] } }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("$code · $title", "${rows.size} rows · book p. ${pages.joinToString(", ")}", onBack = onBack) }
         items(rows) { (k, cs) ->
             Section(k.second.ifBlank { "Row ${k.first}" }) {
@@ -96,7 +96,7 @@ fun SkinnerTableScreen(core: CoreDb, code: String, onBack: () -> Unit) {
 fun SourceDiffScreen(core: CoreDb, onBack: () -> Unit, onTable: (String) -> Unit) {
     var which by rememberSaveable { mutableStateOf("differs") }
     val rows = remember(which) { core.xsourceByAgreement(which) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Skinner and Liber 777", "Same column, same row: ${rows.size} ${which} cells", onBack = onBack) }
         item { LazyRow(Modifier.padding(horizontal = 8.dp)) { items(listOf("differs", "close", "same")) { a -> FilterChip(which == a, { which = a }, { Text(agreeMark(a)) }, Modifier.padding(2.dp)) } } }
         items(rows) { x -> Column(Modifier.fillMaxWidth().clickable { onTable(x[0]) }.padding(horizontal = 16.dp, vertical = 8.dp)) {

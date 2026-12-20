@@ -45,7 +45,7 @@ fun IntentStudioScreen(accent: Color, onBack: () -> Unit) {
     val today = remember { LocalDate.now() }
     var draft by rememberKeptText("draft:intent")             // kept on the phone until kept as a statement or cleared
     var running by remember { mutableStateOf<String?>(null) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Intent studio", "Statements of intent, affirmations, sigils and repetition", accent, onBack) }
         item { Section("Write a statement", accent) {
             OutlinedTextField(draft, { draft = it }, Modifier.fillMaxWidth().semantics { contentDescription = "Statement of intent" }, label = { Text("It is my will to… / I am… / I have…") })

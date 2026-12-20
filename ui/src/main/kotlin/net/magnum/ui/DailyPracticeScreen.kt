@@ -36,7 +36,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** Opens the Daily practice place (from the Today card, the command palette). */
-object DailyPracticeState { val open = mutableStateOf(false) }
+object DailyPracticeState { val open = mutableStateOf(false)
+    /** Set by Recently opened and Favourites: the item to open. */
+    val request = mutableStateOf<String?>(null) }
 
 /**
  * What the owner sets and gives in Daily practice, kept on this phone (store "daily_practice"): ratings, the adult switch, the time budget,
@@ -137,8 +139,12 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     val today by produceState<DailyPractice.Day?>(null) { value = withContext(Dispatchers.Default) { runCatching {
         val now = ZonedDateTime.now(Settings.current.zone); val m = AstroEngine().moon(now); DailyPractice.day(now.toLocalDate(), m.phaseName, m.waxing) }.getOrNull() } }
 
+    LaunchedEffect(DailyPracticeState.request.value) { DailyPracticeState.request.value?.let { openId = it; openWhy = ""; counterId = null; courseFor = null; DailyPracticeState.request.value = null } }
+    LaunchedEffect(openId, items) { val id = openId ?: return@LaunchedEffect; items?.firstOrNull { it.id == id }?.let { RecentsState.opened(ctx, "practice", "p:$id", it.title) } }
     val counterFor = counterId?.let { cid -> items?.firstOrNull { it.id == cid } }
     counterFor?.let { it -> BackHandler { counterId = null }
+        val view = androidx.compose.ui.platform.LocalView.current
+        DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }   // counting a practice: the screen stays on
         CounterScreen(accent, initialText = it.words.firstOrNull()?.take(120) ?: it.title, initialGoal = it.count, countKey = "dp:" + it.id) { counterId = null }; return }
     openId?.let { id -> BackHandler { openId = null }
         DailyPracticeItemScreen(core, id, openWhy.split('\n').filter { it.isNotBlank() }, accent, onCounter = { counterId = it.id }) { openId = null }; return }
@@ -162,7 +168,7 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     val streak = remember(courseTick) { CourseOfPractice.streak(DailyPracticeStore.allDoneDates(ctx), LocalDate.now(Settings.current.zone)) }
     Column(Modifier.fillMaxSize()) {
         TopBar("Daily practice", "Things to say, pray, breathe and do, from your books", accent, onBack)
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { Text(DailyPractice.NOTICE, color = Soft, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
             item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
                 listOf("morning" to "Morning", "bedtime" to "Bedtime", "browse" to "Browse the library", "books" to "Books").forEach { (k, l) ->
@@ -258,7 +264,7 @@ private fun CourseScreen(all: List<DailyPractice.Item>, aid: String, accent: Col
     var askReset by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize()) {
         TopBar("Course", course.book.ifBlank { aid }, accent, onBack)
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item(key = "intro") { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text("The book's practices in the book's own order, a few each day. Every ${CourseOfPractice.REVIEW_EVERY}th day begins with a short look back at earlier items.",
                     color = Soft, fontSize = 13.sp)
@@ -341,7 +347,8 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
         Text(if (showFlagged) "$hiddenFlagged flagged workings are listed, each with a red tag. They are never put in a set or a course."
             else "$hiddenFlagged flagged workings are hidden. Turn the switch on to see them.", color = if (showFlagged) FlagRed else Dim, fontSize = 12.sp,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Search words, books, traditions") })
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Search words, books, traditions") }, trailingIcon = { ClearButton(q) { q = "" } })
+        RememberSearch("practice", q); SearchHistoryChips("practice", q.isEmpty()) { q = it }
         @Composable fun label(t: String) = Text(t, color = Soft, fontSize = 12.sp, modifier = Modifier.padding(start = 16.dp, top = 8.dp))
         FlowRow(Modifier.padding(horizontal = 12.dp, vertical = 4.dp)) {
             FilterChip(favOnly, { favOnly = !favOnly }, { Text("★ Favourites · ${favs.count { f -> visible.any { it.id == f } }}", fontSize = 12.sp) }, Modifier.padding(2.dp))
@@ -390,7 +397,7 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
         if (it == null) { OuroborosLoader("Opening…"); return@Column }
         val mins = DailyPractice.minutesFor(it)
         val offered = it.offer && !it.flagged
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             if (it.flagged) item { Section("Warning: a flagged working", FlagRed) {
                 Text("What the source says it does: " + it.flagReason.ifBlank { "it is aimed at harming, binding or compelling" } + ".", color = FlagRed, fontSize = 14.sp)
                 if (it.purpose.isNotBlank()) Text("Its purpose, as recorded: ${it.purpose}", fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))

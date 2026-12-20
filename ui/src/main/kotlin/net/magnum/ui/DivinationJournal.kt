@@ -35,7 +35,7 @@ fun DivinationJournalScreen(accent: Color, onBack: () -> Unit) {
     val all = remember(tick) { db.list() }
     val list = DivinationJournal.entries(all, kind, q)
     if (comparing && sel.size == 2) { val a = all.first { it.id == sel[0] }; val b = all.first { it.id == sel[1] }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar("Compare", "${a.at} · ${b.at}", accent) { comparing = false } }
             item { Section("In both", accent) { Text(DivinationJournal.shared(a, b).ifEmpty { listOf("Nothing named alike") }.joinToString("\n"), fontSize = 13.sp) } }
             listOf(a, b).forEach { e -> item { Section("${e.kind} · ${e.at}", accent) { Text(e.title, color = accent); if (e.intent.isNotBlank()) Text(e.intent, fontSize = 12.sp, color = Dim)
@@ -46,7 +46,7 @@ fun DivinationJournalScreen(accent: Color, onBack: () -> Unit) {
     open?.let { e -> var out by remember(e.id) { mutableStateOf(e.outcome) }
         val m0 = marks[e.id]; var due by remember(e.id) { mutableStateOf(m0?.due) }; var v by remember(e.id) { mutableStateOf(m0?.verdict) }
         val start = remember(e.id) { runCatching { java.time.LocalDate.parse(e.at.take(10)) }.getOrDefault(java.time.LocalDate.now()) }
-        AlertDialog({ open = null }, title = { Text("${e.kind} · ${e.at}") }, text = { LazyColumn { item {
+        AlertDialog({ open = null }, title = { Text("${e.kind} · ${e.at}") }, text = { LazyColumn(state = net.magnum.ui.rememberKeptListState()) { item {
             Text(e.title, color = accent); if (e.intent.isNotBlank()) Text("Question: ${e.intent}", fontSize = 13.sp); Text(e.notes, fontSize = 13.sp, modifier = Modifier.padding(vertical = 8.dp))
             OutlinedTextField(out, { out = it }, Modifier.fillMaxWidth(), label = { Text("What came of it") }, minLines = 3)
             Text("Should have shown itself by: ${due ?: "no window set"}", Modifier.padding(top = 8.dp), fontSize = 12.sp)
@@ -57,7 +57,7 @@ fun DivinationJournalScreen(accent: Color, onBack: () -> Unit) {
         } } },
             confirmButton = { TextButton({ db.setOutcome(e.id, out); if (due == null && v == null) audit.remove(e.id) else audit.set(net.magnum.core.DivinationAudit.Mark(e.id, due, v)); open = null; tick++ }) { Text("Save") } },
             dismissButton = { TextButton({ open = null }) { Text("Close") } }) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Divination journal", "${list.size} of ${all.count { it.kind in DivinationJournal.KINDS }} readings", accent, onBack) }
         item { val today = java.time.LocalDate.now(); val byId = all.associateBy { it.id }
             val dueNow = net.magnum.core.DivinationAudit.due(marks.values.toList(), today)
@@ -70,9 +70,11 @@ fun DivinationJournalScreen(accent: Color, onBack: () -> Unit) {
         item { Column(Modifier.padding(horizontal = 12.dp)) {
             @OptIn(ExperimentalLayoutApi::class) FlowRow { FilterChip(kind == null, { kind = null }, { Text("All") }, Modifier.padding(2.dp))
                 DivinationJournal.KINDS.forEach { k -> FilterChip(kind == k, { kind = k }, { Text(k) }, Modifier.padding(2.dp)) } }
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Search (a card, a rune, a word in your notes)") }, singleLine = true)
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Search (a card, a rune, a word in your notes)") }, singleLine = true, trailingIcon = { ClearButton(q) { q = "" } })
+            RememberSearch("divination", q); SearchHistoryChips("divination", q.isEmpty()) { q = it }
             Text("Tap a reading to add what came of it. Tick two to compare.", fontSize = 12.sp, color = Dim)
             if (sel.size == 2) Button({ comparing = true }) { Text("Compare the two") } } }
+        if (list.isEmpty()) item { EmptyLine(if (q.isNotBlank() || kind != null) "No reading matches. Clear the search or choose \"All\"." else "No readings yet. Readings you save in Tarot, Spreads, Geomancy, I Ching, Runes or Scrying appear here.") }
         items(list.size, key = { list[it].id }) { i -> val e = list[i]
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(e.id in sel, { v -> sel = if (v) (sel + e.id).takeLast(2) else sel - e.id })

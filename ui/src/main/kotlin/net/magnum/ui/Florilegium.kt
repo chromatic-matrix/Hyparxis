@@ -72,7 +72,7 @@ fun FlorilegiumScreen(core: CoreDb, accent: Color, onBack: () -> Unit, onPraesid
                 l.associate { r -> r.id to net.magnum.core.RitualTiming.score(r.name, r.family, r.record?.optString("timing")?.ifBlank { null } ?: r.timing, r.record?.optString("objective") ?: "", sky) } }.getOrDefault(emptyMap()) } }
         val praes by produceState<List<String>>(emptyList(), d) { value = if (d.latin != "Protectio") emptyList() else withContext(Dispatchers.IO) {
             runCatching { core.bookTables(PRAESIDIUM_ID).firstOrNull { it.title.contains("method", true) }?.rows?.mapNotNull { it.firstOrNull() } }.getOrNull() ?: emptyList() } }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(d.latin, d.english, accent) { div = null } }
             item { Text("Gathered by the words ${d.words.joinToString(", ") { "“$it”" }} in each rite's name and record (the app's index, not a source's own grouping).",
                 Modifier.padding(horizontal = 16.dp), fontSize = 12.sp, color = Soft) }
@@ -88,7 +88,7 @@ fun FlorilegiumScreen(core: CoreDb, accent: Color, onBack: () -> Unit, onPraesid
         }
         return
     }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Florilegium", "Prayers, hymns and rites gathered by devotional purpose", accent, onBack) }
         item { Text("Twenty divisions and the hymns. Each opens the rites of your library that name that purpose; every rite keeps its sources.",
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 13.sp, color = Soft) }

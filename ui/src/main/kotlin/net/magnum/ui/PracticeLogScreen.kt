@@ -53,7 +53,7 @@ fun PracticeLogScreen(accent: Color, prefillTitle: String = "", riteId: String? 
         var mb by remember { mutableStateOf<Int?>(null) }; var ma by remember { mutableStateOf<Int?>(null) }; var eb by remember { mutableStateOf<Int?>(null) }; var ea by remember { mutableStateOf<Int?>(null) }
         var follow by remember { mutableStateOf<Int?>(null) }; var saved by rememberSaveable { mutableStateOf("") }; var loggedTitle by rememberSaveable { mutableStateOf("") }
         val fmt = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar("Practice journal", "${list.size} sessions · streak ${PracticeLog.streak(PracticeLog.days(list), today)} days", accent, onBack) }
             item { Section("Consistency, last 5 weeks", accent) { StreakCalendar(PracticeLog.days(list), accent, today) } }
             val due = PracticeLog.followUpsDue(list, today)
@@ -91,7 +91,9 @@ fun PracticeLogScreen(accent: Color, prefillTitle: String = "", riteId: String? 
                 e.checks.toSortedMap(compareBy { k -> PracticeLog.STAGES.indexOfFirst { it.first == k } }).forEach { (k, v) -> Text("${PracticeLog.STAGE_LABEL[k] ?: k}: $v", fontSize = 12.sp) }
                 if (e.outcome.isNotBlank()) Text("Result: ${e.outcome}", fontSize = 13.sp, color = accent)
                 else e.followUp?.let { Text("Follow up ${it.format(DateTimeFormatter.ofPattern("d MMM"))}", fontSize = 12.sp, color = Dim) }
+                TextButton({ PracticeLog.delete(ctx, e.at); tick++; UndoState.offer { PracticeLog.restore(ctx, e); PracticeLogState.tick.intValue++ } }) { Text("Delete", color = Dim, fontSize = 12.sp) }
             } }
+            if (list.isEmpty()) item { EmptyLine("No sessions logged yet. Fill in the form above and tap \"Log with today's sky\".") }
             item { Spacer(Modifier.height(32.dp)) }
         }
     }

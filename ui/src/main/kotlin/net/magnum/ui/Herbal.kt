@@ -63,11 +63,11 @@ fun HerbalScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     var open by rememberSaveable { mutableStateOf("") }
     val shown = plants.filter { p -> (planet.isEmpty() || p.planet.contains(planet, true)) && (element.isEmpty() || p.element.contains(element, true)) &&
         (power.isEmpty() || p.powers.contains(power, true)) && (q.isBlank() || listOf(p.name, p.folk, p.botanical, p.powers, p.deities).any { it.contains(q.trim(), true) }) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Herbal", "Cunningham's Encyclopedia of Magical Herbs · ${plants.size} entries", accent, onBack) }
         if (ts == null) { item { Text("Opening the herbal…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         if (plants.isEmpty()) { item { Text("The herbal is not in this build's database.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Plant, folk name, Latin name, power, deity") }) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), singleLine = true, label = { Text("Plant, folk name, Latin name, power, deity") }, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         item { LazyRow(contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)) {
             item { FilterChip(planet.isEmpty(), { planet = "" }, { Text("All planets") }, Modifier.padding(end = 4.dp)) }
             items(CHALDEAN) { p -> FilterChip(planet == p, { planet = if (planet == p) "" else p }, { Text((GLYPH[p] ?: "") + " " + p) }, Modifier.padding(end = 4.dp)) } } }

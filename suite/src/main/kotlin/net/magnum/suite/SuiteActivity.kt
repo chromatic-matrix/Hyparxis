@@ -50,6 +50,31 @@ object SuiteNav {
         if (p.area == "ARCHIVE" && p.inner.isNotBlank()) ArchiveState.room.value = p.inner
         if (p.area == "WORKSHOP" && p.inner.isNotBlank()) WorkshopState.tool.value = p.inner
         Area.of(p.area)?.let { area.value = it } }
+    /** Reopen what a Recently opened or Favourites entry names (see net.magnum.core.Recents.Entry.ref). */
+    fun reopen(ctx: android.content.Context, ref: String) {
+        net.magnum.ui.RecentsState.open.value = false; net.magnum.ui.FavState.open.value = false
+        when {
+            ref.startsWith("g:") -> net.magnum.arcana.ArcanaNav.ofRef(ref)?.let { net.magnum.arcana.ArcanaNav.loadKept(ctx)
+                if (net.magnum.arcana.ArcanaNav.stack.lastOrNull() != it) net.magnum.arcana.ArcanaNav.req.value = it; area.value = Area.GRIMOIRE }
+            ref.startsWith("p:") -> { net.magnum.ui.DailyPracticeState.request.value = ref.removePrefix("p:"); net.magnum.ui.DailyPracticeState.open.value = true }
+            ref.startsWith("r:") -> ref.removePrefix("r:").toLongOrNull()?.let { id -> net.magnum.arcana.ArcanaNav.loadKept(ctx)
+                if (net.magnum.arcana.ArcanaNav.stack.lastOrNull() != net.magnum.arcana.Screen.Spreads) net.magnum.arcana.ArcanaNav.req.value = net.magnum.arcana.Screen.Spreads
+                net.magnum.arcana.SpreadsNav.open.value = id; area.value = Area.GRIMOIRE }
+            ref.startsWith("c:") -> { astraRoute.value = ref.removePrefix("c:"); area.value = Area.COSMOS }
+        }
+    }
+    /** Stars kept by the ritual library and Daily practice, read into the one Favourites page. */
+    fun extraFavourites(ctx: android.content.Context): List<net.magnum.core.Favourites.Fav> {
+        val core = net.magnum.core.CoreDb.get(ctx)
+        net.magnum.ui.RitualBrowserState.load(ctx)
+        val rites = net.magnum.ui.RitualBrowserState.favourites.map { id -> net.magnum.core.Favourites.Fav("ritual", net.magnum.arcana.ArcanaNav.ref(net.magnum.arcana.Screen.Rit(id)), core.ritual(id)?.name ?: id) }
+        val practice = net.magnum.ui.DailyPracticeStore.favourites(ctx).map { id -> net.magnum.core.Favourites.Fav("practice", "p:$id", runCatching { core.dailyPracticeItem(id)?.title }.getOrNull() ?: id) }
+        return rites + practice
+    }
+    fun toggleExtra(ctx: android.content.Context, f: net.magnum.core.Favourites.Fav) {
+        if (f.ref.startsWith("p:")) { val id = f.ref.removePrefix("p:"); net.magnum.ui.DailyPracticeStore.setFavourite(ctx, id, id !in net.magnum.ui.DailyPracticeStore.favourites(ctx)) }
+        else (net.magnum.arcana.ArcanaNav.ofRef(f.ref) as? net.magnum.arcana.Screen.Rit)?.let { net.magnum.ui.RitualBrowserState.toggleFavourite(ctx, it.id) }
+    }
     fun reset() { area.value = Area.TODAY; arcanaRoute.value = null; astraRoute.value = null; WorkshopState.reset(); ArchiveState.reset() }
 }
 
@@ -68,8 +93,13 @@ class SuiteActivity : ComponentActivity() {
         openArea(intent)
         // Move the old web pages' stored data into the native stores once (copy-first; WebImport)
         if (!net.magnum.core.WebImport.done(this)) window.decorView.postDelayed({ runCatching { net.magnum.ui.WebStorageImporter.run(this) } }, 4000)
+        net.magnum.ui.RecentsState.reopen = { SuiteNav.reopen(this, it) }
+        net.magnum.ui.FavState.extra = { SuiteNav.extraFavourites(it) }; net.magnum.ui.FavState.unstarExtra = { c, f -> SuiteNav.toggleExtra(c, f) }
+        val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
         setContent { var tick by remember { mutableIntStateOf(0) }
-            MagnumTheme(Gold) { key(tick) { SuiteApp(this) { tick++ } } } }
+            MagnumTheme(Gold) { key(tick) { Box(Modifier.fillMaxSize()) { SuiteApp(this@SuiteActivity) { tick++ }
+                net.magnum.ui.UndoHost(Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
+                if (version.isNotBlank()) net.magnum.ui.WhatsNewSheet(version) } } } }
     }
     override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); openArea(intent) }
     /** Shortcuts and the Quick Settings tile pass "area" (TODAY, COSMOS, GRIMOIRE, WORKSHOP, ARCHIVE, the old SKY, LIBRARY, PRACTICE, SEARCH, or JOURNAL). */
@@ -95,7 +125,9 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; holder.SaveableStateProvider("o:circle") { ArCircleScreen { ArCircleState.open.value = false } }; return }
     if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; holder.SaveableStateProvider("o:desk") { DataDeskScreen { DataDeskState.open.value = false } }; return }
     if (CandleState.open.value) { androidx.activity.compose.BackHandler { CandleState.open.value = false }; holder.SaveableStateProvider("o:candle") { CandleScreen { CandleState.open.value = false } }; return }
-    if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; holder.SaveableStateProvider("o:daily") { net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false } }; return }
+    if (net.magnum.ui.RecentsState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.RecentsState.open.value = false }; holder.SaveableStateProvider("o:recents") { net.magnum.ui.RecentsScreen(Gold) { net.magnum.ui.RecentsState.open.value = false } }; return }
+    if (net.magnum.ui.FavState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.FavState.open.value = false }; holder.SaveableStateProvider("o:favs") { net.magnum.ui.FavouritesScreen(Gold) { net.magnum.ui.FavState.open.value = false } }; return }
+    if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; holder.SaveableStateProvider("o:daily") { androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "o:daily") { net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false } } }; return }
     // Keep the last place on the phone, for the cold-start offer on Today
     val arcTop = net.magnum.arcana.ArcanaNav.stack.lastOrNull(); val room = ArchiveState.room.value; val tool = WorkshopState.tool.value
     LaunchedEffect(area, arcTop, room, tool) { if (area != Area.TODAY) SuiteNav.resume.value = null
@@ -108,12 +140,15 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     Column(Modifier.fillMaxSize().background(Night)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             holder.SaveableStateProvider(area.name) {
+                // Lists in Today, the Workshop and the Archive keep their scroll on the phone under the room or tool open (Grimoire and Cosmos set their own)
+                androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides when (area) { Area.ARCHIVE -> "a:${room ?: "hall"}"; Area.WORKSHOP -> "w:${tool ?: "hall"}"; Area.TODAY -> "t:today"; else -> null }) {
                 when (area) {
                     Area.TODAY -> TodayScreen()
                     Area.COSMOS -> net.magnum.astra.AstraApp(SuiteNav.astraRoute)
                     Area.GRIMOIRE -> net.magnum.arcana.ArcanaApp(SuiteNav.arcanaRoute)
                     Area.WORKSHOP -> WorkshopScreen(act, refresh)
                     Area.ARCHIVE -> SearchScreen(refresh)
+                }
                 }
             }
         }

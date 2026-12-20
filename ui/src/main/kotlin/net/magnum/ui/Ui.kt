@@ -175,7 +175,7 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
         TopBar(r.name, "${r.id} · ${r.family} · ${r.layer}", onBack = onBack)
         src.firstOrNull()?.let { Box(Modifier.padding(horizontal = 12.dp)) { SourceBadge(it.title.take(90) + (it.author?.takeIf { a -> a.isNotBlank() }?.let { a -> " ($a)" } ?: ""), it.pages.take(3).joinToString(", "), if (src.size > 1) "first of ${src.size} sources" else "", Gold) } }
         if (playing && steps.isNotEmpty()) RitualPlayer(shown?.name ?: r.name, shown?.id ?: r.id, steps.map { it.toString() }, Gold) { playing = false }
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+        Column(Modifier.verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(bottom = 32.dp)) {
             if (versions.isNotEmpty()) Section("Full versions in your books (${versions.size})") {
                 Text("This entry is a heading in the catalogue; these are the rite as your books give it. Different books are different versions: they are kept separate, not merged.", fontSize = 12.sp, color = Dim)
                 androidx.compose.foundation.lazy.LazyRow { items(versions.size) { i -> FilterChip(pick == i, { pick = i }, { Text(versions[i].first.name.take(38), fontSize = 12.sp) }, Modifier.padding(2.dp)) } }

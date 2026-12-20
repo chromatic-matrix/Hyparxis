@@ -40,7 +40,7 @@ fun ConditionScreen(accent: Color, onBack: () -> Unit, now: ZonedDateTime = Zone
     val chart = remember(natal, medieval) { runCatching {
         if (natal) Condition.chart(eng, Natal.BIRTH, Natal.ASC, medieval) else Condition.chart(eng, now, Angles.ascMc(eng, now).first, medieval) }.getOrNull() }
     val F = remember { DateTimeFormatter.ofPattern("d MMM yyyy") }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Planetary condition", "Sect and solar phase, after Demetra George", accent, onBack) }
         item { Section(if (natal) "Your birth chart" else "The sky now", accent) {
             Row(Modifier.horizontalScroll(rememberScrollState())) {

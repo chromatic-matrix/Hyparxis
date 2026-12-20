@@ -47,7 +47,7 @@ internal fun TarotPicker(tarot: ArTarot, deck: String, card: String, height: Flo
     var q by remember { mutableStateOf("") }
     Chips(tarot.decks, deck, onDeck)
     if (tarot.decks.size == 1) Text("To use your Thoth or Rider-Waite-Smith deck here, import its pictures once under Grimoire, Tarot, Decks; they then appear in this row.", color = Color(0xFF9A93B0), fontSize = 12.sp)
-    OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Find a card (78)") })
+    OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), singleLine = true, label = { Text("Find a card (78)") }, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
     LazyRow { items(tarot.cards.filter { q.isBlank() || it.contains(q, true) }) { c -> FilterChip(c == card, { onCard(c) }, { Text(c, maxLines = 1) }, Modifier.padding(2.dp)) } }
     Text(listOf(card, tarot.title(card)).filter { it.isNotBlank() }.joinToString(" · "), color = Gold, fontSize = 14.sp)
     tarot.meaning(card).takeIf { it.isNotBlank() }?.let { Text(it, color = Color.White, fontSize = 13.sp, maxLines = 3) }

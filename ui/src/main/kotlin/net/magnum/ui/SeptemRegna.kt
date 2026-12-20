@@ -93,7 +93,7 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
             naturalMagic.value = greer
             Triple(t777, attrs, herbs) } }
     val pc = PLANET_COLOR[planet] ?: accent; val metal = PLANET_METAL[planet] ?: accent
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Septem Regna", "The seven planetary realms, from your sources", accent, onBack) }
         item { LazyRow(contentPadding = PaddingValues(horizontal = 12.dp)) { items(CHALDEAN) { p -> FilterChip(p == planet, { planet = p }, { Text((GLYPH[p] ?: "") + " " + p) }, Modifier.padding(end = 4.dp)) } } }
         item { Box(Modifier.fillMaxWidth().height(372.dp).background(Brush.radialGradient(listOf(pc.copy(alpha = 0.35f), Lapis, Obsidian))).damask(metal, 0.09f)

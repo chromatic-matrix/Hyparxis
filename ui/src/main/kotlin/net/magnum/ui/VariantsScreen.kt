@@ -24,7 +24,7 @@ fun loadVariants(ctx: android.content.Context): List<SourceVariant> = runCatchin
 fun VariantsScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val v = remember { loadVariants(ctx) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Both versions", "Verified disagreements in your books, shown side by side", accent, onBack) }
         if (v.isEmpty()) item { Section("None yet", accent) { Text("No verified disagreements in this build.") } }
         items(v) { x -> Section(x.claim.removePrefix("(").substringAfter(") ").ifBlank { x.claim }, accent) {

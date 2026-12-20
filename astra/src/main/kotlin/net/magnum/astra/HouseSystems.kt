@@ -35,7 +35,7 @@ fun HouseSystemsScreen(accent: Color, onBack: () -> Unit) {
     val planets = remember { Natal.positions(eng) }
     val now = remember { ZonedDateTime.now() }
     val nowCusps = remember(sys) { runCatching { Houses.at(sys, eng, now) }.getOrNull() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("House systems", "Your chart divided six ways", accent, onBack) }
         item { Section("Where the planets fall", accent) {
             Text("The house of each planet in each system. A gold number differs from the whole-sign house: there the choice of system changes the reading.", fontSize = 12.sp, color = Dim, lineHeight = 16.sp)

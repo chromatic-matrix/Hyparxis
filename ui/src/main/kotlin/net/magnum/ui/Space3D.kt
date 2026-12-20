@@ -206,7 +206,7 @@ fun FourWorldsScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
                     tp.textSize = 26f * pr.third; drawContext.canvas.nativeCanvas.drawText(worlds[w].second.substringBefore(" ·"), pr.first, pr.second, tp) }
             }
         }
-        Column(Modifier.fillMaxWidth().heightIn(max = 190.dp).verticalScroll(rememberScrollState()).padding(12.dp)) {
+        Column(Modifier.fillMaxWidth().heightIn(max = 190.dp).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(12.dp)) {
             val (w, n) = sel ?: (0 to 6)
             Text("${n}. ${TreeOfLife.SEPHIROTH[n - 1]} in the four worlds", color = accent, fontSize = 14.sp)
             worlds.forEachIndexed { i, (_, label) -> Row(verticalAlignment = Alignment.CenterVertically) {

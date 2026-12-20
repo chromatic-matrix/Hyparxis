@@ -80,7 +80,7 @@ object TestBench {
 fun DataDeskScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope()
     var bench by remember { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }; var reports by remember { mutableStateOf(CrashLog.history(ctx)) }; var arLast by remember { mutableStateOf(ArDiag.last(ctx)) }
-    Column(Modifier.fillMaxSize().background(Night).verticalScroll(rememberScrollState()).padding(16.dp)) {
+    Column(Modifier.fillMaxSize().background(Night).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(16.dp)) {
         Row { Text("Phone check and fault reports", color = Gold, fontSize = 20.sp, modifier = Modifier.weight(1f)); TextButton(onBack) { Text("Close") } }
         Section("Phone check") {
             Text("Looks at what AR and the reminders depend on: power saving, heat, memory, sensors, permissions, cameras and ARCore. It opens no camera and sends nothing.", fontSize = 13.sp, color = Dim)

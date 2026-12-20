@@ -32,7 +32,7 @@ fun ChartReadScreen(accent: Color, onBack: () -> Unit) {
     val rows = remember { books.associate { (id, n) -> n to runCatching { core.minedCorrespondences(id, "") }.getOrDefault(emptyList()).groupBy { it[0] } } }
     fun read(keys: List<String>) = books.flatMap { (_, n) -> keys.mapNotNull { k -> rows[n]?.get(k)?.let { n to it } } }.distinctBy { it.second.first()[0] + it.first }
     val aspects = remember { Natal.natalAspects(pts, 6.0).sortedBy { it.orb } }
-    LazyColumn(Modifier.fillMaxSize().background(Base)) {
+    LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("My chart, read", "Whole-sign houses from ${Natal.format(Natal.ASC)} · book readings, paraphrased", accent, onBack = onBack) }
         item {
             val shem = remember { core.skinnerList("shem_ha_mephorash_72", "angel name") }

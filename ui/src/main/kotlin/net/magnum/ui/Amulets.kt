@@ -70,7 +70,7 @@ fun AmuletsScreen(accent: Color, onBack: () -> Unit, startPlanet: String = "") {
     var tick by remember { mutableIntStateOf(0) }
     val made = remember(tick) { runCatching { udb.list().filter { it.kind == "Amulet" } }.getOrDefault(emptyList()) }
 
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Hebrew amulets", "Swart, The Book of Seals & Amulets", accent, onBack) }
         if (data == null) { item { Section("Not available", accent) { Text("The amulet records could not be read in this build.", fontSize = 13.sp) } }; return@LazyColumn }
         val n = data.items.groupingBy { it.type }.eachCount()

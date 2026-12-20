@@ -40,7 +40,24 @@ object Kept {
     fun placeJson(p: Place): String = JSONObject().put("area", p.area).put("inner", p.inner).put("label", p.label).toString()
     fun placeOf(s: String?): Place? = s?.let { runCatching { JSONObject(it).let { o -> Place(o.getString("area"), o.optString("inner"), o.optString("label")) } }.getOrNull() }
 
+    /** A back stack written as plain strings: each screen is its name then its fields (see ArcanaNav.encode). */
+    fun stackJson(s: List<List<String>>): String = org.json.JSONArray(s.map { org.json.JSONArray(it) }).toString()
+    fun stackOf(s: String?): List<List<String>> = if (s.isNullOrBlank()) emptyList() else runCatching {
+        val a = org.json.JSONArray(s); (0 until a.length()).map { i -> a.getJSONArray(i).let { b -> (0 until b.length()).map { b.getString(it) } } } }.getOrDefault(emptyList())
+
+    /** Scroll places are written as "index,offset"; anything else reads as the top. */
+    fun scrollOf(s: String?): Pair<Int, Int> = s?.split(',')?.takeIf { it.size == 2 }?.let { (a, b) -> (a.toIntOrNull() ?: 0).coerceAtLeast(0) to (b.toIntOrNull() ?: 0).coerceAtLeast(0) } ?: (0 to 0)
+
     class Store(ctx: android.content.Context) {
+        private val scroll = ctx.getSharedPreferences("kept_scroll", android.content.Context.MODE_PRIVATE)
+        /** The whole back stack of an area, kept when the app is closed. */
+        fun stack(area: String): List<List<String>> = stackOf(sp.getString("stack:$area", null))
+        fun setStack(area: String, s: List<List<String>>) = sp.edit().putString("stack:$area", stackJson(s)).apply()
+        /** The scroll place of one list on one screen; [forget] drops every list of a screen that was closed. */
+        fun scroll(key: String): Pair<Int, Int> = scrollOf(scroll.getString(key, null))
+        fun setScroll(key: String, index: Int, offset: Int) { val e = scroll.edit(); if (scroll.all.size > 400) e.clear()
+            if (index == 0 && offset == 0) e.remove(key) else e.putString(key, "$index,$offset"); e.apply() }
+        fun forget(prefix: String) { val e = scroll.edit(); scroll.all.keys.filter { it.startsWith(prefix) }.forEach { e.remove(it) }; e.apply() }
         private val sp = ctx.getSharedPreferences("kept_state", android.content.Context.MODE_PRIVATE)
         fun ritual(key: String): RitualPlace? = sp.getString("rite:$key", null)?.let { runCatching { RitualPlace.of(JSONObject(it)) }.getOrNull() }
         fun rituals(): List<RitualPlace> = sp.all.filterKeys { it.startsWith("rite:") }.values.mapNotNull { runCatching { RitualPlace.of(JSONObject(it as String)) }.getOrNull() }

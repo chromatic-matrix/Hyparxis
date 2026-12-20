@@ -45,7 +45,7 @@ fun TelesmaticScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val table = remember { loadTelesmatic(ctx) }
     var name by TelesmaticState.name
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Telesmatic image", "A figure from the letters of a Hebrew name (Golden Dawn)", accent, onBack) }
         if (table == null) { item { Section("Not available", accent) { Text("The letter table is missing from this build.") } }; return@LazyColumn }
         item { Section("The name", accent) {

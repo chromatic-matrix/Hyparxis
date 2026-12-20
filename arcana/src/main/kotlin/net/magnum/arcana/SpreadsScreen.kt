@@ -41,7 +41,10 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
     replacing?.let { s -> AlertDialog({ replacing = null }, title = { Text("A reading is on the table") }, text = { Text("Lay out ${s.name} instead? The reading on the table is not saved and will be cleared.") },
         confirmButton = { TextButton({ store.clearDraft(); onTable = null; replacing = null; choose(s) }) { Text("New reading") } }, dismissButton = { TextButton({ replacing = null }) { Text("Keep it") } }) }
     var building by rememberSaveable { mutableStateOf(false) }
-    var open by remember { mutableStateOf<Spreads.Reading?>(null) }
+    // the saved reading open, kept on the phone; Recently opened can ask for one (SpreadsNav.open)
+    var openId by net.magnum.ui.rememberKept("spreads:open")
+    LaunchedEffect(SpreadsNav.open.value) { SpreadsNav.open.value?.let { openId = it.toString(); chosen = null; SpreadsNav.open.value = null } }
+    val open = remember(openId, tick) { openId?.toLongOrNull()?.let { id -> store.readings().firstOrNull { it.id == id } } }
     var comparing by remember { mutableStateOf<Pair<Spreads.Reading, Spreads.Reading>?>(null) }
     var pickN by remember { mutableStateOf<Spreads.SourceSpread?>(null) }
 
@@ -57,7 +60,9 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
         androidx.activity.compose.BackHandler { chosen = null; onTable = store.draft(); tick++ }   // Back leaves the table for the list, not the whole Spreads screen
         key(s.key) { ReadingTable(s, names, store, deck, label, toWaite, { chosen = null; onTable = store.draft(); tick++ }, { store.clearDraft(); onTable = null; chosen = null; tick++ }, onCard, onRite) }; return }
     if (building) { SpreadBuilder({ store.saveCustom(it); building = false; tick++ }) { building = false }; return }
-    open?.let { r -> androidx.activity.compose.BackHandler { open = null; tick++ }; SavedReading(r, store, { n, rv -> if (r.deck == Spreads.TAROT || r.deck == Spreads.THOTH) onCard(toWaite(n), rv) }, onRite) { open = null; tick++ }; return }
+    open?.let { r -> androidx.activity.compose.BackHandler { openId = null; tick++ }
+        LaunchedEffect(r.id) { net.magnum.ui.RecentsState.opened(ctx, "reading", "r:${r.id}", r.spread.name + ": " + r.question.ifBlank { r.at.replace('T', ' ') }) }
+        SavedReading(r, store, { n, rv -> if (r.deck == Spreads.TAROT || r.deck == Spreads.THOTH) onCard(toWaite(n), rv) }, onRite) { openId = null; tick++ }; return }
     comparing?.let { (a, b) -> androidx.activity.compose.BackHandler { comparing = null }; CompareReadings(a, b) { comparing = null }; return }
     pickN?.let { s -> var n by remember(s) { mutableIntStateOf(s.cards ?: 3) }
         AlertDialog({ pickN = null }, title = { Text(s.title) }, text = { Column {
@@ -68,7 +73,7 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
 
     val readings = remember(tick) { store.readings() }; val custom = remember(tick) { store.custom() }
     var sel by remember { mutableStateOf(setOf<Long>()) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Spreads and readings", "Choose a spread, shuffle or enter physical cards, keep and compare", Gold, onBack) }
         item { Section("Deck") {
             @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
@@ -86,7 +91,8 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
             Text(s.title + (s.cards?.let { " · $it cards" } ?: ""), Modifier.fillMaxWidth().clickable { pickN = s }.padding(vertical = 7.dp)) } } }
         item { Section("Your own spreads") {
             custom.forEach { s -> Row(verticalAlignment = Alignment.CenterVertically) { Text("${s.name} · ${s.size}", Modifier.weight(1f).clickable { choose(s) }.padding(vertical = 8.dp))
-                TextButton({ store.removeCustom(s.key); tick++ }) { Text("Delete") } } }
+                TextButton({ store.removeCustom(s.key); tick++; net.magnum.ui.UndoState.offer { store.saveCustom(s); tick++ } }) { Text("Delete") } } }
+            if (custom.isEmpty()) Text("None yet. Build one below to lay out your own positions.", color = Dim, fontSize = 13.sp)
             TextButton({ building = true }) { Text("Build a new spread") } } }
         item { TextButton({ ArcanaNav.req.value = Screen.DivJournal }, Modifier.padding(horizontal = 12.dp)) { Text("All divination (geomancy, I Ching, runes, scrying too) →") } }
         item { Section("Your readings") {
@@ -94,11 +100,14 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
             else Text("Tap to open. Tick two to compare.", color = Dim, fontSize = 12.sp)
             readings.forEach { r -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(r.id in sel, { v -> sel = if (v) (sel + r.id).toList().takeLast(2).toSet() else sel - r.id })
-                Column(Modifier.weight(1f).clickable { open = r }.padding(vertical = 6.dp)) { Text("${r.at.replace('T', ' ')} · ${r.spread.name}", fontSize = 13.sp)
+                Column(Modifier.weight(1f).clickable { openId = r.id.toString() }.padding(vertical = 6.dp)) { Text("${r.at.replace('T', ' ')} · ${r.spread.name}", fontSize = 13.sp)
                     if (r.question.isNotBlank()) Text(r.question, fontSize = 12.sp, color = Dim) } } }
             if (sel.size == 2) Button({ val (a, b) = readings.filter { it.id in sel }; comparing = a to b }) { Text("Compare the two") } } }
     }
 }
+
+/** Set by Recently opened: the saved reading to open. */
+object SpreadsNav { val open = mutableStateOf<Long?>(null) }
 
 /** Lay out a spread: question, how the cards are chosen, the table, then save. */
 @Composable
@@ -121,7 +130,7 @@ private fun ReadingTable(s: Spreads.Spread, names: List<String>, store: Spreads.
         TarotCast(names, s.size, s.name, deck = deck?.name ?: if (label == Spreads.THOTH) "thoth" else null, reversalsOverride = deck?.reversals, onDone = { r -> cards = r.cards; receipt = r.receipt }, onCancel = { method = null }); return }
     if (method == Spreads.Method.PHYSICAL && cards.size < s.size) {
         ManualEntry(s.positions[cards.size].label, cards.size + 1, s.size, names.filter { n -> cards.none { it.card == n } }, { cards = cards + it }) { if (cards.isEmpty()) method = null else cards = cards.dropLast(1) }; return }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(s.name, s.source + " · " + label, Gold, done) }
         s.riteId?.let { id -> item { TextButton({ onRite(id) }, Modifier.padding(horizontal = 12.dp)) { Text("The procedure from your book →") } } }
         if (method == null) {
@@ -208,9 +217,9 @@ private fun ManualEntry(position: String, n: Int, of: Int, names: List<String>, 
     Column(Modifier.fillMaxSize()) {
         TopBar("Card $n of $of", position, Gold, back)
         Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            OutlinedTextField(q, { q = it }, Modifier.weight(1f), label = { Text("Find the card") }, singleLine = true)
+            OutlinedTextField(q, { q = it }, Modifier.weight(1f), label = { Text("Find the card") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
             Spacer(Modifier.width(8.dp)); Text("Reversed", fontSize = 12.sp); Switch(rev, { rev = it }) }
-        LazyColumn(Modifier.fillMaxSize()) { val f = names.filter { it.contains(q.trim(), true) }
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) { val f = names.filter { it.contains(q.trim(), true) }
             items(f.size) { i -> Text(f[i], Modifier.fillMaxWidth().clickable { pick(Tarot.Drawn(f[i], rev)) }.padding(horizontal = 16.dp, vertical = 10.dp)) } }
     }
 }
@@ -234,7 +243,7 @@ fun SpreadLayout(s: Spreads.Spread, cards: List<Tarot.Drawn>, tap: (Int) -> Unit
 @Composable
 private fun SavedReading(r: Spreads.Reading, store: Spreads.Store, onCard: (String, Boolean) -> Unit, onRite: (String) -> Unit, back: () -> Unit) {
     var notes by remember { mutableStateOf(r.notes) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(r.spread.name, r.at.replace('T', ' '), Gold, back) }
         if (r.question.isNotBlank()) item { Text(r.question, Modifier.padding(horizontal = 16.dp), color = Gold) }
         r.spread.riteId?.let { id -> item { TextButton({ onRite(id) }, Modifier.padding(horizontal = 12.dp)) { Text("The procedure from your book →") } } }
@@ -244,7 +253,7 @@ private fun SavedReading(r: Spreads.Reading, store: Spreads.Store, onCard: (Stri
         item { GlanceSection(r.cards) }
         item { Column(Modifier.padding(16.dp)) { Text(r.method.label + if (r.receipt.isNotBlank()) " · ${r.receipt}" else "", fontSize = 12.sp, color = Dim)
             OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().padding(top = 8.dp), label = { Text("Notes, and later what came of it") }, minLines = 3)
-            Row { TextButton({ store.save(r.copy(notes = notes)); back() }) { Text("Save notes") }; TextButton({ store.remove(r.id); back() }) { Text("Delete reading") } } } }
+            Row { TextButton({ store.save(r.copy(notes = notes)); back() }) { Text("Save notes") }; TextButton({ store.remove(r.id); back(); net.magnum.ui.UndoState.offer { store.save(r); net.magnum.ui.RecentsState.tick.intValue++ } }) { Text("Delete reading") } } } }
     }
 }
 
@@ -252,7 +261,7 @@ private fun SavedReading(r: Spreads.Reading, store: Spreads.Store, onCard: (Stri
 private fun CompareReadings(a: Spreads.Reading, b: Spreads.Reading, back: () -> Unit) {
     val c = remember(a, b) { Spreads.compare(a, b) }
     fun p(x: Spreads.Profile) = "${x.total} cards: ${x.majors} Major · " + x.suits.entries.joinToString(" · ") { "${it.value} ${it.key}" } + " · ${x.reversed} reversed"
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Compare readings", "${a.at.replace('T', ' ')}  ·  ${b.at.replace('T', ' ')}", Gold, back) }
         item { Section("Cards in both") { Text(c.shared.ifEmpty { listOf("None") }.joinToString(", ")) } }
         item { Section("Only in the first (${a.spread.name})") { Text(c.onlyA.ifEmpty { listOf("None") }.joinToString(", ")); Text(p(c.a), fontSize = 12.sp, color = Dim) } }
@@ -269,7 +278,7 @@ private fun SpreadBuilder(save: (Spreads.Spread) -> Unit, cancel: () -> Unit) {
     val spread = Spreads.Spread("my:" + name.lowercase().replace(Regex("[^a-z0-9]+"), "-").ifBlank { "spread" }, name.ifBlank { "My spread" }, run {
         var slot = -1; pos.mapIndexed { i, (l, m, x) -> val across = x && i > 0; if (!across) slot++
             Spreads.Pos(l, m, (slot % cols).toFloat(), (slot / cols).toFloat(), across) } }, "Your own", custom = true)
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Build a spread", "Name it, add positions in dealing order", Gold, cancel) }
         item { Column(Modifier.padding(16.dp)) {
             OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Spread name") })
@@ -290,11 +299,11 @@ private fun SpreadBuilder(save: (Spreads.Spread) -> Unit, cancel: () -> Unit) {
 private fun DeckMaker(save: (Spreads.Deck) -> Unit, cancel: () -> Unit) {
     var name by rememberSaveable { mutableStateOf("") }; var text by rememberSaveable { mutableStateOf("") }; var rev by rememberSaveable { mutableStateOf(false) }
     val d = Spreads.parseDeck(name, text, rev)
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("New deck", "An oracle deck you own, or one you design", Gold, cancel) }
         item { Column(Modifier.padding(16.dp)) {
             OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text("Deck name") })
-            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().padding(top = 8.dp), minLines = 8, label = { Text("Cards, one a line: Name — meaning") })
+            OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().padding(top = 8.dp), minLines = 8, label = { Text("Cards, one a line: Name — meaning") }, trailingIcon = { net.magnum.ui.ClearButton(text) { text = "" } })
             Row(verticalAlignment = Alignment.CenterVertically) { Checkbox(rev, { rev = it }); Text("Use reversals with this deck", fontSize = 13.sp) }
             Text("${d.cards.size} cards read from the text.", color = Dim, fontSize = 12.sp)
             Button({ save(d) }, enabled = d.name.isNotBlank() && d.name != Spreads.TAROT && d.cards.size >= 2, modifier = Modifier.padding(top = 8.dp)) { Text("Save deck") } } }

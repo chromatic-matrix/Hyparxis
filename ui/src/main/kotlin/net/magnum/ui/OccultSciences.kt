@@ -75,12 +75,12 @@ fun OccultSciencesScreen(accent: Color = Color(0xFFB9A3E0), onBack: () -> Unit) 
     val shown = remember(data, q, art) { data?.first?.filter { a -> (art == null || a.art == art) &&
         (q.isBlank() || a.headword.contains(q, true) || a.summary.contains(q, true) || a.points.contains(q, true)) } ?: emptyList() }
     val shownRules = remember(data, q) { data?.second?.filter { q.isBlank() || it.name.contains(q, true) || it.procedure.contains(q, true) } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Occult Sciences", "The arts of divination · the book's account · paraphrased", onBack = onBack) }
         item { SourceBadge("The Encyclopedia of Occult Sciences (anonymous compiler, intro. M. C. Poinsot)", "", "extracted facts, private study", accent) }
         item { Text("What the book teaches, as its own historical claims; where its tables or worked examples do not add up, the rule says so.",
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Soft, fontSize = 12.sp, fontFamily = BookFont) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find an art, a sign, a planet, a line of the hand…") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find an art, a sign, a planet, a line of the hand…") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(rules, { rules = !rules }, { Text("∑ Calculation rules") })
             arts.forEach { (a, n) -> FilterChip(art == a && !rules, { rules = false; art = if (art == a) null else a }, { Text("$a · $n") }) } } }
@@ -146,12 +146,12 @@ fun SumerianLexiconScreen(accent: Color = Color(0xFFE6CA90), onBack: () -> Unit)
         CoreDb.get(ctx).bookTables(SUMERIAN_ID).firstOrNull { t -> t.cols.any { it.equals("headword", true) } }?.let { sumerianWords(it) } ?: emptyList() }.getOrDefault(emptyList()) } }
     var q by rememberSaveable { mutableStateOf("") }
     val shown = remember(all, q) { all?.filter { q.isBlank() || it.headword.contains(q, true) || it.gloss.contains(q, true) } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Sumerian lexicon", "Halloran · v3.0 · headwords as printed, glosses in our words", onBack = onBack) }
         item { SourceBadge("J. A. Halloran, Sumerian Lexicon, version 3.0 (1999)", "", "extracted facts, private study", accent) }
         item { Text("ñ is g-tilde (the ng sound) and þ is h with underline, as the lexicon prints them. A selection of the entries: gods, temples, cult, stars, numbers and months first.",
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Soft, fontSize = 12.sp, fontFamily = BookFont) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("A Sumerian word or an English meaning (dingir, temple, star…)") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("A Sumerian word or an English meaning (dingir, temple, star…)") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         val a = all
         if (a == null) { item { Text("Opening the lexicon…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         if (a.isEmpty()) { item { Text("The lexicon is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }

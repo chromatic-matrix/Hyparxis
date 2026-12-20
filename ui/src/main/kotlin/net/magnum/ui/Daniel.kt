@@ -76,7 +76,7 @@ fun DanielAlmanacScreen(accent: Color, onBack: () -> Unit, today: LocalDate = Lo
     val data = remember { loadDaniel(ctx) }
     var newYear by DanielState.newYear; var old by DanielState.old; var pick by DanielState.month; var expanded by DanielState.expanded
     val F = remember { DateTimeFormatter.ofPattern("EEE d MMM yyyy") }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Daniel's almanac", "Malhamat Dāniyāl: omens by day, month and year", accent, onBack) }
         if (data == null) { item { Section("Not available", accent) { Text("The almanac data file is missing from this build.") } }; return@LazyColumn }
         item { Section("What this is", accent) {

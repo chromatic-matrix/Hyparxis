@@ -154,7 +154,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
         }
         return
     }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { HallHero("Workshop", "Make, trace, sound and consecrate. Every tool keeps its sources.", 7) }
         item { Text("PRACTICE", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 6.dp)) }
         PRACTICE_TOOLS.chunked(2).forEach { row ->

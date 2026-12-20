@@ -47,7 +47,7 @@ fun ConcordanceScreen(core: CoreDb, onBack: () -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
     var pick by remember { mutableStateOf<String?>(null) }
     val terms = remember(q) { if (q.length >= 2) core.concordTerms(q) else emptyList() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Library concordance", "Where your books mention a name · 2,288 names across 1,046 books", onBack = onBack) }
         item { OutlinedTextField(q, { q = it; pick = null }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Angel, spirit, herb, stone, star, technique…") }, singleLine = true) }
         pick?.let { t -> item { LibraryMentions(core, t, 30) } }

@@ -225,7 +225,7 @@ fun ScryingScreen(accent: Color, onBack: () -> Unit, onRitual: ((String) -> Unit
 
     if (gazing) GazeView(speculum, main, sub, glow, mist, minutes) { secs -> gazing = false; sat = secs }
 
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Scrying", "Mirror · crystal · tattva door", accent, onBack) }
         sat?.let { secs -> item {
             Section("Record the sitting", accent) {

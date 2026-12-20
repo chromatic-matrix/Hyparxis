@@ -57,7 +57,7 @@ fun MiningProgressScreen(accent: Color = Gold, onBack: () -> Unit) {
     val data by produceState<Triple<Int, Int, List<QueueBook>>?>(null) { value = withContext(Dispatchers.IO) { MiningStatus.load(ctx) } }
     var q by rememberSaveable { mutableStateOf("") }
     var show by rememberSaveable { mutableStateOf("all") }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("The Library's Ledger", "How much of your mining plan is done", onBack = onBack) }
         val d = data
         if (d == null) { item { Text("No ledger in this build.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
@@ -78,7 +78,7 @@ fun MiningProgressScreen(accent: Color = Gold, onBack: () -> Unit) {
             Text("Books in the plan that a reader has mined into a record. Your separate uploads have records too, outside this count; a book's tables reach the app at the next build.",
                 color = Dim, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 6.dp, start = 16.dp, end = 16.dp))
         } }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a book") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a book") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             listOf("all" to "All", "mined" to "Mined", "waiting" to "Waiting", "tables" to "With tables in the app").forEach { (k, l) -> FilterChip(show == k, { show = k }, { Text(l) }) } } }
         val shown = list.filter { b -> (q.isBlank() || b.title.contains(q, true)) && when (show) { "mined" -> b.mined; "waiting" -> !b.mined; "tables" -> b.tables > 0; else -> true } }

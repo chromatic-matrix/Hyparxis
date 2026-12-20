@@ -24,7 +24,7 @@ fun TalismanScreen(accent: Color, onBack: () -> Unit) {
     val wins by produceState<List<Pair<ZonedDateTime, ZonedDateTime>>?>(null, planet) {
         value = null; value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { Talisman.windows(eng, planet, now, days = 30) }.getOrDefault(emptyList()) } }
     val fmt = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a"); val hm = DateTimeFormatter.ofPattern("h:mm a")
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Talisman election", "Christopher Warnock's basic recipe · ${eng.place.name}", accent, onBack) }
         item { Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()).padding(horizontal = 8.dp)) { net.magnum.core.CHALDEAN.forEach { p ->
             FilterChip(planet == p, { planet = p }, { Text(p.take(3)) }, Modifier.padding(2.dp)) } } }

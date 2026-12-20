@@ -62,14 +62,14 @@ fun GlossaryScreen(accent: Color = Gold, onBack: () -> Unit) {
     val all by produceState<List<GlossEntry>?>(null) { value = withContext(Dispatchers.IO) { runCatching {
         CoreDb.get(ctx).bookTables(GLOSSARY_ID).firstOrNull { it.title.contains("Glossary", true) }?.let { glossEntries(it) } ?: emptyList() }.getOrDefault(emptyList()) } }
     var q by GlossaryState.query
-    val list = rememberLazyListState(); val scope = rememberCoroutineScope()
+    val list = net.magnum.ui.rememberKeptListState(); val scope = rememberCoroutineScope()
     val es = all
     val shown = remember(es, q) { es?.filter { q.isBlank() || it.term.contains(q, true) || it.definition.contains(q, true) || it.language.contains(q, true) } ?: emptyList() }
     val head = 4  // items before the entries
     LazyColumn(Modifier.fillMaxSize(), state = list) {
         item { TopBar("Occult Glossary", "Purucker · Oriental and Theosophical terms · paraphrased", onBack = onBack) }
         item { SourceBadge("G. de Purucker, Occult Glossary (2nd rev. ed., Theosophical University Press 1996)", "", "extracted facts, private study", accent) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a term or a word in a definition") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a term or a word in a definition") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         item {
             val letters = shown.map { it.term.first().uppercaseChar() }.distinct()
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

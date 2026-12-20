@@ -94,7 +94,7 @@ fun PortaeScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     }
     val rot = if (align) 90f - azimuth else 0f          // clockwise rotation of the plan
     val g = Portae.GATES.first { it.dir == sel }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Portae Angelicae", "The four quarters of the temple", accent, onBack) }
         item { Box(Modifier.fillMaxWidth().aspectRatio(1f).background(Brush.radialGradient(listOf(Lapis, Obsidian))).damask(accent, 0.06f)
             .semantics { contentDescription = "Temple plan, East at the top: Raphael in the East, Michael in the South, Gabriel in the West, Uriel in the North; the six-rayed star at the centre; the twelve signs around. Tap a gate." }

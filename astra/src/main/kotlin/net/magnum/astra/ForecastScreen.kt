@@ -29,7 +29,7 @@ fun ForecastScreen(accent: Color, onBack: () -> Unit) {
         val eng = AstroEngine()
         Forecast.events(eng, java.time.ZonedDateTime.now(eng.place.zone)).map { e -> e to books.flatMap { (who, list) -> Forecast.match(list, e).map { who to it } } }
     } }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Forecast", "Your transits, progressions and lunations with readings from Rushman and Teal", accent, onBack) }
         val d = data
         if (d == null) item { net.magnum.ui.OuroborosLoader("Calculating the year ahead…") }

@@ -78,7 +78,7 @@ private fun DreamJournalBody(core: CoreDb, appVersion: String, onBack: () -> Uni
     var type by rememberSaveable { mutableStateOf("ordinary") }
     val types = listOf("ordinary", "vivid", "recurring", "nightmare", "lucid", "incubated", "hypnagogic")
     fun record(e: LedgerEntry) = PromptPack.dreamInput(e.notes, e.intent, e.title, e.sky, e.outcome)
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Dream journal", "Record first, interpret later · ${past.size} dreams", onBack = onBack) }
         item { Section("New dream") {
             Text("Write it down before anything else. Your prompt's rule: feelings and your own associations come before symbol dictionaries.", fontSize = 12.sp, color = Dim)

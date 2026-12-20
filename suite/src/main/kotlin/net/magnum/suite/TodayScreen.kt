@@ -113,6 +113,9 @@ fun TodayScreen() {
             Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 androidx.compose.material3.TextButton({ SuiteNav.goTo(p) }, Modifier.weight(1f)) { Text(line, color = Gold) }
                 androidx.compose.material3.TextButton({ SuiteNav.resume.value = null }) { Text("Dismiss", color = Soft, fontSize = 12.sp) } } } } }
+        cItem(null) { Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+            androidx.compose.material3.TextButton({ net.magnum.ui.RecentsState.open.value = true }) { Text("Recently opened", color = Gold) }
+            androidx.compose.material3.TextButton({ net.magnum.ui.FavState.open.value = true }) { Text("Favourites", color = Gold) } } }
         cItem(null) { val rite = remember(now.minute / 5) { net.magnum.core.Kept.latest(net.magnum.core.Kept.Store(ctx).rituals(), System.currentTimeMillis()) }
             rite?.let { r -> androidx.compose.material3.TextButton({ SuiteNav.library("arcana://ritual/" + r.key) }, Modifier.padding(horizontal = 12.dp)) {
                 Text("Continue: ${r.name}, step ${r.step + 1} of ${r.total}", color = Gold) } } }

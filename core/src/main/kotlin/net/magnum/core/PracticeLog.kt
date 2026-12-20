@@ -58,6 +58,8 @@ object PracticeLog {
     fun setOutcome(ctx: Context, at: ZonedDateTime, outcome: String) = saveAll(ctx, all(ctx).map { if (it.at == at) it.copy(outcome = outcome) else it })
     fun setCheck(ctx: Context, at: ZonedDateTime, stage: String, note: String) = saveAll(ctx, all(ctx).map { if (it.at == at) it.copy(checks = it.checks + (stage to note)) else it })
     fun delete(ctx: Context, at: ZonedDateTime) = saveAll(ctx, all(ctx).filterNot { it.at == at })
+    /** Put a deleted entry back (Undo), newest first as before. */
+    fun restore(ctx: Context, e: PracticeEntry) = saveAll(ctx, (all(ctx).filterNot { it.at == e.at } + e).sortedByDescending { it.at })
 
     /** Consecutive days with at least one session, ending today (or yesterday, so a streak is not lost before today's practice). */
     fun streak(days: Set<LocalDate>, today: LocalDate): Int {

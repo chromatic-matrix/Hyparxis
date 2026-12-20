@@ -59,7 +59,7 @@ fun GoetiaConcordanceScreen(accent: Color = Color(0xFFC9A35A), start: Int = 1, o
     var n by rememberSaveable { mutableStateOf(start.coerceIn(1, 72)) }
     val names = remember(tables) { (1..72).associateWith { k -> tables?.let { goetiaEntries(it, k) }?.firstOrNull { it.name.isNotBlank() }?.name.orEmpty() } }
     val entries = remember(tables, n) { tables?.let { goetiaEntries(it, n) } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Goetia concordance", "The 72 spirits · every book side by side · as each book states", onBack = onBack) }
         item {
             LazyRow(Modifier.fillMaxWidth().padding(vertical = 6.dp), contentPadding = PaddingValues(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {

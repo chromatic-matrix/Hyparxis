@@ -58,7 +58,7 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
     val step = steps.getOrElse(i) { "" }; val reps = StepCues.reps(step); val mins = StepCues.minutes(step)
     // Ritual mode (owner, 15 Dec 2026): three switches, all off until he turns them on, and remembered. Nothing here is automatic.
     val sp = remember { ctx.getSharedPreferences("ritual_mode", android.content.Context.MODE_PRIVATE) }
-    var hands by remember { mutableStateOf(sp.getBoolean("hands", false)) }; var speak by remember { mutableStateOf(sp.getBoolean("speak", false)) }; var big by remember { mutableStateOf(sp.getBoolean("big", false)) }
+    var hands by remember { mutableStateOf(sp.getBoolean("hands", false)) }; var speak by remember { mutableStateOf(sp.getBoolean("speak", false)) }; var big by remember { mutableStateOf(sp.getBoolean("big", false)) }; var buzzOn by remember { mutableStateOf(sp.getBoolean("buzz", true)) }
     fun advance() { if (done != null) return
         if (i < steps.size - 1) i++ else { val m = ((System.currentTimeMillis() - started) / 60_000).toInt()
             val e = PracticeLog.log(ctx, name, riteId, m); PracticeLogState.reset(); kept.clearRitual(keyR); done = "Logged in your practice journal: hour of ${e.hourRuler}, Moon in ${e.moonSign}, $m min." } }
@@ -68,7 +68,7 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
     fun keep() { if (done == null && offer == net.magnum.core.Kept.Offer.NONE && (i > 0 || timer > 0)) kept.saveRitual(net.magnum.core.Kept.RitualPlace(keyR, name, i, steps.size, timer, System.currentTimeMillis())) }
     LaunchedEffect(i, running, timer / 10, offer) { keep() }
     DisposableEffect(Unit) { onDispose { keep() } }
-    LaunchedEffect(running, i) { var ticked = false; while (running && timer > 0) { delay(1000); timer--; ticked = true }; if (timer == 0) { running = false; if (ticked && hands) advance() } }
+    LaunchedEffect(running, i) { var ticked = false; while (running && timer > 0) { delay(1000); timer--; ticked = true }; if (timer == 0) { running = false; if (ticked && buzzOn) buzz(ctx); if (ticked && hands) advance() } }
     // hands-free: a knock on the table beside the phone (felt by the accelerometer; no microphone)
     DisposableEffect(hands) { val sm = ctx.getSystemService(android.content.Context.SENSOR_SERVICE) as android.hardware.SensorManager; val det = net.magnum.core.KnockDetector()
         val l = object : android.hardware.SensorEventListener { override fun onSensorChanged(e: android.hardware.SensorEvent) { if (det.feed(e.timestamp / 1_000_000L, e.values[0], e.values[1], e.values[2])) advance() }
@@ -102,11 +102,12 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 FilterChip(hands, { hands = !hands; sp.edit().putBoolean("hands", hands).apply() }, { Text("Hands-free") }, Modifier.padding(end = 6.dp))
                 FilterChip(speak, { speak = !speak; sp.edit().putBoolean("speak", speak).apply() }, { Text("Read aloud") }, Modifier.padding(end = 6.dp))
-                FilterChip(big, { big = !big; sp.edit().putBoolean("big", big).apply() }, { Text("Large type") }) }
+                FilterChip(big, { big = !big; sp.edit().putBoolean("big", big).apply() }, { Text("Large type") }, Modifier.padding(end = 6.dp))
+                FilterChip(buzzOn, { buzzOn = !buzzOn; sp.edit().putBoolean("buzz", buzzOn).apply() }, { Text("Buzz when a timer ends") }) }
             if (hands) Text("Hands-free: tap anywhere, press volume down, or knock on the table beside the phone for the next step. Volume up goes back. A step's timer moves on by itself when it ends.", color = Dim, fontSize = 12.sp)
             if (speak) Text("Steps are read in the phone's own voice. Names that carry a pronunciation note are shown, not spoken.", color = Dim, fontSize = 12.sp)
             Text("Step ${i + 1} of ${steps.size}", color = Dim, fontSize = 13.sp)
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.Center) {
+            Column(Modifier.weight(1f).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.Center) {
                 Text(step, fontSize = if (big) 34.sp else 22.sp, lineHeight = if (big) 45.sp else 31.sp, color = Ink)
                 val g = remember(step) { net.magnum.core.StepGuide.guide(step) }
                 if (g.figure != null || g.poses.isNotEmpty() || g.says.isNotEmpty()) {

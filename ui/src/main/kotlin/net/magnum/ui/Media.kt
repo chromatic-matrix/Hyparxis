@@ -66,7 +66,7 @@ fun PlanetMedia(planet: String, only: Set<String>? = null, title: String = "Watc
 fun MediaScreen(onBack: () -> Unit) {
     val ctx = LocalContext.current
     val (planets, general) = remember { MediaIndex.load(ctx) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Watch and listen", "${planets.values.sumOf { it.size } + general.size} videos from your playlist", onBack = onBack) }
         general.groupBy { it.kind }.forEach { (k, l) -> item { Section(k) { l.forEach { MediaRow(it) } } } }
         listOf("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn").forEach { p -> item { PlanetMedia(p) } }

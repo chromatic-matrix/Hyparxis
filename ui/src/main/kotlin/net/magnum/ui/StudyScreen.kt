@@ -105,7 +105,7 @@ private fun days(d: Int) = when { d <= 1 -> "1 day"; d < 31 -> "$d days"; d < 36
 @Composable
 private fun DecksTab(decks: List<Study.Deck>, store: Study.Store, accent: Color, tick: Int, changed: () -> Unit) {
     var active by remember(tick) { mutableStateOf(store.activeDecks()) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("New cards a day: ${store.newPerDay}", Modifier.weight(1f))
             TextButton({ store.newPerDay = (store.newPerDay - 5).coerceAtLeast(0); changed() }) { Text("−5") }
@@ -131,7 +131,7 @@ private fun DecksTab(decks: List<Study.Deck>, store: Study.Store, accent: Color,
 @Composable
 private fun CurriculumTab(byKey: Map<String, Study.Deck>, store: Study.Store, accent: Color, tick: Int, changed: () -> Unit) {
     var free by remember(tick) { mutableStateOf(store.noPressure) }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Switch(free, { free = it; store.noPressure = it; changed() }); Text("  No-pressure mode: every module open", fontSize = 13.sp) }
             if (!free) Text("Modules open when the ones they build on are 60% mastered.", Modifier.padding(horizontal = 14.dp), fontSize = 12.sp, color = Dim) }
@@ -156,7 +156,7 @@ private fun QuizTab(decks: List<Study.Deck>, store: Study.Store, accent: Color) 
     var i by remember { mutableIntStateOf(0) }; var picked by remember { mutableStateOf<Int?>(null) }; var score by remember { mutableIntStateOf(0) }
     val d = deck
     if (d == null || qs.isEmpty()) {
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { Text("Choose a deck: ten questions, four choices each, drawn from the same deck.", Modifier.padding(14.dp), color = Dim, fontSize = 12.sp) }
             items(decks.filter { it.cards.map { c -> c.back }.distinct().size >= 4 }) { dk ->
                 Text("${dk.title}  ·  ${dk.cards.size} cards", Modifier.fillMaxWidth().clickable { deck = dk; qs = Study.quiz(dk, 10); i = 0; picked = null; score = 0 }.padding(14.dp)) }
@@ -182,7 +182,7 @@ private fun ProgressTab(decks: List<Study.Deck>, store: Study.Store, accent: Col
     val ctx = LocalContext.current
     val log = remember(tick) { store.log(30, Study.today()) }
     val total = log.sumOf { it.second }; val ok = log.sumOf { it.third }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { Section("Last 30 days", accent) {
             Text("$total reviews · ${if (total > 0) ok * 100 / total else 0}% recalled", fontSize = 13.sp)
             val mx = (log.maxOfOrNull { it.second } ?: 1).coerceAtLeast(1)

@@ -52,7 +52,7 @@ fun GrimoireHalls(all: List<Tile>) {
     val byTitle = remember(tiles) { tiles.associateBy { it.title } }
     val track: (Tile) -> Tile = { t -> t.copy(go = { recent = (listOf(t.title) + recent.filter { it != t.title }).take(6); sp.edit().putString("recent", recent.joinToString("|")).apply(); t.go() }) }
     Column {
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a tool, table or book") }, singleLine = true)
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a tool, table or book") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         if (q.isNotBlank()) {
             val hits = all.filter { (it.title + " " + it.sub).contains(q.trim(), ignoreCase = true) }
             if (hits.isEmpty()) Text("Nothing by that name. The Library tab searches inside your books.", Modifier.padding(16.dp), fontSize = 13.sp, color = Dim) else GrimoireTiles(hits.map(track))

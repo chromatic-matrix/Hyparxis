@@ -129,13 +129,15 @@ sealed interface Screen {
 fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
     val ctx = LocalContext.current
     val core = remember { CoreDb.get(ctx) }
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var tab by net.magnum.ui.rememberKeptInt("arc:tab", 0)            // kept on the phone too (owner, 20 Dec 2026, second pass)
     // The back stack lives for the whole run of the app, not in this composable: leaving the Grimoire for another area or an overlay
     // used to drop it, so every return started over at the hall (owner, 20 Dec 2026).
     val stack = ArcanaNav.stack
-    var lastTop by rememberSaveable { mutableStateOf("") }
-    LaunchedEffect(Unit) { if (stack.isEmpty()) RESTORABLE[lastTop]?.let { stack.add(it) } }
-    LaunchedEffect(stack.lastOrNull()) { lastTop = stack.lastOrNull()?.let { t -> if (RESTORABLE.containsKey(t.toString())) t.toString() else "" } ?: "" }
+    remember { ArcanaNav.loadKept(ctx) }                 // the whole stack as it was when the app was last closed
+    // written to the phone on every move, so closing the app keeps the whole back stack (owner, 20 Dec 2026, second pass)
+    val stackNow = stack.toList()
+    LaunchedEffect(stackNow) { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { net.magnum.core.Kept.Store(ctx).setStack("GRIMOIRE", stackNow.map(ArcanaNav::encode)) } } }
+    LaunchedEffect(stackNow.lastOrNull()) { stackNow.lastOrNull()?.let { t -> kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { ArcanaNav.noteOpened(ctx, core, t) } } } }
     fun push(s: Screen) { stack.add(s); if (stack.size > 40) stack.removeRange(0, stack.size - 40) }   // back history capped at 40 screens: hundreds of pages opened in one session kept every one alive
     LaunchedEffect(ArcanaNav.req.value) { ArcanaNav.req.value?.let { push(it); ArcanaNav.req.value = null } }
     // Deep links: arcana://ritual/<id>, arcana://entity/<id>, arcana://today, arcana://rituals, arcana://library
@@ -182,11 +184,13 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
             val top = stack.lastOrNull()
             // Each place in the stack keeps its own saved state (scroll position, rememberSaveable values) while other screens are on top of it,
             // so Back returns to where you were, not to the top of a fresh screen.
-            fun pop() { if (stack.isNotEmpty()) { val k = "${stack.lastIndex}|${stack.last()}"; stack.removeAt(stack.lastIndex); holder.removeState(k) } }
+            fun pop() { if (stack.isNotEmpty()) { val k = "${stack.lastIndex}|${stack.last()}"; stack.removeAt(stack.lastIndex); holder.removeState(k); net.magnum.core.Kept.Store(ctx).forget("g:$k|") } }
             if (top != null) {
                 BackHandler { pop() }
                 val back = { pop() }
                 holder.SaveableStateProvider("${stack.lastIndex}|$top") {
+                CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "g:${stack.lastIndex}|$top") {
+                Box(Modifier.fillMaxSize()) {
                 when (top) {
                     is Screen.Kind -> KindList(core, top.kind, back) { push(Screen.Ent(it)) }
                     is Screen.Ent -> EntityPage(core, top.id, back, { push(Screen.Ent(it)) }, { push(Screen.Rit(it)) }, { push(Screen.Hymn(it)) }, onSpirit = { push(Screen.Spirit(it)) }) { id, t -> push(Screen.Book(id, t)) }
@@ -258,10 +262,15 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
                     is Screen.T777Col -> Col777(core, top.col, back)
                     else -> {}
                 }
+                remember(top) { ArcanaNav.favOf(core, top) }?.let { (kind, label) -> Box(Modifier.align(Alignment.TopEnd).padding(top = 14.dp, end = 6.dp)) {
+                    if (top is Screen.Rit) RitualStar(top.id, label) else net.magnum.ui.FavStar(kind, ArcanaNav.ref(top), label) } }
+                }
+                }
                 }
                 return@Surface
             }
             holder.SaveableStateProvider("home") {
+            CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "g:home$tab") {
             Scaffold(containerColor = Base, bottomBar = { BottomTabs(listOf("Grimoire", "Rituals", "Notes", "Library"), tab) { tab = it } }) { pad ->
                 Box(Modifier.padding(pad)) {
                     when (tab) {
@@ -273,6 +282,7 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
                 }
             }
             }
+            }
         }
     }
 }
@@ -280,7 +290,7 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
 @Composable
 fun Grimoire(core: CoreDb, onRitual: (String) -> Unit, onGoetia: () -> Unit, onSkinner: () -> Unit, onTreasure: () -> Unit, onLang: () -> Unit, onTree: () -> Unit, on777: () -> Unit, onHymn: (Int) -> Unit, onTarot: () -> Unit, onGeo: () -> Unit, onPents: () -> Unit, onPrefs: () -> Unit, onKameas: () -> Unit, onOlympic: () -> Unit, onMateria: () -> Unit, onIChing: () -> Unit, onDreams: () -> Unit, onSeals: () -> Unit, onRunes: () -> Unit, onSigil: () -> Unit, onLibrary: () -> Unit, onSymbols: () -> Unit, onKind: (String) -> Unit) {
     val kinds = remember { core.kinds() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { net.magnum.ui.ChapterHero("Grimoire", "Arcana Magnum · the living grimoire · ${kinds.sumOf { it.second }} entries",
             "Ars longa, vita brevis · the art is long, life is short", net.magnum.core.DAY_RULER[java.time.LocalDate.now(net.magnum.core.Settings.current.zone).dayOfWeek] ?: "Sun") }
         item { VisualShelf(listOf(
@@ -314,7 +324,62 @@ object ArcanaNav { val req = mutableStateOf<Screen?>(null); val stack = mutableS
     fun place(core: CoreDb): Pair<String, String>? = when (val t = stack.lastOrNull()) { null -> null
         is Screen.Rit -> "ritual/${t.id}" to (core.ritual(t.id)?.name ?: "a rite")
         else -> t.toString().takeIf { RESTORABLE.containsKey(it) }?.let { it to it.replace(Regex("(?<=[a-z0-9])(?=[A-Z0-9])"), " ").lowercase().replaceFirstChar { c -> c.uppercase() } } }
-    fun restore(inner: String) { if (inner.startsWith("ritual/")) req.value = Screen.Rit(inner.removePrefix("ritual/")) else RESTORABLE[inner]?.let { req.value = it } }
+    fun restore(inner: String) { (if (inner.startsWith("ritual/")) Screen.Rit(inner.removePrefix("ritual/")) else RESTORABLE[inner])?.let { if (stack.lastOrNull() != it) req.value = it } }
+
+    /** A screen as plain strings for the phone (name, then fields), and back; null for a name no longer known. */
+    fun encode(s: Screen): List<String> = when (s) {
+        is Screen.Kind -> listOf("Kind", s.kind); is Screen.Ent -> listOf("Ent", s.id); is Screen.Rit -> listOf("Rit", s.id)
+        is Screen.Book -> listOf("Book", s.id, s.title); is Screen.Pent -> listOf("Pent", s.planet, s.num.toString()); is Screen.GeoFig -> listOf("GeoFig", s.name)
+        is Screen.Card -> listOf("Card", s.name, s.reversed.toString()); is Screen.Booklet -> listOf("Booklet", s.page.toString()); is Screen.Spirit -> listOf("Spirit", s.n.toString())
+        is Screen.SkinnerTbl -> listOf("SkinnerTbl", s.code); is Screen.Hymn -> listOf("Hymn", s.num.toString())
+        is Screen.T777Row -> listOf("T777Row", s.row, s.label); is Screen.T777Col -> listOf("T777Col", s.col)
+        else -> listOf(s.toString())
+    }
+    fun decode(l: List<String>): Screen? = runCatching { when (l[0]) {
+        "Kind" -> Screen.Kind(l[1]); "Ent" -> Screen.Ent(l[1]); "Rit" -> Screen.Rit(l[1]); "Book" -> Screen.Book(l[1], l[2]); "Pent" -> Screen.Pent(l[1], l[2].toInt())
+        "GeoFig" -> Screen.GeoFig(l[1]); "Card" -> Screen.Card(l[1], l[2].toBoolean()); "Booklet" -> Screen.Booklet(l[1].toInt()); "Spirit" -> Screen.Spirit(l[1].toInt())
+        "SkinnerTbl" -> Screen.SkinnerTbl(l[1]); "Hymn" -> Screen.Hymn(l[1].toInt()); "T777Row" -> Screen.T777Row(l[1], l[2]); "T777Col" -> Screen.T777Col(l[1])
+        "Home" -> Screen.Home
+        else -> RESTORABLE[l[0]]
+    } }.getOrNull()
+    /** The route that reopens one screen, for Recently opened and Favourites ("g:" then the screen as JSON). */
+    fun ref(s: Screen): String = "g:" + net.magnum.core.Kept.stackJson(listOf(encode(s)))
+    fun ofRef(ref: String): Screen? = if (!ref.startsWith("g:")) null else net.magnum.core.Kept.stackOf(ref.removePrefix("g:")).firstOrNull()?.let(::decode)
+
+    private var loaded = false
+    /** Once a run: the whole back stack kept from the last run, under whatever was opened before it (a route, "Back to where you were"). */
+    fun loadKept(ctx: android.content.Context) { if (loaded) return; loaded = true
+        val kept = runCatching { net.magnum.core.Kept.Store(ctx).stack("GRIMOIRE").mapNotNull(::decode) }.getOrDefault(emptyList())
+        if (kept.isNotEmpty()) { val now = stack.toList(); stack.clear(); stack.addAll(kept.takeLast(40)); now.forEach { if (stack.lastOrNull() != it) stack.add(it) } } }
+    /** Tests: the next ArcanaApp starts clean. */
+    fun forget() { stack.clear(); loaded = true }
+
+    /** The kind of favourite and its label for screens that can be starred; null for the rest. */
+    fun favOf(core: CoreDb, s: Screen): Pair<String, String>? = when (s) {
+        is Screen.Rit -> "ritual" to (core.ritual(s.id)?.name ?: s.id)
+        is Screen.Ent -> (core.entity(s.id)?.let { (if (it.kind.contains("SPIRIT", true) || it.kind.contains("ANGEL", true) || it.kind.contains("DEMON", true)) "spirit" else "corr") to it.name }) ?: ("corr" to s.id)
+        is Screen.Spirit -> "spirit" to (runCatching { core.goetia().firstOrNull { it[0] == s.n.toString() }?.get(1) }.getOrNull() ?: "Goetia spirit ${s.n}")
+        is Screen.Card -> "card" to s.name
+        is Screen.Book -> "book" to s.title
+        is Screen.T777Row -> "corr" to "777: ${s.label}"
+        is Screen.Hymn -> "prayer" to (runCatching { core.hymn(s.num)?.get(1) }.getOrNull()?.let { "Hymn ${s.num}: $it" } ?: "Hymn ${s.num}")
+        else -> null
+    }
+    /** Notes a page in Recently opened (rituals, prayers, books, cards, spirits, correspondences). */
+    fun noteOpened(ctx: android.content.Context, core: CoreDb, s: Screen) {
+        favOf(core, s)?.let { (kind, label) -> net.magnum.ui.RecentsState.opened(ctx, kind, ref(s), label) }
+    }
+}
+
+/** The ritual star on a rite's page: the same star as in the ritual library (one store, RitualBrowserState). */
+@Composable
+private fun RitualStar(id: String, label: String) {
+    val ctx = LocalContext.current
+    val st = net.magnum.ui.RitualBrowserState
+    remember { st.load(ctx) }
+    val on = id in st.favourites
+    IconButton({ st.toggleFavourite(ctx, id); net.magnum.ui.FavState.tick.intValue++ }, Modifier.semantics { contentDescription = if (on) "Remove $label from favourites" else "Add $label to favourites" }) {
+        Text(if (on) "★" else "☆", color = if (on) Gold else net.magnum.ui.Dim, fontSize = 22.sp) }
 }
 
 data class ShelfCard(val image: String, val title: String, val sub: String, val go: () -> Unit)
@@ -404,7 +469,7 @@ fun KindRow(core: CoreDb, k: String, name: String, n: Int, onClick: () -> Unit) 
 fun KindList(core: CoreDb, kind: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
     val list = remember(kind) { core.entitiesInOrder(kind) }
     val faces = remember(kind) { core.dossierFaces(kind) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(KIND_NAME[kind] ?: kind, "${list.size} entries · seals, correspondences, prayers", onBack = onBack) }
         if (kind == "NAME") item { Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             // Rosarium Planetarum: the seven names as the sides of a heptagon, their Theban forms as the heptagram within
@@ -429,7 +494,7 @@ fun EntityPage(core: CoreDb, id: String, onBack: () -> Unit, onEntity: (String) 
     val links = remember(id) { core.links(id) }
     val books = remember(id) { core.mentions(id) }
     val notes = remember(id) { core.mined("\"${e.name}\"", null, 12).ifEmpty { core.mined("\"${e.name} ", null, 12) } }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(e.name, "${KIND_NAME[e.kind] ?: e.kind} · layer ${e.layer}", onBack = onBack) }
         item { EntryHero(e, core, dossier) }
         // The 144 (Moone): the Shem angel's seal and psalm verse with its Goetia pair, or the spirit's enn with its Shem pair
@@ -471,8 +536,8 @@ fun Library(core: CoreDb, onBook: (String, String) -> Unit) {
     val list = remember(q) { core.sources(q) }
     Column {
         TopBar("Library", "Your uploaded books, by value")
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search title, author, subject") }, singleLine = true)
-        LazyColumn {
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search title, author, subject") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             items(list) { (id, t, cat) ->
                 Column(Modifier.fillMaxWidth().clickable { onBook(id, t) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
                     Text(t, fontSize = 15.sp); Text("$cat · $id", color = Dim, fontSize = 12.sp)
@@ -485,7 +550,7 @@ fun Library(core: CoreDb, onBook: (String, String) -> Unit) {
 @Composable
 fun BookPage(core: CoreDb, id: String, title: String, onBack: () -> Unit) {
     val ol = remember(id) { core.outline(id) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(title, id, onBack = onBack) }
         if (ol.isEmpty()) item { Text("No outline yet (book cards cover the top 500).", Modifier.padding(16.dp)) }
         items(ol) { (t, p) -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) { Text(t, Modifier.weight(1f), fontSize = 14.sp); Text(p?.toString() ?: "", color = Gold) } }
@@ -542,10 +607,10 @@ fun Notes(core: CoreDb, onBook: (String, String) -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
     var sec by remember { mutableStateOf<String?>(null) }
     val hits = remember(q, sec) { if (q.length < 2 && sec == null) emptyList() else core.mined(q, sec, 150) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Notes from your books", "${sections.sumOf { it.second }} mined notes, each with book and page") }
         item {
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search: Jupiter, frankincense, Hekate, waxing…") }, singleLine = true)
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search: Jupiter, frankincense, Hekate, waxing…") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
             androidx.compose.foundation.lazy.LazyRow(Modifier.padding(horizontal = 8.dp)) {
                 items(sections) { (s, n) -> FilterChip(sec == s, { sec = if (sec == s) null else s }, { Text("${s.replace('_', ' ')} $n", fontSize = 12.sp) }, Modifier.padding(2.dp)) }
             }
@@ -566,10 +631,10 @@ fun Table777(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit, 
     val rows = remember { core.t777Rows() }
     var q by rememberSaveable { mutableStateOf("") }
     val hits = remember(q) { if (q.length < 2) emptyList() else core.t777Search(q) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Liber 777", "${rows.size} rows of the Key Scale", onBack = onBack) }
         item {
-            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search cells: Mars, ruby, Horus, almond…") }, singleLine = true)
+            OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search cells: Mars, ruby, Horus, almond…") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
             Text(NOTE_777, Modifier.padding(horizontal = 14.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim)
         }
         if (q.length >= 2) {
@@ -589,7 +654,7 @@ fun Table777(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit, 
 @Composable
 fun Row777(core: CoreDb, row: String, label: String, onBack: () -> Unit, onCol: (String) -> Unit) {
     val cells = remember(row) { core.t777Row(row) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(label, "${cells.size} columns · tap a column to compare rows", onBack = onBack) }
         items(cells) { c ->
             Column(Modifier.fillMaxWidth().clickable { onCol(c[0]) }.padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -607,7 +672,7 @@ fun Row777(core: CoreDb, row: String, label: String, onBack: () -> Unit, onCol: 
 fun Col777(core: CoreDb, col: String, onBack: () -> Unit) {
     val cells = remember(col) { core.t777Col(col) }
     val title = remember(col) { core.t777ColTitle(col) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Col. $col", title, onBack = onBack) }
         items(cells) { c ->
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
@@ -639,7 +704,7 @@ fun HymnOfTheDay(core: CoreDb, onHymn: (Int) -> Unit) {
 @Composable
 fun HymnList(core: CoreDb, onBack: () -> Unit, onOpen: (Int) -> Unit) {
     val all = remember { core.hymns() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Orphic Hymns", "${all.size} hymns · Dunn numbering", onBack = onBack) }
         items(all) { h ->
             Column(Modifier.fillMaxWidth().clickable { onOpen(h[0].toInt()) }.padding(horizontal = 16.dp, vertical = 10.dp)) {
@@ -654,7 +719,7 @@ fun HymnList(core: CoreDb, onBack: () -> Unit, onOpen: (Int) -> Unit) {
 @Composable
 fun HymnPage(core: CoreDb, num: Int, onBack: () -> Unit) {
     val h = remember(num) { core.hymn(num) } ?: return
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("${h[0]}. ${h[1]}", h[5].ifBlank { "Orphic hymn" }, onBack = onBack) }
         item {
             Section("Use") {
@@ -698,7 +763,7 @@ fun GeomancyScreen(core: CoreDb, onBack: () -> Unit, onFig: (String) -> Unit) {
     var saved by GeoSession::saved
     val rnd = rememberPool()
     var struck by GeoSession::struck                                  // points in each line made on the tray
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Geomancy", "Shield and house chart · Greer", onBack = onBack) }
         item {
             Section("Question") {
@@ -785,7 +850,7 @@ fun GeoFigurePage(core: CoreDb, name: String, onBack: () -> Unit) {
     val f = remember(name) { core.geoFigures().firstOrNull { it.first == name } } ?: return
     val sk = remember(name) { core.skinnerFor("Geomantic figure $name") }
     val gdj = remember(name) { runCatching { core.minedCorrespondences("ARCHIVE-BOOK-GDQ-0418", "Geomantic figure $name") }.getOrDefault(emptyList()) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(f.first, f.third.firstOrNull { it[0] == "translation" }?.get(1) ?: "Geomantic figure", onBack = onBack) }
         item { Box(Modifier.fillMaxWidth().padding(12.dp), contentAlignment = androidx.compose.ui.Alignment.Center) { GeoDots(f.second, 22) } }
         if (sk.isNotEmpty()) item { Section("Skinner, Complete Magician's Tables (default)") {
@@ -814,7 +879,7 @@ private fun figNo(planet: String, n: Int): Int = 11 + listOf("Saturn" to 7, "Jup
 @Composable
 fun PentacleList(core: CoreDb, onBack: () -> Unit, onOpen: (String, Int) -> Unit) {
     val all = remember { core.pentacles() }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Pentacles of Solomon", "${all.size} pentacles · seven planets", onBack = onBack) }
         var last = ""
         all.forEach { p ->
@@ -837,7 +902,7 @@ fun PentacleList(core: CoreDb, onBack: () -> Unit, onOpen: (String, Int) -> Unit
 fun PentaclePage(core: CoreDb, planet: String, num: Int, onBack: () -> Unit) {
     val p = remember(planet, num) { core.pentacles().firstOrNull { it.planet == planet && it.num == num } } ?: return
     val ctx = LocalContext.current
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("${p.planet} ${p.num}: ${p.title}", "Pentacle of Solomon", onBack = onBack) }
         item { AssetFigure("pentacles/${p.planet.lowercase()}_${p.num}.webp", "Mathers, The Key of Solomon (1889, public domain), plate: Figure ${figNo(p.planet, p.num)}") }
         item { val v = remember(planet, num) { MediaIndex.load(ctx).first[planet]?.firstOrNull { it.kind == "pentacle" && it.num == num } }
@@ -902,7 +967,7 @@ fun KameaScreen(core: CoreDb, onBack: () -> Unit) {
     val values = if (useHebrew) hebrew.map { it.value } else Kamea.prepare(latin, prep, if (kabbalah) Kamea::englishKabbalah else Kamea::western)
     val tr = remember(values, grid, full) { Kamea.trace(values, grid, full) }
     val col = PLANET_COLOR[planet] ?: Gold
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Magic squares", "Kamea of $planet · ${grid.size}×${grid.size} · every line sums to ${grid.size * (grid.size * grid.size + 1) / 2}", onBack = onBack) }
         item { androidx.compose.foundation.lazy.LazyRow(Modifier.padding(horizontal = 8.dp)) { items(CHALDEAN) { p -> FilterChip(planet == p, { planet = p; saved = false }, { Text("${GLYPH[p] ?: ""} $p") }, Modifier.padding(2.dp)) } } }
         item {

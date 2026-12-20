@@ -142,7 +142,7 @@ fun TarotCast(names: List<String>, count: Int, title: String, without: Set<Strin
         scope.launch { repeat(3) { riffleAnim.snapTo(0.01f); riffleAnim.animateTo(1f, tween(300)) } } }
     Dialog(onCancel, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize().stirTouches(pool), color = Base) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 28.dp)) {
+            Column(Modifier.verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(bottom = 28.dp)) {
                 TopBar(title, "Your own pack, face down · ${names.size - without.size} cards", onBack = onCancel)
                 Section("Before you begin") {
                     WAITE_NOTES.forEachIndexed { i, n -> Text("${i + 1}. $n", Modifier.padding(vertical = 2.dp), fontSize = 13.sp, fontStyle = FontStyle.Italic, lineHeight = 18.sp) }

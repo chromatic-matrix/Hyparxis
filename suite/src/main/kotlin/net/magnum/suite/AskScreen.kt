@@ -43,7 +43,7 @@ fun AskScreen(onSearch: () -> Unit) {
                    engine != Assistant.Engine.LOCAL && Assistant.key(ctx, engine).isBlank() -> { status = "Add your ${engine.label} key first."; keys = true }
                    engine != Assistant.Engine.LOCAL -> consent = p
                    else -> run(p) } } }
-    LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Ask your books", "Answers only from your library, with citations", Gold) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { FilterChip(false, onSearch, { Text("Search") }, Modifier.padding(end = 6.dp)); FilterChip(true, {}, { Text("Ask your books") }) } }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Your question") }, minLines = 2) }

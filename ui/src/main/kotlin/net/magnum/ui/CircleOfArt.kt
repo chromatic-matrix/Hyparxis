@@ -122,7 +122,7 @@ fun CircleOfArtScreen(accent: Color, onBack: () -> Unit, onAr: (() -> Unit)? = n
     val cal = rememberCalligraphy()
     var scale by remember { mutableFloatStateOf(1f) }; var pan by remember { mutableStateOf(Offset.Zero) }
     val glow by rememberInfiniteTransition(label = "circle").animateFloat(0f, 1f, infiniteRepeatable(tween(5000, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "g")
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Circle of art", "9 ft · for the operator at the centre, facing East", accent, onBack) }
         item { Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
             Canvas(Modifier.fillMaxSize().semantics { contentDescription = "The circle of art: four names, seven planetary sanctuaries, four quarters, the star at the centre. Pinch to zoom." }

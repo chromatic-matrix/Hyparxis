@@ -150,7 +150,7 @@ fun FigureStudio(f: Figure, accent: Color, onClose: () -> Unit) {
                 }
                 score?.let { Text("%.0f%% of your strokes lie on the figure's lines.".format(it * 100), color = accent, fontSize = 12.sp) }
             }
-            if (!focus) Column(Modifier.fillMaxWidth().heightIn(max = 200.dp).verticalScroll(rememberScrollState()).padding(12.dp)) {
+            if (!focus) Column(Modifier.fillMaxWidth().heightIn(max = 200.dp).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(12.dp)) {
                 KV("Source", "${f.title}, p. ${f.page}"); KV("Kind", f.kind)
                 if (f.entities.isNotEmpty()) KV("Belongs to", f.entities.joinToString(", ")); if (f.purpose.isNotBlank()) KV("Purpose", f.purpose)
                 if (f.text.isNotBlank()) KV("Legible in the figure", f.text); if (f.condition.isNotBlank() && f.condition != "clear") KV("Condition", f.condition)

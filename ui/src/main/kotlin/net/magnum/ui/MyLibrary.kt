@@ -140,13 +140,14 @@ fun MyLibraryScreen(core: CoreDb, onBack: () -> Unit) {
         val n = withContext(Dispatchers.IO) { runCatching { MyLibrary.scan(ctx, u, sources) }.getOrDefault(-1) }
         status = if (n < 0) "Could not read that folder." else "$n of your ${sources.size} archived books found and linked."; busy = null; tick++ }
     val matched = remember(tick) { sources.mapNotNull { (aid, f, _) -> MyLibrary.uriFor(ctx, aid)?.let { Triple(aid, core.sourceTitle(aid), it) } }.sortedBy { it.second } }
-    LazyColumn(Modifier.fillMaxSize().background(Base)) {
+    LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("My library", "Your own PDFs, opened at the cited page", onBack = onBack) }
         item { Section("Your books folder") {
             Text("Choose the folder on this phone that holds your ebooks (subfolders included). The app only reads them to show pages; nothing is copied or sent anywhere.", fontSize = 12.sp, color = Dim)
             Button({ pick.launch(null) }) { Text(if (MyLibrary.folder(ctx) == null) "Choose folder" else "Choose again / rescan") }
             Text(status, Modifier.padding(top = 6.dp), fontSize = 13.sp, color = Gold)
         } }
+        if (matched.isEmpty()) item { EmptyLine(if (MyLibrary.folder(ctx) == null) "No books yet. Choose the folder that holds your ebooks above." else "None of the books in the folder matches the library list. Choose again or rescan.") }
         items(matched) { (aid, t, u) -> Text(t, Modifier.fillMaxWidth().clickable { open = u to t }.padding(horizontal = 16.dp, vertical = 10.dp), fontSize = 14.sp) }
     }
     open?.let { (u, t) -> BookPageViewer(u, t, 1) { open = null } }

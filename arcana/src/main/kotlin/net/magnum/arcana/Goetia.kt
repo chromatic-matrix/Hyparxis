@@ -39,7 +39,7 @@ fun GoetiaScreen(core: CoreDb, onBack: () -> Unit, onSpirit: (Int) -> Unit) {
     val shown = all.filter { q.isBlank() || it[1].contains(q, true) || it[0] == q.trim() }
     LazyVerticalGrid(GridCells.Adaptive(104.dp), contentPadding = PaddingValues(8.dp)) {
         item(span = { GridItemSpan(maxLineSpan) }) { TopBar("Goetia · the 72 seals", "Mathers and Crowley, 1904 · Skinner's tables", onBack = onBack) }
-        item(span = { GridItemSpan(maxLineSpan) }) { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Name or number") }, singleLine = true) }
+        item(span = { GridItemSpan(maxLineSpan) }) { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Name or number") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         items(shown, key = { it[0] }) { s ->
             Column(Modifier.padding(4.dp).clickable { onSpirit(s[0].toInt()) }, horizontalAlignment = Alignment.CenterHorizontally) {
                 sealFiles(s[3]).firstOrNull()?.let { (f, _) -> Box(Modifier.background(Paper, RoundedCornerShape(50)).padding(3.dp)) { CardImage(f, false, 92.dp, 2, onClick = { onSpirit(s[0].toInt()) }) } }
@@ -57,7 +57,7 @@ fun GoetiaSpirit(core: CoreDb, n: Int, onBack: () -> Unit, onEntity: (String) ->
     val sk = remember(n) { core.skinnerGoetia(n) }
     val seals = sealFiles(s[3])
     val checks = remember(n) { sealChecks(s[3]) }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("$n. ${s[1].substringBefore(",")}", s[1].substringAfter(", ", "").ifBlank { "Goetia" }, onBack = onBack) }
         item { LazyRow(Modifier.padding(8.dp)) { items(seals.size) { i -> val (f, pg) = seals[i]
             Column(Modifier.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {

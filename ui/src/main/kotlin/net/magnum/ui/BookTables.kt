@@ -52,7 +52,7 @@ fun BookTablesScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
         if (ts == null) { Text("Opening…", Modifier.padding(24.dp), color = Dim); return }
         val o = open
         if (o != null && o in ts.indices) { TableView(ts[o], accent) { open = null }; return }
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(ts.firstOrNull()?.book ?: "Tables", "${ts.size} tables", accent) { book = null } }
             ts.forEachIndexed { i, t -> item { EnamelCard(t.title, "p. ${t.page} · ${t.rows.size} rows · ${t.cols.size} columns", accent,
                 emblem = { ToolEmblem(4, accent, 40.dp, "▦") }) { open = i } } }
@@ -61,7 +61,7 @@ fun BookTablesScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
         return
     }
     val books by produceState<List<List<String>>?>(null) { value = withContext(Dispatchers.IO) { core.bookTableBooks() } }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Tables of the books", "Each book's own tables, cell for cell, with page and source", accent, onBack) }
         item { Row(Modifier.padding(horizontal = 12.dp)) {
             listOf("By book", "Compare a row", "Search").forEachIndexed { i, l -> FilterChip(mode == i, { mode = i }, { Text(l) }, Modifier.padding(end = 6.dp)) } } }
@@ -94,7 +94,7 @@ fun TableView(t: CoreDb.BookTable, accent: Color, onBack: () -> Unit) {
     // a row usually carries its key first, then one cell per printed column
     val heads = if (t.rows.firstOrNull()?.size == t.cols.size + 1) listOf("") + t.cols else t.cols + List((ncol - t.cols.size).coerceAtLeast(0)) { "" }
     val h = rememberScrollState()
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(t.title, t.book, accent, onBack) }
         item { Box(Modifier.padding(horizontal = 12.dp)) { SourceBadge(t.book, t.page, t.rights, accent) } }
         item { Row(Modifier.horizontalScroll(h).padding(horizontal = 8.dp).background(accent.copy(alpha = 0.16f))) {
@@ -142,7 +142,7 @@ private fun TableSearch(core: CoreDb, accent: Color) {
     open?.let { t -> androidx.compose.ui.window.Dialog({ open = null }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)) {
         Box(Modifier.fillMaxSize().background(Night)) { TableView(t, accent) { open = null } } } }
     Column {
-        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), singleLine = true, label = { Text("Find in every table (a name, planet, stone, herb…)") })
+        OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), singleLine = true, label = { Text("Find in every table (a name, planet, stone, herb…)") }, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         hits.forEach { t -> val n = t.rows.count { r -> r.any { it.contains(q.trim(), true) } }
             EnamelCard(t.title, "${t.book} · p. ${t.page} · $n matching rows", accent, emblem = { ToolEmblem(4, accent, 36.dp, "▦") }) { open = t } }
     }

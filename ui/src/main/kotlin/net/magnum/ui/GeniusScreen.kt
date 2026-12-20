@@ -25,7 +25,7 @@ fun GeniusScreen(accent: Color, onBack: () -> Unit) {
     val fit = remember { runCatching { Genius.natalTest(eng, Natal.BIRTH, Natal.ASC) }.getOrNull() }
     val pl = remember { runCatching { Genius.places(eng, Natal.BIRTH, Natal.ASC) }.getOrNull() }
     val F = remember { DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm") }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Talismans for your chart", "Warnock's natal test and the name of the genius", accent, onBack) }
         item { Section("Which planetary talismans suit your chart", accent) {
             if (fit == null) { Text("Not computable.", color = Dim); return@Section }

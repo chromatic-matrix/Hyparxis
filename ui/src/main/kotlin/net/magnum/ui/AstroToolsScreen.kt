@@ -61,7 +61,7 @@ private fun ReturnsTab(accent: Color) {
     val rs = remember(year, atHome) { runCatching { Zodiac.values().flatMap { z ->
         listOf(AstroToolkit.solarReturn(Natal.BIRTH, year, z, pl.name, pl.lat, pl.lon, pl.zone),
                AstroToolkit.lunarReturn(Natal.BIRTH, ZonedDateTime.now(pl.zone), z, pl.name, pl.lat, pl.lon)) } } }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Row { TextButton({ year-- }) { Text("‹ ${year - 1}") }; Text("$year", Modifier.padding(12.dp), fontSize = 18.sp, color = accent); TextButton({ year++ }) { Text("${year + 1} ›") } }
             Row { FilterChip(atHome, { atHome = true }, { Text("Birth place") }); Spacer(Modifier.width(8.dp)); FilterChip(!atHome, { atHome = false }, { Text("Where I am (${here.name})") }) }
             Text("Tropical and Golden Dawn sidereal returns side by side. The sidereal return falls later each year by the precession since birth (about 50″ a year).", fontSize = 12.sp, color = Dim) }
@@ -76,7 +76,7 @@ private fun HoraryTab(accent: Color) {
     var cast by remember { mutableStateOf<AstroToolkit.Horary?>(null) }
     var system by remember { mutableStateOf(Houses.System.REGIOMONTANUS) }
     val here = Settings.current
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text("Hold the question clearly in mind, choose what it concerns, then cast. The chart is for this moment and your current place (${here.name}).", fontSize = 12.sp, color = Dim) }
         item { Row { listOf(Houses.System.REGIOMONTANUS, Houses.System.WHOLE).forEach { s -> FilterChip(system == s, { system = s }, { Text(s.label) }); Spacer(Modifier.width(8.dp)) } }
             Button({ cast = AstroToolkit.horary(ZonedDateTime.now(here.zone), here.name, here.lat, here.lon, AstroToolkit.QUESTIONS[q].second, system) }) { Text("Cast the chart now · " + AstroToolkit.ord(AstroToolkit.QUESTIONS[q].second) + " house") } }
@@ -97,7 +97,7 @@ private fun SynastryTab(accent: Color) {
     var people by remember { mutableStateOf(store.all()) }
     var pick by remember { mutableStateOf<AstroToolkit.Person?>(null) }
     var adding by rememberSaveable { mutableStateOf(false) }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text("People are kept on this phone only. Compare your chart with theirs, and see the composite (midpoint) chart.", fontSize = 12.sp, color = Dim) }
         if (!Natal.isSet) item { Text("Set your own birth data first (Settings, Your birth data).", color = Dim) }
         items(people.size) { i -> val p = people[i]
@@ -146,7 +146,7 @@ private fun ParansTab(accent: Color) {
     if (!Natal.isSet) { Text("Set your birth data first (Settings, Your birth data).", Modifier.padding(16.dp), color = Dim); return }
     var orb by remember { mutableStateOf(4.0) }
     val ps = remember(orb) { runCatching { AstroToolkit.parans(Natal.BIRTH, Natal.lat, orb) } }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text("Parans of your birth day at your birth latitude (%.2f°): two bodies on the angles at the same moment. Planets and Regulus; more fixed stars will join once a checked star catalogue is added.".format(Natal.lat), fontSize = 12.sp, color = Dim)
             Row { listOf(2.0, 4.0, 8.0).forEach { o -> FilterChip(orb == o, { orb = o }, { Text("within ${o.toInt()} min") }); Spacer(Modifier.width(6.dp)) } } }
         ps.getOrNull()?.let { l -> if (l.isEmpty()) item { Text("None within the orb.", color = Dim) }
@@ -163,7 +163,7 @@ private fun TransitsTab(accent: Color) {
     val perm = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
     val xs = remember { runCatching { AstroToolkit.exactTransits(Natal.points(net.magnum.core.AstroEngine()), ZonedDateTime.now(Natal.BIRTH.zone), 30) } }
     val f = DateTimeFormatter.ofPattern("EEE d MMM, h:mm a")
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Section("Daily alert", accent) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Text("Notify me each morning of transits exact that day", Modifier.weight(1f), fontSize = 13.sp)
                 Switch(on, { v -> on = v; TransitAlerts.set(ctx, v, hr); if (v && android.os.Build.VERSION.SDK_INT >= 33) perm.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) }
@@ -187,7 +187,7 @@ private fun ReleasingTab(accent: Color) {
         val lot = if (fromSpirit) spi else fort
         Triple(net.magnum.core.Hellenistic.sign(fort), net.magnum.core.Hellenistic.sign(lot),
             net.magnum.core.Hellenistic.releasing(net.magnum.core.Hellenistic.sign(lot), Natal.BIRTH, core.zrYears(), now.plusYears(25)).filter { it.first.end.isAfter(now.minusYears(3)) }) } }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Row { FilterChip(fromSpirit, { fromSpirit = true }, { Text("From Spirit (career, action)") }); Spacer(Modifier.width(6.dp)); FilterChip(!fromSpirit, { fromSpirit = false }, { Text("From Fortune (body, health)") }) }
             Text("Zodiacal releasing (Vettius Valens, as set out by Brennan). Level 1 in 360-day years, level 2 in 30-day months. ★ marks peaks: signs angular to Fortune (the 10th from it strongest). ⇄ marks the loosing of the bond.", fontSize = 12.sp, color = Dim) }
         data.exceptionOrNull()?.let { e -> item { Text("Could not calculate: ${e.message}", color = Dim) } }
@@ -212,7 +212,7 @@ private fun ImagesTab(accent: Color) {
     var rel by remember { mutableIntStateOf(3) }
     val pn = remember { runCatching { net.magnum.core.ImageMagic.perfectNature(now, 3) }.getOrDefault(emptyList()) }
     val mold = remember { runCatching { net.magnum.core.ImageMagic.moldWindows(now, here, 30) }.getOrDefault(emptyMap()) }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Section("Paired images (Thabit, De Imaginibus)", accent) {
             Text("Make the first image under a good horary chart now. The second is made when the sign on the relationship's house of that first chart rises.", fontSize = 12.sp, color = Dim)
             net.magnum.core.ImageMagic.RELATION.forEachIndexed { i, (l, hs) -> Text("$l (house $hs)", Modifier.fillMaxWidth().clickable { rel = i }.padding(vertical = 4.dp), color = if (rel == i) accent else Ink, fontSize = 13.sp) }
@@ -248,7 +248,7 @@ private fun PlacesTab(accent: Color) {
     val (gst, pts) = data
     val near = remember(lat, lon) { net.magnum.core.AstroMap.near(pts, gst, lat, lon) }
     val reloc = remember(lat, lon) { runCatching { AstroToolkit.chart(Natal.BIRTH, "relocated", lat, lon) }.getOrNull() }
-    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text("Where on Earth each of your planets stood on an angle at your birth. A planet's line through a place brings that planet to the fore there.", fontSize = 12.sp, color = Dim) }
         item { Canvas(Modifier.fillMaxWidth().aspectRatio(2f).padding(vertical = 8.dp).semantics { contentDescription = "World map of your planetary lines" }) {
             val w = size.width; val h = size.height

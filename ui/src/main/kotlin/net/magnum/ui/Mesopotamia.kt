@@ -113,7 +113,7 @@ fun MesopotamiaScreen(accent: Color = Color(0xFFE6CA90), onBack: () -> Unit) {
     val tables by produceState<List<CoreDb.BookTable>?>(null) { value = withContext(Dispatchers.IO) { runCatching { CoreDb.get(ctx).bookTables(MESO_ID) }.getOrDefault(emptyList()) } }
     var room by rememberSaveable { mutableStateOf("sky") }
     var q by rememberSaveable { mutableStateOf("") }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Gods and symbols of Mesopotamia", "Black and Green 1992 · as the book states", onBack = onBack) }
         item {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(RoundedCornerShape(topStart = 60.dp, topEnd = 60.dp, bottomStart = 8.dp, bottomEnd = 8.dp))
@@ -132,7 +132,7 @@ fun MesopotamiaScreen(accent: Color = Color(0xFFE6CA90), onBack: () -> Unit) {
         item { SourceBadge("J. Black and A. Green, Gods, Demons and Symbols of Ancient Mesopotamia (1992)", "pages on each row", "extracted facts, private study", accent) }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ROOMS.forEach { r -> FilterChip(room == r.key, { room = r.key }, { Text(r.title) }) } } }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a god, demon, symbol or beast") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a god, demon, symbol or beast") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         val ts = tables
         if (ts == null) { item { Text("Opening the tablets…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         if (ts.isEmpty()) { item { Text("The Mesopotamia tables are not in this build's database.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }

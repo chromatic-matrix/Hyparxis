@@ -79,7 +79,7 @@ fun SpiritFinderScreen(accent: Color = Color(0xFFC9B6E8), onBack: () -> Unit) {
         (q.isBlank() || listOf("name", "epithets", "also known", "origin", "specialties", "kind", "summary").any { s[it].contains(q, true) }) &&
         (planet == null || s["planet"].contains(planet!!, true)) && (element == null || s["element"].contains(element!!, true)) &&
         (!today || s["day"].contains(dow, true) || s["planet"].contains(dayPlanet, true)) } ?: emptyList() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Encyclopedia of Spirits", "Illes · ${all?.size ?: "…"} spirits, deities, angels and saints · the book's own fields", onBack = onBack) }
         item {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(RoundedCornerShape(topStart = 70.dp, topEnd = 70.dp, bottomStart = 10.dp, bottomEnd = 10.dp))
@@ -93,7 +93,7 @@ fun SpiritFinderScreen(accent: Color = Color(0xFFC9B6E8), onBack: () -> Unit) {
             }
         }
         item { SourceBadge("J. Illes, The Encyclopedia of Spirits (2009)", "", "extracted facts, private study", accent) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Name, origin, kind or need (healing, travel, love…)") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Name, origin, kind or need (healing, travel, love…)") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(today, { today = !today }, { Text("Of this day: $dow · $dayPlanet") })
             FilterChip(needs, { needs = !needs }, { Text("By need (the book's appendix)") })
@@ -113,6 +113,7 @@ fun SpiritFinderScreen(accent: Color = Color(0xFFC9B6E8), onBack: () -> Unit) {
             return@LazyColumn
         }
         item { Text("${shown.size} SPIRITS", Modifier.padding(start = 16.dp, top = 6.dp), color = accent, fontFamily = TitleFont, fontSize = 12.sp, letterSpacing = 2.sp) }
+        if (shown.isEmpty()) item { EmptyLine("No spirit matches. Clear the search or the filters above.") }
         items(shown.take(300), key = { it.name + it["page"] }) { s ->
             val isOpen = open == s.name + s["page"]
             val tint = PLANET_COLOR[listOf("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn").firstOrNull { s["planet"].contains(it, true) }] ?: accent

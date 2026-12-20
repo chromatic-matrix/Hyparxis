@@ -32,7 +32,7 @@ fun RecitationScreen(accent: Color, onBack: () -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }; val books = remember { booksRecitations(ctx) }
     counting?.let { it -> Counter(it, accent, { store.complete(it.id); UserDb(ctx).add(LedgerEntry(0, java.time.LocalDateTime.now().toString().take(16), "Recitation", it.title, "${it.count}×", "", it.source, "")); counting = null; tick++ }) { counting = null }; return }
     val items = remember(tick) { store.items() }; val streak = remember(tick) { store.streak() }
-    LazyColumn(Modifier.fillMaxSize()) {
+    LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Daily recitations", "Litanies, psalms, names and calls, with their counts", accent, onBack) }
         item { Text(if (items.isEmpty()) "Add the recitations you keep, with the count your source gives." else "Today: ${items.count { store.done(it.id) >= Recitation.sittings(it) }} of ${items.size} complete · $streak day${if (streak == 1) "" else "s"} in a row",
             Modifier.padding(horizontal = 16.dp), color = accent) }
@@ -53,7 +53,7 @@ fun RecitationScreen(accent: Color, onBack: () -> Unit) {
         item { TextButton({ browsing = !browsing }, Modifier.padding(horizontal = 12.dp)) { Text(if (browsing) "Hide the books' recitations" else "From the books (${books.size})") } }
         if (browsing) {
             item { Column(Modifier.padding(horizontal = 16.dp)) { Text("Each count is the one the book states, with the sentence it comes from. Check the page before relying on it.", fontSize = 12.sp, color = Dim)
-                OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Search name, book or words") }, singleLine = true) } }
+                OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth(), label = { Text("Search name, book or words") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) } }
             val shown = books.filter { q.isBlank() || (it.name + " " + it.book + " " + it.context).contains(q.trim(), ignoreCase = true) }.take(150)
             items(shown.size) { k -> val b = shown[k]
                 Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {

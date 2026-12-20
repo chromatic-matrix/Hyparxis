@@ -76,14 +76,14 @@ fun PsalterScreen(onBack: () -> Unit, extra: @Composable (Int) -> Unit = {}) {
     var q by rememberSaveable { mutableStateOf("") }
     open?.let { n -> androidx.activity.compose.BackHandler { open = null }
         val p = all[n - 1]
-        LazyColumn { item { TopBar("Psalm $n", "${p.kjv.size} verses · KJV and Hebrew", onBack = { open = null }) }
+        LazyColumn(state = net.magnum.ui.rememberKeptListState()) { item { TopBar("Psalm $n", "${p.kjv.size} verses · KJV and Hebrew", onBack = { open = null }) }
             item { Section("Psalm $n") { PsalmText(p) } }; item { extra(n) }
             item { Row(Modifier.padding(12.dp)) { if (n > 1) TextButton({ open = n - 1 }) { Text("‹ Psalm ${n - 1}") }; Spacer(Modifier.weight(1f)); if (n < 150) TextButton({ open = n + 1 }) { Text("Psalm ${n + 1} ›") } } } }
         return
     }
-    LazyColumn {
+    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("The Psalter", "150 psalms in full · King James and Hebrew", onBack = onBack) }
-        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Number or words") }, singleLine = true) }
+        item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Number or words") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
         items(all.filter { q.isBlank() || it.n.toString() == q.trim() || it.kjv.any { v -> v.contains(q, true) } }) { p ->
             Row(Modifier.fillMaxWidth().clickable { open = p.n }.padding(horizontal = 16.dp, vertical = 10.dp)) {
                 Text("${p.n}", color = Gold, fontFamily = TitleFont, fontSize = 18.sp, modifier = Modifier.width(48.dp))
