@@ -125,21 +125,23 @@ private val FlagRed = Color(0xFFC62828)
 @Composable
 fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current; val core = remember { CoreDb.get(ctx) }
-    var tab by rememberSaveable { mutableStateOf("morning") }
+    // The tab, the open item, its course and a running counter are kept on the phone too (owner, 20 Dec 2026)
+    var tab by rememberKeptText("dp:tab", "morning")
     var budget by rememberSaveable { mutableIntStateOf(DailyPracticeStore.budget(ctx)) }
     var adult by rememberSaveable { mutableStateOf(DailyPracticeStore.adult(ctx)) }
-    var openId by rememberSaveable { mutableStateOf<String?>(null) }
-    var openWhy by rememberSaveable { mutableStateOf("") }
-    var counterFor by remember { mutableStateOf<DailyPractice.Item?>(null) }
-    var courseFor by rememberSaveable { mutableStateOf<String?>(null) }
+    var openId by rememberKept("dp:open")
+    var openWhy by rememberKeptText("dp:why")
+    var counterId by rememberKept("dp:counter")
+    var courseFor by rememberKept("dp:course")
     val items by produceState<List<DailyPractice.Item>?>(null) { value = withContext(Dispatchers.IO) { runCatching { core.dailyPracticeItems() }.getOrDefault(emptyList()) } }
     val today by produceState<DailyPractice.Day?>(null) { value = withContext(Dispatchers.Default) { runCatching {
         val now = ZonedDateTime.now(Settings.current.zone); val m = AstroEngine().moon(now); DailyPractice.day(now.toLocalDate(), m.phaseName, m.waxing) }.getOrNull() } }
 
-    counterFor?.let { it -> BackHandler { counterFor = null }
-        CounterScreen(accent, initialText = it.words.firstOrNull()?.take(120) ?: it.title, initialGoal = it.count) { counterFor = null }; return }
+    val counterFor = counterId?.let { cid -> items?.firstOrNull { it.id == cid } }
+    counterFor?.let { it -> BackHandler { counterId = null }
+        CounterScreen(accent, initialText = it.words.firstOrNull()?.take(120) ?: it.title, initialGoal = it.count, countKey = "dp:" + it.id) { counterId = null }; return }
     openId?.let { id -> BackHandler { openId = null }
-        DailyPracticeItemScreen(core, id, openWhy.split('\n').filter { it.isNotBlank() }, accent, onCounter = { counterFor = it }) { openId = null }; return }
+        DailyPracticeItemScreen(core, id, openWhy.split('\n').filter { it.isNotBlank() }, accent, onCounter = { counterId = it.id }) { openId = null }; return }
     fun open(id: String, why: List<String>) { openWhy = why.joinToString("\n"); openId = id }
     val loaded = items
     if (courseFor != null && loaded != null) { val aid = courseFor!!; BackHandler { courseFor = null }
@@ -209,7 +211,8 @@ private fun DpRow(it: DailyPractice.Item, minutes: String, why: String?, accent:
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp)) {
         Text(DailyPractice.kindLabel(it.kind) + (if (it.family != "unclear") " · ${it.family}" else "") + " · $minutes", color = accent, fontSize = 12.sp)
         if (it.flagged) Text("flagged", color = Color.White, fontSize = 11.sp, modifier = Modifier.padding(vertical = 2.dp).background(FlagRed, RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
-        Text((if (favourite) "★ " else "") + it.title, color = Ink, fontSize = 16.sp)
+        val ctx = LocalContext.current; val dt by DoneToday.tick; val isDone = remember(dt, it.id) { it.id in DoneToday.all(ctx) }
+        Text((if (isDone) "✓ " else "") + (if (favourite) "★ " else "") + it.title, color = Ink, fontSize = 16.sp)
         if (why != null) Text(why, color = Soft, fontSize = 13.sp)
         Text("${DailyPractice.SOURCE_LABEL}: ${it.sourceLine}" + (if (it.safetyLevel.isNotBlank()) " · safety: ${it.safetyLevel}" else "") + (if (it.adult) " · adult" else ""),
             color = Dim, fontSize = 12.sp, maxLines = 2)
@@ -312,9 +315,9 @@ private fun CourseScreen(all: List<DailyPractice.Item>, aid: String, accent: Col
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, adult: Boolean, accent: Color, onOpen: (String) -> Unit) {
-    var q by rememberSaveable { mutableStateOf("") }
-    var kind by rememberSaveable { mutableStateOf<String?>(null) }; var family by rememberSaveable { mutableStateOf<String?>(null) }
-    var time by rememberSaveable { mutableStateOf<String?>(null) }; var planet by rememberSaveable { mutableStateOf<String?>(null) }
+    var q by rememberKeptText("dp:q")
+    var kind by rememberKept("dp:kind"); var family by rememberKept("dp:family")
+    var time by rememberKept("dp:time"); var planet by rememberKept("dp:planet")
     var maxMin by rememberSaveable { mutableStateOf<Int?>(null) }
     var favOnly by rememberSaveable { mutableStateOf(false) }; var tongue by rememberSaveable { mutableStateOf<String?>(null) }
     var englishOnly by rememberSaveable { mutableStateOf(false) }
@@ -406,6 +409,8 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 if (it.tradition.isNotBlank()) Text("Tradition: ${it.tradition}", color = Soft, fontSize = 13.sp)
                 TextButton({ fav = !fav; DailyPracticeStore.setFavourite(ctx, id, fav) }, Modifier.semantics { contentDescription = if (fav) "Remove from favourites" else "Add to favourites" }) {
                     Text(if (fav) "★ In your favourites" else "☆ Add to favourites", color = accent) }
+                val dt by DoneToday.tick; val isDone = remember(dt, id) { id in DoneToday.all(ctx) }
+                FilterChip(isDone, { DoneToday.toggle(ctx, id) }, { Text(if (isDone) "✓ Done today" else "Mark done today") })
             } }
             if (why.isNotEmpty()) item { Section("Why this today", accent) { why.forEach { w -> Text("• $w", fontSize = 14.sp) } } }
             if (it.physical && (it.offer || it.flagged) && !(it.flagged && it.safetyLevel.isBlank() && it.safetyLoads.isBlank())) item { SafetySection(it) }

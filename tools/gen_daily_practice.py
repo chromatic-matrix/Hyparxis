@@ -446,6 +446,14 @@ def classify(sec, it, pd=False):
     purpose = clean(j(it.get('purpose')) or j(it.get('use')) or j(it.get('summary')))
     if sec == 'spells': steps = strs(it.get('steps')) or strs(it.get('summary'))
     else: steps = strs(it.get('steps')) or strs(it.get('procedure')) or strs(it.get('method'))
+    if not steps and pd and not strs(it.get('words')):   # a meditation recorded in its own parts (prayer, preludes, points, colloquy) and not as steps
+        def _texts(v):
+            if isinstance(v, str): return [v]
+            if isinstance(v, dict): return _texts(v.get('text'))
+            if isinstance(v, list): return [s for x in v for s in _texts(x)]
+            return []
+        steps = [clean(re.sub(r'_', '', s)) for k in ('intro', 'preparatory_prayer', 'composition_of_place', 'preludes', 'points', 'colloquy') for s in _texts(it.get(k)) if clean(s)]
+    if not steps and pd and isinstance(it.get('source_text'), str) and it['source_text'].strip() and not strs(it.get('words')): steps = [clean(x) for x in re.split(r'\n\s*\n', it['source_text']) if clean(x)]   # a public-domain entry whose whole content is the quoted text
     if sec == 'prayers_hymns': steps = strs(it.get('text'))
     if sec == 'prayers': steps = strs(it.get('content'))
     if sec == 'hymns': steps = [clean(v.get('text')) for v in it.get('verses') or [] if isinstance(v, dict) and v.get('text')]; name = clean(it.get('chapter_title') or name) + (f" ({it['sign']})" if it.get('sign') else '')
@@ -544,6 +552,7 @@ def classify(sec, it, pd=False):
     aim_hurts = hurts(' '.join([name, purpose]))
     bad_steps = [x for x in steps if hurts(x)]
     rec_says = bool(rec_withheld and rec_withheld.lower() not in ('none', 'no') and re.search(r'blood|cut|burn|wound|injur|pierc|physical-harm|toxic|poison', rec_withheld, re.I))
+    if rec_says and re.search(r'ointment', rec_withheld, re.I) and not re.search(r'ointment|salve|unguent', alltext, re.I): rec_says = False   # a record-wide note about a withheld ointment recipe must not empty items that have no ointment in them
     other_steps = [x for x in steps if PHYS_HARM_OTHER.search(x)] if flagged else []   # the builder's limit, in flagged rows only
     if flagged and COVERT_DOSE.search(' '.join([name, purpose])): rec_harm = True; other_steps = []   # the aim itself is to dose a person
     bad_steps = bad_steps + [x for x in other_steps if x not in bad_steps]
@@ -672,6 +681,11 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 page = single_page(raw)
                 if not page: stats['dropped: no page'] += 1; continue
                 r = val
+                if re.search(r"my system|strength and how to obtain|physical training|muscle control|jiu-?jitsu|boxing", title, re.I):   # a whole book of bodily exercise
+                    if r.get('kind') in ('unclear', 'working'): r['kind'] = 'movement'
+                    if r.get('family') in ('unclear', '', None): r['family'] = 'bodyweight exercise and physical culture'
+                if re.search(r"gheranda|hatha ?yoga|pradipika|siva samhita", title, re.I):
+                    if r.get('family') in ('unclear', '', None): r['family'] = 'hatha yoga'
                 if re.search(r'kung-?fu|tauist|taoist gymnast|qi ?gong|tai chi|eight brocade', title, re.I):   # a whole book of Chinese exercise: file it where it can be found
                     if r.get('kind') in ('unclear', 'working'): r['kind'] = 'movement'
                     if r.get('family') in ('unclear', '', None): r['family'] = 'qigong and kung fu'

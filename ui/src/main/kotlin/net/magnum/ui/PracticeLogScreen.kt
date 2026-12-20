@@ -49,7 +49,7 @@ fun PracticeLogScreen(accent: Color, prefillTitle: String = "", riteId: String? 
         var tick by PracticeLogState.tick
         val list = remember(tick) { PracticeLog.all(ctx) }
         val today = LocalDate.now(Settings.current.zone)
-        var title by remember { mutableStateOf(prefillTitle) }; var minutes by rememberSaveable { mutableStateOf("") }; var notes by rememberSaveable { mutableStateOf("") }
+        var title by remember { mutableStateOf(prefillTitle) }; var minutes by rememberSaveable { mutableStateOf("") }; var notes by rememberKeptText("draft:journal")   // the entry's notes are a kept draft until logged
         var mb by remember { mutableStateOf<Int?>(null) }; var ma by remember { mutableStateOf<Int?>(null) }; var eb by remember { mutableStateOf<Int?>(null) }; var ea by remember { mutableStateOf<Int?>(null) }
         var follow by remember { mutableStateOf<Int?>(null) }; var saved by rememberSaveable { mutableStateOf("") }; var loggedTitle by rememberSaveable { mutableStateOf("") }
         val fmt = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")

@@ -43,7 +43,8 @@ private fun ComposeTestRule.scrollAll(max: Int = 300): Int {
 class ArcanaSmokeTest {
     @get:Rule val rule = createAndroidComposeRule<MainActivity>()
     private fun resetDb() { CoreDb::class.java.getDeclaredField("inst").apply { isAccessible = true }.set(null, null); ArcanaNav.req.value = null }
-    @Before fun before() { rule.mainClock.autoAdvance = false; rule.pump(6) }
+    @Before fun before() { rule.runOnUiThread { ArcanaNav.stack.clear(); ArcanaNav.req.value = null }   // the kept back stack outlives an activity; each test starts at home
+        rule.mainClock.autoAdvance = false; rule.pump(6) }
     @After fun after() { net.magnum.ui.DanielState.reset(); net.magnum.ui.CircleState.reset(); net.magnum.ui.GeniusState.reset(); net.magnum.ui.TelesmaticState.reset(); net.magnum.ui.CubeState.reset(); net.magnum.ui.LuckState.reset(); net.magnum.ui.FigureGalleryState.reset(); net.magnum.ui.HeptarchiaState.pick.value = null; net.magnum.ui.HeptarchiaState.open.value = false; resetDb(); TarotSession.forgetMemory(); GeoSession.reset(); KeySession.reset(); net.magnum.ui.RitualBrowserState.forgetMemory() }
 
     private val core get() = CoreDb.get(rule.activity)

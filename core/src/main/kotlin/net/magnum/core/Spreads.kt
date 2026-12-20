@@ -90,8 +90,22 @@ object Spreads {
         return Reading(o.getLong("id"), o.getString("at"), s, o.optString("question"), Method.valueOf(o.getString("method")), o.optString("receipt"),
             (0 until o.getJSONArray("cards").length()).map { val c = o.getJSONArray("cards").getJSONObject(it); Tarot.Drawn(c.getString("card"), c.getBoolean("rev")) }, o.optString("notes"), o.optString("deck", TAROT)) }
 
+    /** The reading on the table, kept exactly as it is until "New reading" (owner, 20 Dec 2026). [method] null: not dealt yet. */
+    data class Draft(val spread: Spread, val question: String = "", val method: Method? = null, val receipt: String = "", val cards: List<Tarot.Drawn> = emptyList(),
+                     val notes: String = "", val saved: Boolean = false, val deck: String = TAROT)
+    fun draftJson(d: Draft) = JSONObject().put("spread", toJson(d.spread)).put("source", d.spread.source).put("rite", d.spread.riteId ?: "").put("question", d.question)
+        .put("method", d.method?.name ?: "").put("receipt", d.receipt).put("notes", d.notes).put("saved", d.saved).put("deck", d.deck)
+        .put("cards", JSONArray(d.cards.map { JSONObject().put("card", it.card).put("rev", it.reversed) }))
+    fun draftFrom(o: JSONObject): Draft { val s = fromJson(o.getJSONObject("spread")).copy(source = o.optString("source", "Your own"), riteId = o.optString("rite").ifBlank { null }, custom = o.getJSONObject("spread").getString("key").startsWith("my:"))
+        val a = o.optJSONArray("cards") ?: JSONArray()
+        return Draft(s, o.optString("question"), o.optString("method").ifBlank { null }?.let { runCatching { Method.valueOf(it) }.getOrNull() }, o.optString("receipt"),
+            (0 until a.length()).map { val c = a.getJSONObject(it); Tarot.Drawn(c.getString("card"), c.getBoolean("rev")) }, o.optString("notes"), o.optBoolean("saved"), o.optString("deck", TAROT)) }
+
     class Store(ctx: android.content.Context) {
         private val sp = ctx.getSharedPreferences("tarot_spreads", android.content.Context.MODE_PRIVATE)
+        fun draft(): Draft? = sp.getString("draft", null)?.let { runCatching { draftFrom(JSONObject(it)) }.getOrNull() }
+        fun saveDraft(d: Draft) = sp.edit().putString("draft", draftJson(d).toString()).apply()
+        fun clearDraft() = sp.edit().remove("draft").apply()
         fun custom(): List<Spread> = sp.all.filterKeys { it.startsWith("spread:") }.values.mapNotNull { runCatching { fromJson(JSONObject(it as String)) }.getOrNull() }.sortedBy { it.name }
         fun saveCustom(s: Spread) = sp.edit().putString("spread:" + s.key, toJson(s).toString()).apply()
         fun removeCustom(key: String) = sp.edit().remove("spread:$key").apply()

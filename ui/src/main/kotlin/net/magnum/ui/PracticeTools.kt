@@ -132,10 +132,13 @@ private fun Bar(label: String, frac: Double, accent: Color) = Row(Modifier.fillM
 // ------------------------------------------------------------------ mantra and affirmation counter (practice.html)
 
 @Composable
-fun CounterScreen(accent: Color, initialText: String = "", initialGoal: Int? = null, onBack: () -> Unit) {
+fun CounterScreen(accent: Color, initialText: String = "", initialGoal: Int? = null, countKey: String? = null, onBack: () -> Unit) {
     val ctx = LocalContext.current; val haptic = LocalHapticFeedback.current
     var text by rememberSaveable { mutableStateOf(initialText) }
-    var n by rememberSaveable { mutableIntStateOf(0) }
+    // with a [countKey] the count is kept on the phone, so leaving the counter part way keeps it (owner, 20 Dec 2026)
+    val kept = remember { net.magnum.core.Kept.Store(ctx) }
+    var n by rememberSaveable { mutableIntStateOf(countKey?.let { kept.count(it) } ?: 0) }
+    LaunchedEffect(n) { countKey?.let { kept.setCount(it, n) } }
     var goal by rememberSaveable { mutableStateOf((initialGoal ?: 108).toString()) }
     val g = goal.toIntOrNull() ?: 0
     Column(Modifier.fillMaxSize()) {

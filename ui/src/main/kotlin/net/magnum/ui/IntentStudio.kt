@@ -43,7 +43,7 @@ fun IntentStudioScreen(accent: Color, onBack: () -> Unit) {
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }; var ttsReady by remember { mutableStateOf(false) }
     DisposableEffect(Unit) { val t = TextToSpeech(ctx) { ttsReady = it == TextToSpeech.SUCCESS }; tts = t; onDispose { t.stop(); t.shutdown() } }
     val today = remember { LocalDate.now() }
-    var draft by rememberSaveable { mutableStateOf("") }
+    var draft by rememberKeptText("draft:intent")             // kept on the phone until kept as a statement or cleared
     var running by remember { mutableStateOf<String?>(null) }
     LazyColumn(Modifier.fillMaxSize()) {
         item { TopBar("Intent studio", "Statements of intent, affirmations, sigils and repetition", accent, onBack) }

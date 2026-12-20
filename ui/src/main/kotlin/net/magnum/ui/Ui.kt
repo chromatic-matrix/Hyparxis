@@ -165,7 +165,7 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
     val versions = remember(id) { if (r.record == null) core.ritualVersions(id) else emptyList() }
     val parents = remember(id) { core.ritualParents(id) }
     val siblings = remember(id) { (parents.flatMap { p -> core.ritualVersions(p.id) } + if (r.record != null) core.ritualVersions(id) else emptyList()).filter { it.first.id != id }.distinctBy { it.first.id } }
-    var pick by remember(id) { mutableIntStateOf(0) }
+    var pick by androidx.compose.runtime.saveable.rememberSaveable(id) { mutableIntStateOf(0) }   // the version chosen survives leaving the page
     val shown = if (r.record != null) r else versions.getOrNull(pick)?.first
     val rec = shown?.record
     val src = remember(shown?.id ?: id) { core.ritualSources(shown?.id ?: id) }

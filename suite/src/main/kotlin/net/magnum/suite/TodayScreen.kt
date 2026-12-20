@@ -108,6 +108,14 @@ fun TodayScreen() {
         c.nextHour?.let { n -> cItem(null) { Text("Next: hour of ${n.ruler} at ${n.start.format(hm)}", color = Soft, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) } }
         cItem(null) { EngravedDivider(Gold, Modifier.padding(horizontal = 40.dp, vertical = 10.dp)) }
         cItem("practice") { Text("CONTINUE", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 20.dp, bottom = 2.dp)) }
+        // Kept places (owner, 20 Dec 2026): where he was when the app last closed, and a rite left part way. One line each; nothing jumps by itself.
+        SuiteNav.resume.value?.let { p -> net.magnum.core.Kept.placeLine(p)?.let { line -> cItem(null) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                androidx.compose.material3.TextButton({ SuiteNav.goTo(p) }, Modifier.weight(1f)) { Text(line, color = Gold) }
+                androidx.compose.material3.TextButton({ SuiteNav.resume.value = null }) { Text("Dismiss", color = Soft, fontSize = 12.sp) } } } } }
+        cItem(null) { val rite = remember(now.minute / 5) { net.magnum.core.Kept.latest(net.magnum.core.Kept.Store(ctx).rituals(), System.currentTimeMillis()) }
+            rite?.let { r -> androidx.compose.material3.TextButton({ SuiteNav.library("arcana://ritual/" + r.key) }, Modifier.padding(horizontal = 12.dp)) {
+                Text("Continue: ${r.name}, step ${r.step + 1} of ${r.total}", color = Gold) } } }
         cItem(null) { val prog = remember { runCatching { org.json.JSONObject(ctx.assets.open("program_days.json").bufferedReader().use { it.readText() }) }.getOrNull() }
             prog?.optJSONArray(now.toLocalDate().toString())?.let { a ->
                 val enc = a.optJSONArray(2)?.let { e -> (0 until e.length()).mapNotNull { e.optJSONArray(it) }.joinToString("\n") { x -> x.optString(2).removePrefix("⚠").trim() + " (" + x.optString(0) + " to " + x.optString(1) + ")" } } ?: ""

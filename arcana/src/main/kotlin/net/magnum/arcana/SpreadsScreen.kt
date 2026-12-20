@@ -27,10 +27,19 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
     val store = remember { Spreads.Store(ctx) }
     val tarotNames = remember { core.tarot().map { it[0] } }
     val decks = remember { Spreads.Decks(ctx) }
-    var deckName by remember { mutableStateOf(Spreads.TAROT) }
+    val kept = remember { store.draft() }                               // the reading on the table, kept until "New reading" (owner, 20 Dec 2026)
+    var deckName by rememberSaveable { mutableStateOf(kept?.deck ?: Spreads.TAROT) }
     var makingDeck by rememberSaveable { mutableStateOf(false) }
     var tick by remember { mutableIntStateOf(0) }
-    var chosen by remember { mutableStateOf<Spreads.Spread?>(null) }
+    var chosen by remember { mutableStateOf(kept?.spread) }
+    var onTable by remember { mutableStateOf(kept) }
+    var replacing by remember { mutableStateOf<Spreads.Spread?>(null) }
+    fun choose(s: Spreads.Spread) { val d = onTable
+        if (d != null && d.cards.isNotEmpty() && !d.saved && d.spread.key != s.key) { replacing = s; return }
+        if (d == null || d.spread.key != s.key || d.deck != deckName) { val n = Spreads.Draft(s, deck = deckName); store.saveDraft(n); onTable = n }
+        chosen = s }
+    replacing?.let { s -> AlertDialog({ replacing = null }, title = { Text("A reading is on the table") }, text = { Text("Lay out ${s.name} instead? The reading on the table is not saved and will be cleared.") },
+        confirmButton = { TextButton({ store.clearDraft(); onTable = null; replacing = null; choose(s) }) { Text("New reading") } }, dismissButton = { TextButton({ replacing = null }) { Text("Keep it") } }) }
     var building by rememberSaveable { mutableStateOf(false) }
     var open by remember { mutableStateOf<Spreads.Reading?>(null) }
     var comparing by remember { mutableStateOf<Pair<Spreads.Reading, Spreads.Reading>?>(null) }
@@ -45,16 +54,17 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
     val toWaite: (String) -> String = { waiteOf[it] ?: it }
     if (makingDeck) { DeckMaker({ decks.save(it); deckName = it.name; makingDeck = false; tick++ }) { makingDeck = false }; return }
     chosen?.let { s -> if (s.size > names.size) { Text("This spread needs ${s.size} cards; the deck has ${names.size}.", Modifier.padding(24.dp)); TextButton({ chosen = null }) { Text("Back") }; return }
-        ReadingTable(s, names, store, deck, label, toWaite, { chosen = null; tick++ }, onCard, onRite); return }
+        androidx.activity.compose.BackHandler { chosen = null; onTable = store.draft(); tick++ }   // Back leaves the table for the list, not the whole Spreads screen
+        key(s.key) { ReadingTable(s, names, store, deck, label, toWaite, { chosen = null; onTable = store.draft(); tick++ }, { store.clearDraft(); onTable = null; chosen = null; tick++ }, onCard, onRite) }; return }
     if (building) { SpreadBuilder({ store.saveCustom(it); building = false; tick++ }) { building = false }; return }
-    open?.let { r -> SavedReading(r, store, { n, rv -> if (r.deck == Spreads.TAROT || r.deck == Spreads.THOTH) onCard(toWaite(n), rv) }, onRite) { open = null; tick++ }; return }
-    comparing?.let { (a, b) -> CompareReadings(a, b) { comparing = null }; return }
+    open?.let { r -> androidx.activity.compose.BackHandler { open = null; tick++ }; SavedReading(r, store, { n, rv -> if (r.deck == Spreads.TAROT || r.deck == Spreads.THOTH) onCard(toWaite(n), rv) }, onRite) { open = null; tick++ }; return }
+    comparing?.let { (a, b) -> androidx.activity.compose.BackHandler { comparing = null }; CompareReadings(a, b) { comparing = null }; return }
     pickN?.let { s -> var n by remember(s) { mutableIntStateOf(s.cards ?: 3) }
         AlertDialog({ pickN = null }, title = { Text(s.title) }, text = { Column {
             Text("Read the procedure first; it says how many cards to deal and how to read them.", fontSize = 13.sp)
             TextButton({ onRite(s.riteId) }) { Text("Open the procedure →") }
             Row(verticalAlignment = Alignment.CenterVertically) { TextButton({ n = (n - 1).coerceAtLeast(1) }) { Text("−") }; Text("$n cards"); TextButton({ n = (n + 1).coerceAtMost(78) }) { Text("+") } } } },
-            confirmButton = { TextButton({ chosen = Spreads.numbered(s, n); pickN = null }) { Text("Lay out") } }, dismissButton = { TextButton({ pickN = null }) { Text("Cancel") } }) }
+            confirmButton = { TextButton({ pickN = null; choose(Spreads.numbered(s, n)) }) { Text("Lay out") } }, dismissButton = { TextButton({ pickN = null }) { Text("Cancel") } }) }
 
     val readings = remember(tick) { store.readings() }; val custom = remember(tick) { store.custom() }
     var sel by remember { mutableStateOf(setOf<Long>()) }
@@ -65,13 +75,17 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
             FlowRow { (listOf(Spreads.TAROT, Spreads.THOTH) + decks.all().map { it.name }).forEach { n -> FilterChip(deckName == n, { deckName = n }, { Text(n) }, Modifier.padding(2.dp)) } }
             Row { TextButton({ makingDeck = true }) { Text("Add an oracle or custom deck") }
                 if (deck != null) TextButton({ decks.remove(deck.name); deckName = Spreads.TAROT; tick++ }) { Text("Delete this deck") } } } }
+        onTable?.let { d -> item { Section("On the table") {
+            Text("${d.spread.name}" + (if (d.question.isNotBlank()) " · ${d.question}" else "") + if (d.cards.isEmpty()) " · not dealt yet" else " · ${d.cards.size} cards" + if (d.saved) " · saved" else "",
+                Modifier.fillMaxWidth().clickable { deckName = d.deck; chosen = d.spread }.padding(vertical = 8.dp))
+            Row { TextButton({ deckName = d.deck; chosen = d.spread }) { Text("Continue this reading") }; TextButton({ store.clearDraft(); onTable = null }) { Text("New reading") } } } } }
         item { Section("General spreads") { Spreads.general(core).forEach { s ->
-            Text("${s.name} · ${s.size} card${if (s.size > 1) "s" else ""}", Modifier.fillMaxWidth().clickable { chosen = s }.padding(vertical = 8.dp))
+            Text("${s.name} · ${s.size} card${if (s.size > 1) "s" else ""}", Modifier.fillMaxWidth().clickable { choose(s) }.padding(vertical = 8.dp))
             Text(s.source, fontSize = 12.sp, color = Dim) } } }
         item { Section("Spreads from your books") { Spreads.SOURCE.forEach { s ->
             Text(s.title + (s.cards?.let { " · $it cards" } ?: ""), Modifier.fillMaxWidth().clickable { pickN = s }.padding(vertical = 7.dp)) } } }
         item { Section("Your own spreads") {
-            custom.forEach { s -> Row(verticalAlignment = Alignment.CenterVertically) { Text("${s.name} · ${s.size}", Modifier.weight(1f).clickable { chosen = s }.padding(vertical = 8.dp))
+            custom.forEach { s -> Row(verticalAlignment = Alignment.CenterVertically) { Text("${s.name} · ${s.size}", Modifier.weight(1f).clickable { choose(s) }.padding(vertical = 8.dp))
                 TextButton({ store.removeCustom(s.key); tick++ }) { Text("Delete") } } }
             TextButton({ building = true }) { Text("Build a new spread") } } }
         item { TextButton({ ArcanaNav.req.value = Screen.DivJournal }, Modifier.padding(horizontal = 12.dp)) { Text("All divination (geomancy, I Ching, runes, scrying too) →") } }
@@ -88,18 +102,21 @@ fun SpreadsScreen(core: CoreDb, onBack: () -> Unit, onCard: (String, Boolean) ->
 
 /** Lay out a spread: question, how the cards are chosen, the table, then save. */
 @Composable
-private fun ReadingTable(s: Spreads.Spread, names: List<String>, store: Spreads.Store, deck: Spreads.Deck?, label: String, toWaite: (String) -> String, done: () -> Unit, onTarotCard: (String, Boolean) -> Unit, onRite: (String) -> Unit) {
+private fun ReadingTable(s: Spreads.Spread, names: List<String>, store: Spreads.Store, deck: Spreads.Deck?, label: String, toWaite: (String) -> String, done: () -> Unit, newReading: () -> Unit, onTarotCard: (String, Boolean) -> Unit, onRite: (String) -> Unit) {
     val ctx = LocalContext.current
     var shown by remember { mutableStateOf<Tarot.Drawn?>(null) }
     val onCard: (String, Boolean) -> Unit = { n, r -> if (deck == null) onTarotCard(toWaite(n), r) else shown = Tarot.Drawn(n, r) }
     shown?.let { c -> AlertDialog({ shown = null }, title = { Text(c.card + if (c.reversed) " (reversed)" else "") },
         text = { Text(deck?.cards?.firstOrNull { it.first == c.card }?.second?.ifBlank { "No meaning entered for this card." } ?: "") }, confirmButton = { TextButton({ shown = null }) { Text("Close") } }) }
-    var question by rememberSaveable { mutableStateOf("") }
-    var method by remember { mutableStateOf<Spreads.Method?>(null) }
-    var cards by remember { mutableStateOf<List<Tarot.Drawn>>(emptyList()) }
-    var receipt by rememberSaveable { mutableStateOf("") }
-    var notes by rememberSaveable { mutableStateOf("") }
-    var saved by rememberSaveable { mutableStateOf(false) }
+    // Everything on the table is read from, and written back to, the kept draft: leaving, opening a card or closing the app keeps it.
+    val d0 = remember { store.draft()?.takeIf { it.spread.key == s.key } ?: Spreads.Draft(s, deck = label) }
+    var question by rememberSaveable { mutableStateOf(d0.question) }
+    var method by remember { mutableStateOf(d0.method) }
+    var cards by remember { mutableStateOf(d0.cards) }
+    var receipt by rememberSaveable { mutableStateOf(d0.receipt) }
+    var notes by rememberSaveable { mutableStateOf(d0.notes) }
+    var saved by rememberSaveable { mutableStateOf(d0.saved) }
+    LaunchedEffect(question, method, cards, receipt, notes, saved) { store.saveDraft(Spreads.Draft(s, question, method, receipt, cards, notes, saved, d0.deck)) }
     if (method == Spreads.Method.APP && cards.isEmpty()) {
         TarotCast(names, s.size, s.name, deck = deck?.name ?: if (label == Spreads.THOTH) "thoth" else null, reversalsOverride = deck?.reversals, onDone = { r -> cards = r.cards; receipt = r.receipt }, onCancel = { method = null }); return }
     if (method == Spreads.Method.PHYSICAL && cards.size < s.size) {
@@ -128,7 +145,8 @@ private fun ReadingTable(s: Spreads.Spread, names: List<String>, store: Spreads.
                 if (!saved) Button({ val now = java.time.LocalDateTime.now().toString().take(16)
                     val r = Spreads.Reading(System.currentTimeMillis(), now, s, question, method!!, receipt, cards, notes, label); store.save(r)
                     UserDb(ctx).add(LedgerEntry(0, now, if (deck == null) "Tarot" else "Oracle", s.name + (if (label != Spreads.TAROT) " · $label" else ""), question, "", cards.mapIndexed { i, c -> "${i + 1}. ${s.positions[i].label}: ${c.card}${if (c.reversed) " (reversed)" else ""}" }.joinToString("\n") + "\n" + method!!.label + "\n" + notes, ""))
-                    saved = true }, Modifier.padding(top = 8.dp)) { Text("Save the reading") } else Text("Saved to your readings and journal.", color = Gold) } }
+                    saved = true }, Modifier.padding(top = 8.dp)) { Text("Save the reading") } else Text("Saved to your readings and journal.", color = Gold)
+                OutlinedButton(newReading, Modifier.padding(top = 8.dp)) { Text("New reading") } } }
         }
     }
 }

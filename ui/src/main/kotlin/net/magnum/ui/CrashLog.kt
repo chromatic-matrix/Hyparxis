@@ -23,12 +23,17 @@ object CrashLog {
 
     internal class Handler(private val app: Context, private val prev: Thread.UncaughtExceptionHandler?) : Thread.UncaughtExceptionHandler {
         override fun uncaughtException(t: Thread, e: Throwable) {
+            if (survivable(t === android.os.Looper.getMainLooper().thread, e)) { note(app, e, "camera closing on a background thread (${t.name})"); return }
             runCatching { save(app, e, t.name) }
             System.err.println("CrashLog: uncaught on thread ${t.name}: " + e.stackTraceToString().take(6000))
             // On Android the system's own handler is always there and ends the process as usual. With none (plain JVM tests) the thread just ends.
             prev?.uncaughtException(t, e)
         }
     }
+
+    /** A fault the app can outlive: the AR library stopping a camera session that the system has already closed, on one of its own background threads (seen 18 Dec 2026, two minutes after leaving Full AR). The thread ends; nothing of the app's own state is involved. Never true on the main thread. */
+    fun survivable(onMainThread: Boolean, e: Throwable): Boolean = !onMainThread && e is IllegalStateException &&
+        (e.message ?: "").contains("Session has been closed") && e.stackTrace.any { it.className.contains("CameraCaptureSessionImpl") }
 
     fun install(ctx: Context) {
         val prev = Thread.getDefaultUncaughtExceptionHandler()

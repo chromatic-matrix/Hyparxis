@@ -40,6 +40,16 @@ object SuiteNav {
     fun library(uri: String) { arcanaRoute.value = Uri.parse(uri); area.value = Area.GRIMOIRE }
     /** Search the whole archive for [q] (used by the planet inspector on Today and by dossiers). */
     fun search(q: String) { SearchState.query.value = q; ArchiveState.reset(); area.value = Area.ARCHIVE }
+    /** The place kept from the last run, offered once on Today after a cold start ("Back to where you were"); cleared once the owner moves. */
+    val resume = mutableStateOf<net.magnum.core.Kept.Place?>(null)
+    private var readOnce = false
+    fun readResume(ctx: android.content.Context) { if (readOnce) return; readOnce = true; resume.value = net.magnum.core.Kept.Store(ctx).place()?.takeIf { net.magnum.core.Kept.placeLine(it) != null } }
+    /** Go back to a kept place: its area, and in the Grimoire the screen that was open. */
+    fun goTo(p: net.magnum.core.Kept.Place) { resume.value = null
+        if (p.area == "GRIMOIRE" && p.inner.isNotBlank()) net.magnum.arcana.ArcanaNav.restore(p.inner)
+        if (p.area == "ARCHIVE" && p.inner.isNotBlank()) ArchiveState.room.value = p.inner
+        if (p.area == "WORKSHOP" && p.inner.isNotBlank()) WorkshopState.tool.value = p.inner
+        Area.of(p.area)?.let { area.value = it } }
     fun reset() { area.value = Area.TODAY; arcanaRoute.value = null; astraRoute.value = null; WorkshopState.reset(); ArchiveState.reset() }
 }
 
@@ -54,6 +64,7 @@ class SuiteActivity : ComponentActivity() {
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
         Thread { runCatching { net.magnum.astra.Chimes.arm(applicationContext) }; runCatching { net.magus.app.Notify.schedule(applicationContext) } }.start()
+        SuiteNav.readResume(this)
         openArea(intent)
         // Move the old web pages' stored data into the native stores once (copy-first; WebImport)
         if (!net.magnum.core.WebImport.done(this)) window.decorView.postDelayed({ runCatching { net.magnum.ui.WebStorageImporter.run(this) } }, 4000)
@@ -79,10 +90,21 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (net.magnum.ui.GuideState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.GuideState.open.value = false }; net.magnum.ui.GuideScreen(Gold) { net.magnum.ui.GuideState.open.value = false }; return }
     net.magnum.ui.ArHooks.openCircle = { ArCircleState.open.value = true }
     CommandPalette()
-    if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; ArCircleScreen { ArCircleState.open.value = false }; return }
-    if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; DataDeskScreen { DataDeskState.open.value = false }; return }
-    if (CandleState.open.value) { androidx.activity.compose.BackHandler { CandleState.open.value = false }; CandleScreen { CandleState.open.value = false }; return }
-    if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false }; return }
+    // Overlays sit in the same state holder as the areas, each under its own key: closing one and opening it again finds the tab,
+    // item, search and scroll it had (they used to start over, since nothing saved them once they left the screen).
+    if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; holder.SaveableStateProvider("o:circle") { ArCircleScreen { ArCircleState.open.value = false } }; return }
+    if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; holder.SaveableStateProvider("o:desk") { DataDeskScreen { DataDeskState.open.value = false } }; return }
+    if (CandleState.open.value) { androidx.activity.compose.BackHandler { CandleState.open.value = false }; holder.SaveableStateProvider("o:candle") { CandleScreen { CandleState.open.value = false } }; return }
+    if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; holder.SaveableStateProvider("o:daily") { net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false } }; return }
+    // Keep the last place on the phone, for the cold-start offer on Today
+    val arcTop = net.magnum.arcana.ArcanaNav.stack.lastOrNull(); val room = ArchiveState.room.value; val tool = WorkshopState.tool.value
+    LaunchedEffect(area, arcTop, room, tool) { if (area != Area.TODAY) SuiteNav.resume.value = null
+        if (area == Area.TODAY && SuiteNav.resume.value != null) return@LaunchedEffect   // the kept place waits on Today until used or replaced
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
+        val (inner, label) = when (area) { Area.GRIMOIRE -> net.magnum.arcana.ArcanaNav.place(net.magnum.core.CoreDb.get(tctx)) ?: ("" to "")
+            Area.ARCHIVE -> (room ?: "") to (ARCHIVE_ROOMS.firstOrNull { it.id == room }?.title ?: "")
+            Area.WORKSHOP -> (tool ?: "") to (WORKSHOP_TOOLS.firstOrNull { it.id == tool }?.title ?: ""); else -> "" to "" }
+        net.magnum.core.Kept.Store(tctx).setPlace(net.magnum.core.Kept.Place(area.name, inner, area.label + if (label.isNotBlank()) " · $label" else "")) } } }
     Column(Modifier.fillMaxSize().background(Night)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             holder.SaveableStateProvider(area.name) {

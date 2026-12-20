@@ -65,8 +65,8 @@ fun AstraApp(route: MutableState<String?> = mutableStateOf(null)) {
             delay(60_000)
         }
     }
-    var tab by remember { mutableIntStateOf(0) }
-    var open by remember { mutableStateOf<String?>(null) }
+    var tab by androidx.compose.runtime.saveable.rememberSaveable { mutableIntStateOf(0) }            // kept when the owner goes to another area and back
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(route.value) { route.value?.let { r -> TABS.indexOf(r).takeIf { it >= 0 }?.let { tab = it; open = null }; route.value = null } }
     LaunchedEffect(RitualLink.id.value) { RitualLink.id.value?.let { open = it; RitualLink.id.value = null } }
     var settingsTick by remember { mutableIntStateOf(0) }

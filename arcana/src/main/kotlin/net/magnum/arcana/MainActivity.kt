@@ -129,8 +129,10 @@ sealed interface Screen {
 fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
     val ctx = LocalContext.current
     val core = remember { CoreDb.get(ctx) }
-    var tab by remember { mutableIntStateOf(0) }
-    val stack = remember { mutableStateListOf<Screen>() }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    // The back stack lives for the whole run of the app, not in this composable: leaving the Grimoire for another area or an overlay
+    // used to drop it, so every return started over at the hall (owner, 20 Dec 2026).
+    val stack = ArcanaNav.stack
     var lastTop by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Unit) { if (stack.isEmpty()) RESTORABLE[lastTop]?.let { stack.add(it) } }
     LaunchedEffect(stack.lastOrNull()) { lastTop = stack.lastOrNull()?.let { t -> if (RESTORABLE.containsKey(t.toString())) t.toString() else "" } ?: "" }
@@ -171,6 +173,8 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
         }
     }
     val arcAccent = remember(stack.size) { runCatching { AstroEngine().let { e -> themeAccent(e.dayRuler(Daily.planetaryDate(e, java.time.ZonedDateTime.now(Settings.current.zone)))) } }.getOrDefault(Gold) }
+    // declared before any early return, so an overlay (aftercare) opening over the stack does not drop every screen's saved place
+    val holder = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     MagnumTheme(arcAccent) {
         Surface(Modifier.fillMaxSize(), color = Base) {
             // Aftercare offered by the ritual player after a rite from a book that gives rest periods (DISCOVERED_FEATURES_UPDATE 2026-12-14 #7)
@@ -178,7 +182,6 @@ fun ArcanaApp(route: MutableState<android.net.Uri?> = mutableStateOf(null)) {
             val top = stack.lastOrNull()
             // Each place in the stack keeps its own saved state (scroll position, rememberSaveable values) while other screens are on top of it,
             // so Back returns to where you were, not to the top of a fresh screen.
-            val holder = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
             fun pop() { if (stack.isNotEmpty()) { val k = "${stack.lastIndex}|${stack.last()}"; stack.removeAt(stack.lastIndex); holder.removeState(k) } }
             if (top != null) {
                 BackHandler { pop() }
@@ -306,7 +309,13 @@ fun Grimoire(core: CoreDb, onRitual: (String) -> Unit, onGoetia: () -> Unit, onS
     }
 }
 
-object ArcanaNav { val req = mutableStateOf<Screen?>(null) }
+object ArcanaNav { val req = mutableStateOf<Screen?>(null); val stack = mutableStateListOf<Screen>()
+    /** The screen on top as a kept place (inner key, plain label), for "Back to where you were" on Today. */
+    fun place(core: CoreDb): Pair<String, String>? = when (val t = stack.lastOrNull()) { null -> null
+        is Screen.Rit -> "ritual/${t.id}" to (core.ritual(t.id)?.name ?: "a rite")
+        else -> t.toString().takeIf { RESTORABLE.containsKey(it) }?.let { it to it.replace(Regex("(?<=[a-z0-9])(?=[A-Z0-9])"), " ").lowercase().replaceFirstChar { c -> c.uppercase() } } }
+    fun restore(inner: String) { if (inner.startsWith("ritual/")) req.value = Screen.Rit(inner.removePrefix("ritual/")) else RESTORABLE[inner]?.let { req.value = it } }
+}
 
 data class ShelfCard(val image: String, val title: String, val sub: String, val go: () -> Unit)
 /** The planet ruling today's weekday (lower-case asset key). */
