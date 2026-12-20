@@ -35,7 +35,11 @@ python3 -I tools/gen_dossier.py core/build-assets/core.sqlite /home/claude/archi
 python3 -I tools/gen_media_index.py core/build-assets/media.json magus/src/main/assets/media.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_pd_texts.py /home/claude/archive/corpus.db core/build-assets/core.sqlite magus/src/main/assets/pd_texts.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 # Book readings of the extended natal placements (table placement_reading; owner request 13-15 Dec 2026): read by core/PlacementLore.kt
+python3 -I tools/test_gen_placement_readings.py >> $LOG/gen_dossier.log 2>&1 || { echo "PLACEMENT READING TESTS FAILED"; exit 1; }
 python3 -I tools/gen_placement_readings.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+# Fixed stars from Robson, The Fixed Stars and Constellations in Astrology (1923), record PDG-0021 (tables fixed_star*; empty until the record exists): read by core/FixedStars.kt
+python3 -I tools/test_gen_fixed_stars.py >> $LOG/gen_dossier.log 2>&1 || { echo "FIXED STAR TESTS FAILED"; exit 1; }
+python3 -I tools/gen_fixed_stars.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-PDG-0021.json core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || exit 1
 # Daily practice library from the books (table daily_practice; OMNI-PRAXIS track phases 1-2, 16 Dec 2026): read by core/DailyPractice.kt
 python3 -I tools/test_gen_daily_practice.py >> $LOG/gen_dossier.log 2>&1 || { echo "DAILY PRACTICE TESTS FAILED"; exit 1; }
 python3 -I tools/gen_daily_practice.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1

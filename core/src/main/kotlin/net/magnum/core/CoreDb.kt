@@ -306,6 +306,25 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
                 fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
                 buildList { while (c.moveToNext()) add(PlacementLore.Statement(s(0), s(1), s(2), s(3), s(4), s(5), s(6), s(7), s(8), s(9), s(10), s(11), s(12), s(13), s(14), s(15),
                     if (c.isNull(16)) null else c.getInt(16), if (c.isNull(17)) null else c.getInt(17))) } } }
+    // --- Fixed stars from Robson (tables fixed_star*, tools/gen_fixed_stars.py; read by FixedStars). Empty lists when the table is absent.
+    fun fixedStars(): List<FixedStars.Star> = if (!hasTable("fixed_star")) emptyList() else
+        q("""SELECT id,name,other_names,bayer,constellation,lon_1920_text,lon_1920,lat_text,lat,ra,decl,magnitude,mag,nature,influence,notes,page,unsure,book_title,author
+             FROM fixed_star ORDER BY name""").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            fun d(i: Int) = if (c.isNull(i)) null else c.getDouble(i)
+            buildList { while (c.moveToNext()) add(FixedStars.Star(c.getInt(0), s(1), s(2), s(3), s(4), s(5), d(6), s(7), d(8), s(9), s(10), s(11), d(12), s(13), s(14), s(15), s(16), s(17), s(18), s(19))) } }
+    fun fixedStarTexts(): List<FixedStars.WithPoint> = if (!hasTable("fixed_star_planet")) emptyList() else
+        q("SELECT star_id, point, point_as_printed, text, page FROM fixed_star_planet ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            buildList { while (c.moveToNext()) add(FixedStars.WithPoint(c.getInt(0), s(1), s(2), s(3), s(4))) } }
+    fun fixedStarMansions(): List<FixedStars.Mansion> = if (!hasTable("fixed_star_mansion")) emptyList() else
+        q("SELECT n, name, from_text, from_deg, to_deg, signification, page, unsure FROM fixed_star_mansion ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            fun d(i: Int) = if (c.isNull(i)) null else c.getDouble(i)
+            buildList { while (c.moveToNext()) add(FixedStars.Mansion(if (c.isNull(0)) null else c.getInt(0), s(1), s(2), d(3), d(4), s(5), s(6), s(7))) } }
+    fun fixedStarRules(): List<FixedStars.Rule> = if (!hasTable("fixed_star_rule")) emptyList() else
+        q("SELECT kind, text, value, page FROM fixed_star_rule ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            buildList { while (c.moveToNext()) add(FixedStars.Rule(s(0), s(1), if (c.isNull(2)) null else c.getDouble(2), s(3))) } }
+    /** Robson's note on a constellation (nature, influence, page), or null. */
+    fun fixedStarConstellation(name: String): List<String>? = if (name.isBlank() || !hasTable("fixed_star_constellation")) null else
+        q("SELECT nature, influence, page, unsure FROM fixed_star_constellation WHERE name=? COLLATE NOCASE", name).use { c -> if (c.moveToFirst()) (0..3).map { if (c.isNull(it)) "" else c.getString(it) } else null }
     // --- Daily practice library (table daily_practice, tools/gen_daily_practice.py; read by DailyPractice).
     /** Whether this build's database carries the daily practice library. */
     fun hasDailyPractice(): Boolean = q("SELECT name FROM sqlite_master WHERE type='table' AND name='daily_practice'").use { it.moveToFirst() }

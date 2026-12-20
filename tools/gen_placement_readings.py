@@ -11,6 +11,10 @@ Reads the mined book records and keeps every statement whose subject is somethin
   decan:<Sign>:<1-3> | technique:decans
   triplicity:<Element> | triplicity:sect_light | technique:triplicity
   technique:profections | technique:lord_of_year
+  planet:<Planet> (a book's reading of the planet's nature, any placement) | asc_sign:<Sign> (the sign rising)
+Section astro_readings (records mined from 15 Dec 2026: entity, placement, reading, page, tradition) is read by astro_reading_keys();
+each row keeps the record's own tradition tag (e.g. "Hermetic Brotherhood of Luxor, 19th century"), so a modern book never reads as an
+ancient one. Readings of Uranus, Neptune, world ages and other things the app does not compute here are counted and left out.
 Nothing is written here: the statement is the record's own text (the readers paraphrased in-copyright books; public-domain
 records may hold the author's words). A statement without a page is dropped, never given a guessed page. Statements from
 in-copyright books that carry a quotation of more than 15 words are dropped and counted.
@@ -278,6 +282,44 @@ def classify_(sec, subj, key, text, aid):
     if re.search(r'lord of the year|year.?lord', sk, re.I): add('technique:lord_of_year'); return out
     return out
 
+# ---- section astro_readings: {entity, placement, reading, page, tradition}
+ASTRO_SKIP = re.compile(r'Governor of the world|world-age|marriage compatibility|healing|\bbrain\b|transit|birth month|undiscovered|Dark Satellite', re.I)
+def astro_reading_keys(it):
+    """Keys for one astro_readings row, or [] when it is about something the placement tab does not compute."""
+    ent = re.sub(r'\s+', ' ', str(it.get('entity') or '')).strip(); pl = re.sub(r'\s+', ' ', str(it.get('placement') or '')).strip()
+    if not ent or ASTRO_SKIP.search(ent + ' ' + pl): return []
+    m = re.match(rf'^({S})(?: \(rising\))?$', ent)
+    if m and re.search(r'ascendant|rising', pl, re.I): return [f'asc_sign:{m.group(1)}']
+    m = re.match(rf'^({P})\b(.*)$', ent)
+    if not m or re.match(rf'^\s*(?:,|and|/)\s*(?:{P}|planets)', m.group(2)): return []
+    planet = m.group(1)
+    if re.match(rf'^{planet}\b', pl):
+        h = re.search(rf'\bin the ((?:1[0-2]|[1-9])(?:st|nd|rd|th)?|{"|".join(ORDW)}) (?:house|angle)', pl, re.I)
+        if h: return [f'planet_house:{planet}:{house_no(h.group(1))}']
+        if re.search(r'\bin the ascendant\b|\brising$', pl, re.I) and not re.search(r'afflict|configured', pl, re.I): return [f'planet_house:{planet}:1']
+        if re.search(r'\bin the mid-?heaven\b', pl, re.I): return [f'planet_house:{planet}:10']
+    return [f'planet:{planet}']
+
+def astro_rows(d, aid, title, author, pd, rtrad, work, dropped, unkeyed):
+    rows = []
+    for it in d.get('astro_readings') or []:
+        if not isinstance(it, dict): continue
+        text = re.sub(r'\s+', ' ', str(it.get('reading') or '')).strip()
+        if not text: continue
+        keys = astro_reading_keys(it)
+        if not keys: unkeyed[aid] += 1; continue
+        page = page_of(it)
+        if not page: dropped['no page'] += 1; continue
+        # the row is the reader's restatement unless the record marks it verbatim
+        verbatim = pd and bool(it.get('verbatim'))
+        if not verbatim and not pd and long_quote(text): dropped['quotation over 15 words in an in-copyright book'] += 1; continue
+        basis, pdfp = page_fields(d, page)
+        trad = str(it.get('tradition') or '').strip() or rtrad
+        label = str(it.get('entity')).strip() + ' · ' + str(it.get('placement') or '').strip()
+        for k in keys:
+            rows.append((k, 'reading', 'natal', label[:240], brief(text), 'public domain' if verbatim else 'paraphrase', aid, work, title[:240], author[:160], page, basis, pdfp, trad, '', '', None, None, 'astro_readings'))
+    return rows
+
 def load_records(rdir):
     out = []
     for f in sorted(glob.glob(os.path.join(rdir, '*.json'))):
@@ -310,13 +352,15 @@ def page_fields(d, page):
     return 'pdf', page   # mining protocol: every page is the PDF page of the owner's file unless the record says otherwise
 
 def build(rdir, core, excluded):
-    rows = []; dropped = collections.Counter()
+    rows = []; dropped = collections.Counter(); unkeyed = collections.Counter(); astro_added = collections.Counter()
     for d in load_records(rdir):
         aid = d['archive_id']
         if aid in excluded: continue
         title = str(d.get('title') or aid); author = d.get('author') or ''
         author = '; '.join(author) if isinstance(author, list) else str(author)
         pd = bool(d.get('public_domain')); rtrad = record_tradition(d); work = work_of(d)
+        ar = astro_rows(d, aid, title, author, pd, rtrad, work, dropped, unkeyed); rows += ar
+        if ar: astro_added[aid] += len(ar)
         for sec in SECTIONS:
             for it in d.get(sec) or []:
                 if not isinstance(it, dict): continue
@@ -353,6 +397,8 @@ def build(rdir, core, excluded):
     for k, n in sorted(by_type.items()): print('  key', k, n)
     for k, n in by_book.most_common(15): print('  book', n, k)
     for k, n in dropped.items(): print('  dropped', k, n)
+    au = collections.Counter(r[6] for r in uniq if r[18] == 'astro_readings')
+    for k, n in au.items(): print('  astro_readings rows from', k, n, '(not keyed to a computed placement:', unkeyed[k], ')')
     db.close()
     return uniq
 

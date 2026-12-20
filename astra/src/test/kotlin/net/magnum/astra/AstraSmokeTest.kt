@@ -140,6 +140,23 @@ class AstraSmokeTest {
         FirdariaState.sect.value = null; FirdariaState.all.value = false
     }
 
+    /** Extended chart: "Placements in depth" groups the books by tradition; "Fixed stars (Robson)" opens, with stars or with "no source yet". */
+    @Test fun placementsByTraditionAndRobsonStars() {
+        // an invented birth (noon, 1 Jan 2000, Greenwich) when none is set, so the natal parts are drawn too
+        if (!net.magnum.core.Natal.isSet) net.magnum.core.Natal.set(java.time.ZonedDateTime.of(2000, 1, 1, 12, 0, 0, 0, java.time.ZoneOffset.UTC), "Greenwich (test)", 51.48, 0.0)
+        waitForSky(); rule.runOnUiThread { ExtendedChartState.open.value = true }; settle(1500)
+        fun has(t: String) = rule.onAllNodesWithText(t, substring = true).fetchSemanticsNodes().isNotEmpty()
+        rule.onAllNodes(hasText("Placements in depth") and hasClickAction()).onFirst().tap(); settle(4000)
+        assertTrue(has("not predictions"))
+        repeat(80) { if (!has("Gathering")) return@repeat; settle(250) }
+        assertTrue("no tradition filter", has("Show readings from")); rule.scrollAll(400)
+        rule.onAllNodes(hasText("Fixed stars (Robson)") and hasClickAction()).onFirst().tap(); settle(3000)
+        repeat(80) { if (!has("Placing the stars")) return@repeat; settle(250) }
+        val stars = net.magnum.core.CoreDb.get(ApplicationProvider.getApplicationContext()).fixedStars()
+        if (stars.isEmpty()) assertTrue("no 'no source yet' line", has("No source yet")) else { assertTrue("stars present but the tab says no source", !has("No source yet")); rule.scrollAll(400) }   // the list of all stars sits below the fold of a lazy list
+        rule.runOnUiThread { ExtendedChartState.open.value = false }; rule.pump(3)
+    }
+
     /** The condition screen for the sky now and for the birth chart, with the book's limits switchable. */
     @Test fun conditionScreenShowsEveryPlanetNowAndAtBirth() {
         waitForSky(); net.magnum.ui.ConditionState.reset(); rule.runOnUiThread { net.magnum.ui.ConditionState.open.value = true }; settle(1500)

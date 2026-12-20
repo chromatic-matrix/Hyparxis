@@ -106,6 +106,11 @@ object WhatsNew {
             "Today names the psalm the Singer prayer book appoints for the day.",
             "Orphic hymns in two translations: Taylor in full, Mastros's uses beneath.",
             "Hymns reprinted from Taylor are listed once in Daily practice.")),
+        Note("0.99", listOf(
+            "Placements in depth: Burgoyne's Light of Egypt (1889) readings of each planet, its houses and the rising sign.",
+            "Readings are grouped by tradition, Hellenistic and medieval first, modern after, with a filter.",
+            "New tab Fixed stars (Robson): stars on your natal chart and in the sky now, with his text and page.",
+            "Until Robson's book is read in, that tab says \"no source yet\".")),
     )
     /** Major.minor as a comparable number ("0.97.0-beta" -> 97). */
     fun rank(v: String): Int = v.substringBefore('-').split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: 0) * 1000 + (it.getOrNull(1)?.toIntOrNull() ?: 0) }

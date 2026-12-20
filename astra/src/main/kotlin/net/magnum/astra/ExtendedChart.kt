@@ -29,7 +29,7 @@ private val SIGN = mapOf("Ari" to "Aries", "Tau" to "Taurus", "Gem" to "Gemini",
 fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
     val j = remember { runCatching { JSONObject(ctx.assets.open("natal_extended.json").bufferedReader().readText()) }.getOrNull() }
-    val tabs = listOf("reading" to "Reading", "techniques" to "Placements in depth", "asteroids" to "Asteroids", "comets" to "Comets", "fixed_stars" to "Fixed stars", "lots" to "Lots", "parans" to "Parans (Brady)", "other_tables" to "Tables", "disagreements" to "Disagreements")
+    val tabs = listOf("reading" to "Reading", "techniques" to "Placements in depth", "robson_stars" to "Fixed stars (Robson)", "asteroids" to "Asteroids", "comets" to "Comets", "fixed_stars" to "Fixed stars (your chart files)", "lots" to "Lots", "parans" to "Parans (Brady)", "other_tables" to "Tables", "disagreements" to "Disagreements")
     var tab by rememberSaveable { mutableStateOf(0) }
     var q by rememberSaveable { mutableStateOf("") }
     fun arr(k: String): List<JSONObject> = j?.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? JSONObject ?: (a.opt(it) as? String)?.let { s -> JSONObject().put("text", s) } } } ?: emptyList()
@@ -37,9 +37,10 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
     val interp = remember { runCatching { JSONObject(ctx.assets.open("extended_interp.json").bufferedReader().readText()).optJSONObject("entries") }.getOrNull() }
     Column(Modifier.fillMaxSize()) {
         TopBar("Extended chart", "From your own chart files · values as printed", accent, onBack)
-        ScrollableTabRow(tab, edgePadding = 8.dp, containerColor = Color.Transparent) { tabs.forEachIndexed { i, (k, l) -> Tab(tab == i, { tab = i; q = "" }, text = { Text(if (k == "reading" || k == "techniques") l else "$l ${arr(k).size}") }) } }
+        ScrollableTabRow(tab, edgePadding = 8.dp, containerColor = Color.Transparent) { tabs.forEachIndexed { i, (k, l) -> Tab(tab == i, { tab = i; q = "" }, text = { Text(if (k == "reading" || k == "techniques" || k == "robson_stars") l else "$l ${arr(k).size}") }) } }
         if (tabs[tab].first == "reading") { NatalReadingTab(accent); return@Column }
         if (tabs[tab].first == "techniques") { PlacementLoreTab(accent); return@Column }
+        if (tabs[tab].first == "robson_stars") { FixedStarsTab(accent); return@Column }
         if (j == null) { Text("Chart data not in this build.", Modifier.padding(16.dp)); return@Column }
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         LazyColumn(state = net.magnum.ui.rememberKeptListState()) {

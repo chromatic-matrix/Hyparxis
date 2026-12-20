@@ -1,5 +1,6 @@
 package net.magnum.astra
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -17,7 +18,7 @@ import net.magnum.ui.*
 /** The line at the top of every book-reading view (owner's rule: tradition, not prediction, said plainly on screen). */
 internal const val TRADITION_NOT_PREDICTION = "These are readings from the tradition in your books, not predictions. Each is the book's own statement, restated (or quoted, for books in the public domain), with its page."
 
-private val NOT_YET = "Not covered here yet: zodiacal releasing, decennials and firdaria as readings, antiscia, fixed stars, lunar mansions, returns, progressions and primary directions."
+private val NOT_YET = "Fixed stars: see the tab Fixed stars (Robson). Not covered here yet: zodiacal releasing, decennials and firdaria as readings, antiscia, lunar mansions, returns, progressions and primary directions."
 
 /**
  * Every extended placement of the natal chart (sect, lots, the year's profection, and for each planet and the Ascendant its sign, place,
@@ -28,7 +29,7 @@ private val NOT_YET = "Not covered here yet: zodiacal releasing, decennials and 
 internal fun PlacementLoreTab(accent: Color) {
     if (!net.magnum.core.Natal.isSet) { Text("Set your birth data first (Settings, Your birth data).", Modifier.padding(16.dp), color = Dim); return }
     val ctx = LocalContext.current
-    val data by produceState<Pair<List<PlacementLore.Reading>, Boolean>?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
+    val data by produceState<Triple<List<PlacementLore.Placement>, List<PlacementLore.Statement>, Boolean>?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
         val core = net.magnum.core.CoreDb.get(ctx); val n = net.magnum.core.Natal
         val eng = net.magnum.core.AstroEngine(net.magnum.core.Place(n.placeName, n.lat, n.lon, n.BIRTH.zone))
         val seven = setOf("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn")
@@ -37,17 +38,29 @@ internal fun PlacementLoreTab(accent: Color) {
         val lots = net.magnum.core.Lots.all(n.ASC, pos, day).map { it.name to it.lon }
         val age = PlacementLore.age(n.BIRTH.toLocalDate(), java.time.LocalDate.now(n.BIRTH.zone))
         val ps = PlacementLore.placements(pos, n.ASC, age, lots)
-        val stmts = core.placementStatements(PlacementLore.allKeys(ps))
-        ps.map { PlacementLore.read(it, stmts) } to core.hasPlacementReadings() }.getOrNull() } }
+        Triple(ps, core.placementStatements(PlacementLore.allKeys(ps)), core.hasPlacementReadings()) }.getOrNull() } }
+    // Tradition filter (kept across closing the app's screen): "All", or one group. Hellenistic and medieval first, modern after.
+    var only by rememberSaveable { mutableStateOf("All") }
     val d = data
+    val present = remember(d) { d?.second?.filter { it.kind != "definition" }?.map { PlacementLore.traditionGroup(it.tradition) }?.distinct()?.sortedBy { PlacementLore.traditionRank(it) } ?: emptyList() }
+    val readings = remember(d, only) { d?.let { x -> x.first.map { PlacementLore.read(it, x.second, if (only == "All") null else setOf(only)) } } }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { Text(TRADITION_NOT_PREDICTION, Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp), fontSize = 14.sp, color = Soft, lineHeight = 19.sp) }
         item { Text("Tropical zodiac, whole-sign places counted from the rising sign, Hellenistic method. Values in each heading are computed by the app; the readings under them are your books'.",
             Modifier.padding(horizontal = 14.dp, vertical = 6.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
-        if (d == null) { item { net.magnum.ui.OuroborosLoader("Gathering your books' readings…") }; return@LazyColumn }
-        if (!d.second) item { Text("This build's content database has no book-reading table yet; the explanations below show only the app's own definitions until the next full build.",
+        if (d == null || readings == null) { item { net.magnum.ui.OuroborosLoader("Gathering your books' readings…") }; return@LazyColumn }
+        if (!d.third) item { Text("This build's content database has no book-reading table yet; the explanations below show only the app's own definitions until the next full build.",
             Modifier.padding(14.dp), fontSize = 13.sp, color = Dim) }
-        val groups = d.first.groupBy { it.placement.group }
+        if (present.size > 1) item {
+            Column(Modifier.padding(horizontal = 14.dp)) {
+                Text("Show readings from", fontSize = 12.sp, color = Dim)
+                Row(Modifier.fillMaxWidth().horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    (listOf("All") + present).forEach { g -> FilterChip(only == g, { only = g }, label = { Text(g, fontSize = 12.sp) }) }
+                }
+                Text("Grouped by tradition inside each placement: Hellenistic and medieval first, modern after.", fontSize = 11.sp, color = Dim)
+            }
+        }
+        val groups = readings.groupBy { it.placement.group }
         groups.forEach { (g, rs) ->
             item { Text(g.uppercase(), Modifier.padding(start = 14.dp, top = 16.dp, bottom = 2.dp), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp) }
             items(rs, key = { "${it.placement.group}|${it.placement.title}" }) { r -> PlacementRow(r, PLANET_COLOR[g] ?: accent) }
@@ -82,9 +95,13 @@ internal fun LoreBody(r: PlacementLore.Reading, accent: Color) {
     else { Text(r.placement.appDefinition, fontSize = 14.sp, lineHeight = 20.sp); Text("Definition by the app (none of your books gives one in the mined records).", fontSize = 12.sp, color = Dim) }
     Text("What your books say", Modifier.padding(top = 10.dp), color = accent, fontSize = 13.sp)
     if (r.books.isEmpty()) Text("Your books give no passage for this.", fontSize = 14.sp, color = Soft)
-    r.books.forEach { b ->
-        Text(b.book + (if (b.author.isNotBlank()) " · ${b.author}" else ""), Modifier.padding(top = 8.dp), color = accent.copy(alpha = 0.9f), fontSize = 13.sp, fontFamily = TitleFont)
-        b.statements.forEach { s -> Statement(s) }
+    val tg = r.byTradition
+    tg.forEach { (g, books) ->
+        if (tg.size > 1 || g != "Tradition not stated") Text(g.uppercase(), Modifier.padding(top = 10.dp), color = Dim, fontSize = 11.sp, letterSpacing = 1.5.sp)
+        books.forEach { b ->
+            Text(b.book + (if (b.author.isNotBlank()) " · ${b.author}" else ""), Modifier.padding(top = 6.dp), color = accent.copy(alpha = 0.9f), fontSize = 13.sp, fontFamily = TitleFont)
+            b.statements.forEach { s -> Statement(s) }
+        }
     }
     if (r.disagreements.isNotEmpty()) {
         Text("Where the books disagree", Modifier.padding(top = 12.dp), color = accent, fontSize = 13.sp)

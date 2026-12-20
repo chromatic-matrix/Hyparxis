@@ -27,7 +27,12 @@ object PlacementLore {
     data class Disagreement(val a: Statement, val b: Statement, val reason: String)
     data class BookReading(val work: String, val book: String, val author: String, val statements: List<Statement>)
     data class Reading(val placement: Placement, val definition: Statement?, val books: List<BookReading>, val magicAndElection: List<Statement>,
-                       val disagreements: List<Disagreement>) { val empty get() = definition == null && books.isEmpty() && magicAndElection.isEmpty() }
+                       val disagreements: List<Disagreement>) {
+        val empty get() = definition == null && books.isEmpty() && magicAndElection.isEmpty()
+        /** The books' readings grouped by tradition (Hellenistic and medieval first, modern after), books within a group by title. */
+        val byTradition: List<Pair<String, List<BookReading>>> get() = books.flatMap { b -> b.statements.groupBy { traditionGroup(it.tradition) }.map { (g, l) -> g to BookReading(b.work, b.book, b.author, l) } }
+            .groupBy({ it.first }, { it.second }).toList().sortedBy { traditionRank(it.first) }.map { (g, l) -> g to l.sortedBy { it.book } }
+    }
 
     private val SIGNS = Dignities.SIGNS
     private val SEVEN = listOf("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn")
@@ -47,7 +52,26 @@ object PlacementLore {
         "triplicity" to "Triplicity lords: each element has a day lord, a night lord and a participating lord; they rule the signs of that element alongside the domicile lord.",
         "profection" to "Annual profection: each year of life moves the rising sign on by one sign; the place reached is the year's topic and its lord is the lord of the year.",
         "lord_of_year" to "Lord of the year: the domicile lord of the profected sign, which takes charge of that year.",
-        "ruler_in_house" to "The lord of a place standing in another place: the tradition reads the matters of the first through the second.")
+        "ruler_in_house" to "The lord of a place standing in another place: the tradition reads the matters of the first through the second.",
+        "planet" to "What a book says of the planet itself, wherever it stands: its nature and how it acts in a nativity.",
+        "asc_sign" to "The sign rising at birth: books read the body, temper and outlook through it.")
+
+    /** Tradition groups in the order the tab shows them: Hellenistic and medieval first, modern after; unlabelled last. */
+    val TRADITION_ORDER = listOf("Hellenistic", "Medieval", "Indian", "Renaissance", "19th century", "Modern", "Tradition not stated")
+
+    /** The group a statement's tradition tag falls in. A tag naming several traditions ("Hellenistic / medieval") goes under its first;
+     *  a record's own tag such as "Hermetic Brotherhood of Luxor, 19th century" goes under "19th century". */
+    fun traditionGroup(tag: String): String {
+        val t = tag.trim(); if (t.isEmpty()) return "Tradition not stated"
+        val first = t.substringBefore(" / ").trim()
+        return when {
+            first.startsWith("Hellenistic", true) -> "Hellenistic"; first.startsWith("medieval", true) -> "Medieval"
+            first.startsWith("Indian", true) -> "Indian"; first.startsWith("Renaissance", true) -> "Renaissance"
+            Regex("""1[0-9]th century""").containsMatchIn(first) && !first.contains("20th") && !first.contains("21st") -> "19th century"
+            first.startsWith("modern", true) || first.contains("20th century") || first.contains("21st century") -> "Modern"
+            else -> first }
+    }
+    fun traditionRank(group: String): Int = TRADITION_ORDER.indexOf(group).let { if (it < 0) TRADITION_ORDER.size - 1 else it }
 
     /**
      * Every extended placement of a natal chart. [pos]: the seven planets' longitudes; [asc]: Ascendant longitude; [age]: completed years
@@ -96,7 +120,9 @@ object PlacementLore {
         // Each planet (and the Ascendant): sign, place, condition, bound, decan, triplicity
         for (p in SEVEN + "Ascendant") { val lon = if (p == "Ascendant") asc else pos[p] ?: continue
             val si = signIdx(lon); val s = SIGNS[si]; val d = norm(lon) % 30; val g = if (p == "Ascendant") "Ascendant" else p
+            if (p == "Ascendant") out += Placement(g, "$s rising", Natal.format(lon), listOf("asc_sign:$s"), emptyList(), APP_DEFINITION.getValue("asc_sign"), d)
             if (p != "Ascendant") {
+                out += Placement(g, "The nature of $p", "", listOf("planet:$p"), emptyList(), APP_DEFINITION.getValue("planet"))
                 out += Placement(g, "$p in $s", Natal.format(lon), listOf("planet_sign:$p:$s"), emptyList(), APP_DEFINITION.getValue("planet_sign"), d)
                 val h = place(lon)
                 out += Placement(g, "$p in the ${ord(h)} place", "Whole-sign place ${h} from the rising sign.", listOf("planet_house:$p:$h"), emptyList(), APP_DEFINITION.getValue("planet_house"))
@@ -160,11 +186,11 @@ object PlacementLore {
         return true
     }
 
-    /** All statements for one placement, grouped by book, with one definition line and the disagreements between books. */
-    fun read(p: Placement, all: List<Statement>): Reading {
+    /** All statements for one placement, grouped by book ([groups]: only readings of these tradition groups; null keeps all; the definition is never filtered), with one definition line and the disagreements between books. */
+    fun read(p: Placement, all: List<Statement>, groups: Set<String>? = null): Reading {
         val defs = all.filter { it.key in p.defKeys && it.kind == "definition" && it.context == "natal" }
         val definition = defs.sortedWith(compareBy({ if (it.tradition.contains("Hellenistic")) 0 else 1 }, { it.text.length })).firstOrNull()
-        val own = all.filter { matches(it, p) }.filter { it != definition }.distinctBy { listOf(it.key, it.archiveId, it.text, it.facet, it.degFrom) }
+        val own = all.filter { matches(it, p) }.filter { it != definition }.filter { groups == null || traditionGroup(it.tradition) in groups }.distinctBy { listOf(it.key, it.archiveId, it.text, it.facet, it.degFrom) }
         val (main, other) = own.partition { it.context == "natal" }
         val books = main.groupBy { it.work }.map { (w, l) -> BookReading(w, l.first().book, l.first().author, l) }.sortedBy { it.book }
         return Reading(p, definition, books, other, disagreements(main))

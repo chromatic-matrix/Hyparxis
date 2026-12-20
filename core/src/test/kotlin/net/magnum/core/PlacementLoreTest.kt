@@ -85,4 +85,24 @@ class PlacementLoreTest {
         assertFalse(r.books.flatMap { it.statements }.contains(none))
         assertTrue(PlacementLore.read(ps.first { it.title == "Saturn in Aquarius" }, emptyList()).empty)
     }
+
+    @Test fun planetNatureAndRisingSignKeys() {
+        listOf("planet:Mars", "planet:Moon", "asc_sign:Leo").forEach { assertTrue("missing $it", it in keys()) }
+    }
+
+    @Test fun traditionGroupsAndFilter() {
+        assertEquals("19th century", PlacementLore.traditionGroup("Hermetic Brotherhood of Luxor, 19th century"))
+        assertEquals("Hellenistic", PlacementLore.traditionGroup("Hellenistic / modern"))
+        assertEquals("Medieval", PlacementLore.traditionGroup("medieval"))
+        assertEquals("Modern", PlacementLore.traditionGroup("modern"))
+        assertEquals("Tradition not stated", PlacementLore.traditionGroup(""))
+        val p = ps.first { it.title == "The nature of Mars" }
+        val a = st("planet:Mars", "A", "Bold.").copy(tradition = "Hermetic Brotherhood of Luxor, 19th century")
+        val b = st("planet:Mars", "B", "Hot.").copy(tradition = "Hellenistic")
+        val c = st("planet:Mars", "C", "Rash.").copy(tradition = "modern")
+        val r = PlacementLore.read(p, listOf(c, a, b))
+        assertEquals(listOf("Hellenistic", "19th century", "Modern"), r.byTradition.map { it.first })   // ancient first, modern after
+        val only = PlacementLore.read(p, listOf(c, a, b), setOf("Hellenistic"))
+        assertEquals(listOf("B"), only.books.map { it.work })
+    }
 }
