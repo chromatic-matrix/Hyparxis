@@ -128,6 +128,12 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (net.magnum.ui.RecentsState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.RecentsState.open.value = false }; holder.SaveableStateProvider("o:recents") { net.magnum.ui.RecentsScreen(Gold) { net.magnum.ui.RecentsState.open.value = false } }; return }
     if (net.magnum.ui.FavState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.FavState.open.value = false }; holder.SaveableStateProvider("o:favs") { net.magnum.ui.FavouritesScreen(Gold) { net.magnum.ui.FavState.open.value = false } }; return }
     if (net.magnum.ui.DailyPracticeState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.DailyPracticeState.open.value = false }; holder.SaveableStateProvider("o:daily") { androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "o:daily") { net.magnum.ui.DailyPracticeScreen(Gold) { net.magnum.ui.DailyPracticeState.open.value = false } } }; return }
+    if (net.magnum.ui.PsalmsState.open.value) { val close = { net.magnum.ui.PsalmsState.open.value = false; net.magnum.ui.PsalmsState.psalm.value = null }
+        androidx.activity.compose.BackHandler { close() }; holder.SaveableStateProvider("o:psalms") { androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "o:psalms") {
+            net.magnum.ui.PsalmsScreen(Gold, net.magnum.ui.PsalmsState.psalm.value) { close() } } }; return }
+    if (net.magnum.ui.OrphicState.open.value) { val close = { net.magnum.ui.OrphicState.open.value = false }
+        androidx.activity.compose.BackHandler { close() }; holder.SaveableStateProvider("o:orphic") { androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides "o:orphic") {
+            net.magnum.ui.OrphicPairScreen(Gold, net.magnum.ui.OrphicState.num.value, onPray = { id -> close(); SuiteNav.library("arcana://ritual/$id") }) { close() } } }; return }
     // Keep the last place on the phone, for the cold-start offer on Today
     val arcTop = net.magnum.arcana.ArcanaNav.stack.lastOrNull(); val room = ArchiveState.room.value; val tool = WorkshopState.tool.value
     LaunchedEffect(area, arcTop, room, tool) { if (area != Area.TODAY) SuiteNav.resume.value = null

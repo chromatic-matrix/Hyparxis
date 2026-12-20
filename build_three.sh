@@ -39,6 +39,10 @@ python3 -I tools/gen_placement_readings.py /home/claude/archive/mining/records/a
 # Daily practice library from the books (table daily_practice; OMNI-PRAXIS track phases 1-2, 16 Dec 2026): read by core/DailyPractice.kt
 python3 -I tools/test_gen_daily_practice.py >> $LOG/gen_dossier.log 2>&1 || { echo "DAILY PRACTICE TESTS FAILED"; exit 1; }
 python3 -I tools/gen_daily_practice.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+# Psalm finder (tables psalm_use, psalm_weekday) and two books side by side (source_pair, paired_text; Orphic hymns): after daily_practice, which they link to (20 Dec 2026)
+python3 -I tools/test_gen_psalm_uses.py >> $LOG/gen_dossier.log 2>&1 || { echo "PSALM / SOURCE PAIR TESTS FAILED"; exit 1; }
+python3 -I tools/gen_psalm_uses.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/sources/swart_psalm_uses.json core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_source_pairs.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_squares.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-PLM-0024.json core/build-assets/core.sqlite magus/src/main/assets/planet_squares.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_scrying.py core/build-assets/core.sqlite core/build-assets/scrying.json magus/src/main/assets/scrying.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_amulets.py /home/claude/archive/mining/records/agent/ARCHIVE-UPLD-2026C-08.json core/build-assets/core.sqlite core/build-assets/amulets.json magus/src/main/assets/amulets.json > $LOG/gen_amulets.log 2>&1 || { echo "GEN_AMULETS FAILED"; exit 1; }

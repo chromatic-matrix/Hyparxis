@@ -101,6 +101,11 @@ object WhatsNew {
             "Text size: small, normal, large or very large (Settings).",
             "Searches are remembered; \"Deleted. Undo\" after deleting.",
             "A light buzz when a ritual timer ends (switch in the player).")),
+        Note("0.98", listOf(
+            "Psalms: find a psalm by need across five books, or see every book's uses of one psalm side by side.",
+            "Today names the psalm the Singer prayer book appoints for the day.",
+            "Orphic hymns in two translations: Taylor in full, Mastros's uses beneath.",
+            "Hymns reprinted from Taylor are listed once in Daily practice.")),
     )
     /** Major.minor as a comparable number ("0.97.0-beta" -> 97). */
     fun rank(v: String): Int = v.substringBefore('-').split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: 0) * 1000 + (it.getOrNull(1)?.toIntOrNull() ?: 0) }

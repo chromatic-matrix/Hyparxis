@@ -414,6 +414,8 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 Text(if (it.rights == "public domain") "The book is in the public domain; the record may give its own words." else "Restated from the book in the reader's words; short quotations only.",
                     color = Dim, fontSize = 12.sp)
                 if (it.tradition.isNotBlank()) Text("Tradition: ${it.tradition}", color = Soft, fontSize = 13.sp)
+                if (it.sameAs.isNotBlank()) { Text("Listed once: ${it.sameAsNote}.", color = Soft, fontSize = 13.sp)
+                    TextButton({ DailyPracticeState.request.value = it.sameAs }) { Text("Open the original", color = accent) } }
                 TextButton({ fav = !fav; DailyPracticeStore.setFavourite(ctx, id, fav) }, Modifier.semantics { contentDescription = if (fav) "Remove from favourites" else "Add to favourites" }) {
                     Text(if (fav) "★ In your favourites" else "☆ Add to favourites", color = accent) }
                 val dt by DoneToday.tick; val isDone = remember(dt, id) { id in DoneToday.all(ctx) }

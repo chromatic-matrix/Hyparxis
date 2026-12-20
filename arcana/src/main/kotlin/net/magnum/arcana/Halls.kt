@@ -27,7 +27,7 @@ data class Hall(val name: String, val glyph: String, val motto: String, val titl
 val HALLS = listOf(
     Hall("The Oracle", "✶", "Fata viam invenient · the fates will find a way", listOf("Tarot", "Spreads and readings", "Geomancy", "I Ching", "Runes", "Dream journal")),
     Hall("The Workshop of Seals", "⛤", "Solve et coagula · dissolve and bind", listOf("Seal gallery", "44 pentacles", "Magic squares", "Angel squares", "Statement sigil", "Figure Atlas")),
-    Hall("The Choir of Spirits", "☩", "Vocatus atque non vocatus deus aderit · called or not, the god is present", listOf("Encyclopedia of Spirits", "Goetia", "Olympic spirits", "Orphic hymns", "The Psalter", "Psalm finder", "Watch and listen")),
+    Hall("The Choir of Spirits", "☩", "Vocatus atque non vocatus deus aderit · called or not, the god is present", listOf("Encyclopedia of Spirits", "Goetia", "Olympic spirits", "Orphic hymns", "Orphic hymns: two translations", "The Psalter", "Psalms", "Watch and listen")),
     Hall("The House of the Tree", "✺", "Quod est superius est sicut quod est inferius · as above, so below", listOf("Tree of Life", "The Four Worlds", "Liber 777", "Skinner tables", "Treasure-House", "Symbol atlas", "Languages", "Materia")),
     Hall("The Ancient Temples", "𒀭", "Ina šamê u erṣeti · in heaven and on earth", listOf("Gods of Mesopotamia", "Hekate's lunar month")),
     Hall("The Observatory", "☉", "Astra inclinant, non necessitant · the stars incline, they do not compel", listOf("Orrery in 3D", "Luck and games of chance")),

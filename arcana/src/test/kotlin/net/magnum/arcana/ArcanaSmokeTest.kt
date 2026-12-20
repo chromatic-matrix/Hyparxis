@@ -114,6 +114,8 @@ class ArcanaSmokeTest {
             if (rule.onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()) { press(text); return } }
         fail("nothing to press called '$text'")
     }
+    /** Pumps until [ready] (a screen that loads its data off the main thread), for at most about five seconds. */
+    private fun loaded(ready: () -> Boolean) { repeat(100) { if (ready()) return; rule.pump(2); Thread.sleep(50) } }
     private fun seenSomewhere(text: String): Boolean {
         val list = rule.onAllNodes(hasScrollToIndexAction()).onFirst()
         for (i in 0 until 120) { if (runCatching { list.performScrollToIndex(i) }.isFailure) break; rule.pump(2); if (has(text)) return true }
@@ -450,12 +452,25 @@ class ArcanaSmokeTest {
         assertTrue(seenSomewhere("Ends in EL"))
     }
 
-    /** Psalm finder across both sources, and Baal-Shem's uses under a psalm; withheld methods stay withheld. */
+    /** Psalms by need across the books (each book's use on its own card), Baal-Shem's uses under a psalm; withheld methods stay withheld. */
     @Test fun psalmFinderAndBaalShemUses() {
         val bs = loadBaalShem(rule.activity); assertTrue(bs.size >= 200); assertEquals(150, bs.map { it.psalm }.toSet().size)
         assertTrue(bs.filter { it.historical }.all { it.procedure.isBlank() })
-        show(Screen.PsalmFind); rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("miscarriage"); rule.pump(4)
-        assertTrue(seenSomewhere("Psalm 1: against miscarriage"))
+        val uses = net.magnum.core.CoreDb.get(rule.activity).psalmUses(); assertTrue(uses.size >= 1500); assertEquals(150, uses.map { it.psalm }.toSet().size)
+        show(Screen.PsalmFind); loaded { rule.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("miscarriage"); rule.pump(4)
+        assertTrue(seenSomewhere("against miscarriage")); assertTrue(seenSomewhere("Psalm 1"))
+        show(Screen.PsalmAt(91)); loaded { has("Psalm 91") }; assertTrue(seenSomewhere("Greek and Latin numbering")); assertTrue(seenSomewhere("Psalm 91"))
+    }
+
+    /** The Orphic hymns in two books: Taylor's text with its incense, Mastros's row beneath, joined by number. */
+    @Test fun orphicHymnsSideBySide() {
+        val core = net.magnum.core.CoreDb.get(rule.activity); val set = core.pairSet("orphic-hymns")!!
+        val rows = net.magnum.core.SourcePairs.rows(set, core.pairedItems(set.id), core.sourcePairs(set.id))
+        assertEquals(87, rows.count { it.paired }); assertTrue(rows.filter { !it.paired }.all { it.a == null || it.b == null })
+        show(Screen.OrphicPair); loaded { has("87 paired") }; assertTrue(has("Orphic Hymns: two translations"))
+        rule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("8"); rule.pump(3); findAndPress("8. The Sun"); rule.pump(4)
+        assertTrue(seenSomewhere("same hymn number (8)")); assertTrue(seenSomewhere("FRANKINCENSE"))
     }
 
     /** The Cube of Space: 22 letters placed, edges on two faces, a letter's details on tap. */

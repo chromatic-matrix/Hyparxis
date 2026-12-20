@@ -51,6 +51,10 @@ class NewScreensShotTest {
                 rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }; rule.waitForIdle(); rule.onNodeWithText("Morning").performClick(); rule.waitForIdle() }.onFailure { java.io.File("/home/claude/ship/screens/n_daily_pictures.ERROR.txt").writeText(it.toString().take(1500)) }
             runCatching { rule.onAllNodesWithText("From a book:", substring = true)[0].performClick(); rule.waitForIdle(); shot("daily_item") }
             rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = false } }
+        step("psalms") { rule.runOnUiThread { net.magnum.ui.PsalmsState.psalm.value = 91; net.magnum.ui.PsalmsState.open.value = true }; Thread.sleep(700); rule.waitForIdle(); shot("psalm_91")
+            rule.runOnUiThread { net.magnum.ui.PsalmsState.open.value = false; net.magnum.ui.PsalmsState.psalm.value = null } }
+        step("orphic") { rule.runOnUiThread { net.magnum.ui.OrphicState.num.value = 8; net.magnum.ui.OrphicState.open.value = true }; Thread.sleep(700); rule.waitForIdle(); shot("orphic_8")
+            rule.runOnUiThread { net.magnum.ui.OrphicState.open.value = false; net.magnum.ui.OrphicState.num.value = null } }
         step("desk") { rule.runOnUiThread { DataDeskState.open.value = true }; shot("desk") }
     }
 }

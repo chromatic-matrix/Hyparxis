@@ -59,7 +59,10 @@ object DailyPractice {
          *  words. Shown in full with cautions, never offered (owner's ruling, 16 Dec 2026). */
         val flagged: Boolean = false, val flagReason: String = "",
         /** False when the table does not offer the item as a practice (every flagged item, and items the record marks not to offer). */
-        val offer: Boolean = true) {
+        val offer: Boolean = true,
+        /** A reprint of another item's words (source_pair "same_text", tools/gen_source_pairs.py): the original's id and the basis. Such an
+         *  item is listed once, under the original: left out of browsing and sets, and its page says "same text as". */
+        val sameAs: String = "", val sameAsNote: String = "") {
         val hasOriginal get() = languages.isNotEmpty()
         /** English lines from the book or from the app's translation. */
         val hasEnglish get() = englishInDb || english.isNotEmpty() || englishApp.isNotEmpty()
@@ -216,7 +219,7 @@ object DailyPractice {
     const val NOT_OFFERED_NOTE = "Shown as the source prints it. The app does not offer this as a practice."
 
     fun filter(items: List<Item>, f: Filter): List<Item> = items.filter { x ->
-        (f.showAdult || !x.adult) && (f.showFlagged || !x.flagged) && (f.kind == null || x.kind == f.kind) && (f.family == null || x.family == f.family) &&
+        x.sameAs.isEmpty() && (f.showAdult || !x.adult) && (f.showFlagged || !x.flagged) && (f.kind == null || x.kind == f.kind) && (f.family == null || x.family == f.family) &&
             (f.time == null || f.time in x.timeOfDay) && (f.planet == null || f.planet in x.planets || planetOfWeekdays(x).contains(f.planet)) &&
             (f.maxMinutes == null || minutesFor(x).minutes <= f.maxMinutes) &&
             (f.matchingIds == null || x.id in f.matchingIds) &&
@@ -237,7 +240,7 @@ object DailyPractice {
 
     /** Whether [it] may go into [set] at all (before weighing). */
     fun eligible(x: Item, set: SetKind, showAdult: Boolean): Boolean {
-        if (x.flagged || !x.offer) return false
+        if (x.flagged || !x.offer || x.sameAs.isNotEmpty()) return false
         if (x.kind == "unclear" || x.kind == "spell" || x.withheld || x.safetyLevel == "demanding" || (x.adult && !showAdult)) return false
         if (set.slots.none { s -> x.kind in s }) return false
         val t = x.timeOfDay

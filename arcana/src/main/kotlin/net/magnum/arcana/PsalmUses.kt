@@ -45,26 +45,6 @@ fun BaalShemUses(n: Int) {
     }
 }
 
-/** Find psalms by purpose across Swart and Baal-Shem. */
-@Composable
-fun PsalmFinder(onBack: () -> Unit) {
-    val ctx = LocalContext.current
-    val bs = remember { loadBaalShem(ctx) }
-    val sw = remember { runCatching { val a = org.json.JSONObject(ctx.assets.open("swart_psalm_uses.json").bufferedReader().readText()).getJSONArray("psalms")
-        (0 until a.length()).map { a.getJSONObject(it) }.flatMap { p -> val l = p.optJSONArray("uses") ?: JSONArray(); (0 until l.length()).map { Triple(p.optInt("psalm"), l.getJSONObject(it).optString("purpose"), l.getJSONObject(it).optBoolean("historical_only")) } } }.getOrDefault(emptyList()) }
-    var q by rememberSaveable { mutableStateOf("") }
-    val hits = remember(q) { if (q.length < 3) emptyList() else (bs.map { Triple(it.psalm, it.purpose, "Baal-Shem p. ${it.page}" + if (it.historical) " · historical only" else "") } +
-        sw.map { Triple(it.first, it.second, "Swart" + if (it.third) " · historical only" else "") }).filter { it.second.contains(q, true) }.sortedBy { it.first } }
-    androidx.compose.foundation.lazy.LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
-        item { TopBar("Psalm finder", "Search ${bs.size + sw.size} uses by purpose (Swart, Baal-Shem)", Gold, onBack) }
-        item { androidx.compose.material3.OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Purpose, e.g. travel, sleep, protection") }, singleLine = true) }
-        item { Text(if (q.length < 3) "Type at least three letters." else "${hits.size} uses in ${hits.map { it.first }.toSet().size} psalms", Modifier.padding(horizontal = 16.dp), fontSize = 12.sp, color = Dim) }
-        items(hits.size) { i -> val h = hits[i]; Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-            Text("Psalm ${h.first}: ${h.second}", fontSize = 14.sp); Text(h.third, fontSize = 12.sp, color = Dim) } }
-        item { Spacer(Modifier.height(40.dp)) }
-    }
-}
-
 @Composable
 private fun UsesSection(uses: org.json.JSONObject) {
     Section("Magical uses (Swart" + (uses.optString("section").takeIf { it.isNotBlank() }?.let { ", $it" } ?: "") + ")") {

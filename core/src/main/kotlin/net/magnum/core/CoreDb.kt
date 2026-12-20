@@ -340,10 +340,42 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
     }
     /** Every item without its steps and words (enough to browse and to build the day's sets). */
     fun dailyPracticeItems(): List<DailyPractice.Item> = if (!hasDailyPractice()) emptyList() else
-        q("SELECT $dpCols FROM daily_practice ORDER BY kind, family, title").use { c -> buildList { while (c.moveToNext()) add(dpRow(c, false)) } }
+        q("SELECT $dpCols FROM daily_practice ORDER BY kind, family, title").use { c -> buildList { while (c.moveToNext()) add(sameAs(dpRow(c, false))) } }
     /** One item with its steps and spoken words. */
     fun dailyPracticeItem(id: String): DailyPractice.Item? = if (!hasDailyPractice()) null else
-        q("SELECT $dpCols, $dpFull FROM daily_practice WHERE id=?", id).use { c -> if (c.moveToFirst()) dpRow(c, true) else null }
+        q("SELECT $dpCols, $dpFull FROM daily_practice WHERE id=?", id).use { c -> if (c.moveToFirst()) sameAs(dpRow(c, true)) else null }
+    /** Reprints of another book's words in Daily practice (source_pair relation "same_text"): the reprint's id to (the original's id, basis). */
+    val dailyPracticeSameText: Map<String, Pair<String, String>> by lazy { runCatching { if (!hasTable("source_pair")) emptyMap() else SourcePairs.sameText(sourcePairs()) }.getOrDefault(emptyMap()) }
+    private fun sameAs(x: DailyPractice.Item) = dailyPracticeSameText[x.id]?.let { (orig, basis) -> x.copy(sameAs = orig, sameAsNote = basis) } ?: x
+
+    // --- Psalm finder (tables psalm_use and psalm_weekday, tools/gen_psalm_uses.py; read by PsalmFinder).
+    private fun hasTable(t: String): Boolean = q("SELECT name FROM sqlite_master WHERE type='table' AND name=?", t).use { it.moveToFirst() }
+    fun hasPsalmUses(): Boolean = hasTable("psalm_use")
+    /** Every use of every psalm from the books, in psalm and book order. */
+    fun psalmUses(): List<PsalmFinder.Use> = if (!hasTable("psalm_use")) emptyList() else
+        q("""SELECT id,psalm,verses,need,families,steps,materials,timing,names,source_cited,numbering,archive_id,book,author,page,rights,flagged,flag_reason,
+             withheld_note,notes,dp_id,seq FROM psalm_use ORDER BY psalm, seq""").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            buildList { while (c.moveToNext()) add(PsalmFinder.Use(s(0), c.getInt(1), s(2), s(3), s(4).split(',').map { it.trim() }.filter { it.isNotEmpty() },
+                jsonList(s(5)), s(6), s(7), jsonList(s(8)), s(9), s(10), s(11), s(12), s(13), s(14), s(15), c.getInt(16) != 0, s(17), s(18), s(19), s(20), c.getInt(21))) } }
+    /** The psalm the Singer prayer book appoints for each day of the week. */
+    fun psalmWeekdays(): List<PsalmFinder.DayPsalm> = if (!hasTable("psalm_weekday")) emptyList() else
+        q("SELECT weekday, psalm, book_day, book, page FROM psalm_weekday").use { c -> buildList { while (c.moveToNext())
+            add(PsalmFinder.DayPsalm(c.getString(0), c.getInt(1), c.getString(2) ?: "", c.getString(3) ?: "", c.getString(4) ?: "")) } }
+
+    // --- Two books side by side (source_pair_set, source_pair, paired_text; tools/gen_source_pairs.py; read by SourcePairs).
+    fun pairSet(id: String): SourcePairs.SetInfo? = if (!hasTable("source_pair_set")) null else
+        q("SELECT set_id,title,a_archive,a_label,b_archive,b_label,note FROM source_pair_set WHERE set_id=?", id).use { c ->
+            if (c.moveToFirst()) SourcePairs.SetInfo(c.getString(0), c.getString(1) ?: "", c.getString(2), c.getString(3) ?: "", c.getString(4), c.getString(5) ?: "", c.getString(6) ?: "") else null }
+    fun pairedItems(setId: String): List<SourcePairs.Item> = if (!hasTable("paired_text")) emptyList() else
+        q("""SELECT set_id,archive_id,item_key,kind,number,title,deity,incense,planet,planet_basis,text,page,rights,details,flagged,flag_reason,rit_id,dp_id,seq
+             FROM paired_text WHERE set_id=? ORDER BY seq""", setId).use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+            buildList { while (c.moveToNext()) add(SourcePairs.Item(s(0), s(1), s(2), s(3), if (c.isNull(4)) null else c.getInt(4), s(5), s(6), s(7), s(8), s(9), s(10), s(11), s(12),
+                detailsOf(s(13)), c.getInt(14) != 0, s(15), s(16), s(17), c.getInt(18))) } }
+    private fun detailsOf(s: String): Map<String, List<String>> = runCatching { val o = JSONObject(s.ifBlank { "{}" })
+        o.keys().asSequence().associateWith { k -> o.optJSONArray(k)?.let { a -> List(a.length()) { a.optString(it) } } ?: listOf(o.optString(k)) } }.getOrDefault(emptyMap())
+    fun sourcePairs(setId: String? = null): List<SourcePairs.Pair> = if (!hasTable("source_pair")) emptyList() else
+        (if (setId == null) q("SELECT set_id,a_archive,a_key,b_archive,b_key,basis,relation FROM source_pair") else q("SELECT set_id,a_archive,a_key,b_archive,b_key,basis,relation FROM source_pair WHERE set_id=?", setId)).use { c ->
+            buildList { while (c.moveToNext()) add(SourcePairs.Pair(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6))) } }
     /** Ids of the items whose title, purpose, steps, words, book or tradition contain [text] (case-insensitive). */
     fun dailyPracticeMatching(text: String): Set<String> = if (!hasDailyPractice() || text.isBlank()) emptySet() else
         q("SELECT id FROM daily_practice WHERE title LIKE ? OR purpose LIKE ? OR steps LIKE ? OR words LIKE ? OR book_title LIKE ? OR tradition LIKE ?" +

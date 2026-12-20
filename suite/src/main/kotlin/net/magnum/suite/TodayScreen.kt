@@ -125,6 +125,10 @@ fun TodayScreen() {
                 EnamelCard("Programme day ${a.optInt(0)}", a.optString(1) + if (enc.isNotBlank()) "\n$enc" else "", Gold, emblem = { ToolEmblem(5, Gold, 46.dp, "${a.optInt(0)}") }) { journal = true } } }
         d.practice?.let { p -> cItem(null) { EnamelCard("Today's practice", p.title, Gold, emblem = { PlanetSeal(c.dayRuler, 46.dp) }) { SuiteNav.library(p.deepLink ?: "arcana://today") } } }
         cItem(null) { EnamelCard("Daily practice", "Morning and bedtime sets from your books, for the time you have", Gold, emblem = { ToolEmblem(4, Gold, 46.dp, "☼") }) { net.magnum.ui.DailyPracticeState.open.value = true } }
+        cItem(null) { val day = now.dayOfWeek
+            val dp by produceState<net.magnum.core.PsalmFinder.DayPsalm?>(null, day) { value = withContext(Dispatchers.IO) { runCatching { net.magnum.core.PsalmFinder.forWeekday(CoreDb.get(ctx).psalmWeekdays(), day) }.getOrNull() } }
+            dp?.let { p -> EnamelCard("Psalm for today: ${p.psalm}", "The Authorised Daily Prayer Book (Singer) appoints it for the ${p.bookDay} (pdf p. ${p.page}). Tap for the psalm and every use your books give it.",
+                Gold, emblem = { ToolEmblem(4, Gold, 46.dp, "ש") }) { net.magnum.ui.PsalmsState.psalm.value = p.psalm; net.magnum.ui.PsalmsState.open.value = true } } }
         cItem(null) { val core = remember { CoreDb.get(ctx) }
             val due by produceState(-1) { value = withContext(Dispatchers.Default) { runCatching { Study.queue(allStudyDecks(ctx, core), Study.Store(ctx), Study.today()).size }.getOrDefault(0) } }
             EnamelCard("Study", when { due < 0 -> "Counting cards…"; due > 0 -> "$due cards to review today"; else -> "Nothing due today" }, Gold, emblem = { ToolEmblem(7, Gold, 46.dp, "✎") }) { SuiteNav.library("arcana://study") } }
