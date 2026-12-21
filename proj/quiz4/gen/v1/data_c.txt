@@ -1,0 +1,119 @@
+## C | C. Sigil method and look | How the letters become a figure, and how the figure is dressed so it looks sacred, magical and stays in the mind.
+Q C1 o | Letter reduction
+- The app's existing method | Capitals, accents and spaces dropped; vowels A E I O U dropped; each remaining letter kept at its first occurrence; placed on a 5 by 5 letter grid (I and J share a cell). This is what the Intent studio does now.
+- Strike repeated letters only (keep vowels) | More letters, richer shape.
+- Strike vowels and repeated letters, keep the last occurrence | Same letters as the app, different order, so a different line.
+- Keep first occurrences, vowels included | Every distinct letter once, in order.
+- Strike vowels only (repeats kept) | Longer letter chain; repeats make loops.
++decx
+Q C2 m | How the letters become a figure
+- Monogram interlace | The kept letters drawn over each other and fused into one shape (the classic Spare method).
+- Grid path (the app's way) | A line through each letter's cell on the 5 by 5 grid, a circle at the start and a bar at the end.
+- Vertical stave | Letters stacked along a central staff, like a rune-stave.
+- Circular seal (letter wheel) | The line drawn across a ring of the alphabet.
+- Rune-like | Only straight strokes, angular, like carved runes.
+- Traced on a kamea | Letters turned to numbers and traced on the planet's magic square (the method the plates already use).
+- Traced on the Rose Cross | Traced across the Golden Dawn rose of 22 petals; needs a Hebrew spelling, so only for names with a sourced spelling.
+- A set of several methods | Two or three versions side by side; you choose the one that speaks.
++decx
+Q C3 o | How abstract
+- Letters still faintly recognisable | Easier to make, less hidden.
+- Clearly abstract | Letters hidden, shape still flowing.
+- Completely unrecognisable | Pure emblem; the conscious mind cannot read it back.
++decx
+Q C4 m | Line
+- Hairline | Fine and delicate.
+- Medium even line | Clear at any size.
+- Bold | Strong at a glance and on a lock screen.
+- Calligraphic (thick and thin) | Like a broad pen.
+- Double line, gold inlay | Two lines with gold between, like metal inlay.
+- Bevelled, raised gold | Looks embossed and lit from the upper left, like the plates.
+- Glowing line | A soft halo of light along the stroke.
+Q C5 m | Marks at the ends and joints
+- Circle at the start, bar at the end | The app's current rule.
+- Dots at every turn | Marks each letter.
+- Small crosses | Sealing marks.
+- Stars | Celestial feel.
+- Flame or leaf terminals | Ornamental ends.
+- Arrowheads | Direction of the line.
+- No marks | Bare line.
+Q C6 m | Enclosure
+- Circle | The classic seal.
+- Double circle with a text band | Room for the statement or binding.
+- The planet's polygon | Seven sides for Venus, five for Mars and so on.
+- The planet's star | The star figure of the planet's number.
+- Vesica (pointed oval) | A traditional seal shape.
+- Square | Earth and manifestation.
+- Triangle | The triangle of manifestation.
+- Egyptian cartouche | An oval rope ring, as round a royal name.
+- Scarab outline | The sigil set within the body of a scarab.
+- No enclosure | Free-floating.
+Q C7 m | Finishing ornaments
+- Rays | Light streaming outward.
+- Flames | Fire and will.
+- Wings | Ascent, angels, the winged sun.
+- A crown above | Sovereignty and completion.
+- Rosettes at the four points | The style bible's ornament.
+- Beaded ring | Pearl beading round the edge.
+- Planet glyph in four medallions | As on the plates.
+- An eye | Watching protection.
+- Stars in the field | Night-sky field.
+- None | Clean.
+Q C8 o | One sigil, or a layered hypersigil?
+- One focal sigil per statement | Clean, made for gazing.
+- A layered hypersigil plate | Sigil at the centre with rings, names, verses and images around it.
+- Both versions of each | A plain gazing card and a rich plate.
++decx
+Q C9 m | Gazing cards
+- Sigil alone on black | Nothing else: pure focus.
+- Sigil with a soft halo | Gentle glow behind it.
+- Slow pulse (animated) | The sigil breathes slowly; off when reduce-motion is on.
+- Centre fixation point | A small dot to rest the eyes on.
+- Afterimage card | Stare at a bright version, then look at black to see the afterimage.
+- No gazing cards | Plates only.
+Q C10 m | Colour
+- Gold on black | The house style.
+- The planet's colour | Each sigil in its planet's colour.
+- Flashing complementary colours | The Golden Dawn way: a colour on its opposite so the edges seem to shimmer. Can tire the eyes; short sessions only.
+- White on black | Highest contrast.
+- Vermilion on black | The rubric red.
+- Lapis and gold | Deep blue with gold.
+- Black ink on parchment | Old manuscript look.
+- One colour per purpose | A colour key: e.g. green for wealth, blue for peace.
++decx
+Q C11 o | Symmetry
+- Strict mirror symmetry | Left matches right.
+- Rotational symmetry | Repeated round the centre, like a mandala.
+- As it falls | The line as the letters make it.
+- Mirrored after drawing | The natural line, then mirrored for balance.
++decx
+Q C12 m | Style of the hypersigil plates
+- Illuminated manuscript | Gold leaf, lapis and vermilion, as the plates.
+- Sacred geometry | Built on circles, vesicas and stars.
+- Mandala | Rings round a centre.
+- Cosmic visionary | Light, nebulae and luminous figures.
+- Egyptian stele | Registers, winged sun, scarab.
+- Alchemical emblem | Engraved emblem with figures and mottos (old engravings as models).
+- Stained glass | Leaded colour.
+- Byzantine icon | Gold ground, solemn figures.
+- Engraving | Fine black lines, as in 17th-century plates.
++decx
+Q C13 m | Features to imprint the sigil in the mind
+- The sigil repeated in the border | Seen again and again at the edge of vision.
+- Hidden sigil in the pattern | Woven into the ornament.
+- A single bright focal point | The eye always comes back to it.
+- Golden-section placement | Placed by the golden ratio.
+- The same colour key every time | Colour tells the purpose at a glance.
+- Paired with a sound or mantra | Played while gazing.
+- Shown daily at the same time | Today screen or lock screen at a set hour.
+- Afterimage exercise | Look, close the eyes, hold the image.
+- Breath count printed on the card | e.g. gaze for 9 slow breaths.
+Q C14 m | Charging methods to print on the gazing card
+- Gazing to stillness | Look until the mind goes quiet.
+- Breath | Hold the sigil in mind through a count of breaths.
+- Mantra or the statement aloud | Charge with voice.
+- The death posture | Spare's own method (historical); described with care.
+- Forgetting | Charge, then put it away and forget it.
+- Burning or deleting after charging | Release.
+- Ritual consecration | As chosen in section F.
+- At the planetary hour | Timed charge.

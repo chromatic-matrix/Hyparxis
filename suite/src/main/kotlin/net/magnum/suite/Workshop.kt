@@ -73,7 +73,10 @@ fun HallHero(title: String, motto: String, n: Int) {
 
 /** A square tile with an emblem: used in two-column grids in the Workshop and the Archive. */
 @Composable
-fun EmblemTile(title: String, line: String, n: Int, mark: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun EmblemTile(title: String, line: String, n: Int, mark: String, modifier: Modifier = Modifier, id: String? = null, onClick: () -> Unit) {
+    // Art skin (ui ArtSkin.kt): a picture tile from the pack, chosen for the tool (by id, then title, then the area's own picture)
+    if (artSkinOn()) { val w = ArtSkin.toolWork(id ?: title, LocalArtArea.current) ?: ArtSkin.toolWork(title, "workshop")
+        if (w != null) { ArtTile(w.key, title, line, onClick, modifier, mark); return } }
     // Each room is a lancet doorway (Portals.kt): its star of n points, its mark, a walking light and a gold flash on entry
     val walk by portalMotion()
     PortalDoor(Portal(title, line, mark, n.coerceAtLeast(3), onClick = onClick), Gold, walk, ((title.hashCode() and 0xffff) % 997) / 997f, modifier.padding(5.dp))
@@ -95,6 +98,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("sacarch", "Sacred architecture", "Temples, pyramids, cathedrals and acoustics: established, claimed, quarantined", 9, "⌂"),
     Tool("angels", "Angels", "672 entries: find by name, planet, day or sign; the angel for a date", 8, "✧"),
     Tool("kemet", "Kemet", "Egyptian temple calendar, hours, ceremonies and Neteru from Clark", 9, "☥"),
+    Tool("mined", "In your books", "Every mined name, table and correspondence by book, and where sources disagree", 12, "❦"),
     Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
     Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
     Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
@@ -102,6 +106,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("armillary", "Armillary sphere", "The heavenly circles in three dimensions", 6, "⊕"),
     Tool("astrotools", "Astrological tools", "Lots, dignities, returns and other calculators", 8, "♃"),
     Tool("practice", "Original practice pages", "The old web pages, kept until every feature is native", 9, "☿"),
+    Tool("gallery", "Sacred art gallery", "Museum works and painted plates behind the app's look: view, read the credits, use one as a tab's backdrop", 9, "❖"),
 )
 
 /** The practice tools moved from the old web pages into the app (habits, counter, palace, hours, timeline, planets). */
@@ -138,6 +143,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "sacarch" -> SacredArchitectureScreen(back)
             "angels" -> AngelsScreen(back)
             "kemet" -> KemetScreen(back)
+            "gallery" -> ArtGalleryScreen(back)
+            "mined" -> MinedLibraryScreen(back)
             "cube" -> CubeOfSpaceScreen(Gold, back)
             "recite" -> RecitationScreen(Gold, back)
             "audio" -> AudioStudioScreen(Gold, back)
@@ -171,14 +178,14 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
         item { Text("PRACTICE", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 6.dp)) }
         PRACTICE_TOOLS.chunked(2).forEach { row ->
             item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { tool = t.id } }
+                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             } }
         }
         item { Text("MAKING", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
         WORKSHOP_TOOLS.chunked(2).forEach { row ->
             item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { tool = t.id } }
+                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
                 if (row.size == 1) Spacer(Modifier.weight(1f))
             } }
         }

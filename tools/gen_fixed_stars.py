@@ -5,7 +5,11 @@ Reads the record's sections as the reader wrote them and writes, without adding 
   fixed_star(id, name, other_names, bayer, constellation, lon_1920_text, lon_1920, lat_text, lat, ra, decl, magnitude, mag, nature,
              influence, notes, page, unsure, archive_id, book_title, author)
   fixed_star_planet(star_id, point, point_as_printed, text, page)        his text for a star with a planet, rising or culminating
-  fixed_star_mansion(n, name, from_text, from_deg, to_deg, signification, page, unsure)
+  fixed_star_mansion(n, name, from_text, from_deg, to_deg, signification, page, unsure, system, star, star_lon_text, star_lon, ruled_by, spirit, nature)
+                  The record holds three lists of 28 (arabic, hindu, chinese; audit D-09: until 1.07 they were dropped), numbered alike by their
+                  stars. Robson states the ecliptic rule (second scan pdf 66-67, table printed p. 70): equal mansions of 12 deg 51', "beginning the 27th
+                  mansion in the lists from 0 deg Aries"; the Arabic rows get those limits (from_deg, to_deg). The Hindu and Chinese rows keep their
+                  star's 1920 place only (from_deg empty): the record's Hindu rule is 13 deg 20' from Asvini, which does not divide 28 mansions.
   fixed_star_constellation(name, nature, influence, page, unsure)
   fixed_star_rule(kind, text, value, page)    kind 'orb' or 'precession' or 'rule'; value only when the text carries exactly one figure
   fixed_star_mag_orb(magnitude, orb, text, page)  his orb for each whole magnitude, read from an orb rule that states them
@@ -99,6 +103,24 @@ def mag_orbs(d):
             return [(k, found[k], text[:600], s(it.get('page'))) for k in sorted(found)]
     return []
 
+MANSION = 360.0 / 28
+def mansion_items(m):
+    """(system, item) for every mansion: a plain list (system ''), or Robson's dict of lists by system (arabic, hindu, chinese)."""
+    if isinstance(m, list): return [('', it) for it in m if isinstance(it, dict)]
+    if isinstance(m, dict): return [(k, it) for k in ('arabic', 'hindu', 'chinese') for it in (m.get(k) or []) if isinstance(it, dict)]
+    return []
+
+def ecliptic_limits(n):
+    """Robson: equal mansions of 12 deg 51' (360/28), the 27th of his lists beginning at 0 deg Aries."""
+    a = ((n - 27) % 28) * MANSION
+    return round(a, 4), round(a + MANSION, 4)
+
+def deg_text(x):
+    sg = int(x // 30) % 12; d = x - 30 * int(x // 30); m = int(round((d - int(d)) * 60))
+    di = int(d)
+    if m == 60: di += 1; m = 0
+    return f"{di}°{m:02d}' {SIGNS[sg]}"
+
 def build(record, core):
     d = json.load(open(record)) if os.path.exists(record) else {}
     if not isinstance(d, dict): d = {}
@@ -109,7 +131,8 @@ def build(record, core):
         lon_1920 REAL, lat_text TEXT, lat REAL, ra TEXT, decl TEXT, magnitude TEXT, mag REAL, nature TEXT, influence TEXT, notes TEXT, page TEXT, unsure TEXT,
         archive_id TEXT, book_title TEXT, author TEXT)''')
     db.execute('CREATE TABLE fixed_star_planet(star_id INT, point TEXT, point_as_printed TEXT, text TEXT, page TEXT)')
-    db.execute('CREATE TABLE fixed_star_mansion(n INT, name TEXT, from_text TEXT, from_deg REAL, to_deg REAL, signification TEXT, page TEXT, unsure TEXT)')
+    db.execute('CREATE TABLE fixed_star_mansion(n INT, name TEXT, from_text TEXT, from_deg REAL, to_deg REAL, signification TEXT, page TEXT, unsure TEXT, '
+               'system TEXT, star TEXT, star_lon_text TEXT, star_lon REAL, ruled_by TEXT, spirit TEXT, nature TEXT)')
     db.execute('CREATE TABLE fixed_star_constellation(name TEXT, nature TEXT, influence TEXT, page TEXT, unsure TEXT)')
     db.execute('CREATE TABLE fixed_star_rule(kind TEXT, text TEXT, value REAL, page TEXT)')
     db.execute('CREATE TABLE fixed_star_mag_orb(magnitude INT, orb REAL, text TEXT, page TEXT)')
@@ -135,14 +158,18 @@ def build(record, core):
                 key = k.strip(); point = POINT.get(key.lower(), key[:1].upper() + key[1:])
                 db.execute('INSERT INTO fixed_star_planet VALUES (?,?,?,?,?)', (n_star, point, key, txt, pp or page)); n_pl += 1
     n_m = 0
-    for it in d.get('mansions') or []:
-        if not isinstance(it, dict): continue
+    for system, it in mansion_items(d.get('mansions')):
+        n = int(num(it.get('n') or it.get('number')) or 0) or None
         ft = s(it.get('from') or it.get('start') or it.get('limits') or it.get('longitude'))
         fd = next((num(it.get(k)) for k in ('from_deg', 'start_deg', 'longitude_deg', 'begins_deg') if num(it.get(k)) is not None), None)
         if fd is None and ft: fd = zodiac_deg(ft)
         td = next((num(it.get(k)) for k in ('to_deg', 'end_deg', 'ends_deg') if num(it.get(k)) is not None), None)
-        db.execute('INSERT INTO fixed_star_mansion VALUES (?,?,?,?,?,?,?,?)', (int(num(it.get('n') or it.get('number')) or 0) or None, s(it.get('name')), ft, fd, td,
-            s(it.get('signification') or it.get('influence') or it.get('nature') or it.get('meaning')), s(it.get('page')), unsure_of(it))); n_m += 1
+        if system == 'arabic' and n and fd is None:   # Robson's ecliptic rule, his own words (see the module note)
+            fd, td = ecliptic_limits(n); ft = deg_text(fd)
+        db.execute('INSERT INTO fixed_star_mansion VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)', (n, s(it.get('name')), ft, fd, td,
+            s(it.get('signification') or it.get('influence') or it.get('nature') or it.get('meaning') or it.get('text_ocr')), s(it.get('page')), unsure_of(it),
+            system, s(it.get('star')), s(it.get('longitude_1920')), num(it.get('longitude_1920_deg')), s(it.get('ruled_by')), s(it.get('magic_ruling_spirit')),
+            s(it.get('weather_nature') or it.get('nature')))); n_m += 1
     n_c = 0
     for it in d.get('constellations') or []:
         if not isinstance(it, dict) or not s(it.get('name')): continue

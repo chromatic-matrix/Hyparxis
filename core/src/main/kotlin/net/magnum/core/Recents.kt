@@ -117,7 +117,44 @@ object WhatsNew {
             "Fixed stars tab: the orb choice stays on top, method notes fold under \"How this is worked out\".",
             "Herb and substance entries now carry the book's printed cautions; where a poisonous plant has none, the app's own caution is added and labelled as the app's.",
             "New in the library: Claves Intelligentiarum (planetary intelligences, seven kameas) and Practical Greek Magic.")),
+        Note("1.01", listOf(
+            "Fixed stars: Robson's orbs by magnitude (chip \"Robson (by magnitude)\" in the Extended chart).",
+            "Daily practice: 65 items that opened empty now show the book's own text.",
+            "Today: \"Continue where you left off\" lists the last three things you opened.",
+            "New in the library: Bomo's Keys of Power, the Coimbra Book of St Cyprian and a Book of Shadows.")),
+        Note("1.02", listOf(
+            "Tarot: each Golden Serpent card page shows the full card description from your own file, word for word.",
+            "Ornaments: corner pieces, frames, drop capitals and emblems on empty pages (Settings, Look and feel, Decorative touches).",
+            "New in the library: Tzadok's Walk in the Fire, Enochiana and Reuchlin.")),
+        Note("1.03", listOf(
+            "Sacred plate composer (Workshop, Making): frame, exact geometry, planetary square and psalm-verse rings, saved as a picture.",
+            "Ornament density: Minimal, Classic, Rich or Maximal (Settings, Look and feel).",
+            "New in the library: Ars Theurgia Goetia (Nottingham), Grimoirium Imperium, Kabbalah of Maat and Budge's plates of Ani.")),
+        Note("1.04", listOf(
+            "Ars Sacra (Workshop, Making): 2,149 symbols, the decans in five rival sources, Tree colours and the 72 triads.",
+            "Plate composer: a whole psalm written along the lines, a seal traced on the planetary square, true-size and tiled PDF, a colouring page.",
+            "Four sacred themes: Maximal Gold, Lapis, Diagram Noir and Illuminated parchment (Settings, Theme packs).",
+            "Illuminated pages and two new backgrounds, Lattice and Guilloche. \"Reduce decoration for reading\" keeps text pages plain.")),
+        Note("1.05", listOf(
+            "Sacred geometry lab (Workshop, Making): 31 constructions drawn one step at a time.",
+            "Sacred architecture (Workshop, Making): 27 study pages on temples, pyramids, cathedrals and sound.",
+            "Every claim there is marked established, claimed or set aside, with its source.")),
+        Note("1.06", listOf(
+            "Angels (Workshop, Making): 672 entries from Webster's Encyclopedia of Angels. Find one by name, planet, day or sign, or the angel for any date.",
+            "Kemet (Workshop, Making): Clark's Egyptian temple calendar, the hours, 57 ceremonies and 69 Neteru.",
+            "New in the library: Plaisance, Stenwick's Enochian work, the 72 angels with their degrees and dates, and three more books.")),
+        Note("1.07", listOf(
+            "Workings meant to harm, bind or compel are hidden from Best rites, the Rituals list, the Formularium and Search unless \"Show flagged workings\" is on. They are never suggested.",
+            "Search also looks in Daily practice, Psalms, Angels, Kemet, Ars Sacra and the fixed stars. Each result names its book and page, and opens at the item.",
+            "\"New in this version\" at the top of Today opens the newest tools with one tap.",
+            "Daily practice: favourites, course days and ratings keep their link when a step's wording is corrected.",
+            "Lunar mansions: Robson's Arabic, Hindu and Chinese mansions beside Picatrix, Jackson and al-Buni, and the Moon's mansion now by his limits.")),
     )
+    /** The newest tools, for the "New in this version" strip on Today: (Workshop tool id, title). "gallery" opens only once the Workshop has it. */
+    val NEW_TOOLS = listOf("plate" to "Sacred plate composer", "arssacra" to "Ars Sacra", "geolab" to "Sacred geometry lab", "sacarch" to "Sacred architecture",
+        "angels" to "Angels", "kemet" to "Kemet", "gallery" to "Sacred art gallery")
+    /** Whether the strip shows: not dismissed for this version (a new version brings it back). */
+    fun stripShows(dismissedFor: String?, current: String): Boolean = dismissedFor == null || rank(dismissedFor) < rank(current)
     /** Major.minor as a comparable number ("0.97.0-beta" -> 97). */
     fun rank(v: String): Int = v.substringBefore('-').split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: 0) * 1000 + (it.getOrNull(1)?.toIntOrNull() ?: 0) }
     /** Notes to show: those after [lastSeen] up to [current]; with nothing seen before, the current version's only; none when already seen. */

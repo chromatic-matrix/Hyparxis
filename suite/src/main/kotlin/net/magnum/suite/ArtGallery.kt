@@ -1,0 +1,132 @@
+package net.magnum.suite
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.rememberTransformableState
+import androidx.compose.foundation.gestures.transformable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import net.magnum.ui.*
+
+/** What the gallery's viewer shows: a museum work, or a plate painted for the app. */
+private data class GalleryItem(val key: String, val path: String, val credit: ArtCreditInfo, val culture: String, val isWork: Boolean)
+
+/**
+ * The sacred art gallery (Workshop): every work of the art skin by category, and the plates painted for the app.
+ * Tap one to see it whole (pinch to zoom, double-tap to reset) with its title, maker, date, culture, museum and link,
+ * and to use it as the backdrop of a tab (stored in the settings; Settings -> Look and feel -> Backdrop puts it back).
+ */
+@Composable
+fun ArtGalleryScreen(back: () -> Unit) {
+    val ctx = LocalContext.current
+    remember { ArtSkin.ensure(ctx); 0 }
+    val m = ArtSkin.manifest
+    var open by remember { mutableStateOf<GalleryItem?>(null) }
+    open?.let { item -> BackHandler { open = null }; GalleryViewer(item) { open = null }; return }
+    LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
+        item { TopBar("Sacred art gallery", if (m == null) "The art is not in this build" else "${m.works.size} museum works in the public domain · ${m.plates.size} plates painted for the app", Gold, back) }
+        if (m == null) { item { Column { EmptyEmblem(); Text("This build carries no art skin: the app keeps its drawn look.", Modifier.padding(16.dp), color = Dim) } }; return@LazyColumn }
+        item { Text("The pictures behind the app's look. The museum works were placed in the public domain by their museums (The Metropolitan Museum of Art Open Access, CC0; the Art Institute of Chicago). " +
+            "The plates were painted for this app with an AI image model, without lettering. Tap a picture to see it whole, read where it comes from, or set it behind a tab.",
+            Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim) }
+        if (m.plates.isNotEmpty()) {
+            item { GalleryHeading("Painted for this app") }
+            val plates = m.plates.values.toList()
+            plates.chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { p -> PlateThumb(p, Modifier.weight(1f)) { open = GalleryItem(p.key, p.path, p.credit, "", false) } }
+                if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
+        }
+        val byCat = m.works.values.groupBy { it.category }.toSortedMap()
+        byCat.forEach { (cat, works) ->
+            item { GalleryHeading(m.categories[cat] ?: cat) }
+            works.sortedWith(compareByDescending<ArtWork> { it.hero }.thenBy { it.credit.title }).chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { w -> ArtTile(w.key, w.credit.title, listOf(w.credit.maker, w.credit.date).filter { it.isNotBlank() }.joinToString(", "),
+                    { open = GalleryItem(w.key, w.gallery, w.credit, w.credit.culture, true) }, Modifier.weight(1f), height = 150.dp) }
+                if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
+        }
+        item { Spacer(Modifier.height(24.dp)) }
+    }
+}
+
+@Composable
+private fun GalleryHeading(t: String) {
+    Text(t.uppercase(), Modifier.padding(start = 16.dp, top = 14.dp, bottom = 2.dp), color = Gold, fontFamily = ArtTitleFont, fontSize = 13.sp, letterSpacing = 2.sp)
+}
+
+/** A painted plate shown whole on the void, as a tile. */
+@Composable
+private fun PlateThumb(p: ArtAsset, modifier: Modifier, onClick: () -> Unit) {
+    val px = with(LocalDensity.current) { 180.dp.roundToPx() }
+    val img by rememberArtImage(p.path, px, px)
+    Column(modifier.padding(5.dp).clip(RoundedCornerShape(12.dp)).background(StyleBible.VoidBlack).clickable(onClick = onClick)
+        .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = p.credit.title }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
+        Text(p.credit.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 13.sp, maxLines = 1)
+    }
+}
+
+/** One picture whole: pinch to zoom, double-tap to reset; its credit, its link, and "Use as backdrop for…". */
+@Composable
+private fun GalleryViewer(item: GalleryItem, close: () -> Unit) {
+    val ctx = LocalContext.current
+    val px = with(LocalDensity.current) { 420.dp.roundToPx() }
+    val img by rememberArtImage(item.path, px, px)
+    var scale by remember(item.key) { mutableFloatStateOf(1f) }; var off by remember(item.key) { mutableStateOf(Offset.Zero) }
+    val st = rememberTransformableState { z, pan, _ -> scale = (scale * z).coerceIn(1f, 6f); off = if (scale <= 1f) Offset.Zero else off + pan }
+    var note by remember(item.key) { mutableStateOf("") }
+    Column(Modifier.fillMaxSize().background(StyleBible.VoidBlack)) {
+        TopBar(item.credit.title.ifBlank { "Picture" }, if (item.isWork) "Public domain" else "Painted for this app", Gold, close)
+        Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(4.dp)).transformable(st)
+            .pointerInput(item.key) { detectTapGestures(onDoubleTap = { scale = 1f; off = Offset.Zero }) }, contentAlignment = Alignment.Center) {
+            img?.let { Image(it, item.credit.title, Modifier.fillMaxSize().padding(8.dp).graphicsLayer(scaleX = scale, scaleY = scale, translationX = off.x, translationY = off.y), contentScale = ContentScale.Fit) }
+                ?: Text("Loading…", color = Dim, fontSize = 12.sp)
+        }
+        Column(Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
+            SelectionContainer { Column {
+                Text(item.credit.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 16.sp)
+                if (item.isWork) {
+                    KV("Maker", item.credit.maker); KV("Date", item.credit.date); KV("Culture", item.culture); KV("Museum", item.credit.museum)
+                    if (item.credit.url.isNotBlank()) KV("Link", item.credit.url)
+                    Text("Public domain (CC0) per the museum.", fontSize = 12.sp, color = Dim)
+                } else Text(item.credit.licence + ".", fontSize = 12.sp, color = Dim)
+            } }
+            if (item.isWork) {
+                Text("Use as backdrop for…", Modifier.padding(top = 8.dp), color = Gold, fontSize = 13.sp, fontFamily = TitleFont)
+                LazyRow { items(ArtSkin.AREAS) { (area, label) -> FilterChip(ArtSkin.backdropSetting(area) == item.key,
+                    { ArtSkin.setBackdrop(ctx, area, item.key); note = "Set behind $label. Settings → Look and feel → Backdrop puts the tab's own back (Auto)." }, { Text(label) }, Modifier.padding(2.dp)) } }
+                if (note.isNotBlank()) Text(note, fontSize = 12.sp, color = Gold)
+                if (!ArtSkin.switchedOn) Text("The art skin is off: switch it on in Settings → Look and feel to see backdrops.", fontSize = 12.sp, color = Dim)
+            }
+            TextButton(close) { Text("Close") }
+        }
+    }
+}

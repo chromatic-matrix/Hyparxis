@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Hyparxis: talismans, amulets, sigils and sacred art</title>
+<meta name="description" content="A private multiple-choice questionnaire for directing personal talismans, amulets, statement sigils, hypersigil plates and the app's painted art before any image credits are spent. Tick options, add your own words, then copy or download the answers as text.">
+<style>
+:root{--bg:#0a0907;--card:#14110c;--card2:#1c170f;--ink:#f1e6c8;--soft:#b5a47f;--line:#3d321e;--gold:#e3b95f;--gold2:#f2c758;--gold3:#ae8148;--verm:#d0553c;--lapis:#2a3d85;--pick:rgba(227,185,95,.13);
+ --display:"Cinzel","Trajan Pro","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--body:"EB Garamond",Georgia,"Times New Roman",serif;--ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% -10%,#2a1f0c 0,#0a0907 60%) no-repeat;color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.5;padding:0 12px 150px}
+header,main{max-width:760px;margin:0 auto}
+h1{font-family:var(--display);font-weight:600;font-size:27px;line-height:1.2;letter-spacing:.04em;color:var(--gold2);text-align:center;margin:26px 0 6px;text-wrap:balance}
+.orn{display:block;margin:6px auto 10px;width:220px;height:18px}
+p{margin:8px 0}.soft{color:var(--soft);font-size:15px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.intro b{color:var(--gold)}
+button{font:inherit;font-family:var(--ui);font-size:15px;font-weight:600;min-height:44px;border-radius:12px;border:1px solid var(--gold3);background:var(--card2);color:var(--gold);padding:9px 14px;cursor:pointer;touch-action:manipulation}
+button.main{background:linear-gradient(180deg,var(--gold2),var(--gold3));color:#1a1206;border-color:var(--gold2)}
+button.small{min-height:40px;font-size:14px;padding:7px 12px}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;justify-content:center}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 2px;position:sticky;top:0;background:rgba(10,9,7,.96);z-index:3;border-bottom:1px solid var(--line);margin:0 -12px;padding-left:12px;padding-right:12px;-webkit-overflow-scrolling:touch}
+nav a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 13px;white-space:nowrap;min-height:40px}
+nav a.part{border-color:var(--gold3);color:var(--gold)}
+nav a.full{border-color:var(--gold2);color:#1a1206;background:var(--gold)}
+details.sec{margin:18px 0;border:1px solid var(--line);border-radius:16px;background:rgba(20,17,12,.6)}
+details.sec>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;gap:10px;align-items:center;min-height:56px;scroll-margin-top:64px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary h2{flex:1;margin:0;font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25;color:var(--gold2);letter-spacing:.02em}
+details.sec>summary .cnt{font-size:13px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+details.sec>summary::after{content:"\25BE";color:var(--gold);font-size:18px;transition:transform .2s}
+details.sec[open]>summary::after{transform:rotate(180deg)}
+.secbody{padding:0 10px 12px}
+.secbody>.soft{margin:0 6px 8px}
+.secbar{display:flex;flex-wrap:wrap;gap:8px;margin:4px 6px 8px}
+fieldset{border:1px solid var(--line);border-top:2px solid var(--gold3);background:var(--card);border-radius:14px;margin:14px 0;padding:12px 10px 12px;min-width:0}
+legend{font-family:var(--body);font-weight:600;font-size:19px;line-height:1.3;padding:0 4px;float:left;width:100%;margin-bottom:2px;color:var(--ink)}
+legend+*{clear:both}
+.qid{color:var(--gold);font-family:var(--ui);font-weight:700;font-size:13px;margin-right:8px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.kind{font-size:13px;color:var(--soft);margin:2px 4px 6px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kind button{min-height:36px;font-size:13px;padding:4px 10px}
+.help{color:var(--soft);font-size:15px;margin:2px 4px 8px;border-left:3px solid var(--verm);padding-left:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 8px;border-radius:10px;cursor:pointer;min-height:52px;border-left:3px solid transparent}
+.opt:hover{background:var(--card2)}
+.opt.on{background:var(--pick);border-left-color:var(--gold)}
+.opt input{flex:none;width:24px;height:24px;margin:1px 0 0;accent-color:var(--gold)}
+.opt .lab{flex:1;min-width:0}
+.opt b{font-weight:600;display:block;font-size:16.5px}
+.opt small{display:block;color:var(--soft);font-size:14.5px;line-height:1.4;margin-top:1px}
+.opt.ex b{color:var(--gold)}
+.red{display:flex;gap:10px;align-items:center;margin-top:6px}
+.red code{white-space:pre-line;font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--gold2);letter-spacing:.08em;word-break:break-all}
+.red svg{flex:none;width:52px;height:52px;background:#000;border:1px solid var(--line);border-radius:8px}
+.det{margin:0 0 8px 44px;padding:10px;border:1px dashed var(--gold3);border-radius:10px;background:var(--card2);display:none}
+.det.show{display:block}
+.det p{margin:0 0 6px;font-size:13.5px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--card);user-select:none}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip.on{background:var(--gold);color:#1a1206;border-color:var(--gold2);font-weight:600}
+.chip:has(input:focus-visible){outline:3px solid var(--gold2);outline-offset:2px}
+.note{width:100%;margin-top:8px;font:inherit;font-size:16px;color:var(--ink);background:#0d0b08;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;resize:vertical}
+.note::placeholder{color:#7d7058}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(20,17,12,.98);border-top:1px solid var(--gold3);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:4}
+.bar .in{max-width:760px;margin:0 auto}
+.bar .row{display:flex;gap:8px;align-items:center}
+.bar .row button{flex:1}
+.bar .st{font-size:13.5px;color:var(--soft);font-variant-numeric:tabular-nums;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.bar .st span{white-space:nowrap}
+progress{flex:1;height:8px;accent-color:var(--gold)}
+#out{width:100%;min-height:260px;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#0d0b08;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:10px}
+#outwrap{display:none;margin-top:24px;background:var(--card);border:1px solid var(--gold3);border-radius:14px;padding:12px}
+#outwrap h2{font-family:var(--display);color:var(--gold2);font-size:20px;margin:0 0 4px}
+@media (min-width:700px){body{font-size:17.5px}h1{font-size:32px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<h1>Talismans, Amulets, Sigils &amp; Sacred Art</h1>
+<svg class="orn" viewBox="0 0 220 18" aria-hidden="true"><g fill="none" stroke="#ae8148" stroke-width="1"><path d="M0 9H88M132 9H220"/><circle cx="110" cy="9" r="6"/><path d="M110 1L113 9L110 17L107 9Z" fill="#e3b95f"/><circle cx="94" cy="9" r="2" fill="#d0553c"/><circle cx="126" cy="9" r="2" fill="#d0553c"/></g></svg>
+<div class="intro">
+<p>Your choices here decide what gets made, so no image credits are spent on guesses. There are <b>{{NQ}} questions</b> in eleven sections, with <b>{{NO}} options</b>. Every option has a short note on what it means.</p>
+<p>A <b>talisman</b> draws a thing toward you. An <b>amulet</b> keeps a thing away. A <b>statement sigil</b> is your statement and its binding with the vowels and repeated letters struck out, and the letters left are drawn as one figure. A <b>hypersigil plate</b> is a sigil dressed in rings of real text, names and images.</p>
+<p class="soft">Tick as many as you like. Each question has a box for your own words. "Decide for me" is always an option. Your answers stay on this page and on this phone. When you have finished, press <b>Copy</b> or <b>Download</b> and attach the text in our chat. Nothing is sent anywhere.</p>
+</div>
+<div class="tools"><button type="button" class="small" id="openAll">Open all sections</button><button type="button" class="small" id="closeAll">Close all</button><button type="button" class="small" id="nextQ">Next unanswered</button><button type="button" class="small" id="clearAll">Clear everything</button></div>
+</header>
+<nav id="nav" aria-label="Sections"></nav>
+<main>
+<div id="quiz"><noscript><p>This questionnaire needs JavaScript to draw its questions.</p></noscript></div>
+<section id="outwrap" aria-live="polite"><h2>Your answers</h2><p class="soft" id="outmsg"></p><textarea id="out" readonly aria-label="Your answers as text"></textarea></section>
+</main>
+<div class="bar"><div class="in"><div class="st"><progress id="prog" value="0" max="1"></progress><span id="count">0 answered</span></div><div class="row"><button type="button" class="main" id="copy">Copy my answers</button><button type="button" id="dl">Download answers (.txt)</button></div></div></div>
+<script>
+"use strict";
+const S=/*DATA*/[];
+const KINDS=/*KINDS*/[];
+const PRIO=/*PRIO*/[];
+const KEY="hyparxis-quiz4-talismans-2026-12-21";
+// answers live in these page variables; localStorage is only a convenience copy
+let ANS={}, DET={}, OPEN={};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object"){ANS=s.a||{};DET=s.d||{};OPEN=s.o||{}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({a:ANS,d:DET,o:OPEN}))}catch(e){}}
+const $=id=>document.getElementById(id);
+function el(tag,attrs,kids){const n=document.createElement(tag);for(const k in attrs||{}){if(k==="text")n.textContent=attrs[k];else n.setAttribute(k,attrs[k])}(kids||[]).forEach(c=>{if(c)n.appendChild(typeof c==="string"?document.createTextNode(c):c)});return n}
+const QI={};S.forEach(s=>s.q.forEach(q=>{QI[q.id]={q:q,s:s}}));
+function A(qid){return ANS[qid]||(ANS[qid]={sel:[],note:""})}
+
+// the app's statement-sigil reduction (core/StatementSigil.kt): capitals, accents and non-letters dropped, vowels dropped, first occurrence kept
+const GRID="ABCDEFGHIKLMNOPQRSTUVWXYZ";
+function reduce(t){const c=(t||"").normalize("NFKD").toUpperCase().replace(/[^A-Z]/g,"").replace(/[AEIOU]/g,"");let o="";for(const ch of c)if(o.indexOf(ch)<0)o+=ch;return o}
+function cells(t){return reduce(t).split("").map(ch=>GRID.indexOf(ch==="J"?"I":ch)).filter(i=>i>=0).map(i=>[i%5,i/5|0])}
+function sigilSvg(t){const NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 60 60");sv.setAttribute("aria-hidden","true");
+ const c=cells(t);if(c.length<2)return sv;const p=c.map(([x,y])=>[8+x*11,8+y*11]);
+ const path=document.createElementNS(NS,"path");path.setAttribute("d","M"+p.map(q=>q.join(" ")).join("L"));path.setAttribute("fill","none");path.setAttribute("stroke","#e3b95f");path.setAttribute("stroke-width","2");path.setAttribute("stroke-linejoin","round");sv.appendChild(path);
+ const st=document.createElementNS(NS,"circle");st.setAttribute("cx",p[0][0]);st.setAttribute("cy",p[0][1]);st.setAttribute("r","3");st.setAttribute("fill","none");st.setAttribute("stroke","#d0553c");st.setAttribute("stroke-width","1.6");sv.appendChild(st);
+ const a=p[p.length-2],b=p[p.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L*4,ny=dx/L*4;
+ const bar=document.createElementNS(NS,"path");bar.setAttribute("d","M"+(b[0]+nx)+" "+(b[1]+ny)+"L"+(b[0]-nx)+" "+(b[1]-ny));bar.setAttribute("stroke","#d0553c");bar.setAttribute("stroke-width","2");sv.appendChild(bar);return sv}
+function binding(){const a=ANS.B10;if(!a||!a.sel.length)return "NO HARM DONE";const id=a.sel[0],o=QI.B10.q.o.find(x=>x[0]===id);
+ if(!o)return "NO HARM DONE";if(o[3]&&!/^decide|^skip/.test(id))return (a.note||"").toUpperCase()||"NO HARM DONE";if(/^decide|^skip/.test(id))return "NO HARM DONE";return o[1]}
+function redBox(text){const b=binding(),box=el("div",{class:"red"});box.appendChild(sigilSvg(text+" "+b));
+ box.appendChild(el("code",{text:"letters: "+(reduce(text)||"(none)")+"\nwith "+b+": "+reduce(text+" "+b)}));return box}
+
+const quiz=$("quiz"),nav=$("nav");
+function render(){
+ quiz.textContent="";nav.textContent="";
+ S.forEach(sec=>{
+  nav.appendChild(el("a",{href:"#sec-"+sec.id,"data-sec":sec.id,text:sec.id+" · "+sec.t.replace(/^[A-K]\. /,"").split(/[:(]/)[0].trim()}));
+  const det=el("details",{class:"sec",id:"d-"+sec.id});if(OPEN[sec.id]||(!Object.keys(OPEN).length&&sec.id==="A"))det.open=true;
+  det.addEventListener("toggle",()=>{OPEN[sec.id]=det.open;save()});
+  det.appendChild(el("summary",{id:"sec-"+sec.id},[el("h2",{text:sec.t}),el("span",{class:"cnt",id:"cnt-"+sec.id})]));
+  const body=el("div",{class:"secbody"});
+  if(sec.d)body.appendChild(el("p",{class:"soft",text:sec.d}));
+  const bar=el("div",{class:"secbar"});
+  const sa=el("button",{type:"button",class:"small",text:"Select all in section"});sa.addEventListener("click",()=>selectAllSec(sec));
+  const cs=el("button",{type:"button",class:"small",text:"Clear section"});cs.addEventListener("click",()=>{if(confirm("Clear every answer and note in section "+sec.id+"?"))clearSec(sec)});
+  bar.appendChild(sa);bar.appendChild(cs);body.appendChild(bar);
+  sec.q.forEach(q=>body.appendChild(renderQ(q)));
+  det.appendChild(body);quiz.appendChild(det);
+ });
+ refresh();
+}
+function renderQ(q){
+ const a=A(q.id),fs=el("fieldset",{"data-q":q.id,id:"q-"+q.id});
+ fs.appendChild(el("legend",{},[el("span",{class:"qid",text:q.id}),q.t]));
+ const kind=el("p",{class:"kind"},[el("span",{text:q.one?"Choose one":"Tick any that apply"})]);
+ const clr=el("button",{type:"button",text:"Clear"});clr.addEventListener("click",()=>{a.sel=[];a.note="";Object.keys(DET).forEach(k=>{if(k.indexOf(q.id+">")===0)delete DET[k]});redrawQ(q)});kind.appendChild(clr);fs.appendChild(kind);
+ if(q.h)fs.appendChild(el("p",{class:"help",text:q.h}));
+ q.o.forEach(o=>{
+  const iid=q.id+"__"+o[0],on=a.sel.indexOf(o[0])>=0;
+  const inp=el("input",{type:q.one?"radio":"checkbox",name:q.id,id:iid,value:o[0]});inp.checked=on;
+  const lab=el("span",{class:"lab"},[el("b",{text:o[1]}),o[2]?el("small",{text:o[2]}):null]);
+  if(q.st&&!o[3])lab.appendChild(redBox(o[1]));
+  const L=el("label",{class:"opt"+(on?" on":"")+(o[3]?" ex":""),for:iid},[inp,lab]);fs.appendChild(L);
+  inp.addEventListener("change",()=>pick(q,o,inp.checked));
+  if(q.det&&!o[3])fs.appendChild(renderDet(q,o,on));
+ });
+ const ta=el("textarea",{class:"note",id:q.id+"__note",rows:"1",placeholder:q.st?"My own wording (the sigil letters appear below as you type)":"Other, or in my own words","aria-label":"Other or own words for "+q.id});
+ ta.value=a.note||"";fs.appendChild(ta);
+ let live=null;if(q.st){live=el("div",{});fs.appendChild(live);if(a.note)live.appendChild(redBox(a.note))}
+ ta.addEventListener("input",()=>{a.note=ta.value;if(live){live.textContent="";if(ta.value.trim())live.appendChild(redBox(ta.value))}if(q.id==="B10")redrawStatements();refresh()});
+ return fs;
+}
+function renderDet(q,o,on){
+ const key=q.id+">"+o[0],d=DET[key]||{k:[],p:""},box=el("div",{class:"det"+(on?" show":""),id:"det-"+q.id+"-"+o[0]});
+ box.appendChild(el("p",{text:"Kinds of object for this purpose:"}));
+ const kc=el("div",{class:"chips"});
+ KINDS.forEach(k=>{const id="k-"+q.id+"-"+o[0]+"-"+k[0],i=el("input",{type:"checkbox",id:id});i.checked=d.k.indexOf(k[0])>=0;
+  const c=el("label",{class:"chip"+(i.checked?" on":""),for:id},[i,k[1]]);
+  i.addEventListener("change",()=>{const D=DET[key]||(DET[key]={k:[],p:""});if(i.checked){if(D.k.indexOf(k[0])<0)D.k.push(k[0])}else D.k=D.k.filter(x=>x!==k[0]);c.classList.toggle("on",i.checked);refresh()});kc.appendChild(c)});
+ box.appendChild(kc);box.appendChild(el("p",{text:"When:"}));
+ const pc=el("div",{class:"chips"});
+ PRIO.forEach(p=>{const id="p-"+q.id+"-"+o[0]+"-"+p[0],i=el("input",{type:"radio",name:"p-"+q.id+"-"+o[0],id:id});i.checked=d.p===p[0];
+  const c=el("label",{class:"chip"+(i.checked?" on":""),for:id},[i,p[1]]);
+  i.addEventListener("change",()=>{const D=DET[key]||(DET[key]={k:[],p:""});D.p=p[0];pc.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.querySelector("input").checked));refresh()});pc.appendChild(c)});
+ box.appendChild(pc);return box;
+}
+function pick(q,o,checked){
+ const a=A(q.id);
+ if(q.one){a.sel=checked?[o[0]]:[]}
+ else if(checked){if(o[3])a.sel=[o[0]];else{a.sel=a.sel.filter(id=>{const x=q.o.find(z=>z[0]===id);return x&&!x[3]});if(a.sel.indexOf(o[0])<0)a.sel.push(o[0])}}
+ else a.sel=a.sel.filter(x=>x!==o[0]);
+ syncQ(q);if(q.id==="B10")redrawStatements();refresh();
+}
+function syncQ(q){const a=A(q.id),fs=$("q-"+q.id);if(!fs)return;
+ q.o.forEach(o=>{const inp=$(q.id+"__"+o[0]),on=a.sel.indexOf(o[0])>=0;inp.checked=on;inp.closest(".opt").classList.toggle("on",on);
+  const d=$("det-"+q.id+"-"+o[0]);if(d)d.classList.toggle("show",on)})}
+function redrawQ(q){const old=$("q-"+q.id);old.replaceWith(renderQ(q));refresh()}
+function redrawStatements(){S.forEach(s=>s.q.forEach(q=>{if(q.st){const ta=$(q.id+"__note");const had=document.activeElement===ta;redrawQ(q);if(had){const n=$(q.id+"__note");n.focus()}}}))}
+function selectAllSec(sec){sec.q.forEach(q=>{if(q.one)return;const a=A(q.id);a.sel=q.o.filter(o=>!o[3]).map(o=>o[0]);syncQ(q)});refresh()}
+function clearSec(sec){sec.q.forEach(q=>{ANS[q.id]={sel:[],note:""};Object.keys(DET).forEach(k=>{if(k.indexOf(q.id+">")===0)delete DET[k]});redrawQ(q)});if(sec.id==="B")redrawStatements();refresh()}
+function answered(q){const a=ANS[q.id];return !!(a&&(a.sel.length||(a.note||"").trim()))}
+function refresh(){let total=0,done=0;
+ S.forEach(sec=>{let sd=0;sec.q.forEach(q=>{total++;if(answered(q)){done++;sd++}});
+  const n=nav.querySelector('[data-sec="'+sec.id+'"]');if(n)n.className=sd===sec.q.length?"full":sd?"part":"";
+  const c=$("cnt-"+sec.id);if(c)c.textContent=sd+" / "+sec.q.length});
+ $("prog").max=total;$("prog").value=done;$("count").textContent=done+" of "+total+" answered";save()}
+nav.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const d=$("d-"+a.getAttribute("data-sec"));d.open=true;OPEN[a.getAttribute("data-sec")]=true;save();d.scrollIntoView({block:"start"})});
+$("openAll").addEventListener("click",()=>document.querySelectorAll("details.sec").forEach(d=>d.open=true));
+$("closeAll").addEventListener("click",()=>document.querySelectorAll("details.sec").forEach(d=>d.open=false));
+$("nextQ").addEventListener("click",()=>{for(const s of S)for(const q of s.q)if(!answered(q)){const d=$("d-"+s.id);d.open=true;$("q-"+q.id).scrollIntoView({block:"center"});return}alert("Every question has an answer.")});
+$("clearAll").addEventListener("click",()=>{if(!confirm("Clear every answer and note in all sections?"))return;ANS={};DET={};save();render()});
+
+function esc(t){return (t||"").replace(/\r?\n+/g," / ").replace(/\|/g,"\u00a6").trim()}
+function answers(){
+ const now=new Date(),M=["HYPARXIS QUIZ4 v1 | talismans, amulets, sigils, sacred art | exported "+now.toISOString().slice(0,16).replace("T"," ")+" UTC",
+  "FORMAT section|question|chosen option ids (comma-separated)|free text",
+  "DETAIL section|question>option id|kinds=k1+k2;prio=first|later|notnow",
+  "BINDING "+binding()];
+ const H=["","=== SUMMARY (readable) ==="],un=[];
+ S.forEach(sec=>{const part=[];
+  sec.q.forEach(q=>{const a=ANS[q.id];if(!answered(q)){un.push(q.id);return}
+   M.push(sec.id+"|"+q.id+"|"+a.sel.join(",")+"|"+esc(a.note));
+   const lines=[q.id+" "+q.t];
+   a.sel.forEach(id=>{const o=q.o.find(x=>x[0]===id);if(!o)return;let extra="";
+    if(q.det){const d=DET[q.id+">"+id];if(d&&(d.k.length||d.p)){M.push(sec.id+"|"+q.id+">"+id+"|kinds="+d.k.join("+")+";prio="+(d.p||""));
+     extra=" ["+[d.k.map(k=>(KINDS.find(x=>x[0]===k)||[k,k])[1]).join(", "),(PRIO.find(p=>p[0]===d.p)||["",""])[1]].filter(Boolean).join("; ")+"]"}}
+    if(q.st&&!o[3])extra+="  (sigil letters with binding: "+reduce(o[1]+" "+binding())+")";
+    lines.push("  - "+o[1]+extra)});
+   if((a.note||"").trim()){lines.push("  my words: "+a.note.trim());if(q.st)lines.push("  (sigil letters with binding: "+reduce(a.note+" "+binding())+")")}
+   part.push(lines.join("\n"))});
+  if(part.length)H.push("\n## "+sec.t+"\n"+part.join("\n"))});
+ M.push("UNANSWERED "+(un.join(",")||"none"));
+ return M.join("\n")+"\n"+H.join("\n")+"\n";
+}
+function showOut(text,msg){const out=$("out");out.value=text;$("outmsg").textContent=msg;$("outwrap").style.display="block";$("outwrap").scrollIntoView({block:"start"})}
+$("copy").addEventListener("click",()=>{const text=answers();
+ const fail=()=>{showOut(text,"Copying was blocked here. Press and hold in the box, choose Select all, then Copy, and paste it into our chat.");const o=$("out");o.focus();o.select()};
+ try{navigator.clipboard.writeText(text).then(()=>showOut(text,"Copied. Paste it into our chat, or attach the downloaded file."),fail)}catch(e){fail()}});
+$("dl").addEventListener("click",()=>{const text=answers();
+ try{const b=new Blob([text],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="quiz4_answers_"+new Date().toISOString().slice(0,10)+".txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  showOut(text,"Downloaded as a .txt file. Attach it in our chat. The same text is below in case the download did not start.")}
+ catch(e){showOut(text,"The download was blocked here. Press and hold in the box, choose Select all, then Copy.")}});
+render();
+</script>
+</body>
+</html>

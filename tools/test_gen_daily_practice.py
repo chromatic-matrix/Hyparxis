@@ -169,6 +169,27 @@ class Build(unittest.TestCase):
             self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice WHERE flagged = 0').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
             self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
 
+class StableIds(unittest.TestCase):
+    """Since 1.07 (audit D-17) an id is the record, the section and the item's key: rewording a step keeps it, and the old id maps to it."""
+    def build(self, d, steps):
+        rec = {'archive_id': 'ARCHIVE-TEST-0009', 'title': 'Invented', 'status': 'complete',
+               'practices': [{'name': 'Evening review', 'type': 'meditation', 'steps': steps, 'page': '21'},
+                             {'name': 'Morning breath', 'id': 'P-7', 'type': 'breath', 'steps': ['Breathe in for four.'], 'page': '22'}]}
+        with open(os.path.join(d, 'ARCHIVE-TEST-0009.json'), 'w') as h: json.dump(rec, h)
+        db = os.path.join(d, 'core.sqlite'); rows, stats, _, _ = g.build(d, db, set(), quiet=True)
+        con = sqlite3.connect(db); out = (dict(con.execute('SELECT title, id FROM daily_practice').fetchall()), dict(con.execute('SELECT old_id, new_id FROM daily_practice_id_map').fetchall())); con.close()
+        return out
+    def test_rewording_keeps_the_id_and_old_ids_map(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, m1 = self.build(d, ['Before sleep review the day backwards.'])
+            b, m2 = self.build(d, ['Before sleep, review the day backwards, slowly.'])
+            self.assertEqual(a, b, 'a corrected step keeps the id')
+            self.assertEqual(a['Evening review'], g.stable_id('ARCHIVE-TEST-0009', 'practices', 'evening review|21'))
+            self.assertEqual(a['Morning breath'], g.stable_id('ARCHIVE-TEST-0009', 'practices', 'id:p-7'), "the record's own item id is the key")
+            old = g.legacy_id('ARCHIVE-TEST-0009', 'Evening review', '21', ['Before sleep review the day backwards.'])
+            self.assertEqual(m1[old], a['Evening review'], 'the id saved up to 1.06 maps to the new one')
+            self.assertNotIn(old, m2, 'the map follows the current wording')
+
 class ContentInOtherFields(unittest.TestCase):
     """Items whose content sits in another field than steps or words (1.01): picked up, and an item with none is left out and counted."""
     LONG = ' '.join(['word'] * 30)

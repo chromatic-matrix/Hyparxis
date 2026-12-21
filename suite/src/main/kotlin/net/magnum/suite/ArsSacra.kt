@@ -56,6 +56,7 @@ fun ArsSacraScreen(back: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var openId by rememberSaveable { mutableStateOf<String?>(null) }
     androidx.activity.compose.BackHandler(enabled = openId != null) { openId = null }
+    LaunchedEffect(Unit) { SearchOpen.motif.value?.let { openId = it; SearchOpen.motif.value = null } }   // opened from a search hit
     val available by produceState<Boolean?>(null) { value = withContext(Dispatchers.IO) { runCatching { ArsSacra.available(core) }.getOrDefault(false) } }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TopBar("Ars Sacra", "The lab's symbols, decans, tree and triads, each with its source", Gold) { if (openId != null) { openId = null } else { back() } }

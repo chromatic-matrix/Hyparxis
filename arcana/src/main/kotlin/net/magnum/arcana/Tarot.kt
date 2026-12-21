@@ -350,7 +350,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
             Text("Skinner, Complete Magician's Tables, book p. ${skinner.map { it[3] }.distinct().joinToString(", ")}" + if (c[0].startsWith("Knight") || c[0].startsWith("King") || c[0].startsWith("Page")) " · courts matched as in Book T (Waite Knight = GD King, Waite King = GD Prince, Page = Princess)" else "", fontSize = 12.sp, color = Dim) } }
         item { LazyRow(Modifier.padding(8.dp)) { items(TarotPrefs.TRADITIONS) { t -> FilterChip(tab == t, { tab = t }, { Text(t) }, Modifier.padding(2.dp)) } } }
         when (tab) {
-            "Golden Serpent" -> item {
+            "Golden Serpent" -> item { CompositionLocalProvider(net.magnum.ui.LocalArtPlate provides true) {   // art skin: a gilded text plate
                 Section("Golden Serpent · the image") {
                     if (gsText != null) GsCardBody(gsText, onBooklet)
                     else {
@@ -359,7 +359,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
                         gs?.let { TextButton(onClick = { onBooklet(it.gsPage) }) { Text("Open booklet page ${it.gsPage}") } }
                     }
                 }
-            }
+            } }
             "Waite" -> {
                 if (c[3].isNotBlank()) item { Section("The design (Waite)") { Text(c[3], fontSize = 15.sp, lineHeight = 22.sp) } }
                 item { Section(if (reversed) "Upright (for reference)" else "Divinatory meaning · upright") { Text(c[4].ifBlank { "Not given in the text." }, fontSize = 15.sp, lineHeight = 22.sp) } }

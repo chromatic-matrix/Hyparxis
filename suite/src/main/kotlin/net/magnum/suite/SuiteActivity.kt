@@ -83,12 +83,15 @@ class SuiteActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         net.magnum.ui.AppStyle.defaultTitle = "cinzel"
         super.onCreate(savedInstanceState)
+        Settings.defaultPack = "maxgold"   // the bold look for everyone who has not chosen a pack (a stored choice still wins)
         Settings.load(this)
         // The suite starts what the three apps started: Astra's hour chimes and Magus's hour reminders and widgets.
         net.magnum.astra.Chimes.channels(this); net.magus.app.Notify.channels(this)
         if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED)
             requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 1)
-        Thread { runCatching { net.magnum.astra.Chimes.arm(applicationContext) }; runCatching { net.magus.app.Notify.schedule(applicationContext) } }.start()
+        Thread { runCatching { net.magnum.astra.Chimes.arm(applicationContext) }; runCatching { net.magus.app.Notify.schedule(applicationContext) }
+            // once per database build: move favourites, ratings, recents and recordings saved under old Daily practice ids (audit D-17)
+            runCatching { net.magnum.core.PracticeIdMigration.runOnce(applicationContext, net.magnum.core.CoreDb.get(applicationContext)) } }.start()
         SuiteNav.readResume(this)
         openArea(intent)
         // Move the old web pages' stored data into the native stores once (copy-first; WebImport)
@@ -145,6 +148,11 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
         net.magnum.core.Kept.Store(tctx).setPlace(net.magnum.core.Kept.Place(area.name, inner, area.label + if (label.isNotBlank()) " · $label" else "")) } } }
     Column(Modifier.fillMaxSize().background(Night)) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
+            // art skin (ui ArtSkin.kt): each tab's painted or museum backdrop behind its screens; nothing drawn when off or missing
+            val areaKey = area.name.lowercase()
+            val artBack = net.magnum.ui.artSkinOn() && net.magnum.ui.ArtSkin.backdropFor(areaKey) != null
+            if (artBack) net.magnum.ui.AreaBackdrop(areaKey)
+            androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalArtArea provides areaKey, net.magnum.ui.LocalArtBackdrop provides artBack) {
             holder.SaveableStateProvider(area.name) {
                 // Lists in Today, the Workshop and the Archive keep their scroll on the phone under the room or tool open (Grimoire and Cosmos set their own)
                 androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalPlaceKey provides when (area) { Area.ARCHIVE -> "a:${room ?: "hall"}"; Area.WORKSHOP -> "w:${tool ?: "hall"}"; Area.TODAY -> "t:today"; else -> null }) {
@@ -156,6 +164,7 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
                     Area.ARCHIVE -> SearchScreen(refresh)
                 }
                 }
+            }
             }
         }
         SacredNavBar(area) { area = it }
@@ -178,7 +187,9 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                 Column(Modifier.weight(1f).fillMaxHeight().clickable { onSelect(a) }
                     .semantics { contentDescription = a.label; role = androidx.compose.ui.semantics.Role.Tab; selected = sel },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    NavEmblem(a, sel, if (a == Area.TODAY) hour else null)
+                    Box(contentAlignment = Alignment.Center) {   // art skin: the area's medallion glows faintly behind its drawn emblem
+                        net.magnum.ui.Medallion(net.magnum.ui.ArtSkin.manifest?.areaMedallions?.get(a.name.lowercase()) ?: "", 34.dp, alpha = if (sel) 0.5f else 0.22f)
+                        NavEmblem(a, sel, if (a == Area.TODAY) hour else null) }
                     Text(a.label, fontSize = 12.sp, color = if (sel) Gold else net.magnum.ui.Soft, fontFamily = net.magnum.ui.TitleFont, maxLines = 1)
                 }
             }

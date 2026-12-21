@@ -63,6 +63,7 @@ fun AngelsScreen(back: () -> Unit) {
     var showFallen by rememberSaveable { mutableStateOf(false) }
     var showFlagged by rememberSaveable { mutableStateOf(DailyPracticeStore.showFlagged(ctx)) }
     androidx.activity.compose.BackHandler(enabled = openId != 0) { openId = 0 }
+    LaunchedEffect(Unit) { SearchOpen.angel.value?.let { openId = it; SearchOpen.angel.value = null } }   // opened from a search hit
     val data by produceState<AngData?>(null) {
         value = withContext(Dispatchers.IO) {
             runCatching { if (!Angels.available(core)) AngData(emptyList(), emptyList(), emptyList(), emptyMap())

@@ -19,7 +19,7 @@ import net.magnum.core.CoreDb
 @Composable
 fun LibraryMentions(core: CoreDb, term: String, max: Int = 12) {
     val ctx = LocalContext.current
-    val list = remember(term) { core.mentions(term) }
+    val list by produceState(emptyList<CoreDb.Mention>(), term) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.mentions(term) }.getOrDefault(emptyList()) } }   // off the main thread (D-13)
     if (list.isEmpty()) return
     var all by remember(term) { mutableStateOf(false) }
     var open by remember { mutableStateOf<Triple<android.net.Uri, String, Int>?>(null) }
@@ -46,7 +46,8 @@ fun LibraryMentions(core: CoreDb, term: String, max: Int = 12) {
 fun ConcordanceScreen(core: CoreDb, onBack: () -> Unit) {
     var q by rememberSaveable { mutableStateOf("") }
     var pick by remember { mutableStateOf<String?>(null) }
-    val terms = remember(q) { if (q.length >= 2) core.concordTerms(q) else emptyList() }
+    val terms by produceState(emptyList<String>(), q) { if (q.length < 2) { value = emptyList(); return@produceState }   // debounced, off the main thread (D-13)
+        kotlinx.coroutines.delay(250); value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.concordTerms(q) }.getOrDefault(emptyList()) } }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Library concordance", "Where your books mention a name · 2,288 names across 1,046 books", onBack = onBack) }
         item { OutlinedTextField(q, { q = it; pick = null }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Angel, spirit, herb, stone, star, technique…") }, singleLine = true) }

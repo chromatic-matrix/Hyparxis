@@ -64,8 +64,8 @@ object CodexBuilder {
 /** The day's practice: rotates daily through the suggested rituals, preferring ones with a full guided record. Source-linked. */
 fun Codex.practiceRef(core: CoreDb): PracticeRef? {
     // a catalogue heading without its own record stands for its best full version from the books
-    val pool = suggestions.map { r -> if (r.record != null) r else core.ritualVersions(r.id).firstOrNull()?.first ?: r }
-        .distinctBy { it.id }.filter { it.record != null }.ifEmpty { suggestions }
+    val pool = suggestions.map { r -> if (r.record != null) r else core.ritualVersions(r.id).firstOrNull { !RiteFlags.isFlagged(it.first) }?.first ?: r }
+        .distinctBy { it.id }.filter { it.record != null && !RiteFlags.isFlagged(it) }.ifEmpty { RiteFlags.suggestible(suggestions) }   // never a flagged working (D-02)
     if (pool.isEmpty()) return null
     val r = pool[date.dayOfYear % pool.size]
     return PracticeRef(r.id, r.name, core.ritualSources(r.id, 1).firstOrNull()?.archiveId, r.textStatus, "arcana://ritual/${r.id}")

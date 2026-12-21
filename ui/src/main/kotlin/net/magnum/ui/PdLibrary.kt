@@ -43,12 +43,14 @@ fun PdLibraryScreen(core: PdSource, onBack: () -> Unit) {
     var seq by remember { mutableStateOf<Int?>(null) }
     var q by rememberSaveable { mutableStateOf("") }
     var size by remember { mutableFloatStateOf(17f) }
-    val works = remember { core.works() }
+    // reads run off the main thread (audit D-13); the search waits for a pause in typing
+    val works by produceState(emptyList<CoreDb.PdWork>(), core) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.works() }.getOrDefault(emptyList()) } }
     val w = work; val sq = seq
     if (w != null && sq != null) {
         androidx.activity.compose.BackHandler { seq = null }
-        val (text, page) = remember(w.work, sq) { core.text(w.work, sq) } ?: ("" to 0)
-        val secs = remember(w.work) { core.sections(w.work) }
+        val tp by produceState<Pair<String, Int>?>(null, w.work, sq) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.text(w.work, sq) }.getOrNull() } }
+        val (text, page) = tp ?: ("" to 0)
+        val secs by produceState(emptyList<Pair<Int, String>>(), w.work) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.sections(w.work) }.getOrDefault(emptyList()) } }
         val title = secs.firstOrNull { it.first == sq }?.second ?: ""
         LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(title, "${w.title} · ${w.author}, ${w.year} · public domain, full text", onBack = { seq = null }) }
@@ -64,14 +66,15 @@ fun PdLibraryScreen(core: PdSource, onBack: () -> Unit) {
     }
     if (w != null) {
         androidx.activity.compose.BackHandler { work = null }
-        val secs = remember(w.work) { core.sections(w.work) }
+        val secs by produceState(emptyList<Pair<Int, String>>(), w.work) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.sections(w.work) }.getOrDefault(emptyList()) } }
         LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
             item { TopBar(w.title, "${w.author}, ${w.year} · ${secs.size} sections", onBack = { work = null }) }
             items(secs) { (n, t) -> Text(t, Modifier.fillMaxWidth().clickable { seq = n }.padding(horizontal = 16.dp, vertical = 10.dp), fontSize = 15.sp, color = Ink) }
         }
         return
     }
-    val hits = remember(q) { if (q.length >= 3) core.search(q) else emptyList() }
+    val hits by produceState(emptyList<Triple<String, Int, String>>(), q) { if (q.length < 3) { value = emptyList(); return@produceState }
+        kotlinx.coroutines.delay(300); value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.search(q) }.getOrDefault(emptyList()) } }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Full texts", "Public-domain books, complete and unaltered", onBack = onBack) }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Search all full texts") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }

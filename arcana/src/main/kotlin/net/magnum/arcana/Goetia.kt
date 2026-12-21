@@ -34,7 +34,7 @@ private fun sealFiles(json: String): List<Pair<String, Int>> = runCatching { org
 /** The 72 spirits of the Goetia: a grid of their printed seals. */
 @Composable
 fun GoetiaScreen(core: CoreDb, onBack: () -> Unit, onSpirit: (Int) -> Unit) {
-    val all = remember { core.goetia() }
+    val all by produceState(emptyList<List<String>>(), core) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.goetia() }.getOrDefault(emptyList()) } }   // off the main thread (D-13)
     var q by rememberSaveable { mutableStateOf("") }
     val shown = all.filter { q.isBlank() || it[1].contains(q, true) || it[0] == q.trim() }
     LazyVerticalGrid(GridCells.Adaptive(104.dp), contentPadding = PaddingValues(8.dp)) {
@@ -53,8 +53,10 @@ fun GoetiaScreen(core: CoreDb, onBack: () -> Unit, onSpirit: (Int) -> Unit) {
 /** One spirit: printed seal(s), Skinner's table entries first (the preferred correspondence source), then Mathers' text as printed. */
 @Composable
 fun GoetiaSpirit(core: CoreDb, n: Int, onBack: () -> Unit, onEntity: (String) -> Unit = {}) {
-    val s = remember(n) { core.goetia().firstOrNull { it[0] == n.toString() } } ?: return
-    val sk = remember(n) { core.skinnerGoetia(n) }
+    // off the main thread (D-13): the page appears when its rows are read
+    val sp by produceState<Pair<List<String>?, List<List<String>>>?>(null, n) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.goetia().firstOrNull { it[0] == n.toString() } to core.skinnerGoetia(n) }.getOrNull() } }
+    val s = sp?.first ?: return
+    val sk = sp?.second ?: emptyList()
     val seals = sealFiles(s[3])
     val checks = remember(n) { sealChecks(s[3]) }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {

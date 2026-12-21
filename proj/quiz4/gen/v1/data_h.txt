@@ -1,0 +1,129 @@
+## H | H. The app's painted look | The painted art carries no lettering: the app sets the true text, glyphs and geometry on top. Each painting costs about 6 US cents.
+Q H1 m | Which areas to repaint first
+- Today | The page you see most.
+- Cosmos | Sky, hours and elections.
+- Grimoire hall | Tiles and halls.
+- Workshop | Practice and making doors.
+- Archive | Library and search.
+- Rite pages | Each ritual's page.
+- Psalms and hymns | Prayer pages.
+- Tarot | Card pages.
+- Kemet | Egyptian section.
+- Angels | Angel pages.
+- Sacred plate composer | The making tool.
+- AR studio | Circles and altars.
+- Daily practice | Morning and bedtime sets.
+- App icon and opening screen | First impression.
+- Settings | Even the settings.
++decx
+Q H2 m | Styles
+- Gilt manuscript | Gold leaf, lapis and vermilion; medieval page.
+- Egyptian temple | Painted columns, winged sun, faience.
+- Celestial observatory | Brass astrolabes, star charts, orreries.
+- Gothic cathedral | Pointed arches, tracery, stained light.
+- Hellenic marble | White marble temples, gilded bronze.
+- Alchemical laboratory | Alembics, furnaces, copper and glass.
+- Cosmic visionary | Nebulae, light beings, luminous geometry.
+- Byzantine mosaic | Gold tesserae, solemn icons.
+- Islamic geometric | Girih, star tilings, arabesque.
+- Renaissance emblem | Engraved emblems and allegory.
+- Art Nouveau | Flowing lines, floral frames.
+- Stained glass | Leaded colour panels.
+- Copperplate engraving | 17th-century black-line plates.
++decx
+Q H3 o | Realism
+- Painterly | Brushwork visible.
+- Photographic materials | Real-looking gold, stone and enamel (the art pack's rule).
+- Hyperreal 3D | Like a rendered sculpture.
++decx
+Q H4 o | Density of ornament
+- Minimal | Quiet frames.
+- Classic | Balanced.
+- Rich | Full borders.
+- Maximal | Every surface worked.
++decx
+Q H5 o | Backdrop brightness
+- Very dark | Text sits on near-black.
+- Dark with glow | Dark centre, lit edges.
+- Medium | Visible scenes; text on panels.
+- Light parchment | Light pages (some headers need fixing first).
++decx
+Q H6 o | Painted lettering
+- None: the app sets all text | Nothing false is ever written (the art pack's rule).
+- Painted ornamental capitals only | Decorative initial letters; words set by the app.
+- Painted titles | Risk of misspelt or false letters; each would need checking.
++decx
+Q H7 o | Icons
+- Painted jewel icons | Small painted emblems.
+- Gilt line icons | Drawn gold line icons.
+- Enamel medallions | Round painted medallions.
+- Keep the current glyphs | No change.
++decx
+Q H8 o | A picture at the head of each tool
+- Every tool | Each of the 30 Workshop tools and the Grimoire tiles.
+- Main tools only | The most-used ones.
+- None | Keep headers plain.
++decx
+Q H9 o | Decan and mansion paintings
+- Picatrix images | The Picatrix descriptions.
+- Agrippa images | Agrippa's descriptions.
+- Both, side by side | Two paintings per decan or mansion.
+- Neither | No decan or mansion paintings.
++decx
+Q H10 m | Deity shrines
+- Planetary gods | Saturn to Luna as classical figures.
+- Neteru | Egyptian gods for the Kemet section.
+- Orphic gods | For the Orphic hymns.
+- Archangels | Michael, Gabriel, Raphael, Uriel and the planetary archangels.
+- Hekate | Lunar goddess for the Hekate month.
+- Mesopotamian gods | For the Gods of Mesopotamia tile.
+- Norse gods | For the runes.
+- None | No shrine paintings.
+Q H11 o | Tarot study plates
+- Painted from the Golden Dawn descriptions | Scenes as Book T describes them.
+- Diagrams of symbols only | Labelled diagrams, no painting.
+- My own deck pictures, private | Your own copy stays private.
+- None | Skip.
++decx
+Q H12 m | Memory-palace rooms
+- A temple | Columns and altars as loci.
+- A library | Shelves and lecterns.
+- An observatory | Instruments as loci.
+- A garden | Paths and fountains.
+- A castle | Halls and towers.
+- One room per subject | A room per field of study.
+- None | Skip.
+Q H13 o | Motion
+- Still | No movement.
+- Subtle: candle flicker, star drift | Light movement; off when reduce-motion is on.
+- Animated plates | Turning rings, glowing lines.
++decx
+Q H14 o | Light or dark
+- Dark only | Gold on black everywhere.
+- Dark, with a parchment option | Choose per page.
+- Follow the phone | Light by day, dark by night.
++decx
+Q H15 m | Where NOT to decorate
+- Long text pages | Plain for reading.
+- Search results | Plain for scanning.
+- Settings | Plain and clear.
+- Tables | Plain grids.
+- Journal | Plain writing space.
+- During a rite | Nothing distracting.
+- Over AR | Camera view clear.
+- Nowhere: decorate everything | Maximal everywhere.
+Q H16 o | Lettering for titles
+- Cinzel (current) | Roman inscriptional capitals.
+- Cinzel Decorative | Ornamental capitals.
+- EB Garamond small capitals | Book-like.
+- Uncial | Insular manuscript letters.
+- Blackletter | Gothic letters.
++decx
+Q H17 o | Default theme
+- Maximal Gold | Richest gold theme.
+- Lapis | Deep blue.
+- Diagram Noir | Line drawings on black.
+- Illuminated parchment | The light theme.
+- Temple of Kemet | Egyptian colours.
+- Midnight Gold | Older gold theme.
++decx

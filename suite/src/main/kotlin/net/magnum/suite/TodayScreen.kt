@@ -4,6 +4,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
@@ -86,6 +88,33 @@ private fun ContinueRecents() {
 
 object TodayState { val journal = mutableStateOf(false); fun reset() { journal.value = false } }
 
+/** "New in this version": the newest tools ([WhatsNew.NEW_TOOLS]) with an Open button each, opened the way the Workshop opens a tool by id.
+ *  "Hide" keeps it away until the version changes (store "new_strip", key "dismissed" = the version it was hidden for). */
+@Composable
+fun NewInVersionStrip() {
+    val ctx = LocalContext.current
+    val version = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "" }
+    val sp = remember { ctx.getSharedPreferences("new_strip", android.content.Context.MODE_PRIVATE) }
+    var show by remember { mutableStateOf(version.isNotBlank() && WhatsNew.stripShows(sp.getString("dismissed", null), version)) }
+    if (!show) return
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp)
+    Column(Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 6.dp).background(Night.copy(alpha = 0.6f), shape)
+        .border(1.dp, Gold.copy(alpha = 0.55f), shape).padding(horizontal = 10.dp, vertical = 6.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("NEW IN THIS VERSION", Modifier.weight(1f), color = Gold, fontSize = 12.sp, letterSpacing = 2.sp, fontFamily = TitleFont)
+            TextButton({ sp.edit().putString("dismissed", version).apply(); show = false }) { Text("Hide", color = Dim) }
+        }
+        Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            WhatsNew.NEW_TOOLS.forEach { (id, title) ->
+                Column(Modifier.border(1.dp, Gold.copy(alpha = 0.3f), shape).padding(start = 10.dp, end = 2.dp, top = 4.dp), horizontalAlignment = Alignment.Start) {
+                    Text(title, color = Ink, fontSize = 13.sp)
+                    TextButton({ WorkshopState.tool.value = id; SuiteNav.area.value = Area.WORKSHOP }, Modifier.semantics { contentDescription = "Open $title" }) { Text("Open", color = Gold) }
+                }
+            }
+        }
+    }
+}
+
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun TodayScreen() {
@@ -105,6 +134,7 @@ fun TodayScreen() {
     CompositionLocalProvider(LocalCornerStyle provides CornerStyle.PLANETARY) { LazyColumn(Modifier.fillMaxSize(), state = listState) {
         var n = 0
         fun androidx.compose.foundation.lazy.LazyListScope.cItem(mark: String?, content: @Composable androidx.compose.foundation.lazy.LazyItemScope.() -> Unit) { if (mark != null) marks[mark] = n; n++; item(content = content) }
+        cItem(null) { NewInVersionStrip() }   // the newest tools with "Open" buttons; hidden until the next version once dismissed (audit D-05/D-61)
         cItem(null) { TodayHeader(now) }
         n++; stickyHeader { TodayChapters(marks, listState.firstVisibleItemIndex) { i -> scope.launch { listState.animateScrollToItem(i) } } }
         cItem(null) { ContinueRecents() }   // the last three things opened, shown before the sky is read; nothing when the list is empty
@@ -140,7 +170,7 @@ fun TodayScreen() {
         cItem(null) { val rite = remember(now.minute / 5) { net.magnum.core.Kept.latest(net.magnum.core.Kept.Store(ctx).rituals(), System.currentTimeMillis()) }
             rite?.let { r -> androidx.compose.material3.TextButton({ SuiteNav.library("arcana://ritual/" + r.key) }, Modifier.padding(horizontal = 12.dp)) {
                 Text("Continue: ${r.name}, step ${r.step + 1} of ${r.total}", color = Gold) } } }
-        cItem(null) { val prog = remember { runCatching { org.json.JSONObject(ctx.assets.open("program_days.json").bufferedReader().use { it.readText() }) }.getOrNull() }
+        cItem(null) { val prog by produceState<org.json.JSONObject?>(null) { value = withContext(Dispatchers.IO) { runCatching { org.json.JSONObject(ctx.assets.open("program_days.json").bufferedReader().use { it.readText() }) }.getOrNull() } }   // off the main thread (D-13)
             prog?.optJSONArray(now.toLocalDate().toString())?.let { a ->
                 val enc = a.optJSONArray(2)?.let { e -> (0 until e.length()).mapNotNull { e.optJSONArray(it) }.joinToString("\n") { x -> x.optString(2).removePrefix("⚠").trim() + " (" + x.optString(0) + " to " + x.optString(1) + ")" } } ?: ""
                 EnamelCard("Programme day ${a.optInt(0)}", a.optString(1) + if (enc.isNotBlank()) "\n$enc" else "", Gold, emblem = { ToolEmblem(5, Gold, 46.dp, "${a.optInt(0)}") }) { journal = true } } }
@@ -163,7 +193,7 @@ fun TodayScreen() {
                 Gold, emblem = { ToolEmblem(6, Gold, 46.dp, "⟿") }) { WorkshopState.tool.value = "timeline"; SuiteNav.area.value = Area.WORKSHOP } }
         cItem(null) { val best by produceState<List<Pair<net.magnum.core.Ritual, RitualTiming.Score>>?>(null) { value = withContext(Dispatchers.Default) { runCatching {
                 val sky = RitualTiming.skyAt(AstroEngine(), ZonedDateTime.now(Settings.current.zone))
-                CoreDb.get(ctx).rituals().filter { it.record != null && RitualTaxonomy.categoryOf(it) != "historical" }
+                net.magnum.core.RiteFlags.suggestible(CoreDb.get(ctx).rituals()).filter { it.record != null && RitualTaxonomy.categoryOf(it) != "historical" }   // never a flagged working (D-02)
                     .map { it to RitualTiming.score(it.name, it.family, it.record?.optString("timing")?.ifBlank { null } ?: it.timing, it.record?.optString("objective") ?: "", sky) }
                     .sortedByDescending { it.second.total }.take(3) }.getOrDefault(emptyList()) } }
             EnamelCard("Best rites now", best?.joinToString("\n") { "${it.second.total} · ${it.first.name}" } ?: "Weighing the hour…", Gold,

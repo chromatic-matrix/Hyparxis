@@ -1,0 +1,55 @@
+## G | G. Personal alignment with your chart | Which parts of your chart should shape the pieces. Your chart details are not shown here; they are read privately when the pieces are made.
+Q G1 m | Chart factors to weigh
+- Rising sign and its ruler | Sets the chart's ruling planet, a natural planet for your personal pieces.
+- Sect (day or night chart) | Decides which benefic and malefic are kinder to you.
+- Dignities (Warnock's natal test) | Strong planets make the best talismans; the app already shows this.
+- House rulers | The ruler of the money, home, health, teaching or career house chooses the planet for that purpose.
+- Lot of Fortune | Body, money and circumstance; strengthens wealth and health pieces.
+- Lot of Spirit | Mind, will and vocation; strengthens teaching and spiritual pieces.
+- Fixed stars on your angles and lights | A strong star can add its own seal.
+- The Moon's mansion at your birth | Gives a lunar image and a mansion use.
+- The Shem angel of your birth degree | A personal angel for protection pieces.
+- The name of your genius | Agrippa III.26, as Warnock gives it.
+- Decans of Sun, Moon and Ascendant | Personal decan images.
+- Current transits | Times pieces to what the sky is doing to your chart now.
+- The solar return | This year's emphasis.
+- The lord of the year (profection) | The planet in charge this year.
+- Firdaria | The planetary period you are in.
++dec
+Q G2 o | When your chart and a purpose point different ways
+- Purpose first | The planet of the matter, timed well.
+- Chart first | Only planets strong in your chart.
+- Combine | The planet of the matter, strengthened by a good election, with a note on why.
++dec
+Q G3 o | Planets that are weak in your chart
+- Avoid their talismans | Use other planets.
+- Make them anyway, to strengthen the planet | A remedial talisman at a strong election.
+- Use an amulet against their harms instead | Protective, not attractive.
++dec
+Q G4 o | How personal data appears on the pieces
+- Glyphs only | Planet and sign glyphs, no degrees or dates.
+- None at all | Nothing personal on the front.
+- Key page only | Personal reasons on the private key page.
+- Hidden: reduced to a sigil | Encoded, not readable.
+- Full | Names, degrees and dates (only for pieces you never share).
++decx
+Q G5 o | A magical name or motto on the pieces
+- Yes, written | Shown in a ring.
+- As a sigil only | Encoded.
+- On the back only | Hidden side.
+- No | Not on the pieces.
+Q G6 o | Astrology settings for elections
+- Use my saved settings in the app | The settings you chose earlier.
+- Show the alternatives beside each election | For comparison.
+- Ask me each time | You choose.
++decx
+Q G7 o | Which planets for purposes
+- Seven traditional planets only | Saturn to Moon, as the old books.
+- Traditional, with outer planets noted | Uranus, Neptune, Pluto mentioned, not used.
+- Include outer planets | Modern assignments too.
++decx
+Q G8 o | Why each piece was chosen
+- Full explanation on the key page | Every reason.
+- A short note | One or two lines.
+- Nothing written | Keep it in conversation only.
++decx

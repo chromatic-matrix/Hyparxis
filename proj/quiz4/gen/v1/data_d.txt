@@ -1,0 +1,117 @@
+## D | D. What goes on a plate (symbol stacking) | A plate is built in rings from the rim inward. Every drawn word comes from a source the app holds; nothing is lettered from memory. Choose what to include and what to leave out.
+Q D1 m | Rings of text
+- The statement ring | Your statement and binding, in full, round the rim.
+- A psalm verse ring | The verse the pentacle or psalm books assign (KJV, Hebrew where verified).
+- Whole-psalm micrography | The entire psalm in tiny letters filling a shape.
+- Orphic hymn micrography | The planet's Orphic hymn (Taylor) in concentric rings, as on the plates.
+- A Picatrix planetary prayer | The prayer to the planet, in a ring or on the key page.
+- A Heptameron line of the day | The day's Latin line from the Heptameron (Turner's English on the key page).
+- Your own prayer | Words you write, in a ring.
+- Affirmations | Two or three affirmations round the sigil.
+- No text rings | Images and figures only.
+Q D2 m | Names
+- Divine names | The divine name of the planet's sphere.
+- Archangel | The archangel of the planet.
+- Angel | The planetary angel.
+- Intelligence | The planet's intelligence and its seal.
+- Spirit of the planet | Traditionally handled with caution and usually paired with the intelligence. Leave unticked to omit.
+- Olympic spirit | From the Arbatel (Aratron, Bethor, Phaleg, Och, Hagith, Ophiel, Phul).
+- Angels of the day and hour | From the Heptameron.
+- The Shem angel of your birth degree | One of the 72, with its psalm verse (The 144 in the app).
+- The name of your genius | Agrippa III.26, as Warnock gives it (already in the app).
+- Your magical name or motto | If you have one.
+Q D3 m | Squares, stars and geometry
+- Kamea (magic square) | The planet's square, checked for its sums.
+- Seal traced on the kamea | The intelligence's name traced across the square.
+- Planet's star or polygon | The figure of the planet's number.
+- A second planet | A supporting planet's figure inside (for example Jupiter under Sun).
+- Sacred geometry armature | Vesica, golden section and circles under the design.
+- Tree of Life | The ten spheres behind the design.
+- Hexagram (Seal of Solomon) | Planetary hexagram.
+- Pentagram | Elemental pentagram.
+- Monas Hieroglyphica | Dee's monad as a central emblem.
+- Abramelin word square | A word square from Abramelin (Leitch's book), where one fits the purpose.
+Q D4 m | Sky images
+- Zodiac medallion | The sign of the working.
+- Decan image | The face of the decan from Picatrix or Agrippa.
+- Mansion image | The image of the Moon's mansion at the making.
+- Fixed star | A Behenian star with its character, when the star is strong.
+- Lots | Lot of Fortune and Lot of Spirit glyphs.
+- Your own placements as glyphs | Planet and sign glyphs from your chart, no degrees or dates.
+- The elected chart as a small wheel | The moment of making, drawn small.
+- Planetary hour glyph | The hour ruler.
+Q D5 m | Figures and emblems
+- The planet's god or goddess | Classical deity figure (Saturn, Jupiter, Mars, Sol, Venus, Mercury, Luna).
+- Telesmatic angel image | Golden Dawn figure built from the letters of a name.
+- Scarab (Khepri) | Rebirth, the rising sun, becoming. The great Egyptian amulet.
+- Winged scarab with sun disc | Scarab carrying the sun, wings spread.
+- Ankh | Life.
+- Wedjat eye (Eye of Horus) | Healing, wholeness and protection.
+- Djed pillar | Stability and endurance.
+- Tyet (knot of Isis) | Protection by Isis.
+- Shen ring | Eternity and encircling protection.
+- Winged sun disc | Protection over doorways.
+- Orphic gods | Figures from the Orphic hymns.
+- Animals, plants and stones of the planet | Correspondences in the border.
+- Runes | Elder Futhark runes for the purpose.
+- Geomantic figure | The figure of the purpose (e.g. Fortuna Major, Acquisitio).
+- Tarot trump | The trump of the planet or sign.
+Q D6 o | The spirit of the planet
+- Omit always | Only names of the divine, archangel, angel and intelligence.
+- Include with the intelligence, as the tradition pairs them | With caution notes on the key page.
+- Only on study plates, never on personal pieces | Learning, not working.
++decx
+Q D7 o | Density
+- Calm | Plenty of black; few rings.
+- Classic | Balanced.
+- Rich | Full rings and borders.
+- Maximal | Every space filled, as in the richest manuscripts.
++decx
+Q D8 o | Which naming scheme for the names
+- Eshelman, 776 1/2 | What the seven plates already use.
+- Agrippa, as Barrett gives it in The Magus | The classic Renaissance tables.
+- Liber 777 (Latin letters only) | Its Hebrew is marked uncertain in the app, so not drawn.
+- Heptameron | Angels of days, hours and seasons.
+- Golden Dawn (Regardie, Zalewski) | The order's own attributions.
+- Rankine, Sloane 3821 sources | From the manuscript tradition.
+- Greer, Circles of Power | A clear modern summary.
+- One scheme on the plate, rivals on the key page | Shows where sources disagree.
++decx
+Q D9 o | Hebrew
+- Hebrew where verified, with Latin letters | Hebrew only from sourced spellings.
+- Latin letters only | No Hebrew on the plates.
+- Hebrew only | Hebrew alone where verified.
+- Hebrew, Greek and Latin where each is sourced | Every original tongue the sources give.
++decx
+Q D10 o | Key page detail
+- None | Plate only.
+- Short: what each ring is | One line per ring.
+- Full: sources, pages and rival readings | As the current key pages.
+- Full, plus how to consecrate and meditate with it | Key page becomes a working sheet.
++decx
+Q D11 m | Egyptian scarabs
+h You asked for scarabs. Hieroglyphic text appears only where it comes from a source the app holds (for example Budge's Papyrus of Ani).
+- A heart-scarab style piece | The scarab as a whole amulet shape, with text only from a source.
+- Winged scarab pushing the sun | Khepri rising, for new beginnings.
+- Scarab with your sigil on its base | The sigil where a scarab seal carries its inscription.
+- Scarab in a cartouche | The scarab framed as a royal name.
+- Scarab border motif | A frieze of scarabs round a plate.
+- A scarab set for each purpose | One scarab amulet per purpose.
+- Scarabs on the app's Kemet pages | Painted art for the Egyptian section.
+- No scarabs | Leave them out.
+Q D12 o | Order of layers from rim to centre
+- As the plates now: verse, hymn, names, star, kamea, glyph | The established order.
+- Statement outermost, sigil at the centre | Your words frame your sigil.
+- Kamea at the centre with the sigil over it | The square as the heart.
++decx
+Q D13 m | Where the sigil sits
+- At the centre | The focus of the plate.
+- Over the kamea | Laid across the square.
+- In the tablet under the circle | Like a signature.
+- On the back | Hidden side.
+- In the four corners | Repeated as a guard.
+Q D14 o | Two-sided pieces
+- Front and back | Front: talisman; back: amulet or statement.
+- Front only | Single side.
+- Front, back, and a gazing card | Three parts per piece.
++decx

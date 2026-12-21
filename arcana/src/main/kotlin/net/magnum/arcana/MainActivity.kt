@@ -421,6 +421,14 @@ data class Tile(val glyph: String, val title: String, val sub: String, val go: (
 /** Grimoire contents as a grid of glass tiles (two per row), each with its emblem. */
 @Composable
 fun GrimoireTiles(tiles: List<Tile>) {
+    // art skin (ui ArtSkin.kt): picture tiles, each with a work chosen for the tool (same titles, lines and actions)
+    if (net.magnum.ui.artSkinOn()) { Column(Modifier.padding(horizontal = 5.dp, vertical = 4.dp)) {
+        tiles.chunked(2).forEach { row -> Row {
+            row.forEach { t -> val w = net.magnum.ui.ArtSkin.toolWork(t.title, "grimoire")
+                if (w != null) net.magnum.ui.ArtTile(w.key, t.title, t.sub, t.go, Modifier.weight(1f), t.glyph.replace("\uFE0E", ""), height = 150.dp)
+                else Spacer(Modifier.weight(1f)) }
+            if (row.size == 1) Spacer(Modifier.weight(1f))
+        } } }; return }
     Column(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         tiles.chunked(2).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             row.forEach { t -> Row(Modifier.weight(1f).clip(RoundedCornerShape(16.dp))

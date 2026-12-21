@@ -58,4 +58,18 @@ class RecentsTest {
         assertTrue(Kept.stackOf("[[").isEmpty()); assertTrue(Kept.stackOf(null).isEmpty())
         assertEquals(12 to 40, Kept.scrollOf("12,40")); assertEquals(0 to 0, Kept.scrollOf("x")); assertEquals(0 to 0, Kept.scrollOf(null))
     }
+
+    @Test fun whatsNewCoversEveryVersionUpToTheNewest() {
+        val v = WhatsNew.NOTES.map { it.version }
+        assertTrue(listOf("1.01", "1.02", "1.03", "1.04", "1.05", "1.06", "1.07").all { it in v })
+        assertEquals(v.sortedBy { WhatsNew.rank(it) }, v)
+        assertTrue(WhatsNew.NOTES.filter { WhatsNew.rank(it.version) >= WhatsNew.rank("1.01") }.all { it.lines.size in 3..5 })
+    }
+
+    @Test fun newStripComesBackWithANewVersion() {
+        assertTrue(WhatsNew.stripShows(null, "1.07.0-beta"))
+        assertFalse(WhatsNew.stripShows("1.07.0-beta", "1.07.0-beta"))
+        assertTrue(WhatsNew.stripShows("1.07.0-beta", "1.08.0-beta"))
+        assertTrue(WhatsNew.NEW_TOOLS.map { it.first }.containsAll(listOf("plate", "arssacra", "geolab", "sacarch", "angels", "kemet")))
+    }
 }

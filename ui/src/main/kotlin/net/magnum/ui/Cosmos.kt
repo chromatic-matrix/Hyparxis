@@ -34,8 +34,8 @@ val LocalCosmos = compositionLocalOf { Cosmos(false) }
 
 fun Long.c() = Color(this.toInt())
 
-/** Background colour screens should use: transparent over the nebula, Night otherwise. */
-val Base: Color @Composable get() = if (LocalCosmos.current.on) Color.Transparent else Night
+/** Background colour screens should use: transparent over the nebula or an art backdrop (ArtSkin.kt), Night otherwise. */
+val Base: Color @Composable get() = if (LocalCosmos.current.on || LocalArtBackdrop.current) Color.Transparent else Night
 
 /** Title faces (all SIL Open Font License; licences in assets/licenses). */
 private val FACES: Map<String, FontFamily> by lazy {

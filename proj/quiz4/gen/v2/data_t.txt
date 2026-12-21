@@ -1,0 +1,134 @@
+## T+
+Q TR1 m | Runes of Freyr's aett: which for your pieces?
+h Rune names and their traditional senses (rune poems); the Elder Futhark as in Thorsson's Futhark and MacLeod and Mees's Runic Amulets and Magic Objects.
+- Fehu (cattle, wealth) | Wealth, income, flow of goods.
+- Uruz (aurochs) | Strength, vitality, health.
+- Thurisaz (thorn, giant) | A ward of thorns; defence.
+- Ansuz (a god, the mouth) | Speech, wisdom, inspiration.
+- Raidho (riding) | Journeys, right order, rhythm.
+- Kenaz (torch) | Knowledge, craft, illumination.
+- Gebo (gift) | Exchange, partnership, generosity.
+- Wunjo (joy) | Happiness, harmony.
+- None from this aett | Leave them out.
+Q TR2 m | Runes of Hagal's aett
+- Hagalaz (hail) | Disruption that clears the ground; used with care.
+- Nauthiz (need) | Need-fire; endurance, will under strain.
+- Isa (ice) | Stillness, concentration, holding.
+- Jera (year, harvest) | Reward over time, good harvest.
+- Eihwaz (yew) | Endurance, the axis between worlds, protection.
+- Perthro (lot-cup) | Fate, divination, the hidden.
+- Algiz (elk-sedge) | Protection, the warding hand.
+- Sowilo (sun) | Success, victory, health.
+- None from this aett | Leave them out.
+Q TR3 m | Runes of Tyr's aett
+- Tiwaz (Tyr) | Justice, victory, right action.
+- Berkano (birch) | Growth, new beginnings, birth.
+- Ehwaz (horse) | Partnership, travel, trust.
+- Mannaz (humanity) | Mind, memory, the self among others.
+- Laguz (water, leek) | Intuition, dreams, flow.
+- Ingwaz (Ing) | Gestation, the seed held safe, home.
+- Dagaz (day) | Breakthrough, awakening.
+- Othala (inheritance, homeland) | Home, land, ancestral property.
+- None from this aett | Leave them out.
+Q TR4 m | Bind runes
+- A bind rune for each purpose | Two to four runes joined into one figure.
+- A personal bind rune of my statement | Runes chosen to spell or mean the statement.
+- Algiz with Othala for home protection | A common pairing for a warded home.
+- Fehu with Jera for steady income | Wealth over time.
+- Ansuz with Mannaz for learning and memory | Mind and speech.
+- Bind runes engraved on wood | Carved and stained.
+- Bind runes on the gazing cards | As a second sigil.
+- Runic galdr (sung rune names) on the key page | How to sound them.
+- No runes | Leave runes out.
++decx
+Q TR5 o | Which rune row
+- Elder Futhark (24) | The oldest row.
+- Younger Futhark (16) | The Viking-age row.
+- Anglo-Saxon Futhorc | The English row.
+- Armanen (Welz's book) | The 18 modern Armanen runes; modern, not historical.
++decx
+Q TP1 m | Greco-Egyptian phylacteries (amulets from the papyri)
+h From Skinner's Techniques of Graeco-Egyptian Magic and Faraone and Tovar's formularies. Names and vowel strings only as the books print them.
+- A written phylactery on a strip | Text on a strip, rolled and worn, as the papyri describe.
+- Engraved metal lamella | Thin metal sheet engraved and rolled.
+- Carved gem amulet | Image and names on a stone, in the late-antique style.
+- Vowel strings and divine names | Only copied exactly from the books.
+- Charaktêres (magical signs) | Only those printed in the sources.
+- A protective phylactery for health | The commonest papyrus purpose.
+- A phylactery for favour and success | As the formularies give.
+- Study only | Read, not used.
+- None | Leave them out.
++decx
+Q TN1 o | Enochian material (study only)
+- Study cards of the 21 letters | Names and shapes, for learning.
+- Study cards of the Heptarchic kings and princes | Dee's planetary names (study).
+- The Great Table as a study poster | Reference only.
+- The 48 Calls as recitation cards (study) | Dee's English.
+- None | Leave Enochian out.
++decx
+Q TN2 o | Enochian on any personal piece?
+- Never: study only | Your stated rule for this set.
+- Only the Heptarchic planetary names, on planetary pieces | A narrow exception.
+- Ask me for each piece | Case by case.
++decx
+Q TS1 m | Theban script: where may it appear?
+h Theban letters correspond to Latin letters one for one (Agrippa's alphabet). The app already draws Theban.
+- My statement written in Theban round the rim | Hidden in plain sight.
+- My magical name in Theban | On the back or a ring.
+- Divine names in Theban | Latin spellings transcribed.
+- Theban on the key page only | Shown with the Latin.
+- As decoration in borders | Repeating letters (real text only).
+- Never | Leave Theban out.
+Q TS2 m | Malachim script: where may it appear?
+h The "writing of the angels" (Agrippa III.30), transcribing Hebrew.
+- Angel names in Malachim | From verified Hebrew only.
+- Divine names in Malachim | From verified Hebrew only.
+- On the back of talismans | Hidden side.
+- Key page only | Shown with the Hebrew.
+- Never | Leave it out.
+Q TS3 m | Celestial script: where may it appear?
+h Agrippa's "celestial writing" (III.30), transcribing Hebrew.
+- Angel and divine names | From verified Hebrew only.
+- Round the kamea | A ring of celestial letters.
+- Key page only | With the Hebrew.
+- Never | Leave it out.
+Q TS4 m | Passing the River script: where may it appear?
+h Agrippa III.30, transcribing Hebrew.
+- Angel and divine names | From verified Hebrew only.
+- On protection pieces | As a guarded writing.
+- Key page only | With the Hebrew.
+- Never | Leave it out.
+Q TS6 m | Hebrew: where may it appear?
+h Only sourced spellings; consonantal unless a source gives points.
+- Divine names | On every planetary piece.
+- Angel names | Archangels, angels, Shem triads.
+- Psalm verses | From the Leningrad text in the app.
+- My statement translated | Only if a careful translation is checked.
+- Key page only | Hebrew with English beside it.
+- Never | Latin letters only.
+Q TS7 m | Greek: where may it appear?
+- Orphic hymn lines | Where the Greek is in the app's sources.
+- PGM names and vowels | As printed.
+- Divine epithets | From the hymns.
+- Key page only | With English.
+- Never | Leave Greek out.
+Q TS8 m | Latin: where may it appear?
+- My statement in Latin | A careful translation.
+- Heptameron lines | The Latin of 1559.
+- Mottoes and titles | e.g. plate titles.
+- Planet names on tablets | As the plates now.
+- Never | English only.
+Q TS9 m | Runes as a script: where may they appear?
+- My statement transliterated in runes | Letter for letter.
+- My name in runes | On the back.
+- Rune row as a border | All 24 in order.
+- Never | Leave runes out.
+Q TS10 m | Other sigil alphabets and wheels
+- Rose Cross sigils (Golden Dawn) | Names traced on the rose of 22 petals.
+- The witches' sigil wheel | Letters traced across a wheel.
+- The Spare monogram | Letters fused into one shape.
+- Kamea number-path sigils | As on the plates.
+- The Aiq Bekar (Qabalah of nine chambers) | Letters reduced to nine cells.
+- Planetary characters from Agrippa | Their printed characters.
+- Geomantic sigils | From the dot figures.
+- None beyond the app's method | Keep the grid method only.

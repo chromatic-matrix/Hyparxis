@@ -65,7 +65,9 @@ fun FlorilegiumScreen(core: CoreDb, accent: Color, onBack: () -> Unit, onPraesid
     val d = Florilegium.DIVISIONS.firstOrNull { it.latin == div }
     if (d != null) {
         BackHandler { div = null }
-        val list by produceState<List<net.magnum.core.Ritual>?>(null, d) { value = withContext(Dispatchers.IO) { runCatching { core.ritualsMatching(d.words) }.getOrDefault(emptyList()) } }
+        val flagCtx = androidx.compose.ui.platform.LocalContext.current   // flagged workings follow the shared switch (audit D-03)
+        val list by produceState<List<net.magnum.core.Ritual>?>(null, d) { value = withContext(Dispatchers.IO) { runCatching {
+            net.magnum.core.RiteFlags.visible(core.ritualsMatching(d.words), net.magnum.core.RiteFlags.showFlagged(flagCtx)) }.getOrDefault(emptyList()) } }
         // the timing score for this hour, the same as the rites list (planet of hour and day, the Moon, void of course, transits)
         val scores by produceState<Map<String, net.magnum.core.RitualTiming.Score>>(emptyMap(), list) { val l = list ?: return@produceState
             value = withContext(Dispatchers.Default) { runCatching { val sky = net.magnum.core.RitualTiming.skyAt(net.magnum.core.AstroEngine(), java.time.ZonedDateTime.now(net.magnum.core.Settings.current.zone))

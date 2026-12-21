@@ -135,7 +135,9 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
     var openWhy by rememberKeptText("dp:why")
     var counterId by rememberKept("dp:counter")
     var courseFor by rememberKept("dp:course")
-    val items by produceState<List<DailyPractice.Item>?>(null) { value = withContext(Dispatchers.IO) { runCatching { core.dailyPracticeItems() }.getOrDefault(emptyList()) } }
+    val items by produceState<List<DailyPractice.Item>?>(null) { value = withContext(Dispatchers.IO) {
+        runCatching { net.magnum.core.PracticeIdMigration.runOnce(ctx, core) }   // old ids moved first (audit D-17); a no-op once done for this build
+        runCatching { core.dailyPracticeItems() }.getOrDefault(emptyList()) } }
     val today by produceState<DailyPractice.Day?>(null) { value = withContext(Dispatchers.Default) { runCatching {
         val now = ZonedDateTime.now(Settings.current.zone); val m = AstroEngine().moon(now); DailyPractice.day(now.toLocalDate(), m.phaseName, m.waxing) }.getOrNull() } }
 

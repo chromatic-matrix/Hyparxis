@@ -77,7 +77,7 @@ fun CommandPalette() {
     var q by remember { mutableStateOf("") }
     val fr = remember { FocusRequester() }
     val found by produceState(emptyList<PaletteItem>(), q) { delay(180); value = if (q.trim().length < 2) emptyList() else withContext(Dispatchers.IO) { runCatching {
-        core.searchAll(q.trim(), 8).map { h -> PaletteItem(h.title, h.kind + if (h.detail.isNotBlank()) " · " + h.detail.take(80) else "", h.title, "Find") { if (h.ref.isNotBlank()) SuiteNav.library(h.ref) else SuiteNav.search(h.title) } } }.getOrDefault(emptyList()) } }
+        core.searchAll(q.trim(), 8).map { h -> PaletteItem(h.title, h.kind + hitLine(h).takeIf { it.isNotBlank() }?.let { " · " + it.take(80) }.orEmpty(), h.title, "Find") { if (h.ref.isNotBlank()) openSearchHit(ctx, h.ref) else SuiteNav.search(h.title) } } }.getOrDefault(emptyList()) } }
     val close = { PaletteState.open.value = false }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Column(Modifier.fillMaxSize().background(Night.copy(alpha = 0.97f)).statusBarsPadding().padding(12.dp)) {

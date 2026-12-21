@@ -79,6 +79,9 @@ fun KemetScreen(back: () -> Unit) {
     var openTable by rememberSaveable { mutableStateOf<Int?>(null) }
     val anyOpen = openRite != null || openDeity != null || openTable != null
     androidx.activity.compose.BackHandler(enabled = anyOpen) { openRite = null; openDeity = null; openTable = null }
+    LaunchedEffect(Unit) {   // opened from a search hit
+        SearchOpen.kemetRite.value?.let { openRite = it; SearchOpen.kemetRite.value = null }
+        SearchOpen.kemetDeity.value?.let { openDeity = it; SearchOpen.kemetDeity.value = null } }
     var loaded by remember { mutableStateOf(false) }
     val data by produceState<Kemet.Data?>(null) {
         value = withContext(Dispatchers.IO) { runCatching { Kemet.load(core) }.getOrNull() }

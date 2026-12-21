@@ -1,0 +1,39 @@
+## J | J. Budget and pace | Each painting costs about 6 US cents. Rings, sigils, kameas, text and geometry are drawn by code and cost nothing; only frames, backdrops and painted figures use credits.
+Q J1 o | Paintings per week
+- 5 | About 30 cents a week.
+- 10 | About 60 cents.
+- 20 | About 1.20 dollars.
+- 40 | About 2.40 dollars.
+- 80 | About 4.80 dollars.
+- As many as the credits allow | Until they run out.
++decx
+Q J2 o | Weekly cost ceiling
+- 50 cents | Very careful.
+- 1 dollar | Careful.
+- 2 dollars | Moderate.
+- 5 dollars | Generous.
+- 10 dollars | Fast.
+- No ceiling | Spend as needed.
++decx
+Q J3 o | Repainting
+- Accept the first good result | Cheapest.
+- Up to two retries | Balanced.
+- Up to five retries | Close to perfect.
+- Until perfect | Most costly.
++decx
+Q J4 o | Approval
+- Samples first, then the batch | You approve one before many are made.
+- Batch, then I choose | Make several, you pick.
+- No approval needed | Proceed.
++decx
+Q J5 o | What to spend on first
+- Personal talismans and amulets | Your pieces first.
+- The app's painted look | App art first.
+- Grimoire plates | The book first.
+- Alternate | A bit of each, week by week.
++decx
+Q J6 o | When credits run low
+- Stop and ask | Wait for your word.
+- Finish the current set, then stop | Complete what is started.
+- Switch to code-drawn pieces | Free pieces only.
++decx

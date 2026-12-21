@@ -126,14 +126,18 @@ private fun saDraw(cv: android.graphics.Canvas, w: Float, h: Float, d: SaDiagram
 @Composable
 fun SacredArchitectureScreen(back: () -> Unit) {
     val ctx = LocalContext.current
-    val data = remember { runCatching { saParse(ctx.assets.open("sacred_architecture.json").bufferedReader().use { it.readText() }) } }
-    var sel by remember { mutableStateOf<String?>(null) }
-    val d = data.getOrNull()
+    // the study pages are read and parsed off the main thread (audit D-13); the open topic survives leaving the Workshop (D-16)
+    val loaded by produceState<Result<SaData>?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching { saParse(ctx.assets.open("sacred_architecture.json").bufferedReader().use { it.readText() }) } } }
+    var sel by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    val data = loaded
+    val d = data?.getOrNull()
     val topic = d?.topics?.firstOrNull { it.id == sel }
     if (topic != null && d != null) { androidx.activity.compose.BackHandler { sel = null }; SaTopicPage(topic, d) { sel = null }; return }
     LazyColumn(Modifier.fillMaxSize()) {
         item { TopBar("Sacred architecture", "Temples, pyramids, cathedrals, stone circles: what the reports establish, claim and quarantine", Gold, back) }
-        if (d == null) item {
+        if (data == null) item { Text("Opening…", Modifier.padding(16.dp), color = Dim) }
+        else if (d == null) item {
             Section("Not available", Gold) { Text("The study pages could not be read: ${data.exceptionOrNull()?.message ?: "unknown error"}.", fontSize = 13.sp, color = Warn) }
         } else {
             item {

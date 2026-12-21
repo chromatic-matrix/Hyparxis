@@ -223,6 +223,8 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(reduceForReading(), { ReaderArt.setReduce(ctx, it); changed() })
                     Text("  Reduce decoration for reading", fontSize = 13.sp) }
                 Text("Text pages stay plain (no illumination, story borders or background field under them) whatever the density.", fontSize = 12.sp, color = Dim) }
+            // 21 Dec 2026: the art skin (ArtSkin.kt): museum and painted art as backdrops, frames, tiles and medallions
+            ArtSkinSettings { changed() }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(s.accentHour, { Settings.put(ctx, "accent_hour", it); changed() })
                 Text("  Headings take the planetary hour's colour", fontSize = 12.sp) }
             Section("Preview") { Text("How cards look with this material and decoration.", fontSize = 12.sp); KV("Hour", LocalCosmos.current.hour)

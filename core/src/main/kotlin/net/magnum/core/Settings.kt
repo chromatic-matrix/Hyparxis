@@ -50,6 +50,8 @@ object Settings {
     @Volatile var material = "glass"     // card material layer: glass, frosted, brass, stone, crystal, liquid, plain
     @Volatile var ornament = "none"      // decoration layer: none, sacred, hud, deco, kemet, grimoire
     @Volatile var accentHour = false     // headings take the planetary hour's colour    // lower effects automatically on battery saver or when the phone runs hot
+    /** The pack used until the owner chooses one (the Suite sets "maxgold" before loading; a stored choice always wins). */
+    @Volatile var defaultPack = "midnight"
     @Volatile var nightPack = ""        // colours for the night planetary hours ("" = same as day); [pack] is the day colours
 
     private fun p(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE)
@@ -63,7 +65,7 @@ object Settings {
         chimes = s.getBoolean("chimes", true); voidAlerts = s.getBoolean("void_alerts", true); phaseAlerts = s.getBoolean("phase_alerts", true)
         briefHour = s.getInt("brief_hour", 6); theme = s.getString("theme", "ruler")!!; font = s.getString("font", "system")!!
         palette = s.getString("palette", "lumiere")!!; effects = s.getString("effects", "full")!!; titleFont = s.getString("title_font", "auto")!!
-        universe = s.getString("universe", "nebula")!!; pack = s.getString("pack", "midnight")!!
+        universe = s.getString("universe", "nebula")!!; pack = s.getString("pack", null) ?: defaultPack
         textScale = s.getFloat("text_scale", 1.0f); journalLock = s.getBoolean("journal_lock", false); nightPack = s.getString("night_pack", "")!!; lockHour = s.getBoolean("lock_hour", false)
         figureEnhanced = s.getBoolean("figure_enhanced", true); effectsAuto = s.getBoolean("effects_auto", true)
         hiFps = s.getBoolean("hi_fps", false); material = s.getString("material", "glass")!!; ornament = s.getString("ornament", "none")!!; accentHour = s.getBoolean("accent_hour", false)

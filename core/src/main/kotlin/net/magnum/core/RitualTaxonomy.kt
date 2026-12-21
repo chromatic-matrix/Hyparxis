@@ -63,7 +63,8 @@ object RitualTaxonomy {
             else -> "other"
         }
     }
-    fun categoryOf(r: Ritual): String = categoryOf(r.family, r.name)
+    /** A rite the flag rule marks (tools/gen_flags.py) is filed with the baneful and coercive rites, whatever its family. */
+    fun categoryOf(r: Ritual): String = if (r.flagged) "historical" else categoryOf(r.family, r.name)
 
     /** Tradition for the filter, from the free-text tradition line; the first rule that matches wins, the line itself is still shown. */
     val TRADITIONS = listOf("Golden Dawn", "Solomonic", "Greek Magical Papyri", "Picatrix", "Agrippa", "Abramelin", "Thelemic", "Hellenistic", "Bardon", "Arbatel", "Orphic", "Folk", "Modern", "Other")

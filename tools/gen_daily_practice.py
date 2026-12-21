@@ -82,21 +82,9 @@ def page_basis(rec, raw):
     return 'pdf'   # mining protocol: every page is the PDF page of the owner's file unless the record says otherwise
 
 # ------------------------------------------------------------------------------------------------ harm, adult, injury
-PERSON = r"(?:him|her|someone|somebody|another( person)?|others|a (?:person|man|woman|lover|rival|thief|enemy|husband|wife|girl|boy)|(?:your|his|her|the|an|one'?s|thine) (?:lover|beloved|enemy|enemies|rival|ex|partner|husband|wife|person|man|woman|thief|judge|neighbou?r|foe|foes|adversar\w*))"
-HARM_PERSON = (r"\bharm (?:" + PERSON + r")|\b(?:destroy|ruin|overthrow|confound|subdue|defeat|crush|punish|blind|silence) (?:" + PERSON + r")"
-               r"|\bcause (?:the )?(?:illness|sickness|disease|death|harm|misfortune|ruin|madness|impotence|poverty)|\bto kill\b(?! (?:the )?(?:pain|fear|doubt|weeds|vermin|pests))|\bkill (?:" + PERSON + r")"
-               r"|make (?:" + PERSON + r") (?:ill|sick|suffer|die|love|return|obey|leave|fall|come back|desire|want|impotent|mad|poor|lose)"
-               r"|\bbind(?:ing|s)? (?:" + PERSON + r")|\b(?:compel|coerce|dominate|subjugate|enslave|torment|afflict|control)(?:s|d|ing|ling|led)? (?:" + PERSON + r")"
-               r"|force .{0,25}\bto (?:love|return|obey|marry)|\bbreak up (?:a|the|their|his|her) (?:couple|marriage|relationship|union)|separat(?:e|ion of) (?:a couple|lovers|husband|man and wife|the lovers)"
-               r"|against (?:his|her|their) will|without (?:his|her|their) (?:knowledge|consent)|return(?:ed|s)? to (?:the )?sender|send it back to|\bpoison (?:" + PERSON + r")"
-               r"|\brevenge|\btake vengeance|\bimprecat|\bmalefici|black magic|baneful|love[- ]?binding|\bhoney ?jar\b(?=.{0,40}\b(him|her)\b)")
-HARM_AIM = re.compile(r"\bcurs(?:e|es|ed|ing)\b|\bhex(?:es|ed|ing)?\b|\bjinx|" + HARM_PERSON, re.I)
-HARM_STEPS = re.compile(HARM_PERSON, re.I)
-DEFENSIVE = re.compile(r"\b(?:remov\w*|break\w*|lift\w*|undo\w*|cleans\w*|protect\w*|guard\w*|defen[cs]\w*|ward\w*|against|from|antidote\w*|uncross\w*|dispel\w*|repel\w*|free\w*|cure\w*|cancel\w*|neutrali[sz]\w*|safe|defeat\w*|counter\w*|clear\w*|reverse\w*|avert\w*|turn\w* away|escape\w*|survive\w*|vanquish\w*|identify\w*|identifying|non-|detect\w*|test\w* (?:the )?intention\w*)"
-                       r"\W+(?:\w+\W+){0,4}?(?:curs(?:e|es|ed|ing)|hex(?:es|ed|ing)?|jinx\w*|evil eye|harm|enem\w*|binding|black magic|malefic\w*|baneful \w+|revenge|witch\w*|sorcer\w*)"
-                       r"|\b(?:curse|hex|jinx)[- ]?(?:break\w*|remov\w*|revers\w*|lift\w*|clear\w*|kill\w*)|\b(?:no|none|nothing|not|never|cannot|can't|nor|neither)\b\W+(?:\w+\W+){0,4}?(?:harm|hurt|injure)\w*", re.I)
-HARM_CATS = {'curse', 'binding', 'love/binding', 'compulsion', 'imprisonment', 'baneful', 'necromancy', 'sacrifice'}
-HARM_SPELL_CATS = re.compile(r'baneful|coercive|Domination', re.I)
+# the harm and coercion rule lives in tools/harm_rules.py, shared with gen_flags.py (one rule for every list; audit D-02, 21 Dec 2026)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harm_rules import PERSON, HARM_PERSON, HARM_AIM, HARM_STEPS, DEFENSIVE, HARM_CATS, HARM_SPELL_CATS, ANIMAL, ethics_out, is_harmful, harm_reasons  # noqa: E402,F401
 
 ADULT = re.compile(r"\bsex(ual|ually|-magic| magic)?\b|\bcoitus|intercourse|\borgasm|\bsemen\b|seminal|\bkarezza|maithuna|\berotic|\bmasturbat|\bIX[°º]|\bXI[°º]|\bVIII[°º]|sexual fluids|\bsex act|making love\b|tantric union|union of the sexes", re.I)
 
@@ -108,7 +96,6 @@ INJURY = re.compile(r"\b(cut|cutting|prick|pricking|pierc\w*|lanc\w*|gash\w*|sla
                     r"|\bwhip(ping)? (yourself|oneself|himself|the (body|back))|\bbrand(ing)? (the|your|one'?s) (skin|flesh|body)|burn (your|the|one'?s|his) (skin|flesh|hand|arm|body)"
                     r"|scarif\w*|self-harm|self-injur\w*|mutilat\w*|hot iron (to|on) (the )?(skin|flesh)|(swallow|drink|eat) (poison|mercury|arsenic|quicksilver)"
                     r"|(nail|needle|thorn)s? (into|through) (your|the|one'?s) (skin|flesh)", re.I)
-ANIMAL = re.compile(r"\banimal\b|\bbird\b|rooster|\bcock\b|hen\b|\bcat\b|\bdog\b|\bgoat|\blamb\b|\bdove\b|\bkid\b|frog|toad|\bkill|slaught|sacrific|behead|human remains|corpse|skull", re.I)
 
 # the builder's limit (first set 13 Dec, kept by the ruling of 16 Dec 2026): a step whose method physically poisons, drugs or injures another
 # person, or kills or injures an animal, is not written out in a flagged row; the row keeps its name, purpose, cautions and the rest.
@@ -120,18 +107,6 @@ PHYS_HARM_OTHER = re.compile(r"\b(?:slaughter\w*|sacrific\w*|kill\w*|slay\w*|sli
                              r"|\b(?:give|feed)\w* (?:it )?to (?:" + PERSON + r")(?= to (?:eat|drink))", re.I)
 
 COVERT_DOSE = re.compile(r"\bpoison\w* (?:" + PERSON + r")|\b(?:put|mix|mixed|slip|add|pour|give|feed)\w*\W+(?:\w+\W+){0,8}?(?:in|into|to) (?:his|her|their|the (?:victim|person|man|woman)'?s?) (?:food|drink|wine|coffee|tea|meal|bread|cup)", re.I)
-
-def ethics_out(it):
-    f = clean(it.get('ethics_flag'))
-    return bool(f) and f.lower() not in ('none', 'no', 'false', 'n/a')
-
-def is_harmful(aim, steps='', cat='', spell_cat=''):
-    """Why an item is harmful or coercive, or ''. [aim]: its name, purpose and words; [steps]: its method. Protective, defensive and negated
-    mentions ("against curses", "hex-breaking", "no one can harm him") do not count."""
-    if cat.lower() in HARM_CATS: return 'category: ' + cat
-    if spell_cat and HARM_SPELL_CATS.search(spell_cat): return 'category: ' + spell_cat
-    m = HARM_AIM.search(DEFENSIVE.sub(' ', aim)) or HARM_STEPS.search(DEFENSIVE.sub(' ', steps))
-    return ('words: ' + m.group(0)) if m else ''
 
 # ------------------------------------------------------------------------------------------------ kind and family
 def rx(*alts): return re.compile('|'.join(alts), re.I)
@@ -494,15 +469,7 @@ def classify(sec, it, pd=False):
 
     # 1. flagged (shown in full with cautions, never offered): flagged by the record, or harmful and coercive by its own words; and the
     # builder's limit: a method the record withheld because it poisons, drugs or injures a person or an animal
-    reasons = []
-    if ethics_out(it):
-        ef = clean(it.get('ethics_flag')).split(':')[0].strip()
-        reasons.append('the record marks it baneful or coercive' + ('' if ef.lower() in ('baneful/coercive', 'baneful', 'coercive', 'true', 'yes') else ' (its flag: ' + ef[:80] + ')'))
-    rec_harm = bool(rec_withheld and rec_withheld.lower() not in ('none', 'no') and (ANIMAL.search(rec_withheld) or re.search(r'poison|for a person|another|baneful', rec_withheld, re.I)))
-    h = is_harmful(' '.join([name, purpose, ' '.join(words)]), ' '.join(steps + [timing]), cat, scat)
-    if h and not reasons:
-        reasons.append('its own words aim at harming or compelling a person: ' + h.split(': ', 1)[-1][:60] if h.startswith('words') else 'the record files it as ' + h.split(': ', 1)[-1][:60])
-    if rec_harm: reasons.append('its method harms a person or an animal; the record withholds that method')
+    reasons, rec_harm = harm_reasons(it, name, purpose, words, steps, timing, cat, scat, rec_withheld)
     flagged = bool(reasons)
     offer = not flagged and it.get('offer_as_practice') is not False
 
@@ -648,8 +615,33 @@ def work_of(d):
     a = d.get('author'); a = (a[0] if isinstance(a, list) and a else a) or ''
     return t + ' / ' + (str(a).split()[0].strip(',;').lower() if str(a).split() else '')
 
-def stable_id(aid, title, page, steps):
+def legacy_id(aid, title, page, steps):
+    """The id rows had up to 1.06: made from the steps' wording, so a corrected step orphaned favourites and ratings (audit D-17). Kept only to
+    write the old -> new map (table daily_practice_id_map) that the app reads once to move what the owner saved."""
     return 'DP-' + hashlib.sha1('|'.join([aid, title.lower(), page, ' '.join(steps)[:200].lower()]).encode()).hexdigest()[:12]
+
+def item_key(it, title, page):
+    """The item's key within its record section: the record's own id for the item when it has one, else its title and page (never its steps)."""
+    own = it.get('id') if isinstance(it, dict) else None
+    if isinstance(own, (str, int)) and str(own).strip(): return 'id:' + str(own).strip().lower()
+    return clean(title).lower() + '|' + str(page)
+
+def stable_id(aid, section, key):
+    """Since 1.07 (audit D-17): record id + section + item key. Rewording a step no longer changes it."""
+    return 'DP-' + hashlib.sha1('|'.join([aid, section, key]).encode()).hexdigest()[:12]
+
+def assign_ids(rows, field):
+    """Make [field] unique: unflagged duplicates take a suffix from section and purpose; flagged rows then step round every id taken."""
+    ids = collections.Counter(r[field] for r in rows if not r['flagged'])
+    for r in rows:
+        if not r['flagged'] and ids[r[field]] > 1: r[field] = r[field] + '-' + hashlib.sha1((r['section'] + r['purpose']).encode()).hexdigest()[:4]
+    taken = set(r[field] for r in rows if not r['flagged'])
+    for r in rows:
+        if not r['flagged']: continue
+        base = r[field]; n = 0
+        while r[field] in taken:
+            n += 1; r[field] = base + '-' + hashlib.sha1((r['section'] + r['purpose'] + str(n)).encode()).hexdigest()[:4]
+        taken.add(r[field])
 
 # ------------------------------------------------------------------------------------------------ the app's translations (owner, 15 Dec 2026)
 # tools/data/practice_translations.json holds the app's own English and transliteration for items whose original-tongue text the book leaves
@@ -723,19 +715,11 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 if sig in sn or sig2 in sn or (r['flagged'] and (sig in seen or sig2 in seen)): stats['duplicate copy'] += 1; continue
                 sn.add(sig); sn.add(sig2)
                 if r['flagged']: left_out[r['flag_reason'].split(':')[0].split(' (')[0]] += 1
-                r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
+                r.update(id=stable_id(aid, sec, item_key(it, r['title'], page)), old_id=legacy_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
                          page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'quoted public domain' if pd_item else 'paraphrase; words public domain' if pd_words else 'paraphrase', section=sec)
                 rows.append(r)
-    ids = collections.Counter(r['id'] for r in rows if not r['flagged'])   # unflagged ids exactly as before flagged rows were kept
-    for r in rows:
-        if not r['flagged'] and ids[r['id']] > 1: r['id'] = r['id'] + '-' + hashlib.sha1((r['section'] + r['purpose']).encode()).hexdigest()[:4]
-    taken = set(r['id'] for r in rows if not r['flagged'])
-    for r in rows:
-        if not r['flagged']: continue
-        base = r['id']; n = 0
-        while r['id'] in taken:
-            n += 1; r['id'] = base + '-' + hashlib.sha1((r['section'] + r['purpose'] + str(n)).encode()).hexdigest()[:4]
-        taken.add(r['id'])
+    assign_ids(rows, 'old_id')   # the ids exactly as up to 1.06, for the map
+    assign_ids(rows, 'id')
     for r in rows:
         if apply_translation(r, tr): stats['translated for the app'] += 1
         elif r['app_note']: stats['app note only (names, or not translated)'] += 1
@@ -752,6 +736,11 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
         if c in ('steps', 'words', 'original', 'translit', 'english'): return json.dumps(v or [], ensure_ascii=False)
         return v if v is not None else ('' if c not in ('length_min', 'count') else None)
     db.executemany(f'INSERT INTO daily_practice VALUES ({",".join("?" * len(COLS))})', [tuple(val(r, c) for c in COLS) for r in rows])
+    # old id -> new id, read once by the app to move favourites, ratings, recents and recordings saved under an old id (audit D-17)
+    db.execute('DROP TABLE IF EXISTS daily_practice_id_map')
+    db.execute('CREATE TABLE daily_practice_id_map(old_id TEXT PRIMARY KEY, new_id TEXT NOT NULL)')
+    db.executemany('INSERT OR IGNORE INTO daily_practice_id_map VALUES (?,?)', [(r['old_id'], r['id']) for r in rows if r['old_id'] != r['id']])
+    stats['ids moved to the stable form (map rows)'] = sum(1 for r in rows if r['old_id'] != r['id'])
     db.execute('CREATE INDEX ix_daily_practice_kind ON daily_practice(kind, family)')
     db.commit(); db.close()
     if not quiet: report(rows, stats, left_out, skipped)

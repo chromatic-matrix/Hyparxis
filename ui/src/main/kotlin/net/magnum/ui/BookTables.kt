@@ -110,7 +110,7 @@ fun TableView(t: CoreDb.BookTable, accent: Color, onBack: () -> Unit) {
 @Composable
 private fun CompareRow(core: CoreDb, accent: Color) {
     var key by BookTablesNav.key
-    val rows = remember { runCatching { core.t777Rows() }.getOrDefault(emptyList()).filter { it.first.toIntOrNull() != null } }
+    val rows by produceState(emptyList<Pair<String, String>>(), core) { value = withContext(Dispatchers.IO) { runCatching { core.t777Rows() }.getOrDefault(emptyList()).filter { it.first.toIntOrNull() != null } } }   // off the main thread (D-13)
     val data by produceState<Pair<List<List<String>>, List<Pair<CoreDb.BookTable, List<String>>>>?>(null, key) {
         value = withContext(Dispatchers.IO) { runCatching { core.t777Row(key) }.getOrDefault(emptyList()) to core.bookTableRowsByKey(key) } }
     Column {

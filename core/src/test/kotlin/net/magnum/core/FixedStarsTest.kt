@@ -56,6 +56,15 @@ class FixedStarsTest {
         assertNull(FixedStars.mansionAt(5.0, emptyList()))
     }
 
+    @Test fun robsonsThreeListsLineUpWithPicatrix() {
+        assertEquals(27, FixedStars.robsonNumber(1)); assertEquals(28, FixedStars.robsonNumber(2)); assertEquals(1, FixedStars.robsonNumber(3)); assertEquals(26, FixedStars.robsonNumber(28))
+        fun m(sys: String, n: Int, name: String) = FixedStars.Mansion(n, name, "", null, null, "", "scan x pdf p. 69", "", sys)
+        val ms = listOf(m("chinese", 27, "Leu"), m("arabic", 27, "Al Sharatain"), m("hindu", 27, "Asvini"), m("arabic", 1, "Al Thurayya"))
+        assertEquals(listOf("Al Sharatain", "Asvini", "Leu"), FixedStars.robsonRows(ms, FixedStars.robsonNumber(1)).map { it.name })
+        assertEquals("69", FixedStars.pdfPage("scan x pdf p. 69")); assertEquals("12", FixedStars.pdfPage("12"))
+        assertNull("rows without limits never give the Moon's mansion", FixedStars.mansionAt(5.0, ms))
+    }
+
     @Test fun textForAPoint() {
         val w = listOf(FixedStars.WithPoint(1, "Sun", "Sun", "a", "9"), FixedStars.WithPoint(1, "Ascendant", "rising", "b", "9"))
         assertEquals("b", FixedStars.textFor("Ascendant", 1, w)?.text); assertNull(FixedStars.textFor("Moon", 1, w))

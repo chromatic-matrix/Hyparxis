@@ -54,10 +54,13 @@ fun MansionScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     val current = floor(moon / (360.0 / 28)).toInt() + 1
     var sel by remember(sidereal) { mutableIntStateOf(current) }
     val change = remember(sidereal) { nextMansionChange(eng, now, sidereal) }
-    val rows = remember(sel) { core.mansion(sel) }
+    val rows by produceState(emptyList<List<String>>(), sel) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.mansion(sel) }.getOrDefault(emptyList()) } }   // off the main thread (D-13)
     val times = remember(sel) { listOf(false, true).map { sd -> runCatching { MansionTimes.next(eng, sel, now, sd) }.getOrNull() } }
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    val buni = remember { net.magnum.ui.loadBuniMansions(ctx) }                   // al-Buni's letters, natures and incenses; empty if the file is missing
+    val buni = remember { net.magnum.ui.loadBuniMansions(ctx) }
+    // Robson (1923): his Arabic, Hindu and Chinese lists of 28 (audit D-09), lined up by his own rule (the 1st mansion is the 27th of his lists)
+    val robson by produceState(emptyList<net.magnum.core.FixedStars.Mansion>()) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        runCatching { core.fixedStarMansions().filter { it.system.isNotEmpty() } }.getOrDefault(emptyList()) } }                   // al-Buni's letters, natures and incenses; empty if the file is missing
     val pulse by rememberInfiniteTransition(label = "m").animateFloat(0.5f, 1f, infiniteRepeatable(tween(1200), RepeatMode.Reverse), label = "mp")
     val F = DateTimeFormatter.ofPattern("EEE d MMM h:mm a")
     fun v(src: String, k: String) = rows.firstOrNull { it[0] == src && it[1].startsWith(k) }?.get(2) ?: ""
@@ -134,6 +137,18 @@ fun MansionScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
             KV("Material", v("Jackson", "material")); KV("Incense", v("Jackson", "incense")); KV("Uses", v("Jackson", "beneficial uses"))
             Text("Pages: " + rows.filter { it[0] == "Jackson" }.map { it[3] }.distinct().joinToString(", "), fontSize = 12.sp, color = DimM)
         } }
+        net.magnum.core.FixedStars.robsonRows(robson, net.magnum.core.FixedStars.robsonNumber(sel)).takeIf { it.isNotEmpty() }?.let { rs -> item {
+            Section("Robson, Fixed Stars and Constellations (1923): his mansion ${net.magnum.core.FixedStars.robsonNumber(sel)}", accent) {
+                rs.forEach { m -> val label = when (m.system) { "arabic" -> "Arabic"; "hindu" -> "Hindu"; else -> "Chinese" }
+                    KV(label, listOf(m.name, m.star).filter { it.isNotBlank() }.joinToString(" · "))
+                    if (m.signification.isNotBlank()) Text(m.signification, fontSize = 13.sp)
+                    listOfNotNull(m.ruledBy.takeIf { it.isNotBlank() }?.let { "ruled by $it" }, m.spirit.takeIf { it.isNotBlank() }?.let { "ruling spirit $it" },
+                        m.nature.takeIf { it.isNotBlank() }?.let { "weather $it" }, m.starLonText.takeIf { it.isNotBlank() }?.let { "star in 1920: $it" },
+                        "pdf p. " + net.magnum.core.FixedStars.pdfPage(m.page)).joinToString(" · ").let { Text(it, fontSize = 12.sp, color = DimM) } }
+                Text("Robson numbers his lists from the Pleiades and says the first mansion of the equal division is the 27th of his lists; the three lists share his numbers. " +
+                    "His text is public domain (1923) and is given as the scan reads; the Arabic list's limits (equal mansions of 12° 51′) are his rule, the Hindu and Chinese lists are not divided here.",
+                    fontSize = 12.sp, color = DimM, lineHeight = 15.sp)
+            } } }
         item { Text("Both books are in copyright; entries are paraphrased with page references. The two lists of lords are one series (Jackson regularises them to -iel forms) and some images or purposes differ; both are shown, not merged. " +
             "Workings to harm people are recorded as history only, without instructions. Picatrix 1.4 prints its spans tropically, with small misprints (e.g. mansions 17-18).", Modifier.padding(14.dp), fontSize = 12.sp, color = DimM) }
     }

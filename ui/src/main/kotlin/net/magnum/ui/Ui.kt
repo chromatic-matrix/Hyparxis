@@ -79,7 +79,7 @@ val Raised: Color get() = ThemeState.pack.raised.c()
 val BookFont = FontFamily(androidx.compose.ui.text.font.Font(R.font.ebgaramond))
 
 @Composable
-fun MagnumTheme(accent: Color = Gold, content: @Composable () -> Unit) {
+fun MagnumTheme(accent: Color = Gold, artArea: String? = null, content: @Composable () -> Unit) {
     val body = if (net.magnum.core.Settings.font == "garamond") BookFont else bodyFamily(net.magnum.core.Settings.font) ?: FontFamily.Default
     val base = androidx.compose.material3.Typography()
     val typo = if (body == FontFamily.Default) base else base.copy(
@@ -96,9 +96,12 @@ fun MagnumTheme(accent: Color = Gold, content: @Composable () -> Unit) {
         val dens = androidx.compose.ui.platform.LocalDensity.current
         CompositionLocalProvider(LocalCosmos provides cos, androidx.compose.material3.LocalContentColor provides Ink,
             androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale * net.magnum.core.Settings.textScale)) {
+            // art skin (ArtSkin.kt): with [artArea] given and an art backdrop for it, the museum or painted backdrop replaces the star field
+            val art = artArea != null && artSkinOn() && ArtSkin.backdropFor(artArea) != null
             Box(Modifier.fillMaxSize().background(Night)) {
-                when (field) { "plain" -> Unit; "lattice", "guilloche" -> BackgroundField(field); else -> CosmicBackdrop(cos) }   // Settings -> Look and feel -> Background
-                content() }
+                if (art) AreaBackdrop(artArea!!)
+                else when (field) { "plain" -> Unit; "lattice", "guilloche" -> BackgroundField(field); else -> CosmicBackdrop(cos) }   // Settings -> Look and feel -> Background
+                if (art) CompositionLocalProvider(LocalArtBackdrop provides true, LocalArtArea provides artArea!!) { content() } else content() }
         }
     }
 }
@@ -113,15 +116,23 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     val deco = decorOn() && Settings.ornament == "none"; val corners = LocalCornerStyle.current; val plate = LocalPlate.current
     val level = ornamentDensity(); val way = currentColourway()
     val temple = deco && plate && level == OrnamentDensity.MAXIMAL     // Maximal: a full text stands in a miniature temple (aedicule)
-    val decoMod = if (!deco) Modifier else if (temple) Modifier.aediculeFrame(accent, 18.dp, way) else if (plate) Modifier.plateFrame(accent, 18.dp, level, way)
+    // art skin (ArtSkin.kt): a gilded nine-slice frame round the card at Rich and Maximal (or as "Frames" says), heavier with a dark centre for text plates;
+    // it replaces the drawn corners and plate frame only when its image is there, so a missing asset leaves the card as before
+    val artPlate = plate || LocalArtPlate.current
+    val artOn = artFramesOn() && (Settings.ornament == "none" || ArtSkin.frames == "always")
+    val artBorder = if (artPlate) 24.dp else 15.dp
+    val artMod = if (artOn) Modifier.artFrame(null, artBorder, darkCentre = artPlate) else Modifier
+    val framed = artMod != Modifier
+    val decoMod = if (!deco || framed) Modifier else if (temple) Modifier.aediculeFrame(accent, 18.dp, way) else if (plate) Modifier.plateFrame(accent, 18.dp, level, way)
         else if (corners != null) Modifier.cornerPieces(corners, accent, 18.dp, level = level, colourway = way) else Modifier
-    Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).materialBorder(m, edge, shape, accent), shape = shape,
+    val pad = if (framed) androidx.compose.foundation.layout.PaddingValues(artFramePadding(artBorder)) else if (temple) AediculePadding else androidx.compose.foundation.layout.PaddingValues(16.dp)
+    Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).then(artMod).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
-        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(if (temple) AediculePadding else androidx.compose.foundation.layout.PaddingValues(16.dp))) {
+        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
             Text(title.uppercase(), color = titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)
             Flourish(titleColor, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
-            Spacer(Modifier.height(8.dp)); CompositionLocalProvider(LocalPlate provides false) { content() }
+            Spacer(Modifier.height(8.dp)); CompositionLocalProvider(LocalPlate provides false, LocalArtPlate provides false) { content() }
         }
     }
 }
@@ -151,17 +162,34 @@ fun Flourish(accent: Color, modifier: Modifier = Modifier, centered: Boolean = t
 
 @Composable
 fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack: (() -> Unit)? = null) {
-    Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = .25f), if (LocalCosmos.current.on) Color.Transparent else Night)))) {
+    // art skin: the area's header band (an illumination border, tile panel or frieze, darkened for 7:1) lies behind the bar
+    val bandOn = artSkinOn() && ArtSkin.band(LocalArtArea.current) != null
+    Box(Modifier.fillMaxWidth()) {
+    if (bandOn) ArtHeaderBand(LocalArtArea.current, Modifier.matchParentSize())
+    Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = if (bandOn) .12f else .25f), if (LocalCosmos.current.on || bandOn || LocalArtBackdrop.current) Color.Transparent else Night)))) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
             Column(Modifier.weight(1f)) {
                 Text(title, color = Ink, fontSize = 22.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp)
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
-            if (decorOn()) SeasonEmblem(accent, 26.dp, Modifier.padding(start = 8.dp))
+            if (decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
         }
         if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
         Spacer(Modifier.height(6.dp))
+    }
+    }
+}
+
+/** The moment emblem: with the art skin, the painted medallion of the day's planet with the drawn emblem (day beads, Moon at its phase) over it; else the drawn emblem. */
+@Composable
+fun MomentEmblem(accent: Color = Gold, modifier: Modifier = Modifier) {
+    val day = LocalCosmos.current.day
+    if (!hasMedallion(day)) { SeasonEmblem(accent, 26.dp, modifier); return }
+    Box(modifier.size(34.dp), contentAlignment = Alignment.Center) {
+        Medallion(day, 34.dp)
+        Box(Modifier.size(24.dp).background(StyleBible.VoidBlack.copy(alpha = 0.55f), androidx.compose.foundation.shape.CircleShape))
+        SeasonEmblem(accent, 22.dp)
     }
 }
 

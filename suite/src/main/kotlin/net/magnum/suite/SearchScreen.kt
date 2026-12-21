@@ -3,6 +3,7 @@ package net.magnum.suite
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -22,6 +23,32 @@ import net.magnum.ui.*
 
 object SearchState { val query = mutableStateOf(""); val ask = mutableStateOf(false); fun reset() { query.value = ""; ask.value = false } }
 object ArchiveState { val room = mutableStateOf<String?>(null); fun reset() { room.value = null } }
+
+/** Items a search hit asks a Workshop tool to open on arrival (consumed by the tool once). */
+object SearchOpen { val angel = mutableStateOf<Int?>(null); val kemetRite = mutableStateOf<Int?>(null); val kemetDeity = mutableStateOf<Int?>(null); val motif = mutableStateOf<String?>(null)
+    fun reset() { angel.value = null; kemetRite.value = null; kemetDeity.value = null; motif.value = null } }
+
+/** Open what a search hit names (see net.magnum.core.SearchHit.ref): the Grimoire for rites, names and texts; Daily practice; Psalms;
+ *  the Angels, Kemet and Ars Sacra tools at the item; the Extended chart (its Fixed stars tab is one tap further) for a star. */
+fun openSearchHit(ctx: android.content.Context, ref: String) {
+    fun tool(id: String) { WorkshopState.tool.value = id; SuiteNav.area.value = Area.WORKSHOP }
+    when {
+        ref.isBlank() -> {}
+        ref.startsWith("arcana://") -> SuiteNav.library(ref)
+        ref.startsWith("p:") || ref.startsWith("g:") || ref.startsWith("r:") || ref.startsWith("c:") -> SuiteNav.reopen(ctx, ref)
+        ref.startsWith("psalm:") -> ref.removePrefix("psalm:").toIntOrNull()?.let { net.magnum.ui.PsalmsState.psalm.value = it; net.magnum.ui.PsalmsState.open.value = true }
+        ref.startsWith("angel:") -> { SearchOpen.angel.value = ref.removePrefix("angel:").toIntOrNull(); tool("angels") }
+        ref.startsWith("kemet:rite:") -> { SearchOpen.kemetRite.value = ref.removePrefix("kemet:rite:").toIntOrNull(); tool("kemet") }
+        ref.startsWith("kemet:deity:") -> { SearchOpen.kemetDeity.value = ref.removePrefix("kemet:deity:").toIntOrNull(); tool("kemet") }
+        ref.startsWith("kemet:") -> tool("kemet")
+        ref.startsWith("motif:") -> { SearchOpen.motif.value = ref.removePrefix("motif:"); tool("arssacra") }
+        ref == "stars" -> { net.magnum.astra.ExtendedChartState.open.value = true; SuiteNav.area.value = Area.COSMOS }
+        else -> SuiteNav.library(ref)
+    }
+}
+
+/** The line under a hit's title: its detail, then the book and page (audit D-32). */
+fun hitLine(h: SearchHit): String = listOf(readableDetail(h.detail), h.source, if (h.page.isNotBlank()) "p. ${h.page}" else "").filter { it.isNotBlank() }.joinToString(" · ")
 
 /** The rooms of the Archive shown when the search box is empty: books, study, journals, settings. */
 val ARCHIVE_ROOMS = listOf(
@@ -70,11 +97,12 @@ fun SearchScreen(refresh: () -> Unit = {}) {
     var busy by rememberSaveable { mutableStateOf(false) }
     var gloss by remember { mutableStateOf<List<GlossEntry>>(emptyList()) }
     var rows by remember { mutableStateOf<List<Pair<CoreDb.BookTable, List<String>>>>(emptyList()) }
+    var warnFor by remember { mutableStateOf<SearchHit?>(null) }   // a flagged hit shows the warning before it opens
     LaunchedEffect(q) {
         if (q.trim().length < 2) { hits = emptyList(); figs = emptyList(); meaning = emptyList(); gloss = emptyList(); rows = emptyList(); return@LaunchedEffect }
         delay(250); busy = true
         val t = q.trim()
-        hits = withContext(Dispatchers.IO) { CoreDb.get(ctx).searchAll(t) }
+        hits = withContext(Dispatchers.IO) { CoreDb.get(ctx).searchAll(t, showFlagged = net.magnum.core.RiteFlags.showFlagged(ctx), showAdult = net.magnum.ui.DailyPracticeStore.adult(ctx)) }   // flagged workings only while the switch is on (D-03)
         // Built on the IO thread, but assigned here on the main thread: a state the LazyColumn's items() read must not change from another
         // thread between composition and measure (that left the lazy list's item count out of step: IndexOutOfBounds in IntervalList).
         val found = withContext(Dispatchers.IO) { runCatching { val core = CoreDb.get(ctx)
@@ -104,9 +132,10 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         if (busy) item { Text("Searching…", Modifier.padding(horizontal = 16.dp), color = Dim) }
         if (figs.isNotEmpty()) item { Section("Figures (${figs.size})", Gold) { FigureStrip(figs, Gold) } }
         hits.groupBy { it.kind }.forEach { (kind, list) ->
-            item { Text(when (kind) { "Rite" -> "Rites"; "Name" -> "Names"; "Text" -> "Full texts"; "Book" -> "Books that mention it"; else -> "Notes from the books" } + " (${list.size})",
+            item { Text(when (kind) { "Rite" -> "Rites"; "Name" -> "Names"; "Text" -> "Full texts"; "Book" -> "Books that mention it"; "Practice" -> "Daily practice"; "Psalm" -> "Psalm uses"
+                "Angel" -> "Angels"; "Kemet" -> "Kemet"; "Motif" -> "Ars Sacra symbols"; "Star" -> "Fixed stars"; else -> "Notes from the books" } + " (${list.size})",
                 Modifier.padding(16.dp, 14.dp, 16.dp, 4.dp), color = Gold, fontSize = 15.sp) }
-            items(list) { h -> ResultRow(h.title, readableDetail(h.detail), kind, h.ref.isNotBlank()) { SuiteNav.library(h.ref) } }
+            items(list) { h -> ResultRow(h.title, hitLine(h), kind, h.ref.isNotBlank(), flagged = h.flagged) { if (h.flagged) warnFor = h else openSearchHit(ctx, h.ref) } }
         }
         if (gloss.isNotEmpty()) {
             item { Text("In the Occult Glossary (${gloss.size})", Modifier.padding(16.dp, 14.dp, 16.dp, 4.dp), color = Gold, fontSize = 15.sp) }
@@ -115,7 +144,9 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         }
         if (rows.isNotEmpty()) {
             item { Text("In the books' tables (${rows.size})", Modifier.padding(16.dp, 14.dp, 16.dp, 4.dp), color = Gold, fontSize = 15.sp) }
-            items(rows) { (t, r) -> ResultRow(r.firstOrNull()?.take(80) ?: t.title, r.drop(1).filter { it.isNotBlank() }.joinToString(" · ").take(130) + " — " + t.title.take(60) + " · " + t.book.substringBefore(':').take(40),
+            // a row whose first cell is only a number ("7", "14") is titled by its first wording cell, else by the table's title (D-32)
+            items(rows) { (t, r) -> val head = r.firstOrNull { it.isNotBlank() && it.trim().toDoubleOrNull() == null }
+                ResultRow((head ?: t.title).take(80), r.filter { it.isNotBlank() && it != head }.joinToString(" · ").take(130) + " — " + t.title.take(60) + " · " + t.book.substringBefore(':').take(40) + (if (t.page.isNotBlank()) " · p. ${t.page}" else ""),
                 "Table", true) { BookTablesNav.mode.value = 2; BookTablesNav.search.value = q.trim(); ArchiveState.room.value = "tables" } }
         }
         if (meaning.isNotEmpty()) {
@@ -127,26 +158,33 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         if (q.trim().length < 2) {
             item { Text("Rooms of the Archive", color = Gold, fontSize = 14.sp, fontFamily = TitleFont, modifier = Modifier.padding(16.dp, 10.dp, 16.dp, 2.dp)) }
             ARCHIVE_ROOMS.chunked(2).forEach { row -> item { androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { room = t.id } } } } }
+                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { room = t.id } } } } }
             item { AppIconChooser() }
         }
         if (q.trim().length >= 2 && !busy && hits.isEmpty() && figs.isEmpty() && meaning.isEmpty() && gloss.isEmpty() && rows.isEmpty()) item { Column { EmptyEmblem(); Text("Nothing found for \"${q.trim()}\".", Modifier.padding(16.dp), color = Dim) } }
         item { Spacer(Modifier.height(24.dp)) }
     }
     openFig?.let { FigureViewer(it, Gold) { openFig = null } }
+    warnFor?.let { h -> androidx.compose.material3.AlertDialog(onDismissRequest = { warnFor = null },
+        confirmButton = { androidx.compose.material3.TextButton({ warnFor = null; openSearchHit(ctx, h.ref) }) { Text("Open it") } },
+        dismissButton = { androidx.compose.material3.TextButton({ warnFor = null }) { Text("Cancel") } },
+        title = { Text("A flagged working") }, text = { Text(net.magnum.core.RiteFlags.WARNING) }) }
 }
 
 /** One search result: a small engraved badge naming its kind, the title, and the line that says where it comes from. */
 @Composable
-fun ResultRow(title: String, detail: String, kind: String, enabled: Boolean, onClick: () -> Unit) {
-    val badge = when (kind) { "Rite" -> "RITE"; "Name" -> "NAME"; "Text" -> "TEXT"; "Book" -> "BOOK"; else -> kind.uppercase().take(6) }
+fun ResultRow(title: String, detail: String, kind: String, enabled: Boolean, flagged: Boolean = false, onClick: () -> Unit) {
+    val badge = when (kind) { "Rite" -> "RITE"; "Name" -> "NAME"; "Text" -> "TEXT"; "Book" -> "BOOK"; "Practice" -> "DAILY"; "Motif" -> "SYMBOL"; else -> kind.uppercase().take(6) }
     androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick).padding(horizontal = 14.dp, vertical = 7.dp),
         verticalAlignment = androidx.compose.ui.Alignment.Top) {
         Text(badge, color = Gold, fontSize = 12.sp, letterSpacing = 1.sp, fontFamily = TitleFont,
             modifier = Modifier.padding(top = 3.dp).width(52.dp).border(1.dp, Gold.copy(alpha = 0.5f), androidx.compose.foundation.shape.RoundedCornerShape(4.dp)).padding(vertical = 2.dp),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         Column(Modifier.weight(1f).padding(start = 10.dp)) {
-            Text(title, fontSize = 15.sp, color = Ink); if (detail.isNotBlank()) Text(detail, fontSize = 12.sp, color = Soft, maxLines = 3) }
+            Text(title, fontSize = 15.sp, color = Ink)
+            if (flagged) Text(net.magnum.core.RiteFlags.BADGE, color = androidx.compose.ui.graphics.Color.White, fontSize = 11.sp,
+                modifier = Modifier.padding(vertical = 2.dp).background(androidx.compose.ui.graphics.Color(0xFFC62828), androidx.compose.foundation.shape.RoundedCornerShape(4.dp)).padding(horizontal = 6.dp, vertical = 1.dp))
+            if (detail.isNotBlank()) Text(detail, fontSize = 12.sp, color = Soft, maxLines = 3) }
     }
 }
 

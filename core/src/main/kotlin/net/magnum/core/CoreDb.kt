@@ -5,7 +5,10 @@ import android.database.sqlite.SQLiteDatabase
 import org.json.JSONObject
 import java.io.File
 
-data class Ritual(val id: String, val name: String, val family: String, val layer: String, val timing: String, val textStatus: String, val record: JSONObject?)
+/** A rite. [flagged]: a working meant to harm, bind, coerce or compel (tools/gen_flags.py, the shared rule in tools/harm_rules.py), with [flagReason]
+ *  in plain words; shown only behind "Show flagged workings" and never suggested (see [RiteFlags]). */
+data class Ritual(val id: String, val name: String, val family: String, val layer: String, val timing: String, val textStatus: String, val record: JSONObject?,
+                  val flagged: Boolean = false, val flagReason: String = "")
 data class MinedNote(val archiveId: String, val book: String, val section: String, val body: String) {
     /** Body is JSON from the mining record: an object of fields, or a plain string. Returns (headline, detail lines, page). */
     fun parts(): Triple<String, List<String>, String> {
@@ -111,16 +114,26 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
         if (words.isEmpty()) return emptyList()
         val byName = words.joinToString(" OR ") { "lower(name) LIKE ?" }; val byRec = words.joinToString(" OR ") { "lower(record) LIKE ?" }
         val args = words.map { "%${it.lowercase()}%" }
-        return q("SELECT id,name,family,layer,timing,text_status,record, CASE WHEN ($byName) THEN 0 ELSE 1 END AS r FROM ritual WHERE ($byName) OR ($byRec) ORDER BY r, name LIMIT $limit",
-            *(args + args + args).toTypedArray()).use { c -> buildList { while (c.moveToNext()) add(Ritual(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), null)) } }
+        return q("SELECT $ritualCols, CASE WHEN ($byName) THEN 0 ELSE 1 END AS r FROM ritual WHERE ($byName) OR ($byRec) ORDER BY r, name LIMIT $limit",
+            *(args + args + args).toTypedArray()).use { c -> buildList { while (c.moveToNext()) add(ritualAt(c, withRecord = false)) } }
     }
 
-    fun rituals(): List<Ritual> = q("SELECT id,name,family,layer,timing,text_status,record FROM ritual ORDER BY id").use { c ->
-        buildList { while (c.moveToNext()) add(Ritual(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5),
-            c.getString(6)?.let { JSONObject(it) })) } }
+    /** Whether this build's ritual table carries the flag columns (tools/gen_flags.py); an older database reads as unflagged. */
+    private val ritualFlagCols: Boolean by lazy { runCatching { q("PRAGMA table_info(ritual)").use { c -> buildList { while (c.moveToNext()) add(c.getString(1)) } }.contains("flagged") }.getOrDefault(false) }
+    private val ritualCols get() = "id,name,family,layer,timing,text_status,record" + if (ritualFlagCols) ",flagged,flag_reason" else ""
+    private fun ritualAt(c: android.database.Cursor, withRecord: Boolean = true) = Ritual(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5),
+        if (withRecord) c.getString(6)?.let { JSONObject(it) } else null, ritualFlagCols && c.getInt(7) == 1, if (ritualFlagCols) c.getString(8) ?: "" else "")
 
-    fun ritual(id: String): Ritual? = q("SELECT id,name,family,layer,timing,text_status,record FROM ritual WHERE id=?", id).use { c ->
-        if (c.moveToFirst()) Ritual(c.getString(0), c.getString(1), c.getString(2), c.getString(3), c.getString(4), c.getString(5), c.getString(6)?.let { JSONObject(it) }) else null }
+    fun rituals(): List<Ritual> = q("SELECT $ritualCols FROM ritual ORDER BY id").use { c ->
+        buildList { while (c.moveToNext()) add(ritualAt(c)) } }
+
+    fun ritual(id: String): Ritual? = q("SELECT $ritualCols FROM ritual WHERE id=?", id).use { c ->
+        if (c.moveToFirst()) ritualAt(c) else null }
+
+    private val hasFlagTable: Boolean by lazy { runCatching { q("SELECT 1 FROM sqlite_master WHERE name='flagged_item'").use { it.moveToFirst() } }.getOrDefault(false) }
+    /** Keys of the flagged items of a scope ("spell": "name|page" of a Formularium row; "mined": a mined row's rowid) with their reason. */
+    fun flaggedItems(scope: String): Map<String, String> = runCatching { q("SELECT key, reason FROM flagged_item WHERE scope=?", scope).use { c ->
+        buildMap { while (c.moveToNext()) put(c.getString(0), c.getString(1) ?: "") } } }.getOrDefault(emptyMap())
 
     fun ritualSources(id: String, limit: Int = 12): List<SourceHit> = q(
         """SELECT s.archive_id, src.title, src.author, GROUP_CONCAT(s.page) FROM ritual_source s JOIN source src ON src.archive_id=s.archive_id
@@ -158,21 +171,67 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
     fun squareEntities(): List<Triple<String, String, Int>> = runCatching { q("SELECT entity, role, MAX(name_value) FROM square WHERE entity<>'' GROUP BY entity ORDER BY role, entity").use { c -> buildList { while (c.moveToNext()) add(Triple(c.getString(0), c.getString(1), c.getInt(2))) } } }.getOrDefault(emptyList())
     fun squares(entity: String): List<Square> = runCatching { q("SELECT entity, role, name_value, n, element, planet, grid, sum, ok, note, page FROM square WHERE entity=? ORDER BY n, element", entity).use { c -> buildList { while (c.moveToNext()) {
         val a = org.json.JSONArray(c.getString(6)); add(Square(c.getString(0), c.getString(1), c.getInt(2), c.getInt(3), c.getString(4), c.getString(5), (0 until a.length()).map { i -> a.getJSONArray(i).let { r -> (0 until r.length()).map { r.getInt(it) } } }, c.getInt(7), c.getInt(8) == 1, c.getString(9) ?: "", c.getString(10) ?: "")) } } } }.getOrDefault(emptyList())
-    /** Universal search (Magus Suite): rites, entities (names of angels, spirits, planets...), public-domain texts, book mentions and
-     *  mined notes, in that order. Plain substring match, so Hebrew, Greek and Latin spellings work as typed. Call off the main thread. */
-    fun searchAll(term: String, per: Int = 20): List<SearchHit> {
+    /** Universal search (Magus Suite): rites, entities (names of angels, spirits, planets...), public-domain texts, book mentions, then (audit
+     *  D-04, 21 Dec 2026) Daily practice, psalm uses, Angels, Kemet, Ars Sacra symbols and fixed stars, and last the mined notes. Plain
+     *  substring match, so Hebrew, Greek and Latin spellings work as typed. Each hit is a tidy row (D-32): title, kind, source and page, and
+     *  a [SearchHit.ref] the suite opens (arcana://…, p:<practice id>, psalm:<n>, angel:<id>, kemet:rite:<id>, kemet:deity:<id>, kemet:,
+     *  motif:<id>, stars). Flagged workings are left out unless [showFlagged]; adult practices unless [showAdult]. Call off the main thread. */
+    fun searchAll(term: String, per: Int = 20, showFlagged: Boolean = false, showAdult: Boolean = false): List<SearchHit> {
         val t = term.trim(); if (t.length < 2) return emptyList(); val like = "%$t%"; val out = mutableListOf<SearchHit>()
-        runCatching { q("SELECT id,name,family FROM ritual WHERE name LIKE ? OR record LIKE ? ORDER BY (name LIKE ?) DESC, name LIMIT $per", like, like, like).use { c ->
-            while (c.moveToNext()) out += SearchHit("Rite", c.getString(1), c.getString(2) ?: "", "arcana://ritual/" + c.getString(0)) } }
+        // flagged workings (audit D-03): left out unless the switch is on; when shown they carry flagged = true for the badge and the warning
+        val riteFlag = if (ritualFlagCols) "(flagged=1 OR family LIKE 'Baneful%' OR family LIKE 'Historical%')" else "(family LIKE 'Baneful%' OR family LIKE 'Historical%')"
+        runCatching { q("SELECT id,name,family,$riteFlag FROM ritual WHERE (name LIKE ? OR record LIKE ?)" + (if (showFlagged) "" else " AND NOT $riteFlag") + " ORDER BY (name LIKE ?) DESC, name LIMIT $per", like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Rite", c.getString(1), c.getString(2) ?: "", "arcana://ritual/" + c.getString(0), flagged = c.getInt(3) == 1) } }
         runCatching { q("SELECT id,kind,name FROM entity WHERE name LIKE ? ORDER BY length(name) LIMIT $per", like).use { c ->
             while (c.moveToNext()) out += SearchHit("Name", c.getString(2), c.getString(1), "arcana://entity/" + c.getString(0)) } }
         runCatching { q("SELECT work,seq,section,title,page FROM pd_text WHERE section LIKE ? OR text LIKE ? LIMIT $per", like, like).use { c ->
-            while (c.moveToNext()) out += SearchHit("Text", c.getString(2), c.getString(3) + (if (c.isNull(4)) "" else ", p. " + c.getInt(4)), "arcana://library") } }
+            while (c.moveToNext()) out += SearchHit("Text", c.getString(2), "", "arcana://library", source = c.getString(3) ?: "", page = if (c.isNull(4)) "" else c.getInt(4).toString()) } }
         runCatching { mentions(t.lowercase()).take(per).forEach { m -> out += SearchHit("Book", m.title, m.hits.toString() + " mentions, pages " + m.pages.take(12).joinToString(", "), "arcana://library") } }
-        runCatching { q("SELECT archive_id, section, substr(body, max(1, instr(lower(body), lower(?)) - 60), 200) FROM mined WHERE body LIKE ? LIMIT $per", t, like).use { c ->
-            while (c.moveToNext()) out += SearchHit("Note", c.getString(1), "…" + c.getString(2).replace('\n', ' ') + "… (" + c.getString(0) + ")", "") } }
+        runCatching { q("SELECT id,title,kind,book_title,page,flagged FROM daily_practice WHERE (title LIKE ? OR purpose LIKE ?)" + (if (showFlagged) "" else " AND flagged=0") +
+                (if (showAdult) "" else " AND (flags IS NULL OR flags NOT LIKE '%adult%')") + " ORDER BY (title LIKE ?) DESC, title LIMIT $per", like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Practice", c.getString(1), DailyPractice.kindLabel(c.getString(2) ?: ""), "p:" + c.getString(0),
+                flagged = c.getInt(5) == 1, source = shortTitle(c.getString(3)), page = c.getString(4) ?: "") } }
+        runCatching { q("SELECT psalm,need,book,page,flagged FROM psalm_use WHERE (need LIKE ? OR CAST(psalm AS TEXT)=?)" + (if (showFlagged) "" else " AND flagged=0") + " ORDER BY psalm, seq LIMIT $per", like, t).use { c ->
+            while (c.moveToNext()) out += SearchHit("Psalm", "Psalm ${c.getInt(0)}: " + (c.getString(1) ?: ""), "", "psalm:" + c.getInt(0),
+                flagged = c.getInt(4) == 1, source = shortTitle(c.getString(2)), page = c.getString(3) ?: "") } }
+        runCatching { q("SELECT id,name,kind,rank,source,page,flag FROM angel WHERE see_id=0 AND (name LIKE ? OR variants LIKE ?)" + (if (showFlagged) "" else " AND (flag IS NULL OR flag<>'coercive')") +
+                " ORDER BY (name LIKE ?) DESC, length(name) LIMIT $per", like, like, "$t%").use { c ->
+            while (c.moveToNext()) out += SearchHit("Angel", c.getString(1), listOf(c.getString(2) ?: "", c.getString(3) ?: "").filter { it.isNotBlank() }.joinToString(", "), "angel:" + c.getInt(0),
+                flagged = c.getString(6) == "coercive", source = shortTitle(c.getString(4)), page = c.getString(5) ?: "") } }
+        runCatching { q("SELECT id,name,category,pages,flag FROM kemet_rite WHERE (name LIKE ? OR purpose LIKE ?)" + (if (showFlagged) "" else " AND (flag IS NULL OR flag='')") + " ORDER BY ord LIMIT $per", like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Kemet", c.getString(1), "Ceremony" + (c.getString(2)?.takeIf { it.isNotBlank() }?.let { ", $it" } ?: ""), "kemet:rite:" + c.getInt(0),
+                flagged = !c.getString(4).isNullOrBlank(), source = KEMET_SOURCE, page = firstPage(c.getString(3))) } }
+        runCatching { q("SELECT id,name,principle,page FROM kemet_deity WHERE name LIKE ? OR epithets LIKE ? OR principle LIKE ? ORDER BY (name LIKE ?) DESC, ord LIMIT $per", like, like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Kemet", c.getString(1), "Neter" + (c.getString(2)?.takeIf { it.isNotBlank() }?.let { ": " + it.take(80) } ?: ""), "kemet:deity:" + c.getInt(0),
+                source = KEMET_SOURCE, page = firstPage(c.getString(3))) } }
+        runCatching { q("SELECT name,kind,egyptian,page FROM kemet_time WHERE name LIKE ? OR egyptian LIKE ? OR deity LIKE ? ORDER BY ord LIMIT $per", like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Kemet", c.getString(0) + (c.getString(2)?.takeIf { it.isNotBlank() && it != c.getString(0) }?.let { " ($it)" } ?: ""),
+                "Calendar: " + (c.getString(1) ?: "").replace('_', ' '), "kemet:", source = KEMET_SOURCE, page = firstPage(c.getString(3))) } }
+        runCatching { q("SELECT id,label,class,tradition FROM as_motif WHERE label LIKE ? OR search_term LIKE ? OR description LIKE ? ORDER BY (label LIKE ?) DESC, label LIMIT $per", like, like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Motif", c.getString(1), listOf((c.getString(2) ?: "").replace('_', ' '), c.getString(3) ?: "").filter { it.isNotBlank() }.joinToString(" · "),
+                "motif:" + c.getString(0), source = "Ars Sacra lab") } }
+        runCatching { q("SELECT name,constellation,magnitude,page,book_title FROM fixed_star WHERE name LIKE ? OR other_names LIKE ? OR constellation LIKE ? ORDER BY (name LIKE ?) DESC, name LIMIT $per", like, like, like, like).use { c ->
+            while (c.moveToNext()) out += SearchHit("Star", c.getString(0), listOf(c.getString(1) ?: "", c.getString(2)?.takeIf { it.isNotBlank() }?.let { "magnitude $it" } ?: "").filter { it.isNotBlank() }.joinToString(", "),
+                "stars", source = shortTitle(c.getString(4)), page = firstPage(c.getString(3))) } }
+        val flaggedNotes = if (hasFlagTable) flaggedItems("mined").keys else emptySet()
+        runCatching { q("SELECT m.archive_id, m.section, m.body, m.rowid, COALESCE(s.title, m.archive_id) FROM mined m LEFT JOIN source s ON s.archive_id=m.archive_id WHERE m.section != 'open_questions' AND m.body LIKE ? LIMIT ${per * 2}", like).use { c ->
+            var n = 0
+            while (c.moveToNext() && n < per) { val f = c.getString(3) in flaggedNotes; if (f && !showFlagged) continue; n++
+                val note = MinedNote(c.getString(0), c.getString(4) ?: "", c.getString(1) ?: "", c.getString(2) ?: "")
+                val (head, lines, pg) = runCatching { note.parts() }.getOrDefault(Triple(note.section, emptyList(), ""))
+                out += SearchHit("Note", plainText(head).take(120).ifBlank { note.section }, (note.section.replace('_', ' ') + (lines.firstOrNull()?.let { ": " + plainText(it).take(140) } ?: "")),
+                    "", flagged = f, source = shortTitle(note.book), page = firstPage(pg)) } } }
         return out
     }
+    private val KEMET_SOURCE = "Clark, Sacred Magic of Ancient Egypt"
+    /** A book's title without its subtitle, at most 60 letters. */
+    private fun shortTitle(t: String?): String = (t ?: "").substringBefore(':').substringBefore(" (").trim().take(60)
+    /** The page to show from a page field: the pdf page where one is named, else the first number, else the field (short). */
+    private fun firstPage(p: String?): String { val s = (p ?: "").trim(); if (s.isEmpty()) return ""
+        Regex("pdf\\.?\\s*(?:pp?\\.?\\s*)?(\\d+)", RegexOption.IGNORE_CASE).find(s)?.let { return it.groupValues[1] }
+        return Regex("\\d+").find(s)?.value ?: s.take(20) }
+    /** Record text without JSON punctuation (quotes, braces, brackets) and with single spaces. */
+    private fun plainText(s: String): String = s.replace(Regex("[{}\\[\\]\"]"), " ").replace(Regex("\\s+"), " ").trim().trimEnd(',', ':', ';')
 
     fun kinds(): List<Pair<String, Int>> = q("SELECT kind, COUNT(*) FROM entity GROUP BY kind ORDER BY kind").use { c ->
         buildList { while (c.moveToNext()) add(c.getString(0) to c.getInt(1)) } }
@@ -315,10 +374,14 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
     fun fixedStarTexts(): List<FixedStars.WithPoint> = if (!hasTable("fixed_star_planet")) emptyList() else
         q("SELECT star_id, point, point_as_printed, text, page FROM fixed_star_planet ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
             buildList { while (c.moveToNext()) add(FixedStars.WithPoint(c.getInt(0), s(1), s(2), s(3), s(4))) } }
-    fun fixedStarMansions(): List<FixedStars.Mansion> = if (!hasTable("fixed_star_mansion")) emptyList() else
-        q("SELECT n, name, from_text, from_deg, to_deg, signification, page, unsure FROM fixed_star_mansion ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
+    fun fixedStarMansions(): List<FixedStars.Mansion> = if (!hasTable("fixed_star_mansion")) emptyList() else {
+        // since 1.07 the table carries Robson's three lists (system, star, ruler, spirit, nature; audit D-09); an older build has the first eight columns only
+        val sys = runCatching { q("PRAGMA table_info(fixed_star_mansion)").use { c -> buildList { while (c.moveToNext()) add(c.getString(1)) } }.contains("system") }.getOrDefault(false)
+        q("SELECT n, name, from_text, from_deg, to_deg, signification, page, unsure" + (if (sys) ", system, star, star_lon_text, ruled_by, spirit, nature" else "") + " FROM fixed_star_mansion ORDER BY rowid").use { c ->
+            fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
             fun d(i: Int) = if (c.isNull(i)) null else c.getDouble(i)
-            buildList { while (c.moveToNext()) add(FixedStars.Mansion(if (c.isNull(0)) null else c.getInt(0), s(1), s(2), d(3), d(4), s(5), s(6), s(7))) } }
+            buildList { while (c.moveToNext()) add(FixedStars.Mansion(if (c.isNull(0)) null else c.getInt(0), s(1), s(2), d(3), d(4), s(5), s(6), s(7),
+                if (sys) s(8) else "", if (sys) s(9) else "", if (sys) s(10) else "", if (sys) s(11) else "", if (sys) s(12) else "", if (sys) s(13) else "")) } } }
     fun fixedStarRules(): List<FixedStars.Rule> = if (!hasTable("fixed_star_rule")) emptyList() else
         q("SELECT kind, text, value, page FROM fixed_star_rule ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
             buildList { while (c.moveToNext()) add(FixedStars.Rule(s(0), s(1), if (c.isNull(2)) null else c.getDouble(2), s(3))) } }
@@ -362,6 +425,9 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
             seq = n(36) ?: 0, flagged = (n(37) ?: 0) != 0, flagReason = s(38), offer = (n(39) ?: 1) != 0)
     }
     /** Every item without its steps and words (enough to browse and to build the day's sets). */
+    /** Old Daily practice id -> stable id (tools/gen_daily_practice.py, audit D-17); empty on an older database. */
+    fun dailyPracticeIdMap(): Map<String, String> = runCatching { q("SELECT old_id, new_id FROM daily_practice_id_map").use { c ->
+        buildMap { while (c.moveToNext()) put(c.getString(0), c.getString(1)) } } }.getOrDefault(emptyMap())
     fun dailyPracticeItems(): List<DailyPractice.Item> = if (!hasDailyPractice()) emptyList() else
         q("SELECT $dpCols FROM daily_practice ORDER BY kind, family, title").use { c -> buildList { while (c.moveToNext()) add(sameAs(dpRow(c, false))) } }
     /** One item with its steps and spoken words. */
@@ -526,4 +592,5 @@ fun gsFor(card: String, alts: Map<String, TarotAlt>, byName: Boolean): TarotAlt?
     return alts.values.firstOrNull { it.gsName == "$gsRank of $suit" } ?: a
 
 }
-data class SearchHit(val kind: String, val title: String, val detail: String, val ref: String)
+/** One search result: [title], [kind], a short [detail], its book [source] and [page] (shown as "p. N"). [flagged]: a working meant to harm, bind, coerce or compel (listed only while "Show flagged workings" is on). */
+data class SearchHit(val kind: String, val title: String, val detail: String, val ref: String, val flagged: Boolean = false, val source: String = "", val page: String = "")

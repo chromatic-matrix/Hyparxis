@@ -29,7 +29,10 @@ object FixedStars {
                     val lon1920: Double?, val latText: String, val lat: Double?, val ra: String, val decl: String, val magnitude: String, val mag: Double?,
                     val nature: String, val influence: String, val notes: String, val page: String, val unsure: String, val book: String, val author: String)
     data class WithPoint(val starId: Int, val point: String, val asPrinted: String, val text: String, val page: String)
-    data class Mansion(val n: Int?, val name: String, val fromText: String, val fromDeg: Double?, val toDeg: Double?, val signification: String, val page: String, val unsure: String)
+    /** A mansion of Robson's. [system]: "arabic", "hindu" or "chinese" for his three lists of 28 (numbered alike by their stars; audit D-09), ""
+     *  for a plain list. Only the Arabic rows carry limits (his ecliptic rule: equal mansions, the 27th from 0° Aries). */
+    data class Mansion(val n: Int?, val name: String, val fromText: String, val fromDeg: Double?, val toDeg: Double?, val signification: String, val page: String, val unsure: String,
+                       val system: String = "", val star: String = "", val starLonText: String = "", val ruledBy: String = "", val spirit: String = "", val nature: String = "")
     data class Rule(val kind: String, val text: String, val value: Double?, val page: String)
     data class Orb(val degrees: Double, val label: String)
     /** His orb for a star of one whole magnitude, as the record prints it (tools/gen_fixed_stars.py, table fixed_star_mag_orb). */
@@ -91,6 +94,15 @@ object FixedStars {
     /** As above with an orb per star (Robson's by magnitude). */
     fun conjunctionsEach(points: Map<String, Double>, starLons: List<Pair<Star, Double>>, orbOf: (Star) -> Double): List<Hit> =
         points.flatMap { (p, pl) -> starLons.mapNotNull { (s, sl) -> val d = arc(pl, sl); if (d <= orbOf(s) + 1e-9) Hit(p, pl, s, sl, d) else null } }.sortedBy { it.separation }
+
+    /** Robson's number for the mansion the Picatrix and the equal-division tables number [picatrixN] (1 = from 0° Aries): his lists begin with
+     *  the Pleiades, and "the 1st mansion [is] the 27th in the lists here given" (his own words). */
+    fun robsonNumber(picatrixN: Int): Int = ((picatrixN - 1 + 26) % 28 + 28) % 28 + 1
+    /** Robson's rows for one of his numbers, one per list, in the order Arabic, Hindu, Chinese. */
+    fun robsonRows(mansions: List<Mansion>, robsonN: Int): List<Mansion> =
+        listOf("arabic", "hindu", "chinese").mapNotNull { sys -> mansions.firstOrNull { it.system == sys && it.n == robsonN } }
+    /** The pdf page from a page field such as "scan … pdf p. 64", else the field. */
+    fun pdfPage(p: String): String = Regex("pdf\\.?\\s*p+\\.?\\s*([0-9][0-9\\-–]*)", RegexOption.IGNORE_CASE).find(p)?.groupValues?.get(1) ?: p
 
     /** The mansion [lon] falls in, by Robson's limits: each from its start to the next start (or its own end when the record gives one). */
     fun mansionAt(lon: Double, mansions: List<Mansion>): Mansion? {

@@ -28,13 +28,15 @@ private val SIGN = mapOf("Ari" to "Aries", "Tau" to "Taurus", "Gem" to "Gemini",
 @Composable
 fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
     val ctx = LocalContext.current
-    val j = remember { runCatching { JSONObject(ctx.assets.open("natal_extended.json").bufferedReader().readText()) }.getOrNull() }
+    // the chart files are read off the main thread (audit D-13); (read yet, the file or null)
+    val jr by produceState<Pair<Boolean, JSONObject?>>(false to null) { value = true to kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(ctx.assets.open("natal_extended.json").bufferedReader().readText()) }.getOrNull() } }
+    val j = jr.second
     val tabs = listOf("reading" to "Reading", "techniques" to "Placements in depth", "robson_stars" to "Fixed stars (Robson)", "asteroids" to "Asteroids", "comets" to "Comets", "fixed_stars" to "Fixed stars (your chart files)", "lots" to "Lots", "parans" to "Parans (Brady)", "other_tables" to "Tables", "disagreements" to "Disagreements")
     var tab by rememberSaveable { mutableStateOf(0) }
     var q by rememberSaveable { mutableStateOf("") }
     fun arr(k: String): List<JSONObject> = j?.optJSONArray(k)?.let { a -> (0 until a.length()).mapNotNull { a.opt(it) as? JSONObject ?: (a.opt(it) as? String)?.let { s -> JSONObject().put("text", s) } } } ?: emptyList()
-    val rows = remember(tab) { arr(tabs[tab].first) }
-    val interp = remember { runCatching { JSONObject(ctx.assets.open("extended_interp.json").bufferedReader().readText()).optJSONObject("entries") }.getOrNull() }
+    val rows = remember(tab, j) { arr(tabs[tab].first) }
+    val interp by produceState<JSONObject?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { JSONObject(ctx.assets.open("extended_interp.json").bufferedReader().readText()).optJSONObject("entries") }.getOrNull() } }
     Column(Modifier.fillMaxSize()) {
         OrnateWrap(accent, style = CornerStyle.ZODIACAL, radius = 14.dp) { Column {
         TopBar("Extended chart", "From your own chart files · values as printed", accent, onBack)
@@ -44,6 +46,7 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
         if (tabs[tab].first == "reading") { NatalReadingTab(accent); return@Column }
         if (tabs[tab].first == "techniques") { PlacementLoreTab(accent); return@Column }
         if (tabs[tab].first == "robson_stars") { FixedStarsTab(accent); return@Column }
+        if (!jr.first) { Text("Opening…", Modifier.padding(16.dp), color = Dim); return@Column }
         if (j == null) { Text("Chart data not in this build.", Modifier.padding(16.dp)); return@Column }
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         LazyColumn(state = net.magnum.ui.rememberKeptListState()) {

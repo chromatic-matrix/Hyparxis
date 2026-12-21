@@ -68,6 +68,10 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
         if (im < 0 || ic < 0) emptyMap() else t.rows.mapNotNull { r -> val m = r.getOrNull(im)?.trim()?.lowercase(); val c = r.getOrNull(ic)?.trim()
             if (m.isNullOrBlank() || c.isNullOrBlank() || c.equals("none stated", true) || c.equals("none", true)) null else m to c }.toMap()
     }.getOrDefault(emptyMap()) } }
+    // flagged workings (harm, binding, compelling; tools/gen_flags.py, audit D-03): listed only while the shared switch is on, with the warning
+    val flags by produceState<Map<String, String>>(emptyMap()) { value = withContext(Dispatchers.IO) { runCatching { CoreDb.get(ctx).flaggedItems("spell") }.getOrDefault(emptyMap()) } }
+    var showFlagged by remember { mutableStateOf(net.magnum.core.RiteFlags.showFlagged(ctx)) }
+    fun flagOf(s: Spell): String? = flags[net.magnum.core.RiteFlags.spellKey(s.name, s.page)]
     val sky by produceState<RitualTiming.Sky?>(null) { value = withContext(Dispatchers.Default) { runCatching { RitualTiming.skyAt(AstroEngine(), ZonedDateTime.now(Settings.current.zone)) }.getOrNull() } }
     var q by rememberSaveable { mutableStateOf("") }
     var chapter by rememberSaveable { mutableStateOf<String?>(null) }
@@ -75,11 +79,12 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var hideLeftOut by rememberSaveable { mutableStateOf(false) }
     val chapters = remember(all) { all?.groupingBy { it.chapter }?.eachCount()?.toList() ?: emptyList() }
-    val shown = remember(all, q, chapter, hideLeftOut) { all?.filter { s -> (chapter == null || s.chapter == chapter) && !(hideLeftOut && s.withheld) &&
+    val hiddenFlagged = remember(all, flags, showFlagged) { if (showFlagged) 0 else all?.count { flagOf(it) != null } ?: 0 }
+    val shown = remember(all, q, chapter, hideLeftOut, flags, showFlagged) { all?.filter { s -> (chapter == null || s.chapter == chapter) && !(hideLeftOut && s.withheld) && (showFlagged || flagOf(s) == null) &&
         (q.isBlank() || s.name.contains(q, true) || s.purpose.contains(q, true) || s.tradition.contains(q, true) || s.materials.any { it.contains(q, true) }) } ?: emptyList() }
     val scores = remember(shown, sky) { val s = sky ?: return@remember emptyMap<String, RitualTiming.Score>()
         shown.take(400).associate { sp -> (sp.name + sp.page) to RitualTiming.score(sp.name, sp.chapter, sp.timing, sp.purpose, s) } }
-    val ordered = if (best) shown.sortedByDescending { scores[it.name + it.page]?.total ?: 0 } else shown
+    val ordered = if (best) shown.sortedByDescending { if (flagOf(it) != null) Int.MIN_VALUE else scores[it.name + it.page]?.total ?: 0 } else shown   // a flagged spell is never ranked first
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Formularium", "The spellbook · Illes, 5,000 Spells · ${all?.size ?: "…"} spells in ${chapters.size} chapters", onBack = onBack) }
         item {
@@ -98,6 +103,11 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             FilterChip(best, { best = !best }, { Text("✦ Best now first") })
             FilterChip(hideLeftOut, { hideLeftOut = !hideLeftOut }, { Text("Hide left-out") }) } }
+        item { Column { Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Show flagged workings (harm, binding, compelling)", Modifier.weight(1f), color = Soft, fontSize = 13.sp)
+            androidx.compose.material3.Switch(showFlagged, { showFlagged = it; net.magnum.core.RiteFlags.setShowFlagged(ctx, it) }) }
+            Text(if (showFlagged) net.magnum.core.RiteFlags.WARNING else "$hiddenFlagged flagged workings are hidden. Turn the switch on to see them.",
+                Modifier.padding(horizontal = 16.dp), color = if (showFlagged) WarnRed else Dim, fontSize = 12.sp) } }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             chapters.forEach { (c, n) -> FilterChip(chapter == c, { chapter = if (chapter == c) null else c }, { Text("${c.removeSuffix(" Spells")} · $n") }) } } }
         val a = all
@@ -117,6 +127,7 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
                     if (!s.withheld) scores[id]?.let { ScoreBadge(it) }
                     Text("p. ${s.page}", color = Dim, fontSize = 12.sp)
                 }
+                flagOf(s)?.let { why -> Text("Flagged working: $why.", color = WarnRed, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp)) }
                 if (s.withheld) Text("Left out here: it would harm or coerce someone, or needs a dangerous step. See your copy if you study it.", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
                 else {
                     if (s.purpose.isNotBlank()) Text("For: " + s.purpose, color = Ink, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))

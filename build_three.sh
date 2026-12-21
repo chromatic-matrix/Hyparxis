@@ -28,6 +28,7 @@ python3 -I tools/gen_workbench.py /home/claude/archive/mining/records/agent core
 sh tools/import_nova_genesis.sh /home/claude/archive/owner_media/drive/nova_genesis/NG-0010_vector_108in.pdf core/build-assets/ar >> $LOG/owner_images.log 2>&1
 python3 -I tools/gen_ar_plates.py core/build-assets/ar >> $LOG/owner_images.log 2>&1 || exit 1  # magic circles cut from pre-1931 printed plates (manifest read by suite ArExtra)
 python3 -I tools/gen_practice_images.py core/build-assets >> $LOG/owner_images.log 2>&1 || exit 1  # exercise photographs cut from Muller, My System (1912) for the daily practices (manifest practice_img/manifest.json)
+[ -d /home/claude/archive/media/artpack ] && { python3 -I tools/gen_art_skin.py /home/claude/archive/media/artpack ui/src/main/assets/art --painted /home/claude/archive/media/painted > $LOG/art_skin.log 2>&1 || echo "ART SKIN: generator failed (see $LOG/art_skin.log); the committed assets in ui/src/main/assets/art are kept"; }  # art skin: museum CC0 works + painted plates (ui ArtSkin.kt)
 python3 -I tools/gen_psalms.py /home/claude/archive/mining/sources/psalms core/build-assets magus/src/main/assets >> $LOG/owner_images.log 2>&1 || exit 1
 [ -d /home/claude/archive/media/commons ] && { python3 -I tools/import_commons.py /home/claude/archive/media/commons core/build-assets/commons >> $LOG/owner_images.log 2>&1 || exit 1; }
 rm -rf magus/src/main/assets/commons && cp -r core/build-assets/commons magus/src/main/assets/commons
@@ -45,6 +46,14 @@ python3 -I tools/gen_fixed_stars.py /home/claude/archive/mining/records/agent/AR
 # Daily practice library from the books (table daily_practice; OMNI-PRAXIS track phases 1-2, 16 Dec 2026): read by core/DailyPractice.kt
 python3 -I tools/test_gen_daily_practice.py >> $LOG/gen_dossier.log 2>&1 || { echo "DAILY PRACTICE TESTS FAILED"; exit 1; }
 python3 -I tools/gen_daily_practice.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+# Flagged workings outside Daily practice (audit D-02/D-03, 21 Dec 2026): ritual.flagged/flag_reason and table flagged_item (Formularium spells,
+# mined spells and practices), by the one shared rule in tools/harm_rules.py: read by core/RiteFlags.kt (lists hide them unless "Show flagged workings" is on)
+python3 -I tools/test_gen_flags.py >> $LOG/gen_dossier.log 2>&1 || { echo "FLAG TESTS FAILED"; exit 1; }
+python3 -I tools/gen_flags.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/reviews.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+# In your books (audit section 2, 21 Dec 2026): every record's names, correspondences, tables, timing rules, materia, disagreements and source
+# texts as rows with a full-text index (tables mined_book, mined_item, mined_item_fts, mined_item_count): read by core/MinedLibrary.kt, suite MinedLibraryScreen
+python3 -I tools/test_gen_mined_items.py >> $LOG/gen_dossier.log 2>&1 || { echo "MINED ITEM TESTS FAILED"; exit 1; }
+python3 -I tools/gen_mined_items.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 # Psalm finder (tables psalm_use, psalm_weekday) and two books side by side (source_pair, paired_text; Orphic hymns): after daily_practice, which they link to (20 Dec 2026)
 python3 -I tools/test_gen_psalm_uses.py >> $LOG/gen_dossier.log 2>&1 || { echo "PSALM / SOURCE PAIR TESTS FAILED"; exit 1; }
 python3 -I tools/gen_psalm_uses.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/sources/swart_psalm_uses.json core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1

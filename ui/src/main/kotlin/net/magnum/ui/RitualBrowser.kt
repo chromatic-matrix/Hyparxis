@@ -88,10 +88,23 @@ private fun SectionRule(accent: Color) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) {
+    // read once, off the main thread (audit D-13: 10,000 rites with their records); scrolling and jumping touch no database
+    val loaded by produceState<List<Ritual>?>(null, core) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { core.rituals() }.getOrDefault(emptyList()) } }
+    val everything = loaded
+    if (everything == null) { Text("Opening the rituals…", Modifier.padding(16.dp), color = Dim); return }
+    RitualBrowserLoaded(everything, accent, onOpen)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun RitualBrowserLoaded(everything: List<Ritual>, accent: Color, onOpen: (String) -> Unit) {
     val ctx = LocalContext.current
     val st = RitualBrowserState
     remember { st.load(ctx); 0 }
-    val all = remember { core.rituals() }                                        // read once; scrolling and jumping touch no database
+    // flagged workings (harm, binding, compelling; audit D-02/D-03): listed only while the shared switch is on, with the warning; never in Best now
+    var showFlagged by remember { mutableStateOf(net.magnum.core.RiteFlags.showFlagged(ctx)) }
+    val all = remember(everything, showFlagged) { net.magnum.core.RiteFlags.visible(everything, showFlagged) }
+    val hiddenFlagged = remember(everything, showFlagged) { net.magnum.core.RiteFlags.hiddenCount(everything, showFlagged) }
     val sections = remember(all, st.query, st.favourites, st.recent) { RitualTaxonomy.sections(all, st.query, st.favourites, st.recent) }
     val headers = remember(sections) { RitualTaxonomy.headerIndices(sections) }
     val shown = remember(sections) { sections.sumOf { it.rites.size } }
@@ -139,7 +152,13 @@ fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) 
                 FilterChip(st.query.tradition == t, { setQuery(st.query.copy(tradition = if (st.query.tradition == t) "" else t)) }, { Text(t) }, Modifier.padding(2.dp)) } }
             Row(Modifier.horizontalScroll(rememberScrollState())) { RitualTaxonomy.TAGS.forEach { t ->
                 FilterChip(t in st.query.tags, { setQuery(st.query.copy(tags = if (t in st.query.tags) st.query.tags - t else st.query.tags + t)) }, { Text(t) }, Modifier.padding(2.dp)) } }
+
+            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("Show flagged workings (harm, binding, compelling)", Modifier.weight(1f), fontSize = 13.sp, color = Soft)
+                Switch(showFlagged, { showFlagged = it; net.magnum.core.RiteFlags.setShowFlagged(ctx, it) }, Modifier.semantics { contentDescription = "Show flagged workings" }) }
+            if (!showFlagged && hiddenFlagged > 0) Text("$hiddenFlagged flagged workings are hidden. Turn the switch on to see them.", Modifier.padding(horizontal = 8.dp), fontSize = 12.sp, color = Dim)
         }
+        if (showFlagged) Text(net.magnum.core.RiteFlags.WARNING, Modifier.padding(horizontal = 16.dp, vertical = 2.dp), fontSize = 12.sp, color = WarnRed)
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(if (st.query.active) "$shown of ${all.size} rites" else "${all.size} rites in ${sections.size} sections", Modifier.weight(1f), fontSize = 12.sp, color = Dim)
             if (st.query.active) TextButton({ setQuery(RitualTaxonomy.Query()) }) { Text("Clear all") }
@@ -184,7 +203,7 @@ fun RitualBrowser(core: CoreDb, accent: Color = Gold, onOpen: (String) -> Unit) 
     }
     if (bestOpen) Dialog(onDismissRequest = { bestOpen = false }) {
         Surface(shape = androidx.compose.foundation.shape.RoundedCornerShape(18.dp), color = Color(0xFF14121F)) {
-            val top = remember(scores) { all.filter { net.magnum.core.RitualTaxonomy.categoryOf(it) != "historical" }.sortedByDescending { scores[it.id]?.total ?: 0 }.take(40) }
+            val top = remember(scores) { net.magnum.core.RiteFlags.suggestible(all).filter { net.magnum.core.RitualTaxonomy.categoryOf(it) != "historical" }.sortedByDescending { scores[it.id]?.total ?: 0 }.take(40) }
             LazyColumn(Modifier.padding(vertical = 10.dp), state = net.magnum.ui.rememberKeptListState()) {
                 item { Text("Best aligned now", Modifier.padding(horizontal = 18.dp, vertical = 6.dp), color = accent, fontSize = 17.sp, fontFamily = TitleFont)
                     Text("Scored for this hour: the rite's planet and its day and hour, its own timing line, the Moon's phase and void, and transits to your chart. Baneful rites are left out of this list.",

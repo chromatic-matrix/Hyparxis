@@ -2,6 +2,7 @@ package net.magnum.ui
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -570,6 +571,9 @@ fun Tailpiece(variant: Int = 0, accent: Color = Gold, modifier: Modifier = Modif
 fun EmptyEmblem(accent: Color = Gold, modifier: Modifier = Modifier) {
     if (!decorOn()) return
     val level = ornamentDensity(); if (level == OrnamentDensity.MINIMAL) return
+    // art skin: the area's medallion (a museum roundel) waits in the empty place instead of the drawn star
+    val med = if (artSkinOn()) ArtSkin.manifest?.areaMedallions?.get(LocalArtArea.current) else null
+    if (med != null && hasMedallion(med)) { Box(modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) { Medallion(med, 64.dp, alpha = 0.85f) }; return }
     val way = currentColourway()
     Box(modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) {
         Spacer(Modifier.size(44.dp).drawWithCache {
@@ -641,6 +645,15 @@ private val KAMEA_ORDER = mapOf("Saturn" to 3, "Jupiter" to 4, "Mars" to 5, "Sun
 @Composable
 fun PlanetDisc(planet: String, modifier: Modifier = Modifier, size: Dp = 40.dp, accent: Color = Gold, colourway: Colourway = currentColourway()) {
     val pc = PLANET_COLOR[planet] ?: accent
+    if (hasMedallion(planet)) {   // art skin: the painted medallion of the planet, its glyph kept in a small enamel badge
+        val bs = with(LocalDensity.current) { (size * 0.2f).toSp() }
+        Box(modifier.size(size)) {
+            Medallion(planet, size)
+            GLYPH[planet]?.let { Box(Modifier.align(Alignment.BottomEnd).size(size * 0.36f).background(colourway.enamel, androidx.compose.foundation.shape.CircleShape),
+                contentAlignment = Alignment.Center) { Text(it, color = lerp(pc, StyleBible.Parchment, 0.3f), fontSize = bs) } }
+        }
+        return
+    }
     val dots = KAMEA_ORDER[planet] ?: 0
     val gs = with(LocalDensity.current) { (size * 0.40f).toSp() }
     Box(modifier.size(size).drawWithCache {

@@ -1,0 +1,101 @@
+## E | E. Traditions and books to draw from | All of these are books in your mined library. Tick what may be used; each piece will name its sources.
+Q E1 m | Talisman and planetary magic
+- Key of Solomon pentacles (Mathers; Mastros, The Sorcery of Solomon) | The 44 planetary pentacles with their verses.
+- Agrippa, Three Books of Occult Philosophy | Squares, seals, characters, images.
+- Barrett, The Magus (vols 1 and 2) | Agrippa's tables in English, 1801.
+- Picatrix (Greer and Warnock; Ashe) | Images, prayers and the planetary rites.
+- Warnock, Secrets of Planetary Magic; The Celestial Way | Practical elections and making.
+- Hess and Warnock, Celestial Gems and Sigils | Stones and sigils for stars and planets.
+- Shadrach, Occult Encyclopedia of Magic Squares | Hundreds of angel squares, many purposes.
+- Leitch, Abramelin's Magickal Word Squares | The Abramelin squares by purpose.
+- Zalewski, Talismans and Evocations of the Golden Dawn | The order's talisman method.
+- Regardie, How to Make and Use Talismans | Short Golden Dawn method.
+- Farrell, Making Talismans | Talismans as living entities.
+- Denning and Phillips, Planetary Magick | Planetary rites and talismans.
+- Rankine and d'Este, Practical Planetary Magick | Sources from the manuscripts.
+- Jackson, Celestial Magic | The talismanic art.
+- Coppock, 36 Faces | The decans.
+- Raphael's Ancient Manuscript of Talismanic Magic | Old talismanic diagrams.
+- Vincote, The Planetary Talismans | A modern set.
++decx
+Q E2 m | Amulet, psalm and folk traditions
+- Swart, The Book of Magical Psalms | Hebrew psalm magic with names.
+- Baal-Shem, Qabalistic Magic | Talismans, psalms and amulets.
+- Kent, Master Book of Psalms | Psalm spells.
+- Riva, Powers of the Psalms | Short psalm uses.
+- Laremy, The Psalm Workbook | Psalm uses by need.
+- Hebrew amulets (212 kameot in the app) | Traditional Jewish amulet squares.
+- Gonzalez-Wippler, The Complete Book of Amulets and Talismans | A broad survey.
+- Lippmann and Colin, How to Make Amulets, Charms and Talismans | Practical making.
+- Riva, Secrets of Magical Seals | Seals by purpose.
+- Dennis, The Encyclopedia of Jewish Myth | Background to names and amulets.
+- Illes, Encyclopedia of 5,000 Spells | Folk methods by need.
+- The Petit Albert | French folk grimoire.
+- Cyprian books (Polyphanes; Stratton-Kent) | Iberian grimoire tradition.
+- Lecouteux, The Book of Grimoires | Historical charms.
+- Shropshire, The Power of Digital Amulets | Amulets for screens and devices.
++decx
+Q E3 m | Angels
+- The 72 Shem angels (The 144 in the app; Burkle; Janos; Tempest) | Angel, psalm verse and seal for each degree group.
+- Sepher ha-Razim (Morgan; the angels of the seven heavens) | Angels of the heavens by purpose.
+- Webster, Encyclopedia of Angels | 672 entries in the app.
+- Heptameron | Angels of the days and hours.
+- Abramelin (Mathers; Dehn) | The Holy Guardian Angel operation.
+- The Sworn Book of Honorius | Medieval angel magic.
+- Arbatel (Peterson; Turner) | Olympic spirits and aphorisms.
++decx
+Q E4 m | Egyptian and Greco-Egyptian
+- Clark, The Sacred Magic of Ancient Egypt | Temple calendar and Neteru (the Kemet tool).
+- Rankine, Heka | Egyptian ritual and amulets.
+- Budge, Papyrus of Ani | Book of the Dead, the source for scarab texts.
+- Skinner, Techniques of Graeco-Egyptian Magic | PGM implements and practices.
+- Faraone and Tovar, Greek and Egyptian Magical Formularies | Formularies from the papyri.
+- Bortolani, Magical Hymns from Roman Egypt | Hymns of the papyri.
+- Morgan, Egyptian Magick | A practical guide.
+- Dillaire, Egyptian Prosperity Magic | Money workings in Egyptian style.
+- Page, Invoking the Egyptian Gods | Devotions to the Neteru.
++decx
+Q E5 m | Greek, Orphic and northern
+- Orphic Hymns (Taylor via Dunn; Athanassakis and Wolkow; Mastros) | Hymns with incense for each god.
+- Stratton-Kent, Geosophia | Greek goetic and chthonic background.
+- Thorsson, Futhark | Rune lore.
+- MacLeod and Mees, Runic Amulets and Magic Objects | Real historical rune amulets.
+- Kelly, Aegishjalmur | Dragon runes.
+- Tyson, Rune Magic | Practical rune magic.
++decx
+Q E6 o | Enochian
+- Study reference cards only | For learning; not on working pieces.
+- Heptarchic planetary kings and princes, as Dee gives them | Planetary Enochian seals on planetary pieces.
+- No Enochian | Leave it out.
++decx
+Q E7 o | Goetia and spirits
+h Your standing rule: every evocation carries its licence to depart.
+- None on personal pieces | No Goetic material at all.
+- Study plates only | Learning, never on what you wear or keep.
+- The Shem angel paired with each Goetic spirit, angel side only | The angelic counterpart, as The 144 pairs them.
+- Allowed, with the licence to depart printed on every piece | Your rule carried onto the object.
++decx
+Q E8 o | When traditions disagree
+- One tradition per piece, rivals on the key page | Clean pieces, honest notes.
+- Blend traditions on one plate, each labelled | Richer, clearly marked.
+- Ask me each time | You choose.
++decx
+Q E9 m | Never include
+- Goetic seals | No demon seals on personal pieces.
+- Spirits of the planets | Only the intelligences and angels.
+- Anything flagged baneful or coercive | See section K.
+- Hebrew without a sourced spelling | No guessed Hebrew.
+- Invented or pseudo-script | No fake letters, anywhere.
+- Text from Bardon's The Practice of Magical Evocation | Already excluded across the app.
+- Names from modern channelled sources | Only historical and scholarly sources.
+- Christian symbols | Leave out crosses and Christian names.
+- Deities you do not work with | Write which in the box.
+- Nothing excluded beyond the rules | Rules already in force are enough.
+Q E10 m | Extra traditions to look into
+- Arabic and Islamic talismans (wafq squares) | From Picatrix and the square books.
+- Greek magical gems | Carved gem amulets of late antiquity.
+- Solomonic rings and lamens | Rings and breastplates of the grimoires.
+- Hekate (Grayle; the lunar month in the app) | The lunar goddess's protection.
+- Mesopotamian protective figures | Gods of Mesopotamia in the app.
+- Celtic and Gaelic blessings | Charms for home and road.
+- None more | Enough here.

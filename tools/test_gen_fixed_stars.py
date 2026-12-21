@@ -42,4 +42,18 @@ db = sqlite3.connect(core)
 mo = db.execute('select magnitude, round(orb, 4), page from fixed_star_mag_orb order by magnitude').fetchall()
 check(mo == [(1, 7.5, 'p. 97'), (2, 5.5, 'p. 97'), (3, round(3 + 40 / 60, 4), 'p. 97'), (4, 1.5, 'p. 97')], f'orbs by magnitude {mo}')
 check(g.mag_orbs({'computable_rules': [{'name': 'Orb', 'rule': 'Allow 2° for a conjunction.'}]}) == [], 'one figure is not a magnitude table')
+# Robson's three lists of 28 (audit D-09): every row kept with its system; the Arabic list gets his ecliptic limits, the 27th from 0 Aries
+rec['mansions'] = {'arabic': [{'number': 27, 'name': 'Al Sharatain', 'star': 'b Arietis', 'longitude_1920': "Taurus 2° 51'", 'longitude_1920_deg': 32.85, 'text_ocr': 'Causes journeys.', 'page': '69', 'magic_ruling_spirit': 'Geniel', 'weather_nature': 'Dry'},
+                               {'number': 1, 'name': 'Al Thurayya', 'longitude_1920_deg': 58.8667, 'text_ocr': 'For sailors.', 'page': '64'}],
+                    'hindu': [{'number': 27, 'name': 'Asvini', 'page': '81'}], 'chinese': [{'number': 27, 'name': 'Leu', 'page': '82'}],
+                    'limits_table': {'note': 'x'}, 'hindu_equal_division': 'x'}
+json.dump(rec, open(rf, 'w')); g.build(rf, core)
+db = sqlite3.connect(core)
+ms = db.execute('select system, n, name, from_deg, to_deg, from_text, signification, spirit, nature from fixed_star_mansion order by rowid').fetchall()
+check(len(ms) == 4, f'four mansion rows {ms}')
+check(ms[0][:5] == ('arabic', 27, 'Al Sharatain', 0.0, round(360 / 28, 4)) and ms[0][5] == "0°00' Aries", f'27th begins at 0 Aries {ms[0]}')
+check(ms[1][3] == round(2 * 360 / 28, 4), f'1st (Al Thurayya) is the third from 0 Aries {ms[1]}')
+check(ms[0][6:] == ('Causes journeys.', 'Geniel', 'Dry'), f'text, spirit, nature {ms[0]}')
+check([r[0] for r in ms[2:]] == ['hindu', 'chinese'] and ms[2][3] is None and ms[3][3] is None, 'Hindu and Chinese keep no invented limits')
+db.close()
 print(f'{"all" if not bad else bad} {"passed" if not bad else "failed"}'); sys.exit(1 if bad else 0)
