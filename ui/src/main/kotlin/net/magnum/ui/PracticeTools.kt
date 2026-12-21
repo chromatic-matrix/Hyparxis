@@ -289,6 +289,7 @@ fun SevenPlanetsScreen(accent: Color, onBack: () -> Unit) {
         CHALDEAN.forEach { p -> val o = md?.optJSONObject(p) ?: return@forEach
             item { Folio("$p · ${o.optString("day")} · ${o.optString("word")}", PLANET_COLOR[p] ?: accent, key = "seven-$p", summary = o.optString("theme").take(100)) {
                 Row(verticalAlignment = Alignment.CenterVertically) { if (hasMedallion(p)) Medallion(p, 64.dp) else PlanetSeal(p, 64.dp); Text(o.optString("theme"), Modifier.padding(start = 12.dp), fontSize = 14.sp, fontFamily = BookFont, color = Ink) }
+                PlanetPaintings(p, Modifier.padding(vertical = 4.dp), 120.dp)   // Agrippa's images of the planet, painted (art skin)
                 listOf("sephirah" to "Sephirah", "intent" to "Statement of intent", "prayer" to "Prayer", "mantra" to "Mantra", "mudra" to "Mudra", "body" to "Body",
                     "hours_plan" to "Hours", "language" to "Language", "music" to "Music", "shadow" to "Shadow work", "journal" to "Journal prompt")
                     .forEach { (k, l) -> o.optString(k).takeIf { it.isNotBlank() && !it.startsWith("[") }?.let { KV(l, it) } }

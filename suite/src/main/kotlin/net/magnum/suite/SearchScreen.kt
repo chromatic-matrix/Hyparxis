@@ -79,11 +79,13 @@ fun SearchScreen(refresh: () -> Unit = {}) {
     var room by ArchiveState.room
     room?.let { r -> val back = { room = null }; androidx.activity.compose.BackHandler { room = null }
         val core = remember { CoreDb.get(ctx) }
+        androidx.compose.runtime.CompositionLocalProvider(net.magnum.ui.LocalToolPicture provides r) {   // the room's painted tile heads its screen (art skin only)
         when (r) {
             "tables" -> BookTablesScreen(core, Gold, back); "pd" -> PdLibraryScreen(core, back); "mylib" -> MyLibraryScreen(core, back); "concord" -> ConcordanceScreen(core, back); "glossary" -> GlossaryScreen(Gold, back); "esoterica" -> EsotericaDictionaryScreen(onBack = back); "ledger" -> MiningProgressScreen(Gold, back); "occsci" -> OccultSciencesScreen(onBack = back); "sumerian" -> SumerianLexiconScreen(onBack = back); "goetia" -> GoetiaConcordanceScreen(onBack = back)
             "variants" -> VariantsScreen(Gold, back); "study" -> StudyScreen(core, Gold, back); "journal" -> PracticeLogScreen(Gold, onBack = back)
             "divjournal" -> DivinationJournalScreen(Gold, back); "settings" -> SettingsScreen(true, back) { refresh() }; "import" -> WebImportScreen(Gold, back)
             else -> room = null
+        }
         }
         return
     }

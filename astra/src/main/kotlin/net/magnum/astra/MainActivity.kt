@@ -171,6 +171,8 @@ fun Today(c: Codex, accent: Color, onRitual: (String) -> Unit) {
             KV("Agrippa square", c.planet["agrippa_table_square"]?.let { "${it}×$it, line ${c.planet["agrippa_table_line"]}, total ${c.planet["agrippa_table_total"]}" } ?: "")
         }
         Section("Sun's decan and angels", accent) {
+            // art skin: the painted faces of this decan, Picatrix and Agrippa side by side, each with its source
+            c.sunDecan?.name?.let { dn -> net.magnum.ui.DecanPaintings(dn.substringBefore(' '), when (dn.substringAfter(' ').trim()) { "II", "2" -> 2; "III", "3" -> 3; else -> 1 }, size = 132.dp) }
             c.sunDecan?.let { KV("Decan", "${it.name} · ruler ${it.ruler}"); KV("Tarot", it.tarot); KV("Shem pair", it.shem.joinToString(" · ")); KV("Goetia", "${it.goetiaDay} (day) / ${it.goetiaNight} (night)") }
             KV("Shem of the day", c.shemOfDay)
             c.sunDecan?.let { d -> val chk = remember(d.name) { runCatching { val e = AstroEngine(); val z = java.time.ZonedDateTime.now(e.place.zone)

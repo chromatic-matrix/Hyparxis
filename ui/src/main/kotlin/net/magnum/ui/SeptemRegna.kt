@@ -110,6 +110,7 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
             Text("The dragon round it bears $planet's glyph and its Latin name, ${Draco.LATIN[planet]}, in Theban letters along its back. " +
                 "The medallion's star and sides are written in ${SacredNames.HEBREW[planet]}, ${SacredNames.LATIN[planet]}: “${SacredNames.ENGLISH[planet]}”; its outer ring is the same name in Theban letters. ${SacredNames.SOURCE}", color = Dim, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 20.dp))
         } }
+        item(key = "paintings:$planet") { PlanetPaintings(planet, Modifier.padding(top = 4.dp)) }   // Agrippa's images of the planet, painted (art skin)
         val d = data
         if (d == null) { item { Text("Opening the realm…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         val (t, a, herbs) = d

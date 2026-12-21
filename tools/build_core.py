@@ -281,6 +281,35 @@ _kr='/home/claude/archive/mining/records/agent/ARCHIVE-BOOK-SOL-0016.json'
 if os.path.exists(_kr):
     for c in json.load(open(_kr))['correspondences']:
         if c.get('key','').startswith('kamea (magic square) rows'): x('INSERT OR REPLACE INTO kamea VALUES (?,?,?)',(c['entity'],c['value'],str(c.get('page',''))))
+# Correction (21 Dec 2026): the Mercury square as recorded from Rankine p. 40 is not a magic square. Rows 3 and 4 have two pairs of cells
+# exchanged: row 3 reads 41 23 22 44 48 19 18 45 and row 4 reads 32 34 35 29 25 38 39 28. Every row and column still sums to 260, but the
+# anti-diagonal (top right to bottom left) sums to 257, and it passes through row 4, column 5 (25 where 28 belongs). Whether the printed
+# page or the transcription carries the slip has not been re-read here. The traditional square (Agrippa, Three Books of Occult Philosophy
+# II.22, the table of Mercury) has 45 and 48 in row 3, columns 5 and 8, and 28 and 25 in row 4, columns 5 and 8; the two pairs are swapped
+# back to it below. The correction is applied only when the recorded rows are exactly the faulty ones, so a fixed record is left alone.
+_MERCURY_FAULTY = {2: [41,23,22,44,48,19,18,45], 3: [32,34,35,29,25,38,39,28]}
+_MERCURY_AGRIPPA = {2: [41,23,22,44,45,19,18,48], 3: [32,34,35,29,28,38,39,25]}
+_mr = db.execute("SELECT rows FROM kamea WHERE planet='Mercury'").fetchone()
+if _mr:
+    _g = [[int(v) for v in r.split()] for r in _mr[0].split('/')]
+    if all(_g[i] == v for i, v in _MERCURY_FAULTY.items()):
+        for i, v in _MERCURY_AGRIPPA.items(): _g[i] = v
+        x("UPDATE kamea SET rows=? WHERE planet='Mercury'", (' / '.join(' '.join(str(v) for v in r) for r in _g),))
+        print('kamea: Mercury rows 3-4 corrected to the traditional Agrippa square (cells r3c5 48->45, r3c8 45->48, r4c5 25->28, r4c8 28->25)')
+# Generator-time check: all seven kameas are true magic squares (numbers 1..n*n once each; every row, column and both diagonals sum to the
+# constant: Saturn 15, Jupiter 34, Mars 65, Sun 111, Venus 175, Mercury 260, Moon 369). The build stops if any is not.
+_KAMEA_CONST = {'Saturn': (3, 15), 'Jupiter': (4, 34), 'Mars': (5, 65), 'Sun': (6, 111), 'Venus': (7, 175), 'Mercury': (8, 260), 'Moon': (9, 369)}
+_kr_rows = dict(db.execute('SELECT planet, rows FROM kamea').fetchall())
+if os.path.exists(_kr):
+    assert set(_kr_rows) == set(_KAMEA_CONST), ('kamea: planets', sorted(_kr_rows))
+for _pl, _rows in _kr_rows.items():
+    _n, _k = _KAMEA_CONST[_pl]; _g = [[int(v) for v in r.split()] for r in _rows.split('/')]
+    assert len(_g) == _n and all(len(r) == _n for r in _g), (_pl, 'kamea shape')
+    assert sorted(v for r in _g for v in r) == list(range(1, _n * _n + 1)), (_pl, 'kamea numbers 1..n*n')
+    assert all(sum(r) == _k for r in _g), (_pl, 'kamea row sums', [sum(r) for r in _g])
+    assert all(sum(_g[i][j] for i in range(_n)) == _k for j in range(_n)), (_pl, 'kamea column sums')
+    assert sum(_g[i][i] for i in range(_n)) == _k and sum(_g[i][_n - 1 - i] for i in range(_n)) == _k, (_pl, 'kamea diagonals',
+        sum(_g[i][i] for i in range(_n)), sum(_g[i][_n - 1 - i] for i in range(_n)))
 # --- Tarot layers: Golden Serpent images/summaries (paraphrase), Golden Dawn Book T (DIV-0004, public domain, verbatim), Thoth titles.
 x('CREATE TABLE IF NOT EXISTS tarot_alt(card TEXT PRIMARY KEY, image TEXT, gs_name TEXT, gs_subtitle TEXT, gs_page INT, gs_note TEXT, gd_title TEXT, gd_meaning TEXT, gd_design TEXT, gd_sephirah TEXT, gd_angels TEXT, gd_text TEXT, gd_page TEXT, thoth TEXT)')
 _ta='/home/claude/magnum/core/data/tarot_alt.json'

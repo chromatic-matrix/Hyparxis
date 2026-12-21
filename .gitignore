@@ -8,6 +8,8 @@ arcana/src/main/assets/tarot/
 arcana/src/main/assets/scripts/
 arcana/src/main/assets/enochian/
 magus/src/main/assets/seals/
+# The owner's own talismans, amulets and sigil plates (copied in at build time; never in Git)
+suite/src/main/assets/my_talismans/
 # Signing keys and secrets
 signing/
 *.keystore

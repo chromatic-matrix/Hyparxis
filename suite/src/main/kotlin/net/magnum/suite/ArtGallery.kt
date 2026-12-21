@@ -54,6 +54,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
     remember { ArtSkin.ensure(ctx); 0 }
     val m = ArtSkin.manifest
     var open by remember { mutableStateOf<GalleryItem?>(null) }
+    val p2 = paintedIndex()   // the second painted batch (decans, planetary images, tool tiles, practice headers); art skin only
     open?.let { item -> BackHandler { open = null }; GalleryViewer(item) { open = null }; return }
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar("Sacred art gallery", if (m == null) "The art is not in this build" else "${m.works.size} museum works in the public domain · ${m.plates.size} plates painted for the app", Gold, back) }
@@ -85,6 +86,21 @@ fun ArtGalleryScreen(back: () -> Unit) {
                 row.forEach { p -> PlateThumb(p, Modifier.weight(1f), if (per == 3) 104.dp else 150.dp) { open = GalleryItem(p.key, p.path, p.credit, "", false, seal = p.key in seals) } }
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
+        // the second painted batch, each picture with its caption and the source it was painted from
+        if (p2 != null) listOf("decans", "planet_images", "tiles", "practice_headers").forEach { set ->
+            val list = p2.inSet(set); if (list.isEmpty()) return@forEach
+            item { GalleryHeading(p2.sets[set] ?: set) }
+            item { Text(p2.note + ".", Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) }
+            val per = if (set == "tiles") 3 else 2
+            list.chunked(per).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { pic -> val a = ArtAsset(pic.key, pic.path, pic.credit(p2.note), w = pic.w, h = pic.h)
+                    Column(Modifier.weight(1f)) {
+                        PlateThumb(a, Modifier.fillMaxWidth(), if (per == 3) 104.dp else 150.dp, title = if (set == "decans") pic.stream else pic.caption) {
+                            open = GalleryItem(pic.key, pic.path, a.credit, "", false) }
+                        Text(pic.caption, Modifier.padding(horizontal = 6.dp), fontSize = 10.5.sp, lineHeight = 13.sp, color = Soft, maxLines = 4)
+                        Text(pic.sourceLine, Modifier.padding(horizontal = 6.dp), fontSize = 10.sp, lineHeight = 12.sp, color = Dim, maxLines = 4) } }
+                repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
+        }
         val byCat = m.works.values.groupBy { it.category }.toSortedMap()
         byCat.forEach { (cat, works) ->
             item { GalleryHeading(m.categories[cat] ?: cat) }
@@ -104,13 +120,13 @@ private fun GalleryHeading(t: String) {
 
 /** A painted plate shown whole on the void, as a tile. */
 @Composable
-private fun PlateThumb(p: ArtAsset, modifier: Modifier, h: androidx.compose.ui.unit.Dp = 180.dp, onClick: () -> Unit) {
+private fun PlateThumb(p: ArtAsset, modifier: Modifier, h: androidx.compose.ui.unit.Dp = 180.dp, title: String = p.credit.title, onClick: () -> Unit) {
     val px = with(LocalDensity.current) { h.roundToPx() }
     val img by rememberArtImage(p.path, px, px)
     Column(modifier.padding(5.dp).clip(RoundedCornerShape(12.dp)).background(StyleBible.VoidBlack).clickable(onClick = onClick)
-        .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = p.credit.title }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = title }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(h), contentAlignment = Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
-        Text(p.credit.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 13.sp, maxLines = 1)
+        Text(title, color = Ink, fontFamily = ArtTitleFont, fontSize = 13.sp, maxLines = 1)
     }
 }
 

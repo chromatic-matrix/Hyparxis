@@ -512,6 +512,9 @@ fun EntityPage(core: CoreDb, id: String, onBack: () -> Unit, onEntity: (String) 
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(e.name, "${KIND_NAME[e.kind] ?: e.kind} · layer ${e.layer}", onBack = onBack) }
         item { EntryHero(e, core, dossier) }
+        // art skin: the painted faces of a decan (Picatrix and Agrippa side by side) and Agrippa's painted images of a planet
+        if (e.kind == "DEC") item { DecanPaintings(e.name.substringBefore(' '), when (e.name.substringAfter(' ').trim()) { "II", "2" -> 2; "III", "3" -> 3; else -> 1 }) }
+        if (e.kind == "PLA") item { PlanetPaintings(e.name) }
         // The 144 (Moone): the Shem angel's seal and psalm verse with its Goetia pair, or the spirit's enn with its Shem pair
         item { val ctx = androidx.compose.ui.platform.LocalContext.current
             when (e.kind) {

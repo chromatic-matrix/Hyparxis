@@ -505,7 +505,8 @@ fun hasMedallion(key: String): Boolean = artSkinOn() && ArtSkin.medallion(key) !
 
 /** A picture tile: the work cropped square-ish under a gradient scrim, a gilt edge, the title in the ornamental face and a line under it. */
 @Composable
-fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, mark: String = "", height: Dp = 176.dp, icon: String? = null) {
+fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, mark: String = "", height: Dp = 176.dp, icon: String? = null,
+            /** a painted tile picture (art/painted2/tiles) shown as the emblem in the corner, before [icon] */ emblemPath: String? = null) {
     // the tool's painted emblem (by [icon], else by title; "" for none) takes the glyph mark's corner
     val iconKey = if (icon == "") null else (icon ?: ArtSkin.toolIconKey(title))?.takeIf { ArtSkin.piece(it) != null }
     val w = ArtSkin.manifest?.works?.get(imageKey)
@@ -528,7 +529,10 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
                     androidx.compose.ui.geometry.CornerRadius(11.dp.toPx()), style = Stroke(0.8f * u))
             }
         }, contentAlignment = Alignment.BottomStart) {
-        if (iconKey != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { PaintedPiece(iconKey, 46.dp) }
+        if (emblemPath != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(58.dp).clip(RoundedCornerShape(8.dp))) {
+            val ep by rememberArtImage(emblemPath, with(LocalDensity.current) { 58.dp.roundToPx() }, with(LocalDensity.current) { 58.dp.roundToPx() })
+            ep?.let { Image(it, null, Modifier.size(58.dp), contentScale = ContentScale.Crop) } }
+        else if (iconKey != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { PaintedPiece(iconKey, 46.dp) }
         else if (mark.isNotBlank()) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(28.dp).background(VoidColor.copy(alpha = 0.7f), RoundedCornerShape(14.dp)),
             contentAlignment = Alignment.Center) { Text(mark, color = StyleBible.GoldLight, fontSize = 14.sp) }
         Column(Modifier.fillMaxWidth().padding(start = 11.dp, end = 11.dp, bottom = 10.dp, top = 40.dp)) {

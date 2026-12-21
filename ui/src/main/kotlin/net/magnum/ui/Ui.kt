@@ -183,7 +183,8 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
                     if (painted) IlluminatedTitle(title, 30.dp, Modifier.fillMaxWidth(), semantic = false) }
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
-            if (decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
+            // an open Workshop or Archive tool: its painted tile as the header picture (art skin), in place of the moment emblem
+            if (!ToolHeaderPicture(64.dp, Modifier.padding(start = 8.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
         }
         // at Rich and Maximal with the skin: the area's painted divider bar in place of the drawn flourish
         val paintedRule = decorOn() && ornamentDensity() >= OrnamentDensity.RICH && PaintedDivider(LocalArtArea.current, Modifier.padding(horizontal = 28.dp), 20.dp)

@@ -217,6 +217,9 @@ fun TodayScreen() {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) { net.magnum.ui.DecanDial(sign, di % 3 + 1, Gold, 64.dp); Text("Sun's decan", fontSize = 12.sp, color = Dim) } }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) { if (hasMedallion(c.dayRuler)) Medallion(c.dayRuler, 64.dp) else PlanetSeal(c.dayRuler, 64.dp); Text("Day of ${c.dayRuler}", fontSize = 12.sp, color = Dim) }
             }
+            // art skin: the painted faces of the Sun's decan (Picatrix and Agrippa side by side, captioned with their sources)
+            remember(now.toLocalDate()) { runCatching { AstroEngine().let { e -> e.decanIndex(e.time(now)) } }.getOrNull() }?.let { di ->
+                DecanPaintings(net.magnum.ui.ArtSkin.ZODIAC[di / 3].replaceFirstChar { it.uppercase() }, di % 3 + 1, Modifier.padding(bottom = 4.dp), 132.dp) }
             KV("Phase", "${m.phaseName}, ${m.illuminatedPercent}% lit")
             KV("Sign", "%.0f° %s".format(m.degreeInSign, m.sign) + " · mansion ${m.mansion} ${m.mansionName}")
             KV("Void", if (m.voidNow) "void of course now" + (m.void?.let { " until ${it.end.format(hm)}" } ?: "") else (m.void?.let { "next void ${it.start.format(hm)}" } ?: "not void"))

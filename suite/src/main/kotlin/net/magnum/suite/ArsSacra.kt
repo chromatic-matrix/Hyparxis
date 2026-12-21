@@ -227,6 +227,7 @@ private fun AsDecansTab(core: CoreDb) {
                 Text("$sign ${asRoman(no)} · ${(no - 1) * 10}°–${no * 10}° · decan ${streams.firstOrNull()?.idx ?: 0} of 36",
                     Modifier.padding(16.dp, 14.dp, 16.dp, 2.dp), color = Gold, fontSize = 16.sp, fontFamily = TitleFont)
             }
+            item(key = "paint$no") { DecanPaintings(sign, no) }   // art skin: the painted faces, Picatrix and Agrippa side by side
             items(streams, key = { "s:" + it.decanNo + ":" + it.stream }) { d ->
                 Section(d.stream, Gold) {
                     SelectionContainer { Column {

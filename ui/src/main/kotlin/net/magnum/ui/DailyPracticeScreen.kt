@@ -195,6 +195,7 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
                     item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
                         Text("Time you have:", color = Soft, fontSize = 13.sp, modifier = Modifier.align(Alignment.CenterVertically).padding(end = 6.dp))
                         DailyPractice.BUDGETS.forEach { b -> FilterChip(budget == b, { budget = b; DailyPracticeStore.setBudget(ctx, b) }, { Text("$b min") }, Modifier.padding(3.dp)) } } }
+                    item(key = "header:${set.name}") { PracticeHeaderPicture(if (set == DailyPractice.SetKind.BEDTIME) "bedtime" else "morning") }   // art skin
                     if (d == null) item { OuroborosLoader("Reading the day…") }
                     else {
                         item { Text("${set.label} set for ${DailyPractice.weekdayName(d.date.dayOfWeek)}, day of ${d.ruler}; the Moon is ${d.moonWords}. " +
@@ -213,6 +214,10 @@ fun DailyPracticeScreen(accent: Color, onBack: () -> Unit) {
         }
     }
 }
+
+/** The painted practice header for each kind of practice in the library (art/painted2/practice); kinds with no picture have none. */
+private val PRACTICE_HEADER = mapOf("prayer" to "prayer", "affirmation" to "affirmation", "autosuggestion" to "affirmation", "self_talk" to "affirmation",
+    "breath" to "breathwork", "meditation" to "meditation", "posture" to "yoga", "movement" to "qigong", "energy" to "qigong")
 
 @Composable
 private fun DpRow(it: DailyPractice.Item, minutes: String, why: String?, accent: Color, favourite: Boolean = false, onClick: () -> Unit) {
@@ -365,6 +370,8 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
         FlowRow(Modifier.padding(horizontal = 12.dp)) {
             FilterChip(kind == null, { kind = null; family = null }, { Text("All") }, Modifier.padding(2.dp))
             DailyPractice.KIND_LABEL.keys.filter { it in kinds }.forEach { k -> FilterChip(kind == k, { kind = if (kind == k) null else k; family = null }, { Text("${DailyPractice.kindLabel(k)} · ${kinds[k]}", fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        // art skin: the painted header of the chosen kind of practice
+        PracticeHeaderPicture(kind?.let { PRACTICE_HEADER[it] }, Modifier.padding(top = 4.dp))
         if (families.isNotEmpty()) { label("Family")
             FlowRow(Modifier.padding(horizontal = 12.dp)) { families.entries.sortedWith(compareBy({ it.key == "unclear" }, { it.key })).forEach { (f, n) ->
                 FilterChip(family == f, { family = if (family == f) null else f }, { Text("$f · $n", fontSize = 12.sp) }, Modifier.padding(2.dp)) } } }

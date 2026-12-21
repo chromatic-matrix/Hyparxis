@@ -81,7 +81,9 @@ fun HallHero(title: String, motto: String, n: Int) {
 fun EmblemTile(title: String, line: String, n: Int, mark: String, modifier: Modifier = Modifier, id: String? = null, onClick: () -> Unit) {
     // Art skin (ui ArtSkin.kt): a picture tile from the pack, chosen for the tool (by id, then title, then the area's own picture)
     if (artSkinOn()) { val w = ArtSkin.toolWork(id ?: title, LocalArtArea.current) ?: ArtSkin.toolWork(title, "workshop")
-        if (w != null) { ArtTile(w.key, title, line, onClick, modifier, mark, icon = id?.let { ArtSkin.toolIconKey(it) }); return } }
+        // the tool's own painted tile (batch 2) is its emblem where one exists for the id; otherwise the painted icon as before
+        val tile = toolTilePicture(id)
+        if (w != null) { ArtTile(w.key, title, line, onClick, modifier, mark, icon = id?.let { ArtSkin.toolIconKey(it) }, emblemPath = tile?.path); return } }
     // Each room is a lancet doorway (Portals.kt): its star of n points, its mark, a walking light and a gold flash on entry
     val walk by portalMotion()
     PortalDoor(Portal(title, line, mark, n.coerceAtLeast(3), onClick = onClick), Gold, walk, ((title.hashCode() and 0xffff) % 997) / 997f, modifier.padding(5.dp))
@@ -104,6 +106,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("angels", "Angels", "672 entries: find by name, planet, day or sign; the angel for a date", 8, "✧"),
     Tool("kemet", "Kemet", "Egyptian temple calendar, hours, ceremonies and Neteru from Clark", 9, "☥"),
     Tool("mined", "In your books", "Every mined name, table and correspondence by book, and where sources disagree", 12, "❦"),
+    Tool("mytalismans", "My talismans", "Your own talismans, amulets and sigil plates: gaze, wallpaper, and the statement sigil bench", 7, "✦"),
     Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
     Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
     Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
@@ -137,6 +140,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
     val back = { tool = null }
     tool?.let { id ->
         BackHandler { tool = null }
+        CompositionLocalProvider(LocalToolPicture provides id) {   // the tool's painted tile heads its screen (TopBar; art skin only)
         when (id) {
             "talisman" -> TalismanScreen(Gold, back)
             "circle" -> HeptameronCircleScreen(Gold, back)
@@ -150,6 +154,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "kemet" -> KemetScreen(back)
             "gallery" -> ArtGalleryScreen(back)
             "mined" -> MinedLibraryScreen(back)
+            "mytalismans" -> MyTalismansScreen(back)
             "cube" -> CubeOfSpaceScreen(Gold, back)
             "recite" -> RecitationScreen(Gold, back)
             "audio" -> AudioStudioScreen(Gold, back)
@@ -175,6 +180,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
                     Text("Open the full practice pages: habits, mantra counter, cycles, analytics, results ledger →", color = Gold, fontSize = 13.sp) }
                 Box(Modifier.weight(1f)) { net.magus.app.Observatory(act, refresh) } }
             else -> { tool = null }
+        }
         }
         return
     }

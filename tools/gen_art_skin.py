@@ -16,10 +16,14 @@ public domain / open access by its museum) and writes WebP assets plus art/manif
   pieces/     (with --painted, stage "pieces") the second painted set sliced from its sheets: painted icons, the 26 illuminated capitals
               (A-Z, verified by eye: the only lettering the app draws from art), scarabs, banners, dividers, seamless textures, Egyptian
               statuettes, archangel figures and zodiac medallions; contact sheets of every slice go to /tmp/art2_sheets/
+  painted2/   (stage "batch2"; --batch2 <dir>, or <painted>/batch2 when present) the second batch of painted pictures, each described in
+              prompts_batch2.json beside the folder: the 70 decan faces (Picatrix II.11 and Agrippa II.37 streams), the 17 planetary images
+              (Agrippa), the 48 tool tiles and the 8 practice headers. Trimmed to the painted object on its black ground, downscaled (longest
+              side 1024 px; tiles 384 px), WebP q82, and indexed in art/painted2.json with each picture's caption and source exactly as given
 Every asset keeps its provenance (source file, title, maker, date, museum, object URL) in the manifest.
 Nothing is invented: no lettering is added to any image; the works' own inscriptions are theirs.
 """
-import json, math, os, sys
+import json, math, os, re, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
@@ -824,6 +828,75 @@ def make_pieces(painted, out, man, preview):
     assert not missing, f"icons named but not cut: {missing}"
     assert all(("letter_" + c) in pieces for c in L_AM + L_NZ), "a letter is missing"
 
+# ---------------------------------------------------------------- batch 2: painted pictures for decans, planetary images, tools and practices
+
+BATCH2_SIZE = {"decans": 1024, "planet_images": 1024, "practice_headers": 1024, "tiles": 384}
+# WebP quality: 80 for the 1024 px pictures keeps the 143 under the 25 MB cap (82 came to 25.1 MB); 82 for the small tiles
+BATCH2_Q = {"decans": 80, "planet_images": 80, "practice_headers": 80, "tiles": 82}
+BATCH2_DIR = {"decans": "decans", "planet_images": "planets", "practice_headers": "practice", "tiles": "tiles"}
+BATCH2_LABELS = {"decans": "Decan faces (Picatrix and Agrippa)", "planet_images": "Images of the planets (Agrippa)", "tiles": "Tool tiles",
+                 "practice_headers": "Daily practice"}
+BATCH2_NOTE = "Painted for this app with an AI image model from the owner's account, 21 Dec 2026, from the description named; no lettering"
+BATCH2_CAP_MB = 25.0
+DECAN_KEY = re.compile(r"^decan_([a-z]+)_([123])_([a-z]+)$")
+PLANET_KEY = re.compile(r"^planetimage_([a-z]+)_(\d+)$")
+
+def trim_to_object(im, thr=28, pad=0.03):
+    """The painted object on its flat black ground: the square around the bright pixels' bounding box (rows and columns with more than
+    0.4% of their pixels over [thr]), with [pad] of margin; the whole image when nothing stands out."""
+    a = np.asarray(im, float).max(-1); h, w = a.shape
+    m = a > thr
+    rows = np.nonzero(m.sum(1) > 0.004 * w)[0]; cols = np.nonzero(m.sum(0) > 0.004 * h)[0]
+    if len(rows) == 0 or len(cols) == 0: return im
+    y0, y1, x0, x1 = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+    side = int(max(y1 - y0, x1 - x0) * (1 + 2 * pad)); cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    side = min(side, max(w, h))
+    l = int(round(cx - side / 2)); t = int(round(cy - side / 2))
+    out = Image.new("RGB", (side, side), (0, 0, 0)); out.paste(im.crop((max(0, l), max(0, t), min(w, l + side), min(h, t + side))), (max(0, -l), max(0, -t)))
+    return out
+
+def batch2_source_line(e):
+    """The caption's source line: "Painted from the description in <source>, <page>" for the pictures painted from a book's words; the tool
+    and practice pictures were composed from what the tool or practice does, and say so."""
+    if e["set"] in ("decans", "planet_images"): return f"Painted from the description in {e['source_work']}, {e['source_page']}"
+    return (e.get("note") or "Interface art; scene chosen from what it is for.").rstrip(".") + "."
+
+def make_batch2(bdir, prompts_path, out):
+    entries = {e["key"]: e for e in json.load(open(prompts_path))}
+    files = sorted(f for f in os.listdir(bdir) if os.path.splitext(f)[1].lower() in (".jpg", ".jpeg", ".png", ".webp"))
+    pics, unmatched = {}, []
+    import shutil; shutil.rmtree(os.path.join(out, "painted2"), ignore_errors=True)   # no stale pictures from an earlier run
+    for f in files:
+        key = os.path.splitext(f)[0]; e = entries.get(key)
+        if e is None or e.get("set") not in BATCH2_SIZE: unmatched.append(f); continue
+        S = BATCH2_SIZE[e["set"]]
+        im = trim_to_object(rgb(os.path.join(bdir, f)))
+        if max(im.size) > S: im = im.resize((S, S) if im.width == im.height else (round(im.width * S / max(im.size)), round(im.height * S / max(im.size))), Image.LANCZOS)
+        path = f"painted2/{BATCH2_DIR[e['set']]}/{key}.webp"; save_webp(im, os.path.join(out, path), BATCH2_Q[e["set"]])
+        p = {"path": path, "set": e["set"], "caption": e.get("caption", ""), "source_work": e.get("source_work", ""), "source_page": e.get("source_page", ""),
+             "stream": e.get("stream", ""), "source_line": batch2_source_line(e), "w": im.width, "h": im.height, "file": f}
+        m = DECAN_KEY.match(key)
+        if e["set"] == "decans":
+            assert m, f"decan key not understood: {key}"
+            p["sign"] = m.group(1).capitalize(); p["n"] = int(m.group(2))
+            assert p["sign"].lower() in ZODIAC, key
+        m = PLANET_KEY.match(key)
+        if e["set"] == "planet_images":
+            assert m and m.group(1) in PLANET_PLATES, f"planet key not understood: {key}"
+            p["planet"] = m.group(1).capitalize(); p["n"] = int(m.group(2))
+        if e["set"] == "tiles": p["tool"] = key[len("tile_"):]
+        if e["set"] == "practice_headers": p["practice"] = key[len("practice_"):]
+        pics[key] = p
+    sub = os.path.join(out, "painted2")
+    total = sum(os.path.getsize(os.path.join(dp, x)) for dp, _, fs in os.walk(sub) for x in fs) if os.path.isdir(sub) else 0
+    assert total / 1e6 <= BATCH2_CAP_MB, f"batch2: {total / 1e6:.1f} MB is over the {BATCH2_CAP_MB} MB cap"
+    idx = {"version": 1, "note": BATCH2_NOTE, "sets": BATCH2_LABELS, "pictures": pics, "unmatched": unmatched,
+           "streams": ["Picatrix", "Agrippa"]}   # the order streams are shown in; a third scheme is appended here when its pictures come
+    json.dump(idx, open(os.path.join(out, "painted2.json"), "w"), ensure_ascii=False, indent=1)
+    by = {}
+    for p in pics.values(): by[p["set"]] = by.get(p["set"], 0) + 1
+    print(f"batch2: {len(pics)} pictures {by}, {total / 1e6:.1f} MB; unmatched: {unmatched or 'none'}")
+
 def main():
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
     pack, out = sys.argv[1], sys.argv[2]
@@ -937,6 +1010,12 @@ def main():
         man["medallions"] = meds
     if painted and want("pieces"):
         make_pieces(painted, out, man, preview)
+    if want("batch2"):
+        bdir = sys.argv[sys.argv.index("--batch2") + 1] if "--batch2" in sys.argv else (os.path.join(painted, "batch2") if painted else None)
+        if bdir and os.path.isdir(bdir):
+            prompts = os.path.join(os.path.dirname(os.path.abspath(bdir)), "prompts_batch2.json")
+            if os.path.exists(prompts): make_batch2(bdir, prompts, out)
+            else: print("batch2: no prompts_batch2.json beside", bdir, "(skipped; the committed painted2 assets are kept)")
     if want("tiles") or want("gallery"):
         works = {}
         for k, m in by.items():

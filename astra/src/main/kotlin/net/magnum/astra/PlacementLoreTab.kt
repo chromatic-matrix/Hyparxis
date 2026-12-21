@@ -82,6 +82,8 @@ internal fun PlacementRow(r: PlacementLore.Reading, accent: Color) {
         TextButton({ open = !open }, contentPadding = PaddingValues(0.dp)) {
             Text(if (open) "Hide the explanation" else if (count > 0) "Explanation and your books' readings ($count from ${r.books.size} ${if (r.books.size == 1) "book" else "books"}) →" else "Explanation →", fontSize = 13.sp)
         }
+        // art skin: a decan placement ("decan:<Sign>:<n>") shows that face as painted, Picatrix and Agrippa side by side
+        p.keys.firstOrNull { it.startsWith("decan:") }?.split(':')?.takeIf { it.size == 3 }?.let { k -> k[2].toIntOrNull()?.let { n -> net.magnum.ui.DecanPaintings(k[1], n, size = 120.dp) } }
         if (open) LoreBody(r, accent)
         HorizontalDivider(Modifier.padding(top = 4.dp), color = Dim.copy(alpha = 0.25f))
     }

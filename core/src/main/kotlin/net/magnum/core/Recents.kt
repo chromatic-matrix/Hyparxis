@@ -151,7 +151,7 @@ object WhatsNew {
             "Lunar mansions: Robson's Arabic, Hindu and Chinese mansions beside Picatrix, Jackson and al-Buni, and the Moon's mansion now by his limits.")),
     )
     /** The newest tools, for the "New in this version" strip on Today: (Workshop tool id, title). "gallery" opens only once the Workshop has it. */
-    val NEW_TOOLS = listOf("plate" to "Sacred plate composer", "arssacra" to "Ars Sacra", "geolab" to "Sacred geometry lab", "sacarch" to "Sacred architecture",
+    val NEW_TOOLS = listOf("mytalismans" to "My talismans", "plate" to "Sacred plate composer", "arssacra" to "Ars Sacra", "geolab" to "Sacred geometry lab", "sacarch" to "Sacred architecture",
         "angels" to "Angels", "kemet" to "Kemet", "gallery" to "Sacred art gallery")
     /** Whether the strip shows: not dismissed for this version (a new version brings it back). */
     fun stripShows(dismissedFor: String?, current: String): Boolean = dismissedFor == null || rank(dismissedFor) < rank(current)
