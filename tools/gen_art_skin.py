@@ -13,6 +13,9 @@ public domain / open access by its museum) and writes WebP assets plus art/manif
   tiles/      512 px square crops of every work (picture tiles, gallery thumbnails)
   medallions/ circular crops of roundels with a thin modelled-gold ring, transparent outside
   gallery/    every work at 1400 px for the full-screen gallery (with the scrim it needs as a backdrop, in the manifest)
+  pieces/     (with --painted, stage "pieces") the second painted set sliced from its sheets: painted icons, the 26 illuminated capitals
+              (A-Z, verified by eye: the only lettering the app draws from art), scarabs, banners, dividers, seamless textures, Egyptian
+              statuettes, archangel figures and zodiac medallions; contact sheets of every slice go to /tmp/art2_sheets/
 Every asset keeps its provenance (source file, title, maker, date, museum, object URL) in the manifest.
 Nothing is invented: no lettering is added to any image; the works' own inscriptions are theirs.
 """
@@ -512,6 +515,315 @@ def make_painted_medallion(img, S=384):
     arr[..., 3] = alpha
     return Image.fromarray(arr.astype(np.uint8), "RGBA")
 
+# ---------------------------------------------------------------- painted sheets, second set (21 Dec 2026): sliced into pieces
+# Each sheet holds several items on black. They are found by connected components of non-black pixels (components closer than [gap] px
+# merged into one item), ordered in rows (top to bottom, then left to right, by the [rows] counts) and keyed by the table below, which was
+# written by eye from the sheets. [rect] lists replace detection where it fails. Every piece: transparent black ground with a soft edge.
+PIECES_NOTE = "Painted for this app with an AI image model from the owner's account, 21 Dec 2026"
+L_AM = list("ABCDEFGHIJKLM"); L_NZ = list("NOPQRSTUVWXYZ")
+SHEETS = {
+    "icons_tabs":   {"cat": "icons", "rows": [3, 3, 3], "size": 256, "holes": 1.0, "keys": [
+        ("sun_horizon", "Sun rising over the sea"), ("armillary", "Armillary sphere"), ("book", "Clasped book"),
+        ("pentagram", "Pentagram with compass"), ("temple", "Temple front"), ("eye", "Eye in a triangle of rays"),
+        ("key", "Key"), ("lamp", "Oil lamp"), ("lens", "Magnifying lens")]},
+    "icons_tools1": {"cat": "icons", "rows": [4, 4, 4, 4], "size": 256, "holes": 1.0, "keys": [
+        ("talisman_disc", "Talisman disc"), ("ritual_circle", "Ritual circle"), ("angel", "Angel at prayer"), ("scarab_icon", "Winged scarab"),
+        ("grid_tablet", "Square grid tablet"), ("cube", "Cube"), ("mouth", "Mouth with sound"), ("harp", "Harp"),
+        ("black_mirror", "Black mirror"), ("candle", "Candle"), ("chalice", "Chalice"), ("dagger", "Dagger"),
+        ("wand", "Wand"), ("pentacle", "Pentacle"), ("censer", "Censer"), ("bell", "Bell")]},
+    "icons_tools2": {"cat": "icons", "rows": [4, 4, 4, 4], "size": 256, "holes": 1.0, "keys": [
+        ("tarot", "Tarot card"), ("tree", "Fruiting tree"), ("hourglass", "Hourglass"), ("quill", "Quill and scroll"),
+        ("pyramid", "Stepped pyramid"), ("ankh", "Ankh"), ("owl", "Owl"), ("ouroboros", "Ouroboros"),
+        ("lotus", "Lotus"), ("crescent_star", "Crescent and star"), ("scales", "Scales"), ("crown", "Crown"),
+        ("rose", "Rose"), ("flaming_heart", "Flaming heart"), ("lightning", "Lightning"), ("labyrinth", "Labyrinth")]},
+    "letters_am":   {"cat": "letters", "rows": [4, 4, 4, 1], "size": 256, "tile": True, "keys": [("letter_" + c, "Illuminated capital " + c) for c in L_AM]},
+    "letters_nz":   {"cat": "letters", "rows": [4, 4, 4, 1], "size": 256, "tile": True, "keys": [("letter_" + c, "Illuminated capital " + c) for c in L_NZ]},
+    "scarab_sheet": {"cat": "scarabs", "rows": [3, 3, 3], "size": 512, "holes": 1.0, "thr": 12, "hull": 8, "keys": [
+        ("scarab_lapis", "Scarab in lapis lazuli"), ("scarab_turquoise", "Scarab in turquoise blue"), ("scarab_carnelian", "Scarab in carnelian"),
+        ("scarab_jasper", "Scarab in green stone"), ("scarab_gold", "Scarab in gold"), ("scarab_obsidian", "Scarab in black stone"),
+        ("scarab_amethyst", "Scarab in amethyst"), ("scarab_malachite", "Scarab in malachite"), ("scarab_winged", "Winged scarab pectoral")]},
+    "banners":      {"cat": "banners", "rows": [1, 1, 1, 1, 1], "width": 1024, "gap": 6, "keys": [
+        ("ribbon_parchment", "Parchment ribbon"), ("ribbon_lapis", "Lapis ribbon"), ("cartouche", "Cartouche"),
+        ("plate_marble", "Marble label plate"), ("plate_gold", "Gold label plate")]},
+    "dividers":     {"cat": "dividers", "rows": [1, 1, 1, 1, 1, 1], "width": 1024, "gap": 6, "keys": [
+        ("div_scroll", "Acanthus scroll with rosette"), ("div_lotus", "Lotus frieze"), ("div_knot", "Interlace band"),
+        ("div_wings", "Winged sun disc"), ("div_jewel", "Bar with lapis jewel"), ("div_laurel", "Laurel garland")]},
+    "gods_egypt":   {"cat": "deities", "rows": [3, 3, 3], "height": 512, "gap": 10, "bg_cols": 3, "thr": 10, "grow": 4, "keys": [
+        ("god_thoth", "Thoth"), ("god_isis", "Isis"), ("god_osiris", "Osiris"), ("god_horus", "Horus"), ("god_anubis", "Anubis"),
+        ("god_hathor", "Hathor"), ("god_maat", "Maat"), ("god_ra", "Ra"), ("god_sekhmet", "Sekhmet")]},
+    "archangels":   {"cat": "angels", "rows": [2, 2], "height": 512, "gap": 20, "keys": [
+        ("angel_sword", "Angel with sword and scales"), ("angel_lily", "Angel with lily and trumpet"),
+        ("angel_staff", "Angel with staff and fish"), ("angel_book", "Angel with book and flame")]},
+    "scarab_hero":  {"cat": "scarabs", "rows": [1], "size": 512, "gap": 40, "keys": [("scarab_hero", "Winged scarab with sun disc")]},
+    "scarab_hero2": {"cat": "scarabs", "rows": [1], "size": 512, "gap": 40, "keys": [("scarab_hero2", "Winged scarab with golden sun")]},
+}
+# Deities: the names a heading may carry (English, Greek-derived and the Egyptian forms Clark and the kemet tables use)
+DEITY_NAMES = {
+    "god_thoth": ["Thoth", "Djehuty", "Tehuti", "Djehuti", "Thot"], "god_isis": ["Isis", "Aset", "Auset", "Ast"], "god_osiris": ["Osiris", "Asar", "Ausar", "Wesir", "Usir"],
+    "god_horus": ["Horus", "Heru", "Hor", "Har"], "god_anubis": ["Anubis", "Anpu", "Inpu", "Anup"], "god_hathor": ["Hathor", "Het-Her", "Hethert", "Het-Heru", "Hwt-Hr"],
+    "god_maat": ["Maat", "Ma'at", "Ma’at", "Mayet"], "god_ra": ["Ra", "Re", "Ra-Horakhty", "Re-Horakhty"], "god_sekhmet": ["Sekhmet", "Sakhmet", "Sekhet"]}
+ZODIAC = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"]
+PLANET_PLATES = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"]
+# icon for each tool (Workshop and Archive ids, Grimoire titles), area tabs and the bar's own buttons; chosen by meaning
+TOOL_ICONS = {
+    "talisman": "talisman_disc", "circle": "ritual_circle", "telesmatic": "angel", "amulets": "scarab_icon", "plate": "grid_tablet",
+    "arssacra": "eye", "geolab": "labyrinth", "sacarch": "temple", "angels": "angel", "kemet": "ankh", "mined": "quill", "cube": "cube",
+    "recite": "mouth", "audio": "harp", "scrying": "black_mirror", "armillary": "armillary", "astrotools": "crescent_star", "practice": "candle",
+    "gallery": "rose", "regna": "crown", "spellbook": "book", "praesidium": "scarab_icon", "portae": "dagger", "habits": "hourglass", "counter": "bell",
+    "palace": "temple", "findhour": "hourglass", "timeline": "ouroboros", "graph": "tree", "florilegium": "lotus", "herbal": "rose", "seven": "sun_horizon",
+    "Kameas and sigils": "grid_tablet", "Scripts and runes": "quill",
+    "tables": "grid_tablet", "pd": "quill", "mylib": "book", "glossary": "book", "occsci": "crescent_star", "goetia": "pentacle", "sumerian": "pyramid",
+    "esoterica": "owl", "ledger": "scales", "concord": "lens", "variants": "scales", "study": "owl", "journal": "candle", "divjournal": "tarot",
+    "import": "key", "settings": "key",
+    "Seal gallery": "pentacle", "Runes": "quill", "Tree of Life": "tree", "Symbol atlas": "eye", "Magic squares": "grid_tablet", "44 pentacles": "pentacle",
+    "Olympic spirits": "angel", "Goetia": "pentacle", "Orphic hymns": "harp", "Tarot": "tarot", "Geomancy": "talisman_disc", "I Ching": "hourglass",
+    "Languages": "quill", "Dream journal": "crescent_star", "Statement sigil": "flaming_heart", "Materia": "chalice", "Skinner tables": "grid_tablet",
+    "Liber 777": "book", "Treasure-House": "crown", "My library": "book", "Scrying": "black_mirror", "Hebrew amulets": "scarab_icon",
+    "Daniel's almanac": "hourglass", "Heptameron circle": "ritual_circle", "Talismans for your chart": "talisman_disc", "Telesmatic image": "angel",
+    "Psalms": "harp", "Orphic hymns: two translations": "harp", "Cube of Space": "cube", "Orrery in 3D": "armillary", "Study": "owl",
+    "Daily recitations": "mouth", "Audio studio": "harp", "Divination journal": "tarot", "Spreads and readings": "tarot", "Astrology toolkit": "crescent_star",
+    "Armillary sphere": "armillary", "The Four Worlds": "tree", "Encyclopedia of Spirits": "angel", "Gods of Mesopotamia": "pyramid",
+    "Hekate's lunar month": "crescent_star", "Luck and games of chance": "key", "Both versions": "scales", "Figure Atlas": "eye", "Practice journal": "candle",
+    "Angel squares": "grid_tablet", "Talisman election": "hourglass", "Fifteen stars": "crescent_star", "Full texts": "quill", "Library concordance": "lens",
+    "The Psalter": "harp", "Watch and listen": "lamp", "Settings": "key",
+}
+AREA_ICONS = {"today": "sun_horizon", "cosmos": "armillary", "grimoire": "book", "workshop": "pentagram", "archive": "temple",
+              "search": "lens", "help": "lamp", "settings": "key"}
+
+def piece_provenance(title):
+    return {"source": "", "title": title, "maker": "", "date": "21 Dec 2026", "culture": "", "medium": "", "museum": "", "url": "",
+            "licence": PIECES_NOTE, "painted": True}
+
+def ground_by_rows(L, cols):
+    """The ground's brightness at every pixel: per row, the 35th percentile within each of [cols] vertical strips (items fill under a third of a row)."""
+    h, w = L.shape; bg = np.zeros_like(L)
+    for c in range(cols):
+        x0, x1 = c * w // cols, (c + 1) * w // cols
+        prof = np.percentile(L[:, x0:x1], 35, axis=1)
+        bg[:, x0:x1] = ndimage.uniform_filter1d(prof, 15)[:, None]
+    return bg
+
+def find_items(a, n, rows, thr, gap, bg_cols=0, grow=0):
+    """Bounding boxes and masks of the [n] items on a sheet, ordered by [rows]. thr: brightness over the ground; gap: merge distance."""
+    L = a.max(-1)
+    m = (L > ground_by_rows(L, bg_cols) + thr) if bg_cols else (L > thr)
+    m = ndimage.binary_opening(m, iterations=2)
+    m = ndimage.binary_closing(m, iterations=3)
+    big = ndimage.binary_dilation(m, iterations=gap)
+    lab, k = ndimage.label(big)
+    sizes = ndimage.sum(m, lab, range(1, k + 1))
+    order = np.argsort(sizes)[::-1][:n]
+    items = []
+    for i in order:
+        comp = (lab == i + 1) & m
+        ys, xs = np.nonzero(comp)
+        items.append({"mask": comp, "bbox": (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1), "cy": (ys.min() + ys.max()) / 2, "cx": (xs.min() + xs.max()) / 2})
+    items.sort(key=lambda it: it["cy"])
+    if grow:   # dark parts of an item (Anubis is black): pixels just over the ground, joined to the item, are added to it
+        low = ndimage.binary_closing((L > ground_by_rows(L, bg_cols) + grow) if bg_cols else (L > grow), iterations=2)
+        ll, _ = ndimage.label(low)
+        for it in items:
+            ids = np.unique(ll[it["mask"]]); ids = ids[ids > 0]
+            x0, y0, x1, y1 = it["bbox"]; box = np.zeros_like(low); box[max(0, y0 - 20):y1 + 20, max(0, x0 - 20):x1 + 20] = True
+            it["mask"] = it["mask"] | (np.isin(ll, ids) & box)
+            ys, xs = np.nonzero(it["mask"]); it["bbox"] = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    out = []; i = 0
+    for r in rows:
+        out += sorted(items[i:i + r], key=lambda it: it["cx"]); i += r
+    return out
+
+def cut_piece(a, it, pad=10, hole_frac=0.02, tile=False):
+    """The item as RGBA: its region (small enclosed holes filled, so dark inner work stays) on a transparent ground with a soft edge."""
+    x0, y0, x1, y1 = it["bbox"]; h, w = a.shape[:2]
+    x0, y0, x1, y1 = max(0, x0 - pad), max(0, y0 - pad), min(w, x1 + pad), min(h, y1 + pad)
+    sub = a[y0:y1, x0:x1]
+    if tile:   # an illuminated capital: a square tile, kept whole and opaque, trimmed of its edge pixel
+        return Image.fromarray(a[it["bbox"][1] + 2:it["bbox"][3] - 2, it["bbox"][0] + 2:it["bbox"][2] - 2].astype(np.uint8)).convert("RGBA")
+    m = it["mask"][y0:y1, x0:x1]
+    filled = ndimage.binary_fill_holes(m)
+    holes = filled & ~m
+    hl, hn = ndimage.label(holes)
+    if hn:
+        hs = ndimage.sum(holes, hl, range(1, hn + 1))
+        keep = np.isin(hl, [j + 1 for j, s in enumerate(hs) if s < hole_frac * m.shape[0] * m.shape[1]])
+        m = m | keep
+    al = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6)), float) / 255.0
+    L = sub.max(-1)
+    edge = al < 0.999
+    al = np.where(edge, al * np.clip((L - 8) / 40.0, 0, 1), al)        # the fringe keeps only lit pixels, so no dark halo
+    return Image.fromarray(np.dstack([sub, al * 255]).astype(np.uint8), "RGBA")
+
+def cut_round(a, S):
+    """A round medallion: the largest item (threshold over its own ground) cut as a circle with a soft edge, [S] px."""
+    L = a.max(-1); border = np.concatenate([L[:60, :60].ravel(), L[-60:, -60:].ravel(), L[:60, -60:].ravel(), L[-60:, :60].ravel()])
+    it = find_items(a, 1, [1], max(30.0, float(np.percentile(border, 99.9)) + 20), 4)[0]
+    x0, y0, x1, y1 = it["bbox"]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = max(x1 - x0, y1 - y0) / 2 * 0.995
+    im = Image.fromarray(a.astype(np.uint8)).crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((S, S), Image.LANCZOS).convert("RGBA")
+    yy, xx = np.mgrid[0:S, 0:S]; d = np.sqrt((xx - S / 2 + 0.5) ** 2 + (yy - S / 2 + 0.5) ** 2) / (S / 2)
+    arr = np.asarray(im, float).copy(); arr[..., 3] = np.clip((1.0 - d) / 0.02, 0, 1) * 255
+    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+
+def fit_piece(im, cfg):
+    if "size" in cfg:      # square: the item centred, its longer side to the size
+        S = cfg["size"]; sc = S / max(im.size)
+        im = im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
+        out = Image.new("RGBA", (S, S), (0, 0, 0, 0)); out.alpha_composite(im, ((S - im.width) // 2, (S - im.height) // 2)); return out
+    if "width" in cfg: sc = cfg["width"] / im.width
+    else: sc = cfg["height"] / im.height
+    return im.resize((max(1, round(im.width * sc)), max(1, round(im.height * sc))), Image.LANCZOS)
+
+def seamless(im, S=512):
+    """A tile that repeats without seams: the crop at S/2, mirrored into a 2x2 block."""
+    q = im.resize((S // 2, S // 2), Image.LANCZOS)
+    out = Image.new("RGB", (S, S))
+    out.paste(q, (0, 0)); out.paste(q.transpose(Image.FLIP_LEFT_RIGHT), (S // 2, 0))
+    out.paste(q.transpose(Image.FLIP_TOP_BOTTOM), (0, S // 2)); out.paste(q.transpose(Image.ROTATE_180), (S // 2, S // 2))
+    return out
+
+TEXTURES = [("tex_lapis", "Lapis lazuli", (0, 0)), ("tex_gold", "Gold leaf", (1, 0)), ("tex_marble", "Marble", (0, 1)), ("tex_parchment", "Parchment", (1, 1))]
+GOLD_LABEL = (0xE8, 0xBD, 0x73)       # gold_light: label text on dark grounds
+
+def texture_fill_alpha(tile, under, ink, target):
+    """The highest alpha at which [tile] laid over the [under] colour keeps [ink] text at [target] contrast (99.5th percentile pixel)."""
+    t = np.asarray(tile, float).reshape(-1, 3)
+    il = float(rel_lum(np.array(ink, float)))
+    best = 0.0
+    for al in np.arange(0.0, 1.001, 0.01):
+        comp = t * al + np.array(under, float) * (1 - al)
+        lum = rel_lum(comp)
+        worst = min(contrast(il, float(np.percentile(lum, 99.5))), contrast(il, float(np.percentile(lum, 0.5))))
+        if worst >= target: best = al
+        else: break
+    return round(float(best), 2)
+
+def make_pieces(painted, out, man, preview):
+    pieces = {}
+    def pfile(name):
+        for ext in (".jpg", ".png", ".webp", ".jpeg"):
+            p = os.path.join(painted, name + ext)
+            if os.path.exists(p): return p
+        return None
+    sheets_dir = "/tmp/art2_sheets"; os.makedirs(sheets_dir, exist_ok=True)
+    def contact(name, ims):
+        S = 200; cols = 4; rows_ = (len(ims) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * S, rows_ * (S + 24)), (70, 50, 90)); d = ImageDraw.Draw(sheet)
+        for i, (k, im) in enumerate(ims):
+            t = im.copy(); t.thumbnail((S - 8, S - 8)); x, y = (i % cols) * S, (i // cols) * (S + 24)
+            bg = Image.new("RGBA", (S, S), (70, 50, 90, 255)); bg.alpha_composite(t.convert("RGBA"), ((S - t.width) // 2, (S - t.height) // 2))
+            sheet.paste(bg.convert("RGB"), (x, y)); d.text((x + 4, y + S + 4), k, fill=(255, 255, 255))
+        sheet.save(os.path.join(sheets_dir, name + ".jpg"), quality=85)
+    for name, cfg in SHEETS.items():
+        p = pfile(name)
+        if p is None: print("pieces: missing", name); continue
+        a = np.asarray(rgb(p), float)
+        L = a.max(-1); border = np.concatenate([L[:60, :60].ravel(), L[-60:, -60:].ravel(), L[:60, -60:].ravel(), L[-60:, :60].ravel()])
+        thr = cfg.get("thr", max(30.0, float(np.percentile(border, 99.9)) + 20))
+        n = sum(cfg["rows"])
+        items = find_items(a, n, cfg["rows"], thr, cfg.get("gap", 14), cfg.get("bg_cols", 0), cfg.get("grow", 0))
+        assert len(items) == n, f"{name}: found {len(items)} of {n}"
+        ims = []
+        for j, it in enumerate(items[:cfg.get("hull", 0)]):
+            ys, xs = np.nonzero(it["mask"]); pts = np.stack([xs, ys], 1)
+            from scipy.spatial import ConvexHull
+            hull = pts[ConvexHull(pts).vertices]
+            hm = Image.new("L", (a.shape[1], a.shape[0]), 0); ImageDraw.Draw(hm).polygon([tuple(map(float, q)) for q in hull], fill=255)
+            it["mask"] = np.asarray(hm) > 0
+        for it, (key, title) in zip(items, cfg["keys"]):
+            im = fit_piece(cut_piece(a, it, hole_frac=cfg.get("holes", 0.02), tile=cfg.get("tile", False)), cfg)
+            path = f"pieces/{key}.webp"; save_webp(im, os.path.join(out, path), 84)
+            pieces[key] = {"path": path, "category": cfg["cat"], "w": im.width, "h": im.height, "sheet": name, **piece_provenance(title)}
+            ims.append((key, im))
+        contact(name, ims); print("pieces", name, len(ims), "thr", round(thr))
+    # banners: the text that sits on each (ivory under a void glaze, or warm-black ink under an ivory glaze), with the least glaze over the
+    # face (the middle of the banner, its own colour only, trim excluded) that keeps labels at 4.5:1 for the 0.5th and 99.5th percentile pixel
+    WARM_BLACK = (0x17, 0x12, 0x10)
+    for key, sel in [("ribbon_lapis", lambda p: p[:, 2] > p[:, 0] + 40), ("ribbon_parchment", lambda p: p.min(1) > 150),
+                     ("cartouche", lambda p: (p[:, 0] > p[:, 2] + 40) & (p.max(1) > 120)), ("plate_marble", lambda p: p.min(1) > 150),
+                     ("plate_gold", lambda p: (p[:, 0] > p[:, 2] + 40) & (p.max(1) > 120))]:
+        e = pieces.get(key)
+        if e is None: continue
+        im = np.asarray(Image.open(os.path.join(out, e["path"])).convert("RGBA"), float); h, w = im.shape[:2]
+        reg = im[int(h * 0.2):int(h * 0.8), int(w * 0.3):int(w * 0.7)]; px = reg[reg[..., 3] > 250][:, :3]; px = px[sel(px)]
+        best = None
+        for ink, glaze in [(IVORY, tuple(VOID)), (WARM_BLACK, IVORY)]:
+            il = float(rel_lum(np.array(ink, float)))
+            for s in np.arange(0, 0.91, 0.05):
+                lum = rel_lum(px * (1 - s) + np.array(glaze, float) * s)
+                c = min(contrast(il, float(np.percentile(lum, 99.5))), contrast(il, float(np.percentile(lum, 0.5))))
+                if c >= 4.5:
+                    if best is None or s < best[2]: best = (ink, glaze, round(float(s), 2), round(c, 2))
+                    break
+        assert best is not None, key
+        e["ink"] = "#%02X%02X%02X" % tuple(int(v) for v in best[0]); e["glaze"] = "#%02X%02X%02X" % tuple(int(v) for v in best[1]); e["alpha"] = best[2]
+        e["contrast"] = best[3]; e["caps"] = {"ribbon_lapis": 0.22, "ribbon_parchment": 0.24, "cartouche": 0.16, "plate_marble": 0.2, "plate_gold": 0.2}[key]
+        print("banner", key, e["ink"], "glaze", e["glaze"], e["alpha"], "contrast", e["contrast"])
+    # zodiac medallions (one per file)
+    ims = []
+    for z in ZODIAC:
+        p = pfile("zodiac_" + z)
+        if p is None: continue
+        im = cut_round(np.asarray(rgb(p), float), 320)
+        key = "zodiac_" + z; path = f"pieces/{key}.webp"; save_webp(im, os.path.join(out, path), 84)
+        pieces[key] = {"path": path, "category": "zodiac", "w": im.width, "h": im.height, **piece_provenance(z.capitalize() + " medallion")}
+        ims.append((key, im))
+    contact("zodiac", ims)
+    # textures: the four quadrants (cut inside the black cross), made seamless; with the fill alpha that keeps text legible
+    p = pfile("textures")
+    if p is not None:
+        src = rgb(p); W, H = src.size; ims = []
+        for key, title, (qx, qy) in TEXTURES:
+            m = 40; box = (qx * W // 2 + m, qy * H // 2 + m, (qx + 1) * W // 2 - m, (qy + 1) * H // 2 - m)
+            t = seamless(src.crop(box), 512)
+            path = f"pieces/{key}.webp"; save_webp(t, os.path.join(out, path), 80)
+            e = {"path": path, "category": "textures", "w": 512, "h": 512, **piece_provenance(title)}
+            if key in ("tex_lapis", "tex_gold"):
+                # over the void, under ivory body text (7:1) and gold labels (4.5:1): the lower of the two alphas
+                e["alpha"] = min(texture_fill_alpha(t, VOID, IVORY, TARGET), texture_fill_alpha(t, VOID, GOLD_LABEL, 4.5))
+                assert e["alpha"] > 0, key
+            if key == "tex_parchment":
+                # the parchment theme: ink (warm black #171210) on the parchment page (#E3C5A4) with the texture laid over it
+                e["alpha"] = texture_fill_alpha(t, (0xE3, 0xC5, 0xA4), (0x17, 0x12, 0x10), TARGET)
+            pieces[key] = e; ims.append((key, t)); print("texture", key, e.get("alpha"))
+        contact("textures", ims)
+    # plates: elements, temple and the seven planets (painted frames with a dark centre); the Tree plate whole, for the gallery
+    plates = man.get("plates", {}); ims = []
+    for name, key, title in [("plate_elements", "elements", "Plate of the four elements")] + \
+            [("plate_" + pl, "planet_" + pl, pl.capitalize() + " plate") for pl in PLANET_PLATES if pl != "saturn"]:
+        pp = pfile(name)
+        if pp is None: continue
+        r = make_painted_frame(rgb(pp))
+        if r is None: print("plate: no clear centre in", name); continue
+        im, hole, text, shape = r
+        if max(im.size) > 1000: sc = 1000 / max(im.size); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        path = f"plates/{key}.webp"; save_webp(im, os.path.join(out, path), 82)
+        plates[key] = {"path": path, "hole": hole, "text": text, "shape": shape, "w": im.width, "h": im.height, "category": "plates", **piece_provenance(title)}
+        bg = Image.new("RGBA", im.size, (70, 50, 90, 255)); bg.alpha_composite(im); d = ImageDraw.Draw(bg)
+        d.rectangle([text[0] * im.width, text[1] * im.height, text[2] * im.width, text[3] * im.height], outline=(0, 255, 0), width=4)
+        ims.append((key, bg)); print("plate", key, shape, text)
+    # the Tree plate's ten sockets sit 1, 2, 1, 2, 1, 2, 1 down the plate, which is not the Tree of Life's arrangement
+    # (1, 2, 2, 1, 2, 1, 1): the sephiroth cannot be laid in them faithfully, so it is shown whole in the gallery only
+    for name, key, title in [("plate_tree", "plate_tree", "Tree plate with ten sockets"), ("plate_temple", "plate_temple", "Temple plate")]:
+        pp = pfile(name)
+        if pp is None: continue
+        a = np.asarray(rgb(pp), float)
+        it = find_items(a, 1, [1], 30, 20)[0]
+        im = cut_piece(a, it, hole_frac=1.0)
+        sc = 1000 / max(im.size); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        path = f"pieces/{key}.webp"; save_webp(im, os.path.join(out, path), 82)
+        pieces[key] = {"path": path, "category": "plates", "w": im.width, "h": im.height, **piece_provenance(title)}
+        ims.append((key, im))
+    contact("plates", ims)
+    man["plates"] = plates
+    man["pieces"] = pieces
+    man["tool_icons"] = {k: v for k, v in TOOL_ICONS.items() if v in pieces}
+    man["area_icons"] = {k: v for k, v in AREA_ICONS.items() if v in pieces}
+    man["deity_names"] = {k: v for k, v in DEITY_NAMES.items() if k in pieces}
+    man["piece_categories"] = {"icons": "Icons", "letters": "Lettering", "scarabs": "Scarabs", "deities": "Deities", "angels": "Angels",
+                               "zodiac": "Zodiac", "planets": "Planets", "plates": "Plates", "banners": "Banners", "dividers": "Dividers", "textures": "Textures"}
+    missing = [v for v in set(TOOL_ICONS.values()) | set(AREA_ICONS.values()) if v not in pieces]
+    assert not missing, f"icons named but not cut: {missing}"
+    assert all(("letter_" + c) in pieces for c in L_AM + L_NZ), "a letter is missing"
+
 def main():
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
     pack, out = sys.argv[1], sys.argv[2]
@@ -623,6 +935,8 @@ def main():
             if preview:
                 bg = Image.new("RGBA", im.size, (40, 30, 60, 255)); bg.alpha_composite(im); bg.convert("RGB").save(os.path.join(preview, f"med_painted_{key}.jpg"))
         man["medallions"] = meds
+    if painted and want("pieces"):
+        make_pieces(painted, out, man, preview)
     if want("tiles") or want("gallery"):
         works = {}
         for k, m in by.items():

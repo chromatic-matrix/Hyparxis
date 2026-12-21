@@ -137,6 +137,10 @@ fun PortaeScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
             Spacer(Modifier.weight(1f)); FilterChip(align, { align = !align }, { Text(if (align) "Aligned" else "Align to room") }) } }
         item { Folio("${g.dir}: ${g.archangel}", g.colour, initiallyOpen = true, key = "gate") {
             SourceBadge("Regardie, The Golden Dawn: the Lesser Banishing Ritual of the Pentagram", "", "", accent)
+            // art skin: the element's painted medallion (fire and earth are painted) and the Kerub's sign
+            if (artSkinOn()) Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.Center) {
+                if (hasMedallion(g.element)) Medallion(g.element, 56.dp, Modifier.padding(horizontal = 6.dp))
+                SignMedallion(ArtSkin.ZODIAC.getOrNull(g.kerubSign), 56.dp, Modifier.padding(horizontal = 6.dp)) }
             KV("Archangel", "${g.archangel}  ${g.hebrew}"); KV("Divine name", "${g.name}  ${g.nameHebrew}"); KV("Element", g.element)
             KV("Kerub", "${g.kerub}  ${SIGN_GLYPHS[g.kerubSign]}"); KV("In the rite", "“${g.line}”")
             Text("The Kerubic signs follow the Golden Dawn's attribution of the four Holy Living Creatures; other traditions place the quarters differently.", fontSize = 12.sp, color = Dim)

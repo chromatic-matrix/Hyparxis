@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.withStyle
@@ -679,8 +680,12 @@ fun DropCapText(text: String, modifier: Modifier = Modifier, accent: Color = Gol
                 fontFamily: FontFamily? = BookFont, color: Color = Ink) {
     val deco = decorOn()
     if (!deco || text.length < 40 || !text[0].isLetter()) { Text(text, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontFamily = fontFamily); return }
-    val styled = remember(text, accent, fontSize) { buildAnnotatedString {
-        withStyle(SpanStyle(color = accent, fontSize = fontSize * 1.9f, fontFamily = TitleFont)) { append(text.substring(0, 1)) }
+    // the art skin: an A-Z initial is the painted illuminated capital (inline; the text keeps its first letter as the alternate text)
+    val painted = paintedInitialOn(text)
+    val styled = remember(text, accent, fontSize, painted) { buildAnnotatedString {
+        if (painted) appendInlineContent(PAINTED_INITIAL, text.substring(0, 1))
+        else withStyle(SpanStyle(color = accent, fontSize = fontSize * 1.9f, fontFamily = TitleFont)) { append(text.substring(0, 1)) }
         append(text.substring(1)) } }
-    Text(styled, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontFamily = fontFamily)
+    Text(styled, modifier, color = color, fontSize = fontSize, lineHeight = lineHeight, fontFamily = fontFamily,
+        inlineContent = if (painted) paintedInitialContent(if (fontSize.isSp) fontSize * 2.4f else 36.sp) else emptyMap())
 }

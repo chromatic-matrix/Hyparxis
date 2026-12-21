@@ -4,6 +4,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import net.magnum.ui.ArtManifest
 import net.magnum.ui.ArtMath
 import org.junit.Assert.*
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -62,5 +63,44 @@ class ArtSkinTest {
         val under = ArtMath.lumUnderScrim(Triple(128, 128, 128), Triple(9, 9, 11), 0.7f)
         assertTrue(ArtMath.contrast(ivory, under) >= 7.0)
         assertTrue(ArtMath.contrast(ivory, ArtMath.relLum(128, 128, 128)) < 7.0)
+    }
+
+    @Test fun titleLayoutFitsAndWraps() {
+        // "HYPARXIS": 8 tiles of 30 px fit 300 px on one line at full size
+        val (h1, l1) = ArtMath.titleLayout(listOf(8), 300f, 30f, 18f)
+        assertEquals(30f, h1, 0.01f); assertEquals(listOf(listOf(0)), l1)
+        // "SACRED ART GALLERY" (6, 3, 7) in 200 px: never wider than the box, at most two lines, words kept whole and in order
+        val (h2, l2) = ArtMath.titleLayout(listOf(6, 3, 7), 200f, 30f, 18f)
+        assertTrue(l2.size <= 2); assertEquals(listOf(0, 1, 2), l2.flatten())
+        l2.forEach { line -> val w = line.sumOf { listOf(6, 3, 7)[it] } * h2 + (line.size - 1) * 0.4f * h2; assertTrue(w <= 200.5f) }
+        // a word too long for the width at the smallest size shrinks to fit
+        val (h3, _) = ArtMath.titleLayout(listOf(20), 100f, 30f, 18f); assertEquals(5f, h3, 0.01f)
+    }
+
+    @Test fun deityNamesMatchTheBooksSpellings() {
+        val names = mapOf("god_thoth" to listOf("Thoth", "Djehuty", "Djehuti"), "god_isis" to listOf("Isis", "Aset", "Auset"), "god_hathor" to listOf("Hathor", "Het-Her"),
+            "god_horus" to listOf("Horus", "Heru"), "god_maat" to listOf("Maat"), "god_sekhmet" to listOf("Sekhmet"), "god_ra" to listOf("Ra"))
+        assertEquals("god_thoth", ArtMath.matchName("Djehuti", names)); assertEquals("god_isis", ArtMath.matchName("Auset", names))
+        assertEquals("god_hathor", ArtMath.matchName("Het-Her", names)); assertEquals("god_horus", ArtMath.matchName("Younger Heru", names))
+        assertEquals("god_sekhmet", ArtMath.matchName("Sekhmet-Bast", names)); assertEquals("god_ra", ArtMath.matchName("Ra", names))
+        assertNull(ArtMath.matchName("Maa", names)); assertNull(ArtMath.matchName("Nebt-Het", names)); assertNull(ArtMath.matchName("Khonshu Neferhotep", names))
+    }
+
+    /** The manifest the generator wrote: every capital, the icons named, and fills and banners within the contrast it proved. */
+    @Test fun secondPaintedSetKeepsItsContrast() {
+        val f = java.io.File("../ui/src/main/assets/art/manifest.json"); assumeTrue(f.exists())
+        val m = ArtManifest.parse(f.readText())
+        ('A'..'Z').forEach { assertTrue("letter $it", m.pieces.containsKey("letter_$it")) }
+        m.toolIcons.values.forEach { assertTrue(it, m.pieces.containsKey(it)) }
+        listOf("tex_lapis", "tex_gold").forEach { k -> val a = m.pieces.getValue(k).alpha
+            // the runtime fill never exceeds the alpha at which the generator found 7:1 for ivory body text and 4.5:1 for gold labels
+            assertTrue("$k alpha $a", a >= net.magnum.ui.TEXTURE_MAX_ALPHA) }
+        // and over the void, the lapis ground at that alpha keeps ivory at 7:1 (a mid lapis, #2B3E87, standing for the texture)
+        val ivory = ArtMath.relLum(0xF3, 0xEA, 0xD3)
+        assertTrue(ArtMath.contrast(ivory, ArtMath.lumUnderScrim(Triple(9, 9, 11), Triple(0x2B, 0x3E, 0x87), net.magnum.ui.TEXTURE_MAX_ALPHA)) >= 7.0)
+        // banner ink on its glazed face: 4.5:1 at the 0.5th and 99.5th percentile pixel, as recorded
+        val b = org.json.JSONObject(f.readText()).getJSONObject("pieces")
+        listOf("ribbon_lapis", "cartouche").forEach { k -> assertTrue(k, b.getJSONObject(k).getDouble("contrast") >= 4.5) }
+        assertEquals("#F3EAD3", m.pieces.getValue("ribbon_lapis").ink)
     }
 }

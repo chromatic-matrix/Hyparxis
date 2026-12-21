@@ -151,7 +151,9 @@ private fun StarRow(s: FixedStars.Star, today: Pair<Double, Double>?, texts: Lis
     val ctx = LocalContext.current
     var open by rememberSaveable("star|${s.id}") { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
-        Text(s.name + (if (s.bayer.isNotBlank()) " · ${s.bayer}" else ""), color = accent, fontSize = 15.sp, fontFamily = TitleFont)
+        Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {   // art skin: the medallion of the sign the star stands in today
+            today?.let { t -> PaintedPiece(ArtSkin.zodiacKeyAt(t.first), 30.dp, modifier = Modifier.padding(end = 8.dp)) }
+            Text(s.name + (if (s.bayer.isNotBlank()) " · ${s.bayer}" else ""), color = accent, fontSize = 15.sp, fontFamily = TitleFont) }
         Text(listOfNotNull(today?.let { "today ${Natal.format(it.first)}" } ?: "no 1920 longitude in the record", s.lon1920Text.takeIf { it.isNotBlank() }?.let { "1920: $it" },
             s.magnitude.takeIf { it.isNotBlank() }?.let { "mag. $it" }, s.nature.takeIf { it.isNotBlank() }?.let { "nature $it" }).joinToString(" · "), fontSize = 12.sp, color = Soft)
         if (orbLabel != null) Text("Orb: $orbLabel", fontSize = 12.sp, color = Dim)

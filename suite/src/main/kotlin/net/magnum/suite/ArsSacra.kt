@@ -217,6 +217,7 @@ private fun AsDecansTab(core: CoreDb) {
                 AS_SIGNS.forEach { s -> FilterChip(sign == s, { sign = s }, { Text(s, fontSize = 12.sp) }, Modifier.padding(2.dp)) }
             }
         }
+        item(key = "medallion") { Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) { SignMedallion(sign, 96.dp) } }   // art skin
         item(key = "note") {
             Text("Each stream is its own card: the rulers by scheme, then Picatrix II.11, Agrippa II.37 and the Liber Hermetis. The images are paraphrased by the lab and are never blended.",
                 Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = Dim, fontSize = 12.sp)

@@ -126,12 +126,19 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     val decoMod = if (!deco || framed) Modifier else if (temple) Modifier.aediculeFrame(accent, 18.dp, way) else if (plate) Modifier.plateFrame(accent, 18.dp, level, way)
         else if (corners != null) Modifier.cornerPieces(corners, accent, 18.dp, level = level, colourway = way) else Modifier
     val pad = if (framed) androidx.compose.foundation.layout.PaddingValues(artFramePadding(artBorder)) else if (temple) AediculePadding else androidx.compose.foundation.layout.PaddingValues(16.dp)
+    // second painted set: at Rich and Maximal the heading sits on the painted lapis ribbon (the same words, in the ink the generator checked)
+    // and the card takes a faint lapis texture; both only when their pieces are in this build
+    val ribbon = artSkinOn() && decorOn() && level >= OrnamentDensity.RICH && ArtSkin.piece("ribbon_lapis") != null
+    val texture = if (ribbon) Modifier.artTexture("tex_lapis", shape) else Modifier
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).then(artMod).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
-        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
+        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).then(texture).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
+            if (ribbon) ArtBanner("ribbon_lapis", Modifier.padding(bottom = 2.dp), 38.dp) {
+                Text(title.uppercase(), color = artBannerInk("ribbon_lapis") ?: titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp) }
+            else {
             Text(title.uppercase(), color = titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)
-            Flourish(titleColor, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
+            Flourish(titleColor, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false) }
             Spacer(Modifier.height(8.dp)); CompositionLocalProvider(LocalPlate provides false, LocalArtPlate provides false) { content() }
         }
     }
@@ -170,12 +177,17 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
             Column(Modifier.weight(1f)) {
-                Text(title, color = Ink, fontSize = 22.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp)
+                // the title in the painted illuminated capitals when it is all letters (the plain title stays, hidden, for search, tests and TalkBack)
+                val painted = illuminatedTitleOn(title)
+                Box { Text(title, Modifier.hiddenIf(painted), color = Ink, fontSize = 22.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp)
+                    if (painted) IlluminatedTitle(title, 30.dp, Modifier.fillMaxWidth(), semantic = false) }
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
             if (decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
         }
-        if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
+        // at Rich and Maximal with the skin: the area's painted divider bar in place of the drawn flourish
+        val paintedRule = decorOn() && ornamentDensity() >= OrnamentDensity.RICH && PaintedDivider(LocalArtArea.current, Modifier.padding(horizontal = 28.dp), 20.dp)
+        if (!paintedRule) { if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) }
         Spacer(Modifier.height(6.dp))
     }
     }

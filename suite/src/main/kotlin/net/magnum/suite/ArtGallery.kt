@@ -38,7 +38,10 @@ import androidx.compose.ui.unit.sp
 import net.magnum.ui.*
 
 /** What the gallery's viewer shows: a museum work, or a plate painted for the app. */
-private data class GalleryItem(val key: String, val path: String, val credit: ArtCreditInfo, val culture: String, val isWork: Boolean)
+private data class GalleryItem(val key: String, val path: String, val credit: ArtCreditInfo, val culture: String, val isWork: Boolean, val seal: Boolean = false)
+
+/** The second painted set's categories in the gallery, in order (manifest piece_categories gives the headings). */
+private val PIECE_ORDER = listOf("icons", "letters", "scarabs", "deities", "angels", "zodiac", "planets", "plates", "banners", "dividers", "textures")
 
 /**
  * The sacred art gallery (Workshop): every work of the art skin by category, and the plates painted for the app.
@@ -58,19 +61,36 @@ fun ArtGalleryScreen(back: () -> Unit) {
         item { Text("The pictures behind the app's look. The museum works were placed in the public domain by their museums (The Metropolitan Museum of Art Open Access, CC0; the Art Institute of Chicago). " +
             "The plates were painted for this app with an AI image model, without lettering. Tap a picture to see it whole, read where it comes from, or set it behind a tab.",
             Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim) }
-        if (m.plates.isNotEmpty()) {
+        if (m.plates.values.any { it.category != "plates" }) {
             item { GalleryHeading("Painted for this app") }
-            val plates = m.plates.values.toList()
+            val plates = m.plates.values.filter { it.category != "plates" }
             plates.chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
                 row.forEach { p -> PlateThumb(p, Modifier.weight(1f)) { open = GalleryItem(p.key, p.path, p.credit, "", false) } }
                 if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
+        }
+        // the second painted set (21 Dec 2026), by category, each with its provenance line; the planets are the painted medallions,
+        // the plates the second set's (round centres) with the Tree and Temple plates shown whole
+        val seals = sealStoneKeys().toSet() + "scarab_hero"
+        PIECE_ORDER.forEach { cat ->
+            val list = when (cat) {
+                "planets" -> m.medallions.values.filter { it.key.startsWith("painted_") }
+                "plates" -> m.plates.values.filter { it.category == "plates" } + m.pieces.values.filter { it.category == "plates" }
+                else -> m.pieces.values.filter { it.category == cat }
+            }.sortedBy { it.key }
+            if (list.isEmpty()) return@forEach
+            item { GalleryHeading(m.pieceCategories[cat] ?: cat.replaceFirstChar { it.uppercase() }) }
+            item { Text(list.first().credit.licence.substringBefore(";") + ".", Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) }
+            val per = if (cat in setOf("icons", "letters", "zodiac", "scarabs", "planets")) 3 else 2
+            list.chunked(per).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { p -> PlateThumb(p, Modifier.weight(1f), if (per == 3) 104.dp else 150.dp) { open = GalleryItem(p.key, p.path, p.credit, "", false, seal = p.key in seals) } }
+                repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         val byCat = m.works.values.groupBy { it.category }.toSortedMap()
         byCat.forEach { (cat, works) ->
             item { GalleryHeading(m.categories[cat] ?: cat) }
             works.sortedWith(compareByDescending<ArtWork> { it.hero }.thenBy { it.credit.title }).chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
                 row.forEach { w -> ArtTile(w.key, w.credit.title, listOf(w.credit.maker, w.credit.date).filter { it.isNotBlank() }.joinToString(", "),
-                    { open = GalleryItem(w.key, w.gallery, w.credit, w.credit.culture, true) }, Modifier.weight(1f), height = 150.dp) }
+                    { open = GalleryItem(w.key, w.gallery, w.credit, w.credit.culture, true) }, Modifier.weight(1f), height = 150.dp, icon = "") }
                 if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
         }
         item { Spacer(Modifier.height(24.dp)) }
@@ -84,12 +104,12 @@ private fun GalleryHeading(t: String) {
 
 /** A painted plate shown whole on the void, as a tile. */
 @Composable
-private fun PlateThumb(p: ArtAsset, modifier: Modifier, onClick: () -> Unit) {
-    val px = with(LocalDensity.current) { 180.dp.roundToPx() }
+private fun PlateThumb(p: ArtAsset, modifier: Modifier, h: androidx.compose.ui.unit.Dp = 180.dp, onClick: () -> Unit) {
+    val px = with(LocalDensity.current) { h.roundToPx() }
     val img by rememberArtImage(p.path, px, px)
     Column(modifier.padding(5.dp).clip(RoundedCornerShape(12.dp)).background(StyleBible.VoidBlack).clickable(onClick = onClick)
         .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = p.credit.title }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.fillMaxWidth().height(180.dp), contentAlignment = Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
+        Box(Modifier.fillMaxWidth().height(h), contentAlignment = Alignment.Center) { img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } }
         Text(p.credit.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 13.sp, maxLines = 1)
     }
 }
@@ -126,6 +146,9 @@ private fun GalleryViewer(item: GalleryItem, close: () -> Unit) {
                 if (note.isNotBlank()) Text(note, fontSize = 12.sp, color = Gold)
                 if (!ArtSkin.switchedOn) Text("The art skin is off: switch it on in Settings → Look and feel to see backdrops.", fontSize = 12.sp, color = Dim)
             }
+            if (item.seal) {   // a scarab: choose it as the seal stone shown in the Amulets tool (decoration only)
+                val chosen = (ArtSkin.seal.ifBlank { "scarab_hero" }) == item.key
+                FilterChip(chosen, { ArtSkin.setSeal(ctx, if (item.key == "scarab_hero") "" else item.key) }, { Text(if (chosen) "Your seal stone" else "Use as seal stone") }, Modifier.padding(top = 6.dp)) }
             TextButton(close) { Text("Close") }
         }
     }

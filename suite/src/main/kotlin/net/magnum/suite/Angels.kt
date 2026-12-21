@@ -81,6 +81,7 @@ fun AngelsScreen(back: () -> Unit) {
         } else if (openId != 0) {
             AngPage(core, d, openId, showFlagged) { openId = it }
         } else {
+            AngelsHeaderArt()   // art skin: four painted archangel figures, unlabelled (the paintings are generic)
             ScrollableTabRow(tab, edgePadding = 8.dp, containerColor = Color.Transparent) {
                 ANG_TABS.forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t) }) }
             }

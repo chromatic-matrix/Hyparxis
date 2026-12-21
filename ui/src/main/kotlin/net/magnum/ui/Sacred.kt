@@ -90,6 +90,8 @@ fun GuillocheBand(accent: Color, modifier: Modifier = Modifier, height: Dp = 10.
 /** A chapter divider: two fading rules meeting a small eight-rayed rosette. */
 @Composable
 fun EngravedDivider(accent: Color, modifier: Modifier = Modifier) {
+    // the art skin at Rich and Maximal: the area's painted divider bar instead
+    if (decorOn() && ornamentDensity() >= OrnamentDensity.RICH && PaintedDivider(LocalArtArea.current, modifier, 20.dp)) return
     Canvas(modifier.fillMaxWidth().height(16.dp)) {
         val c = Offset(size.width / 2, size.height / 2); val r = size.height * 0.42f
         drawLine(Brush.horizontalGradient(listOf(Color.Transparent, accent), 0f, c.x - r * 1.6f), Offset(0f, c.y), Offset(c.x - r * 1.6f, c.y), 1.1f)

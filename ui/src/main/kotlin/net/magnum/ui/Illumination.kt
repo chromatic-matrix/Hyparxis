@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -293,10 +294,12 @@ fun rubricPrefix(text: String, rubric: Color): AnnotatedString {
 fun IlluminatedText(text: String, modifier: Modifier = Modifier, accent: Color = Gold, fontSize: TextUnit = 16.sp, lineHeight: TextUnit = TextUnit.Unspecified,
                     fontFamily: FontFamily? = BookFont, color: Color = Ink, initial: Boolean = true, fillers: Boolean = true) {
     val latin = remember(text) { latinStart(text) }
-    val cap = initial && latin && text.length >= 40 && text[0].isLetter()
+    val painted = initial && paintedInitialOn(text)      // the art skin: an A-Z initial is the painted capital, laid inline
+    val cap = initial && latin && text.length >= 40 && text[0].isLetter() && !painted
     val title = TitleFont
-    val styled = remember(text, fontSize, cap, title) { buildAnnotatedString {
-        if (cap) { withStyle(SpanStyle(color = StyleBible.GoldLight, fontSize = fontSize * 2.1f, fontFamily = title, letterSpacing = 0.32.em)) { append(text.substring(0, 1)) }; append(text.substring(1)) }
+    val styled = remember(text, fontSize, cap, title, painted) { buildAnnotatedString {
+        if (painted) { appendInlineContent(PAINTED_INITIAL, text.substring(0, 1)); append(text.substring(1)) }
+        else if (cap) { withStyle(SpanStyle(color = StyleBible.GoldLight, fontSize = fontSize * 2.1f, fontFamily = title, letterSpacing = 0.32.em)) { append(text.substring(0, 1)) }; append(text.substring(1)) }
         else append(text) } }
     var layout by remember(text) { mutableStateOf<TextLayoutResult?>(null) }
     val way = currentColourway(); val rubric = Rubric; val lapis = LapisAccent; val enamel = StyleBible.LapisBlue
@@ -339,7 +342,8 @@ fun IlluminatedText(text: String, modifier: Modifier = Modifier, accent: Color =
             drawPath(ground, enamel); pen.stroke(this, frame); pen.fill(this, leaves); pen.fill(this, beads)
             drawPath(rules, ruleCol, style = hair); drawPath(barsR, rubricCol); drawPath(barsL, lapisCol)
         }
-    }, color = color, fontSize = fontSize, lineHeight = lineHeight, fontFamily = fontFamily, onTextLayout = { layout = it })
+    }, color = color, fontSize = fontSize, lineHeight = lineHeight, fontFamily = fontFamily, onTextLayout = { layout = it },
+        inlineContent = if (painted) paintedInitialContent(if (fontSize.isSp) fontSize * 2.6f else 40.sp) else emptyMap())
 }
 
 private data class Quad(val a: Float, val b: Float, val c: Float, val d: Float)

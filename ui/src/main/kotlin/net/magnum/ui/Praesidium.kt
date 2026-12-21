@@ -49,6 +49,7 @@ fun PraesidiumScreen(accent: Color = Color(0xFFB9C8E8), onMesopotamia: () -> Uni
     var bestFirst by rememberSaveable { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Praesidium", "Protection, warding and cleansing · as the book gives them", onBack = onBack) }
+        item { Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { PaintedPiece("scarab_hero2", 150.dp, 120.dp) } }   // art skin: the winged scarab as the protection emblem
         item {
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).clip(RoundedCornerShape(topStart = 70.dp, topEnd = 70.dp, bottomStart = 10.dp, bottomEnd = 10.dp))
                 .background(Brush.verticalGradient(listOf(Lapis, Obsidian))).damask(accent, 0.07f, 30f)

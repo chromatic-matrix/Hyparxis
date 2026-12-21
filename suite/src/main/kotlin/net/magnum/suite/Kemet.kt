@@ -100,6 +100,7 @@ fun KemetScreen(back: () -> Unit) {
             g != null -> d.deities.firstOrNull { it.id == g }?.let { KmDeityPage(core, it) } ?: EmptyLine("This Neter is not in the record.")
             tb != null -> d.tables.firstOrNull { it.id == tb }?.let { KmTablePage(it) } ?: EmptyLine("This table is not in the record.")
             else -> {
+                KemetHeaderArt()   // art skin: the nine painted Neteru with the winged scarab (decorative)
                 ScrollableTabRow(tab, edgePadding = 8.dp, containerColor = Color.Transparent) {
                     KM_TABS.forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t) }) }
                 }
@@ -561,10 +562,13 @@ private fun KmNeteruTab(d: Kemet.Data, openDeity: (Int) -> Unit) {
         }
         if (list.isEmpty()) item(key = "empty") { EmptyLine("No Neter in the record matches \"${q.trim()}\".") }
         items(list, key = { "g" + it.id }) { g ->
-            Column(Modifier.fillMaxWidth().clickable { openDeity(g.id) }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+            Row(Modifier.fillMaxWidth().clickable { openDeity(g.id) }.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                DeityStatue(g.name, 52.dp, Modifier.padding(end = 10.dp))   // art skin: the painted statuette for the nine Neteru painted
+                Column(Modifier.weight(1f)) {
                 Text(g.name, color = Ink, fontSize = 15.sp)
                 Text(listOf(g.family, listOf(g.principle, g.function).filter { it.isNotBlank() }.joinToString(" / "), g.sources).filter { it.isNotBlank() }.joinToString(" · "),
                     color = Soft, fontSize = 12.sp, maxLines = 2)
+                }
             }
         }
     }
@@ -583,7 +587,9 @@ private fun KmDeityPage(core: CoreDb, g: Kemet.Deity) {
         item(key = "head") {
             OrnateWrap(Gold, Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
                 SelectionContainer { Column(Modifier.padding(12.dp)) {
-                    Text(g.name, color = Ink, fontSize = 22.sp, fontFamily = TitleFont)
+                    // art skin: the painted statuette above, and the name on the painted cartouche (ink checked at 4.5:1 by the generator)
+                    DeityStatue(g.name, 200.dp, Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp))
+                    ArtBanner("cartouche", height = 52.dp) { Text(g.name, color = artBannerInk("cartouche") ?: Ink, fontSize = 22.sp, fontFamily = TitleFont) }
                     Text("Named in: ${g.sources} · " + Kemet.pageLabel(g.page, g.bookPage), color = Soft, fontSize = 12.sp)
                 } }
             }

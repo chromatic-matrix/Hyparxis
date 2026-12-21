@@ -50,7 +50,9 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
         if (j == null) { Text("Chart data not in this build.", Modifier.padding(16.dp)); return@Column }
         OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Search") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } })
         LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
-            items(rows.filter { q.isBlank() || it.toString().contains(q, true) }.take(400)) { o -> Section(title(tabs[tab].first, o), accent) { fields(tabs[tab].first, o)
+            items(rows.filter { q.isBlank() || it.toString().contains(q, true) }.take(400)) { o -> Section(title(tabs[tab].first, o), accent) {
+                o.optString("sign").takeIf { it.isNotBlank() }?.let { sg -> SignMedallion(SIGN[sg] ?: sg, 44.dp) }   // art skin: the sign's medallion heads the entry
+                fields(tabs[tab].first, o)
                 interpKey(tabs[tab].first, o)?.let { k -> interp?.optJSONObject(k) }?.let { e -> InterpBlock(e, accent) }
                 if (tabs[tab].first == "lots") o.optString("name").takeIf { it.isNotBlank() }?.let { LotBooksBlock(it, accent) } } }
             if (tabs[tab].first == "asteroids") item { Text("Asteroid names and signs lost in the astro-seek export are marked unreadable; the astro.com sheets are complete.", Modifier.padding(16.dp), fontSize = 12.sp, color = Dim) }

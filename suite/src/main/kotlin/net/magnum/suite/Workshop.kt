@@ -64,8 +64,13 @@ fun NavEmblem(a: Area, selected: Boolean, hour: Pair<Float, Color>? = null) {
 fun HallHero(title: String, motto: String, n: Int) {
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Lapis, Night))).damask(Gold).statusBarsPadding().padding(top = 14.dp, bottom = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
-        ToolEmblem(n, Gold, 64.dp)
-        Text(title, color = Ink, fontSize = 26.sp, fontFamily = TitleFont, modifier = Modifier.padding(top = 8.dp))
+        // the art skin: the hall's painted emblem and its name in the illuminated capitals (the plain name stays, hidden, for tests and TalkBack)
+        val area = LocalArtArea.current
+        if (!PaintedPiece(ArtSkin.areaIconKey(area), 72.dp)) ToolEmblem(n, Gold, 64.dp)
+        val painted = illuminatedTitleOn(title)
+        Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.Center) {
+            Text(title, color = Ink, fontSize = 26.sp, fontFamily = TitleFont, modifier = Modifier.hiddenIf(painted))
+            if (painted) IlluminatedTitle(title, 38.dp, semantic = false) }
         Text(motto, color = Soft, fontSize = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 28.dp, vertical = 4.dp))
         GuillocheBand(Gold, Modifier.padding(horizontal = 24.dp, vertical = 6.dp), height = 8.dp)
     }
@@ -76,7 +81,7 @@ fun HallHero(title: String, motto: String, n: Int) {
 fun EmblemTile(title: String, line: String, n: Int, mark: String, modifier: Modifier = Modifier, id: String? = null, onClick: () -> Unit) {
     // Art skin (ui ArtSkin.kt): a picture tile from the pack, chosen for the tool (by id, then title, then the area's own picture)
     if (artSkinOn()) { val w = ArtSkin.toolWork(id ?: title, LocalArtArea.current) ?: ArtSkin.toolWork(title, "workshop")
-        if (w != null) { ArtTile(w.key, title, line, onClick, modifier, mark); return } }
+        if (w != null) { ArtTile(w.key, title, line, onClick, modifier, mark, icon = id?.let { ArtSkin.toolIconKey(it) }); return } }
     // Each room is a lancet doorway (Portals.kt): its star of n points, its mark, a walking light and a gold flash on entry
     val walk by portalMotion()
     PortalDoor(Portal(title, line, mark, n.coerceAtLeast(3), onClick = onClick), Gold, walk, ((title.hashCode() and 0xffff) % 997) / 997f, modifier.padding(5.dp))

@@ -211,10 +211,11 @@ fun TodayScreen() {
             val m = c.moon
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) { net.magnum.ui.MansionDial(m.mansion, androidx.compose.ui.graphics.Color(0xFFB8C7E0), 64.dp); Text("Mansion ${m.mansion}", fontSize = 12.sp, color = Dim) }
+                if (artSkinOn() && ArtSkin.zodiacKey(m.sign) != null) Column(horizontalAlignment = Alignment.CenterHorizontally) { SignMedallion(m.sign, 64.dp); Text("Moon in ${m.sign}", fontSize = 12.sp, color = Dim) }
                 remember(now.toLocalDate()) { runCatching { AstroEngine().let { e -> e.decanIndex(e.time(now)) } }.getOrNull() }?.let { di ->
                     val sign = listOf("Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces")[di / 3]
                     Column(horizontalAlignment = Alignment.CenterHorizontally) { net.magnum.ui.DecanDial(sign, di % 3 + 1, Gold, 64.dp); Text("Sun's decan", fontSize = 12.sp, color = Dim) } }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) { PlanetSeal(c.dayRuler, 64.dp); Text("Day of ${c.dayRuler}", fontSize = 12.sp, color = Dim) }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) { if (hasMedallion(c.dayRuler)) Medallion(c.dayRuler, 64.dp) else PlanetSeal(c.dayRuler, 64.dp); Text("Day of ${c.dayRuler}", fontSize = 12.sp, color = Dim) }
             }
             KV("Phase", "${m.phaseName}, ${m.illuminatedPercent}% lit")
             KV("Sign", "%.0f° %s".format(m.degreeInSign, m.sign) + " · mansion ${m.mansion} ${m.mansionName}")
@@ -283,10 +284,17 @@ fun TodayHeader(now: ZonedDateTime) {
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent, Night))))
         Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 18.dp, vertical = 6.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text("HYPARXIS", Modifier.weight(1f), color = Ink.copy(alpha = 0.85f), fontSize = 13.sp, letterSpacing = 5.sp, fontFamily = net.magnum.ui.BookFont)
+                // the app's name in the painted illuminated capitals with the art skin (the plain name stays, hidden, for tests and TalkBack)
+                val paintedName = illuminatedTitleOn("HYPARXIS")
+                Box(Modifier.weight(1f)) {
+                    Text("HYPARXIS", Modifier.hiddenIf(paintedName), color = Ink.copy(alpha = 0.85f), fontSize = 13.sp, letterSpacing = 5.sp, fontFamily = net.magnum.ui.BookFont)
+                    if (paintedName) IlluminatedTitle("HYPARXIS", 26.dp, semantic = false, maxLines = 1) }
                 androidx.compose.material3.TextButton({ ArCircleState.open.value = true }, Modifier.semantics { contentDescription = "Open the AR studio" }) { Text("AR", color = Gold, fontSize = 16.sp, letterSpacing = 2.sp, fontFamily = net.magnum.ui.BookFont) }
-                androidx.compose.material3.IconButton({ net.magnum.ui.GuideState.open.value = true }, Modifier.semantics { contentDescription = "How to: the guide" }) { Text("?", color = Ink, fontSize = 22.sp) }
-                androidx.compose.material3.IconButton({ PaletteState.open.value = true }, Modifier.semantics { contentDescription = "Open the command palette" }) { Text("⌕", color = Ink, fontSize = 24.sp) }
+                // the art skin: the painted lamp (help) and lens (search) over the glyphs, which stay (hidden) as before
+                androidx.compose.material3.IconButton({ net.magnum.ui.GuideState.open.value = true }, Modifier.semantics { contentDescription = "How to: the guide" }) { Box(contentAlignment = Alignment.Center) {
+                    val lamp = PaintedPiece(ArtSkin.areaIconKey("help"), 32.dp); Text("?", Modifier.hiddenIf(lamp), color = Ink, fontSize = 22.sp) } }
+                androidx.compose.material3.IconButton({ PaletteState.open.value = true }, Modifier.semantics { contentDescription = "Open the command palette" }) { Box(contentAlignment = Alignment.Center) {
+                    val lens = PaintedPiece(ArtSkin.areaIconKey("search"), 32.dp); Text("⌕", Modifier.hiddenIf(lens), color = Ink, fontSize = 24.sp) } }
             }
             Spacer(Modifier.weight(1f))
             Row(verticalAlignment = Alignment.CenterVertically) {

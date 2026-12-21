@@ -11,6 +11,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -128,6 +137,38 @@ object ArtMath {
         return s
     }
 
+    /**
+     * Lays a title of words ([lens] letters each) as lines of square letter tiles: the largest tile size from [maxH] down toward [minH] px at
+     * which every line fits [maxW] in at most [maxLines] lines (a space is [gap] of a tile; lines break only between words). If none fits, the
+     * size that fits the longest word, as many lines as it needs. Returns the tile size and each line's word indices.
+     */
+    fun titleLayout(lens: List<Int>, maxW: Float, maxH: Float, minH: Float, maxLines: Int = 2, gap: Float = 0.4f): Pair<Float, List<List<Int>>> {
+        if (lens.isEmpty() || maxH <= 0f) return maxH to emptyList()
+        fun wrap(h: Float): List<List<Int>>? {
+            val lines = ArrayList<MutableList<Int>>(); var w = 0f
+            lens.forEachIndexed { i, n -> val ww = n * h
+                if (ww > maxW + 0.5f) return null
+                if (lines.isEmpty() || w + gap * h + ww > maxW + 0.5f) { lines += mutableListOf(i); w = ww } else { lines.last() += i; w += gap * h + ww } }
+            return lines
+        }
+        var h = maxH; val step = max(1f, maxH * 0.05f)
+        while (h >= minH) { val l = wrap(h); if (l != null && l.size <= maxLines) return h to l; h -= step }
+        val hh = min(minH, maxW / max(1, lens.max()))
+        return hh to (wrap(hh) ?: lens.indices.map { listOf(it) })
+    }
+
+    /** The words of [s], lower case, split at spaces, hyphens and other separators ("Het-Her" -> het, her). */
+    fun nameTokens(s: String): List<String> = s.lowercase().split(Regex("[^\\p{L}'’]+")).filter { it.isNotEmpty() }
+
+    /** The key whose names (any of them, as whole words in order) appear in [name]; the longest name wins ("Sekhmet-Bast" -> Sekhmet). */
+    fun matchName(name: String, names: Map<String, List<String>>): String? {
+        val t = nameTokens(name); if (t.isEmpty()) return null
+        var best: String? = null; var bestLen = 0
+        names.forEach { (k, aliases) -> aliases.forEach { a -> val at = nameTokens(a)
+            if (at.isNotEmpty() && at.size <= t.size && (0..t.size - at.size).any { i -> t.subList(i, i + at.size) == at } && a.length > bestLen) { best = k; bestLen = a.length } } }
+        return best
+    }
+
     private fun lin(c: Int): Double { val v = c / 255.0; return if (v <= 0.04045) v / 12.92 else ((v + 0.055) / 1.055).pow(2.4) }
     /** WCAG 2.1 relative luminance of an sRGB colour. */
     fun relLum(r: Int, g: Int, b: Int): Double = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
@@ -151,7 +192,10 @@ data class ArtCreditInfo(val title: String, val maker: String, val date: String,
 /** One asset of the skin: a backdrop, band, frame, plate or medallion. Fractions: [slice] and [pad] (left, top, right, bottom) for frames;
  *  [hole] and [text] (x0, y0, x1, y1) for plates. */
 data class ArtAsset(val key: String, val path: String, val credit: ArtCreditInfo, val slice: List<Float> = emptyList(), val pad: List<Float> = emptyList(),
-                    val hole: List<Float> = emptyList(), val text: List<Float> = emptyList(), val scrim: Float = 0.3f, val w: Int = 0, val h: Int = 0, val shape: String = "")
+                    val hole: List<Float> = emptyList(), val text: List<Float> = emptyList(), val scrim: Float = 0.3f, val w: Int = 0, val h: Int = 0, val shape: String = "",
+                    /** pieces (second painted set): [alpha] the fill or glaze alpha the generator checked for contrast; [ink] and [glaze] a banner's text and glaze
+                     *  colours ("#RRGGBB"); [caps] a banner's end caps as a fraction of its width (only the middle stretches) */
+                    val alpha: Float = 0f, val category: String = "", val ink: String = "", val glaze: String = "", val caps: Float = 0f)
 
 /** One work of the pack: its tile, its gallery image and the scrim it needs as a backdrop. */
 data class ArtWork(val key: String, val category: String, val tile: String, val gallery: String, val w: Int, val h: Int, val scrim: Float, val hero: Boolean, val credit: ArtCreditInfo)
@@ -159,7 +203,10 @@ data class ArtWork(val key: String, val category: String, val tile: String, val 
 /** art/manifest.json, as tools/gen_art_skin.py writes it. */
 class ArtManifest(val works: Map<String, ArtWork>, val backdrops: Map<String, ArtAsset>, val bands: Map<String, ArtAsset>, val frames: Map<String, ArtAsset>,
                   val plates: Map<String, ArtAsset>, val medallions: Map<String, ArtAsset>, val areaBands: Map<String, String>, val areaMedallions: Map<String, String>,
-                  val toolArt: Map<String, String>, val areaTiles: Map<String, String>, val categories: Map<String, String>) {
+                  val toolArt: Map<String, String>, val areaTiles: Map<String, String>, val categories: Map<String, String>,
+                  /** the second painted set: icons, the 26 capitals, scarabs, banners, dividers, textures, statuettes, angels, zodiac (key -> piece) */
+                  val pieces: Map<String, ArtAsset> = emptyMap(), val toolIcons: Map<String, String> = emptyMap(), val areaIcons: Map<String, String> = emptyMap(),
+                  val deityNames: Map<String, List<String>> = emptyMap(), val pieceCategories: Map<String, String> = emptyMap()) {
     companion object {
         private fun JSONObject?.strings(): Map<String, String> { val o = this ?: return emptyMap(); return o.keys().asSequence().associateWith { o.optString(it) } }
         private fun floats(o: JSONObject, k: String): List<Float> { val a = o.optJSONArray(k) ?: return emptyList(); return (0 until a.length()).map { a.optDouble(it).toFloat() } }
@@ -168,7 +215,10 @@ class ArtManifest(val works: Map<String, ArtWork>, val backdrops: Map<String, Ar
         private fun assets(o: JSONObject?): Map<String, ArtAsset> { val m = o ?: return emptyMap()
             return m.keys().asSequence().mapNotNull { k -> val e = m.optJSONObject(k) ?: return@mapNotNull null
                 val p = e.optString("path"); if (p.isBlank()) null else k to ArtAsset(k, "art/$p", credit(e), floats(e, "slice"), floats(e, "pad"), floats(e, "hole"),
-                    floats(e, "text"), e.optDouble("scrim", 0.3).toFloat(), e.optInt("w"), e.optInt("h"), e.optString("shape")) }.toMap() }
+                    floats(e, "text"), e.optDouble("scrim", 0.3).toFloat(), e.optInt("w"), e.optInt("h"), e.optString("shape"),
+                    e.optDouble("alpha", 0.0).toFloat(), e.optString("category"), e.optString("ink"), e.optString("glaze"), e.optDouble("caps", 0.0).toFloat()) }.toMap() }
+        private fun lists(o: JSONObject?): Map<String, List<String>> { val m = o ?: return emptyMap()
+            return m.keys().asSequence().associateWith { k -> val a = m.optJSONArray(k); if (a == null) emptyList() else (0 until a.length()).map { a.optString(it) } } }
         /** Parses the manifest; throws on text that is not JSON (the loader catches it and keeps the skin off). */
         fun parse(json: String): ArtManifest {
             val o = JSONObject(json)
@@ -178,7 +228,9 @@ class ArtManifest(val works: Map<String, ArtWork>, val backdrops: Map<String, Ar
                     e.optInt("w"), e.optInt("h"), e.optDouble("scrim", 0.6).toFloat(), e.optBoolean("hero", false), credit(e)) }?.toMap() ?: emptyMap()
             return ArtManifest(works, assets(o.optJSONObject("backdrops")), assets(o.optJSONObject("bands")), assets(o.optJSONObject("frames")),
                 assets(o.optJSONObject("plates")), assets(o.optJSONObject("medallions")), o.optJSONObject("area_bands").strings(), o.optJSONObject("area_medallions").strings(),
-                o.optJSONObject("tool_art").strings(), o.optJSONObject("area_tiles").strings(), o.optJSONObject("categories").strings())
+                o.optJSONObject("tool_art").strings(), o.optJSONObject("area_tiles").strings(), o.optJSONObject("categories").strings(),
+                assets(o.optJSONObject("pieces")), o.optJSONObject("tool_icons").strings(), o.optJSONObject("area_icons").strings(), lists(o.optJSONObject("deity_names")),
+                o.optJSONObject("piece_categories").strings())
         }
     }
 }
@@ -196,11 +248,21 @@ val ArtTitleFont: FontFamily by lazy { FontFamily(Font(R.font.cinzel_decorative)
 /** The skin: settings, manifest and bitmap cache. */
 object ArtSkin {
     const val KEY = "art_skin"; const val FRAMES_KEY = "art_frames"; const val BACKDROP_PREFIX = "art_backdrop_"
+    const val LETTERS_KEY = "art_letters"; const val SEAL_KEY = "art_seal_stone"; const val READER_PLATE_KEY = "art_reader_plate"
+    /** The twelve signs as the zodiac medallions are keyed (zodiac_aries ...). */
+    val ZODIAC = listOf("aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces")
+    private const val ZODIAC_GLYPHS = "♈♉♊♋♌♍♎♏♐♑♒♓"
+    /** The painted divider bar for each area (header flourish and section separators at Rich and Maximal). */
+    val AREA_DIVIDERS = mapOf("today" to "div_scroll", "cosmos" to "div_jewel", "grimoire" to "div_knot", "workshop" to "div_laurel", "archive" to "div_lotus",
+        "kemet" to "div_wings", "angels" to "div_scroll", "tarot" to "div_knot")
     val AREAS = listOf("today" to "Today", "cosmos" to "Cosmos", "grimoire" to "Grimoire", "workshop" to "Workshop", "archive" to "Archive")
     val FRAME_MODES = listOf("auto" to "Auto by density", "always" to "Always", "never" to "Never")
     private const val VOID = 0xFF09090B
     private val flag = mutableStateOf(true)
     private val framesMode = mutableStateOf("auto")
+    private val lettersFlag = mutableStateOf(true)
+    private val sealStone = mutableStateOf("")
+    private val readerPlateChoice = mutableStateOf("auto")
     private val backdropChoice = mutableStateMapOf<String, String>()
     private val manifestState = mutableStateOf<ArtManifest?>(null)
     @Volatile private var prefsLoaded = false
@@ -213,6 +275,8 @@ object ArtSkin {
     fun ensure(ctx: Context) {
         if (!prefsLoaded) { prefsLoaded = true; val p = prefs(ctx)
             flag.value = p.getBoolean(KEY, defaultOn); framesMode.value = p.getString(FRAMES_KEY, "auto") ?: "auto"
+            lettersFlag.value = p.getBoolean(LETTERS_KEY, true); sealStone.value = p.getString(SEAL_KEY, "") ?: ""
+            readerPlateChoice.value = p.getString(READER_PLATE_KEY, "auto") ?: "auto"
             AREAS.forEach { (a, _) -> backdropChoice[a] = p.getString(BACKDROP_PREFIX + a, "auto") ?: "auto" } }
         if (!manifestRequested) { manifestRequested = true; val app = ctx.applicationContext
             Thread { val m = runCatching { app.assets.open("art/manifest.json").bufferedReader().use { ArtManifest.parse(it.readText()) } }.getOrNull()
@@ -225,6 +289,17 @@ object ArtSkin {
     val switchedOn: Boolean get() = flag.value
     val frames: String get() = framesMode.value
     fun backdropSetting(area: String): String = backdropChoice[area] ?: "auto"
+    /** Painted illuminated capitals for titles and initials (Settings -> Look and feel); on by default with the skin. */
+    val letters: Boolean get() = lettersFlag.value
+    fun setLetters(ctx: Context, v: Boolean) { ensure(ctx); prefs(ctx).edit().putBoolean(LETTERS_KEY, v).apply(); lettersFlag.value = v }
+    /** The scarab chosen as the seal stone (Amulets, gallery): a piece key, or "" for the winged scarab. */
+    val seal: String get() = sealStone.value
+    /** The plate long texts are laid in: "auto" (each reader's own) or a plate key (the elements plate, a planet's plate ...). */
+    val readerPlate: String get() = readerPlateChoice.value
+    fun setReaderPlate(ctx: Context, key: String) { ensure(ctx); prefs(ctx).edit().putString(READER_PLATE_KEY, key).apply(); readerPlateChoice.value = key }
+    /** The plates offered as reader frames: the second set's (elements, planets), whose centre is round. */
+    fun readerPlates(): List<ArtAsset> = manifest?.plates?.values?.filter { it.category == "plates" }?.sortedBy { it.key } ?: emptyList()
+    fun setSeal(ctx: Context, key: String) { ensure(ctx); prefs(ctx).edit().putString(SEAL_KEY, key).apply(); sealStone.value = key }
     fun setOn(ctx: Context, v: Boolean) { ensure(ctx); prefs(ctx).edit().putBoolean(KEY, v).apply(); flag.value = v }
     fun setFrames(ctx: Context, v: String) { ensure(ctx); prefs(ctx).edit().putString(FRAMES_KEY, v).apply(); framesMode.value = v }
     /** [v]: "auto" (the area's own), "stars" (no art: the backdrop as before) or a work's key from the gallery. */
@@ -244,6 +319,26 @@ object ArtSkin {
     fun plate(key: String?): ArtAsset? { val m = manifest ?: return null; return key?.let { m.plates[it] } }
     /** A medallion: the painted one for [key] first (planets and elements), then the museum one. */
     fun medallion(key: String?): ArtAsset? { val m = manifest ?: return null; val k = key?.lowercase() ?: return null; return m.medallions["painted_$k"] ?: m.medallions[k] }
+    /** A piece of the second painted set by key, or null. */
+    fun piece(key: String?): ArtAsset? { val m = manifest ?: return null; return key?.let { m.pieces[it] } }
+    /** The painted emblem for a tool: by id, then by title (null when none, or not in this build). */
+    fun toolIconKey(idOrTitle: String?): String? { val m = manifest ?: return null; return idOrTitle?.let { m.toolIcons[it] }?.takeIf { m.pieces.containsKey(it) } }
+    /** The emblem of an area tab ("today" ... "archive") or a bar button ("search", "help", "settings"). */
+    fun areaIconKey(area: String): String? { val m = manifest ?: return null; return m.areaIcons[area]?.takeIf { m.pieces.containsKey(it) } }
+    /** The illuminated capital for a letter A-Z (either case), else null. */
+    fun letterKey(c: Char): String? = when (c) { in 'A'..'Z' -> "letter_$c"; in 'a'..'z' -> "letter_${c.uppercaseChar()}"; else -> null }
+    /** The zodiac medallion for a sign named in English (any case) or by its glyph, else null. */
+    fun zodiacKey(sign: String?): String? {
+        val t = sign?.replace("\uFE0E", "")?.trim()?.lowercase() ?: return null
+        val name = ZODIAC.firstOrNull { it == t } ?: ZODIAC_GLYPHS.indexOf(t.firstOrNull() ?: ' ').takeIf { it >= 0 && t.length == 1 }?.let { ZODIAC[it] } ?: return null
+        return "zodiac_$name".takeIf { piece(it) != null }
+    }
+    /** The zodiac medallion for an ecliptic longitude in degrees. */
+    fun zodiacKeyAt(lon: Double): String? = zodiacKey(ZODIAC[(((lon % 360.0) + 360.0) % 360.0 / 30.0).toInt().coerceIn(0, 11)])
+    /** The Egyptian statuette for a Neter by name (Thoth/Djehuty, Isis/Aset/Auset, Osiris/Asar ...), else null. */
+    fun deityKey(name: String?): String? { val m = manifest ?: return null; return name?.let { ArtMath.matchName(it, m.deityNames) }?.takeIf { m.pieces.containsKey(it) } }
+    /** The painted divider for an area. */
+    fun dividerKey(area: String): String? = (AREA_DIVIDERS[area] ?: AREA_DIVIDERS["today"])?.takeIf { piece(it) != null }
     fun areaMedallion(area: String): ArtAsset? { val m = manifest ?: return null; return medallion(m.areaMedallions[area]) }
     /** The work pictured on a tool's tile: by id, then by title, then the area's default. */
     fun toolWork(idOrTitle: String?, area: String): ArtWork? { val m = manifest ?: return null
@@ -298,6 +393,8 @@ private val VoidColor = Color(0xFF09090B)
 @Composable
 fun AreaBackdrop(areaKey: String, modifier: Modifier = Modifier) {
     val on = artSkinOn()
+    // the light "Illuminated parchment" theme: its page is the painted parchment, not a dark painting
+    if (on && LightPage && ParchmentGround(modifier)) return
     val a = if (on) ArtSkin.backdropFor(areaKey) else null
     var size by remember { mutableStateOf(IntSize.Zero) }
     val img by rememberArtImage(if (size.width > 0) a?.path else null, size.width, size.height)
@@ -347,7 +444,8 @@ fun artFramePadding(border: Dp): Dp = border + 10.dp
 
 /** The painted plate for [key] when plates are shown here (skin on, frames not Never, reading not reduced), else null. */
 @Composable
-fun artPlate(key: String): ArtAsset? = if (artFramesOn() && !reduceForReading()) ArtSkin.plate(key) else null
+fun artPlate(key: String): ArtAsset? = if (artFramesOn() && !reduceForReading())
+    ArtSkin.plate(ArtSkin.readerPlate.takeIf { it != "auto" && ArtSkin.plate(it) != null } ?: key) else null
 
 /**
  * A painted plate frame at its own aspect, with [content] laid in its centre rectangle and scrolling inside it (long texts: psalms, hymns).
@@ -407,7 +505,9 @@ fun hasMedallion(key: String): Boolean = artSkinOn() && ArtSkin.medallion(key) !
 
 /** A picture tile: the work cropped square-ish under a gradient scrim, a gilt edge, the title in the ornamental face and a line under it. */
 @Composable
-fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, mark: String = "", height: Dp = 176.dp) {
+fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, mark: String = "", height: Dp = 176.dp, icon: String? = null) {
+    // the tool's painted emblem (by [icon], else by title; "" for none) takes the glyph mark's corner
+    val iconKey = if (icon == "") null else (icon ?: ArtSkin.toolIconKey(title))?.takeIf { ArtSkin.piece(it) != null }
     val w = ArtSkin.manifest?.works?.get(imageKey)
     val px = with(LocalDensity.current) { height.roundToPx() }
     val img by rememberArtImage(w?.tile?.ifBlank { null }, px, px)
@@ -428,7 +528,8 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
                     androidx.compose.ui.geometry.CornerRadius(11.dp.toPx()), style = Stroke(0.8f * u))
             }
         }, contentAlignment = Alignment.BottomStart) {
-        if (mark.isNotBlank()) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(28.dp).background(VoidColor.copy(alpha = 0.7f), RoundedCornerShape(14.dp)),
+        if (iconKey != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { PaintedPiece(iconKey, 46.dp) }
+        else if (mark.isNotBlank()) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(28.dp).background(VoidColor.copy(alpha = 0.7f), RoundedCornerShape(14.dp)),
             contentAlignment = Alignment.Center) { Text(mark, color = StyleBible.GoldLight, fontSize = 14.sp) }
         Column(Modifier.fillMaxWidth().padding(start = 11.dp, end = 11.dp, bottom = 10.dp, top = 40.dp)) {
             Text(title, color = Ink, fontFamily = ArtTitleFont, fontSize = 14.5.sp, lineHeight = 17.sp, maxLines = 3)
@@ -454,6 +555,17 @@ fun ArtSkinSettings(onChanged: () -> Unit) {
     Text(if (ArtSkin.manifest == null) "The art is not in this build; the app looks as before." else
         "Backdrops behind each tab, gilded frames round cards and texts, picture tiles and medallions, from works the museums have placed in the public domain and plates painted for the app. Every work is credited in Workshop → Sacred art gallery.",
         fontSize = 12.sp, color = Dim)
+    androidx.compose.foundation.layout.Row(verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.Switch(ArtSkin.letters, { ArtSkin.setLetters(ctx, it); onChanged() }, enabled = ArtSkin.switchedOn)
+        Text("  Illuminated capitals for titles and first letters", fontSize = 13.sp) }
+    if (ArtSkin.readerPlates().isNotEmpty()) {
+        Text("Reader frame", Modifier.padding(top = 6.dp), fontSize = 13.sp)
+        androidx.compose.foundation.layout.FlowRow {
+            androidx.compose.material3.FilterChip(ArtSkin.readerPlate == "auto", { ArtSkin.setReaderPlate(ctx, "auto"); onChanged() }, { Text("Auto") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
+            ArtSkin.readerPlates().forEach { p -> androidx.compose.material3.FilterChip(ArtSkin.readerPlate == p.key, { ArtSkin.setReaderPlate(ctx, p.key); onChanged() },
+                { Text(p.credit.title.removeSuffix(" plate")) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) } }
+        Text("The painted plate psalms and hymns are laid in at Rich and Maximal; Auto uses each reader's own.", fontSize = 12.sp, color = Dim)
+    }
     Text("Frames", Modifier.padding(top = 6.dp), fontSize = 13.sp)
     androidx.compose.foundation.layout.FlowRow { ArtSkin.FRAME_MODES.forEach { (k, l) ->
         androidx.compose.material3.FilterChip(ArtSkin.frames == k, { ArtSkin.setFrames(ctx, k); onChanged() }, { Text(l) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) } }
@@ -470,4 +582,75 @@ fun ArtSkinSettings(onChanged: () -> Unit) {
             if (cur != "auto" && cur != "stars" && ArtSkin.manifest?.backdrops?.containsKey(cur) != true) androidx.compose.material3.FilterChip(true, { }, { Text(ArtSkin.manifest?.works?.get(cur)?.credit?.title?.take(28) ?: cur) }, Modifier.padding(2.dp))
         } }
     Text("To use any work as a tab's backdrop, open it in Workshop → Sacred art gallery and choose \"Use as backdrop for…\".", fontSize = 12.sp, color = Dim)
+}
+
+// ---------------------------------------------------------------- painted lettering and pieces (second painted set, 21 Dec 2026)
+
+/** Hides a plain text visually (it stays for tests, search and screen readers) when [hide], for a painted title drawn over it. */
+fun Modifier.hiddenIf(hide: Boolean): Modifier = if (hide) this.alpha(0f) else this
+
+/**
+ * A piece of the second painted set (an icon, a scarab, a statuette, a medallion ...) at [width] x [height], fitted, on a transparent ground.
+ * Returns false and draws nothing when the skin is off or the piece is not in this build; the box keeps its size while the image decodes.
+ */
+@Composable
+fun PaintedPiece(key: String?, width: Dp, height: Dp = width, modifier: Modifier = Modifier, alpha: Float = 1f, description: String? = null): Boolean {
+    val a = if (key != null && artSkinOn()) ArtSkin.piece(key) else null
+    if (a == null) return false
+    val d = LocalDensity.current
+    val img by rememberArtImage(a.path, with(d) { width.roundToPx() }, with(d) { height.roundToPx() })
+    Box(modifier.size(width, height)) { img?.let { Image(it, description, Modifier.fillMaxSize(), alpha = alpha, contentScale = ContentScale.Fit) } }
+    return true
+}
+
+/** True when [text] can be set in the painted capitals: the skin and its lettering on, A-Z and spaces only (any other character: the font). */
+@Composable
+fun illuminatedTitleOn(text: String): Boolean {
+    if (!artSkinOn() || !ArtSkin.letters) return false
+    val t = text.trim()
+    return t.isNotEmpty() && t.length <= 32 && t.all { it == ' ' || it in 'A'..'Z' || it in 'a'..'z' } && t.all { it == ' ' || ArtSkin.piece(ArtSkin.letterKey(it)) != null }
+}
+
+/**
+ * A title set in the painted illuminated capitals (the 26 verified tiles; spaces as gaps), [height] per letter at most, scaled down or
+ * wrapped at word breaks to fit. The row carries [text] as its description ([semantic] false: none, when a hidden plain title beside it
+ * already speaks); the letter images are decorative. Returns false, drawing nothing, when the title cannot be set (see [illuminatedTitleOn]).
+ */
+@Composable
+fun IlluminatedTitle(text: String, height: Dp = 30.dp, modifier: Modifier = Modifier, semantic: Boolean = true, centered: Boolean = false, maxLines: Int = 2): Boolean {
+    if (!illuminatedTitleOn(text)) return false
+    val words = remember(text) { text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() } }
+    val sem = if (semantic) Modifier.semantics { contentDescription = text } else Modifier.clearAndSetSemantics { }
+    BoxWithConstraints(modifier.then(sem)) {
+        val dens = LocalDensity.current
+        val maxW = if (constraints.hasBoundedWidth) constraints.maxWidth.toFloat() else Float.MAX_VALUE
+        val maxH = with(dens) { height.toPx() }
+        val layout = remember(words, maxW, maxH, maxLines) { ArtMath.titleLayout(words.map { it.length }, maxW, maxH, maxH * 0.6f, maxLines) }
+        val tile = with(dens) { layout.first.toDp() }
+        Column(if (centered) Modifier.fillMaxWidth() else Modifier, horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start) {
+            layout.second.forEach { line -> Row(Modifier.padding(vertical = 1.dp)) {
+                line.forEachIndexed { j, wi ->
+                    if (j > 0) Spacer(Modifier.width(tile * 0.4f))
+                    words[wi].forEach { c -> PaintedPiece(ArtSkin.letterKey(c), tile) } } } }
+        }
+    }
+    return true
+}
+
+/** The inline-content id of a painted initial (see [paintedInitialContent]). */
+const val PAINTED_INITIAL = "art:initial"
+
+/** True when the first letter of a long text ([text] of 40 characters or more, starting A-Z) can be the painted capital. */
+@Composable
+fun paintedInitialOn(text: String): Boolean = artSkinOn() && ArtSkin.letters && text.length >= 40 && text[0] in 'A'..'Z' && ArtSkin.piece(ArtSkin.letterKey(text[0])) != null
+
+/** The inline content that draws a painted initial [size] square; the text keeps its own first letter as the alternate text. */
+fun paintedInitialContent(size: TextUnit): Map<String, InlineTextContent> = mapOf(PAINTED_INITIAL to InlineTextContent(Placeholder(size, size, PlaceholderVerticalAlign.TextTop)) { alt ->
+    PaintedInitialImage(alt.firstOrNull() ?: 'A') })
+
+@Composable
+private fun PaintedInitialImage(c: Char) {
+    val a = ArtSkin.piece(ArtSkin.letterKey(c)) ?: return
+    val img by rememberArtImage(a.path, 128, 128)
+    img?.let { Image(it, null, Modifier.fillMaxSize().padding(end = 3.dp, bottom = 2.dp), contentScale = ContentScale.Fit) }
 }

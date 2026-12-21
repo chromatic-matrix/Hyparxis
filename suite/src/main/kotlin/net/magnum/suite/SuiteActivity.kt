@@ -187,9 +187,17 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                 Column(Modifier.weight(1f).fillMaxHeight().clickable { onSelect(a) }
                     .semantics { contentDescription = a.label; role = androidx.compose.ui.semantics.Role.Tab; selected = sel },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                    Box(contentAlignment = Alignment.Center) {   // art skin: the area's medallion glows faintly behind its drawn emblem
+                    Box(contentAlignment = Alignment.Center) {   // art skin: the area's painted emblem (sun over the sea, armillary, book, pentagram, temple)
+                        val icon = if (net.magnum.ui.artSkinOn()) net.magnum.ui.ArtSkin.areaIconKey(a.name.lowercase()) else null
+                        if (icon != null) {
+                            if (a == Area.TODAY) hour?.let { (f, hc) -> androidx.compose.foundation.Canvas(Modifier.size(40.dp)) { val w = 2.dp.toPx()
+                                drawArc(hc, -90f, 360f * f, false, androidx.compose.ui.geometry.Offset(w, w), androidx.compose.ui.geometry.Size(size.width - 2 * w, size.height - 2 * w),
+                                    style = androidx.compose.ui.graphics.drawscope.Stroke(w)) } }
+                            net.magnum.ui.PaintedPiece(icon, if (sel) 34.dp else 30.dp, alpha = if (sel) 1f else 0.62f)
+                        } else {
+                        // art skin: the area's medallion glows faintly behind its drawn emblem
                         net.magnum.ui.Medallion(net.magnum.ui.ArtSkin.manifest?.areaMedallions?.get(a.name.lowercase()) ?: "", 34.dp, alpha = if (sel) 0.5f else 0.22f)
-                        NavEmblem(a, sel, if (a == Area.TODAY) hour else null) }
+                        NavEmblem(a, sel, if (a == Area.TODAY) hour else null) } }
                     Text(a.label, fontSize = 12.sp, color = if (sel) Gold else net.magnum.ui.Soft, fontFamily = net.magnum.ui.TitleFont, maxLines = 1)
                 }
             }
