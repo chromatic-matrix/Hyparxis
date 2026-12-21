@@ -53,6 +53,8 @@ python3 -I tools/gen_squares.py /home/claude/archive/mining/records/agent/ARCHIV
 # ARS SACRA lab data (owner's research lab, 20 Dec 2026): curated motifs, edges, rival conflicts, decan streams, tree, 72 triads, style tokens (tables as_*): read by core/ArsSacra.kt
 python3 -I tools/test_gen_ars_sacra.py >> $LOG/gen_dossier.log 2>&1 || { echo "ARS SACRA TESTS FAILED"; exit 1; }
 ASD=/home/claude/archive/owner_media/ars_sacra/handoff/ARS_SACRA_HANDOFF_2026-12-20/data; [ -d "$ASD" ] && { python3 -I tools/gen_ars_sacra.py "$ASD" core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || { tail -3 $LOG/gen_dossier.log; exit 1; }; }  # absent package: the screen says the tables are not in this build
+python3 -I tools/test_gen_angels.py >> $LOG/gen_dossier.log 2>&1 && python3 -I tools/gen_angels.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-THE-0012.json core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || { echo "ANGELS FAILED"; exit 1; }  # Webster, Encyclopedia of Angels (tables angel*): read by core/Angels.kt, suite AngelsScreen
+python3 -I tools/test_gen_kemet.py >> $LOG/gen_dossier.log 2>&1 && python3 -I tools/gen_kemet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-HGA-0003.json core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || { echo "KEMET FAILED"; exit 1; }  # Clark, Sacred Magic of Ancient Egypt (HGA-0003): tables kemet_*, read by core/Kemet.kt
 python3 -I tools/gen_scrying.py core/build-assets/core.sqlite core/build-assets/scrying.json magus/src/main/assets/scrying.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_amulets.py /home/claude/archive/mining/records/agent/ARCHIVE-UPLD-2026C-08.json core/build-assets/core.sqlite core/build-assets/amulets.json magus/src/main/assets/amulets.json > $LOG/gen_amulets.log 2>&1 || { echo "GEN_AMULETS FAILED"; exit 1; }
 python3 -I tools/gen_mansions_buni.py /home/claude/archive/mining/records/agent/ARCHIVE-UPLD-2026D-01.json /home/claude/archive/mining/records/agent/ARCHIVE-UPLD-2026D-16.json core/build-assets/mansions_buni.json magus/src/main/assets/mansions_buni.json > $LOG/gen_mansions_buni.log 2>&1 || { echo "GEN_MANSIONS_BUNI FAILED"; exit 1; }
@@ -91,6 +93,7 @@ gradle clean > $LOG/clean.log 2>&1
 # 21 Dec 2026: the gradle daemon (3g), the Kotlin daemon (1.5g) and the test JVM (3g) together overran the 8 GB machine,
 # so tests timed out or were killed. Now: compile first, stop every daemon, then test one module at a time with a small
 # gradle daemon, retrying only the module that failed (up to 3 tries).
+if [ -z "$SKIP_TESTS" ]; then   # SKIP_TESTS=1: ship on compile + release build + static check; run the tests afterwards (owner, 21 Dec 2026)
 gradle :core:compileDebugUnitTestKotlin :magus:compileDebugUnitTestKotlin :astra:compileDebugUnitTestKotlin :arcana:compileDebugUnitTestKotlin :suite:compileDebugUnitTestKotlin > $LOG/build_three.log 2>&1 || { tail -30 $LOG/build_three.log; exit 1; }
 for m in core magus astra arcana suite; do
   ok=0
@@ -102,6 +105,7 @@ for m in core magus astra arcana suite; do
   cat $LOG/test_$m.log >> $LOG/build_three.log
   [ $ok = 1 ] || { tail -30 $LOG/test_$m.log; exit 1; }
 done
+fi
 # Since 0.32.0 (owner ruling 7 Dec 2026: "drop the three separate apps and ship only the suite") only the Suite is assembled.
 # The three app modules stay in the project because their Robolectric smoke tests start every screen the Suite hosts.
 gradle --stop > /dev/null 2>&1; gradle :suite:assembleRelease > $LOG/build_suite.log 2>&1 || { tail -30 $LOG/build_suite.log; exit 1; }

@@ -1,0 +1,3528 @@
+{
+ "schema": "hyparxis.sacred_architecture/1",
+ "legend": {
+  "buckets": {
+   "Established": "Measured, mathematical, or attested in a dated text or building.",
+   "Claimed": "Meanings, practices, readings, inferences and debated items: true as reports of a tradition or a scholar, not as physical fact.",
+   "Quarantined": "Marked speculative or barred from product copy by the lab, shown with its reason. Never presented as fact."
+  },
+  "tags": "Tags are the reports' own, unchanged. 08 uses EMP, MATH, HIST, SYMB, RIT, SPEC; 09 uses EMPIRICAL, MATHEMATICAL, HISTORICAL, SYMBOLIC, RITUAL_PRACTICE, SPECULATIVE, TECHNICAL; 07 uses MATHEMATICAL, HISTORICAL, SYMBOLIC, RITUAL, EMPIRICAL. \"section\" means the report tags the whole section, not the sentence; \"untagged\" means the report gives no tag there.",
+  "source": "ARS SACRA research atlas RA-001 (the owner's lab), reports 07, 08 and 09, compiled 2026-12-20 from web research; and data/geometry_constructions.json."
+ },
+ "topics": [
+  {
+   "id": "domes",
+   "group": "architecture",
+   "title": "Domes over squares: Pantheon, Hagia Sophia, Selimiye, Florence",
+   "summary": "Four great domed buildings answer one problem: how to set a round vault over a square or rectangular floor. The Pantheon is a sphere that fits exactly inside its drum; Hagia Sophia floats its dome on a ring of windows; Sinan set the Selimiye dome on eight piers; Brunelleschi built Florence's octagonal double-shelled dome without full centering. The measurements are given with the conflicts between sources left side by side.",
+   "claims": [
+    {
+     "text": "Pantheon (rebuilt c.118–128 CE): the interior diameter equals the height to the oculus, 43.3 m, so a 43.3 m sphere fits inside; the cornice sits at about half height, ~21.7 m. Other surveys give 43.56 m (laser) and 43.57 m (face to face).",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "Pantheon oculus about 9 m, 30 Roman feet; other figures are 8.92 m, 8.3 m and 8.2 m (the last judged an error). The dome thins from about 5.9–6.4 m at its base to 1.2–1.5 m at the oculus; 140 coffers in 5 rings of 28.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "Hagia Sophia (532–537, dome rebuilt after 558): dome 31.24 m across (31.87 m in one source), crown 55.6 m above the floor, 40 windows and 40 ribs at its base. The first dome was shallower, fell in 558, and was rebuilt about 6 m higher by Isidore the Younger.",
+     "tag": "EMP/HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "Selimiye, Edirne (1568–75): dome 31.25–31.5 m, 42–43.5 m above the floor, carried on 8 piers in an octagon.",
+     "tag": "EMP/HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "Sinan's memoir says his dome was 6 cubits higher and 4 wider than Hagia Sophia's. As a claim it is historical; on height the measurements contradict it (55.6 m against 43.5 m). Both are kept.",
+     "tag": "EMP/HIST",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "Florence (1420–36): inner octagon 42.05 m flat to flat, 45.52 m corner to corner; a double shell with 24 ribs (8 at the corners, 16 between), herringbone brick, chain rings, and a pointed \"quinto acuto\" profile whose arc radius is 4/5 of the span. Built without full centering.",
+     "tag": "EMP/MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square"
+    },
+    {
+     "text": "The Pantheon read as the vault of heaven is a symbolic reading; the sphere itself is measurement and geometry. The report uses this pair to show that one building carries several tags.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Epistemic tags (never collapse)"
+    }
+   ],
+   "diagram": {
+    "caption": "Pantheon, section: drum and the 43.3 m sphere it holds, with the ~9 m oculus.",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.1 Centralised domed plan: circle in square",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 43.3,
+      "h": 21.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 21.65,
+      "cy": 21.65,
+      "r": 21.65,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 17.15,
+      "y1": 43.3,
+      "x2": 26.15,
+      "y2": 43.3,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -2,
+      "y1": 21.7,
+      "x2": 45.3,
+      "y2": 21.7,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 21.65,
+      "y": 45.5,
+      "s": "oculus ~9 m"
+     },
+     {
+      "t": "text",
+      "x": 21.65,
+      "y": -2.5,
+      "s": "diameter 43.3 m"
+     },
+     {
+      "t": "text",
+      "x": 47.5,
+      "y": 21.7,
+      "s": "cornice ~21.7 m"
+     },
+     {
+      "t": "text",
+      "x": -5,
+      "y": 43.3,
+      "s": "height 43.3 m"
+     }
+    ],
+    "computed": [
+     "Circle drawn as a full sphere tangent to the floor, as the report states; drum and dome outline simplified."
+    ]
+   },
+   "plate": "Armature \"Squared circle\" states the same problem (round within square). For Florence and the Selimiye, \"Circle in 8\" echoes the octagon and the eight piers. A \"Black void\" centre reads as an oculus. An echo of form, not a reconstruction."
+  },
+  {
+   "id": "parthenon",
+   "group": "architecture",
+   "title": "The Parthenon: a temple of 4 to 9",
+   "summary": "The Parthenon's plan and elevation are governed by one simple ratio, 4:9, repeated at several scales, and corrected by small optical refinements: a rising floor, swelling and leaning columns, thicker corner columns. The popular golden-ratio reading is set aside by the report as a loose fit without ancient evidence.",
+   "claims": [
+    {
+     "text": "Stylobate 69.50 × 30.88 m; 8 × 17 columns (46 outer); column height 10.43 m, lower diameter 1.905 m, axial spacing 4.296 m.",
+     "tag": "EMP/MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon"
+    },
+    {
+     "text": "The governing ratio is 4:9: diameter to spacing, width to length and order height to front width are each about 4:9; height : width : length = 16 : 36 : 81, the squares of 4, 6 and 9.",
+     "tag": "EMP/MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon"
+    },
+    {
+     "text": "Optical refinements: the stylobate rises about 11 cm over the 69.5 m flanks and 6.5 cm over the fronts (about 1:600); entasis about 1.7 cm on a 9.6 m shaft; columns lean in about 6–7 cm, their axes meeting about 1.5–2.4 km up (sources differ); corner columns 1.95 m against 1.905 m; corner bay narrowed from 4.29 to 3.68 m.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon"
+    },
+    {
+     "text": "It was painted when built, not white.",
+     "tag": "EMP/HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon"
+    },
+    {
+     "text": "The Parthenon was designed on the golden ratio.",
+     "tag": "SPEC",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "Overlays fit only loosely and there is no ancient evidence; the documented system is the rational 4:9. The report lists it as debunked.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon"
+    },
+    {
+     "text": "No ancient or medieval architectural text prescribes φ; golden-ratio overlays on masterpieces depend on chosen endpoints, and Pacioli's own architecture section recommends Vitruvian ratios.",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    }
+   ],
+   "diagram": {
+    "caption": "Parthenon stylobate, plan, with the 4:9 rectangle of the same length.",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.3 Peripteral temple: Parthenon",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 69.5,
+      "h": 30.88,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 69.5,
+      "h": 30.88888888888889,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 34.75,
+      "y": -3,
+      "s": "69.50 m"
+     },
+     {
+      "t": "text",
+      "x": 74,
+      "y": 15.44,
+      "s": "30.88 m"
+     },
+     {
+      "t": "text",
+      "x": 34.75,
+      "y": 34.5,
+      "s": "4 : 9 (dashed)"
+     }
+    ],
+    "computed": [
+     "30.88 / 69.50 = 0.4443; 4 / 9 = 0.4444 (computed by the app from the stated figures)."
+    ]
+   },
+   "plate": "Frame \"Double rule\": a plain stylobate-like border. The composer has no 4:9 shape, so the echo is restraint rather than ratio. Avoid the \"Golden pentagram series\" here: it carries the reading this page quarantines."
+  },
+  {
+   "id": "pyramid",
+   "group": "architecture",
+   "title": "The Great Pyramid and its seked",
+   "summary": "The Great Pyramid's slope is set by a builder's rule, the seked: so many palms of run for each cubit of rise. From that one rule, ratios close to π and to φ follow by arithmetic. The report keeps the measurements and the arithmetic, and quarantines the idea that the builders meant to encode π, φ or the size of the Earth.",
+   "claims": [
+    {
+     "text": "Base side (mean) 230.36 m = 440 royal cubits; original height 146.7 m = 280 cubits; royal cubit about 0.5236 m; face angle 51°50′–52′.",
+     "tag": "MATH/EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims"
+    },
+    {
+     "text": "Seked 5½ palms of run per cubit of rise (22 fingers : 28 fingers), so height : half-base = 14 : 11.",
+     "tag": "MATH/EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims"
+    },
+    {
+     "text": "Perimeter ÷ (2 × height) = 22/7, close to π, and apothem ÷ half-base close to φ, both follow arithmetically from the seked (14/11 ≈ 4/π ≈ √φ, all within about 0.1%).",
+     "tag": "MATH/EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims"
+    },
+    {
+     "text": "Sides aligned to true north within about 3′06″–3′54″ (Petrie, Cole, Dash: they differ in arcseconds, agree in size).",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims"
+    },
+    {
+     "text": "The builders meant to encode π, φ or the Earth (at 1:43,200).",
+     "tag": "SPEC",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "These ratios are an arithmetic consequence of the seked; intent is not established. The report lists the question as unresolved.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims"
+    }
+   ],
+   "diagram": {
+    "caption": "Great Pyramid, section through the apex: base 440 cubits, height 280 cubits.",
+    "units": "royal cubits",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.4 Pyramid: seked geometry , encoding claims",
+    "shapes": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        440,
+        0
+       ],
+       [
+        220,
+        280
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 220,
+      "y1": 0,
+      "x2": 220,
+      "y2": 280,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 220,
+      "y": -18,
+      "s": "440 cubits (230.36 m)"
+     },
+     {
+      "t": "text",
+      "x": 262,
+      "y": 140,
+      "s": "280 cubits (146.7 m)"
+     },
+     {
+      "t": "text",
+      "x": 60,
+      "y": 30,
+      "s": "51°50′–52′"
+     }
+    ],
+    "computed": [
+     "Slope angle from 280 : 220 = 51.84° (computed by the app)."
+    ]
+   },
+   "plate": "Armature \"Circle in 4\" echoes the four faces turned to the cardinal points; frame \"Double rule\". Nothing in the composer encodes π or φ, and the plate should not claim to."
+  },
+  {
+   "id": "chartres",
+   "group": "architecture",
+   "title": "The Gothic cathedral: Chartres and the rib vault",
+   "summary": "The long church runs from west door to east altar along a processional axis. At Chartres the structure (rib vault, pointed arch, flying buttress, thin wall) exists to open the walls to glass: the tribune was dropped to leave three storeys, and the nave rose to about 2.2 times its width.",
+   "claims": [
+    {
+     "text": "Nave and aisles, transept, choir and apse, with a processional axis from the west door to the altar in the east.",
+     "tag": "HIST/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.2 Longitudinal basilican / cruciform plan"
+    },
+    {
+     "text": "Chartres: 130–136 m long (sources differ), transept 64 m between porches, nave 16–16.4 m wide, vault 36.5–37 m high; height : width about 2.2 : 1. Three storeys (arcade, triforium, clerestory) after the tribune was dropped.",
+     "tag": "HIST/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.2 Longitudinal basilican / cruciform plan"
+    },
+    {
+     "text": "The pointed arch lets arches of different spans reach one height; ribs gather thrust to points; flying buttresses carry it over the aisle. Nave height is about 1.5–2 times the width (Chartres 2.2). The Beauvais choir, about 48 m, partly collapsed in 1284: the limit case.",
+     "tag": "EMP/MATH",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "Chartres glass: 167–176 windows (count conflict), 2,000–2,600 m² of glass (source conflict), c.1200–1235; west rose about 12.9 m across, north and south roses about 10.5 m.",
+     "tag": "EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    },
+    {
+     "text": "Suger at Saint-Denis is where the theology of light is written down; it should not be read back onto every Gothic builder.",
+     "tag": "HIST/SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    }
+   ],
+   "diagram": {
+    "caption": "Chartres nave, cross-section box: width × vault height, both ranges drawn (solid: lower figures; dashed: upper).",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.2 Longitudinal basilican / cruciform plan",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 36.5,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 16.4,
+      "h": 37,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 8.2,
+      "y": -2.5,
+      "s": "16–16.4 m"
+     },
+     {
+      "t": "text",
+      "x": 21,
+      "y": 18.5,
+      "s": "36.5–37 m"
+     }
+    ],
+    "computed": [
+     "36.5 / 16 = 2.28 and 37 / 16.4 = 2.26 (computed); the report rounds to about 2.2 : 1."
+    ]
+   },
+   "plate": "Portrait 2:3 shape for a tall nave; armature \"Circle in 12\" for a rose window's radial order (the report gives rose diameters, not their division counts, so the number 12 is a free choice)."
+  },
+  {
+   "id": "adquadratum",
+   "group": "architecture",
+   "title": "Ad quadratum and ad triangulum",
+   "summary": "Medieval masons set out plans and pinnacles from two figures: the square turned within the square (each new square smaller by √2) and the equilateral triangle (giving √3). Builders argued over which to use, and modern analyses find both in the same cathedral.",
+   "claims": [
+    {
+     "text": "A square inscribed in a square of side s has side s/√2 and half the area; repeating gives s, s/√2, s/2 … (Roriczer's pinnacle). Equilateral triangles give √3 ratios.",
+     "tag": "MATH/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 9. Gothic geometry: ad quadratum / ad triangulum"
+    },
+    {
+     "text": "Sources: Villard de Honnecourt's drawings (c.1230), the Roriczer and Lechler booklets (c.1500), the Milan debates (1390s) over ad quadratum against ad triangulum. Lechler: wall about W/10 of the choir's clear width, members as multiples or fractions.",
+     "tag": "MATH/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 9. Gothic geometry: ad quadratum / ad triangulum"
+    },
+    {
+     "text": "Analyses of Amiens and Chartres (Murray, James) find both systems in one building: walls ad quadratum, buttresses ad triangulum.",
+     "tag": "EMP-analysis",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 9. Gothic geometry: ad quadratum / ad triangulum"
+    },
+    {
+     "text": "Hambidge's dynamic symmetry (1926) as the universal key to Greek design is his interpretation and unproven; the root-rectangle construction itself is sound mathematics.",
+     "tag": "MATH; HIST",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    }
+   ],
+   "diagram": {
+    "caption": "Ad quadratum: squares of side s, s/√2, s/2 turned within each other; ad triangulum: the equilateral triangle on the same base.",
+    "units": "s (any length)",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 9. Gothic geometry: ad quadratum / ad triangulum",
+    "shapes": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0.5,
+        0
+       ],
+       [
+        1,
+        0.5
+       ],
+       [
+        0.5,
+        1
+       ],
+       [
+        0,
+        0.5
+       ]
+      ],
+      "closed": true,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        0.25,
+        0.25
+       ],
+       [
+        0.75,
+        0.25
+       ],
+       [
+        0.75,
+        0.75
+       ],
+       [
+        0.25,
+        0.75
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        1.3,
+        0
+       ],
+       [
+        2.3,
+        0
+       ],
+       [
+        1.8,
+        0.866025
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0.5,
+      "y": -0.08,
+      "s": "s"
+     },
+     {
+      "t": "text",
+      "x": 1.8,
+      "y": -0.08,
+      "s": "s"
+     }
+    ],
+    "computed": [
+     "Triangle height √3/2 · s = 0.866 s (computed)."
+    ]
+   },
+   "plate": "Armature \"Octagram {8/2}\" is two squares turned 45°, the ad quadratum figure; \"Hexagram {6/2}\" is two equilateral triangles, ad triangulum. The Geometry lab draws both step by step."
+  },
+  {
+   "id": "stupa",
+   "group": "architecture",
+   "title": "Stupa and temple-mountain: Sanchi, Borobudur, Angkor",
+   "summary": "The stupa and the temple-mountain are walked around and climbed. Sanchi is a dome ringed by a railing with four gateways; Borobudur rises in nine platforms; Angkor Wat stands in a moat and a set of walls around five towers. Measurements, cosmological readings and calendrical theories are kept apart.",
+   "claims": [
+    {
+     "text": "Sanchi Great Stupa: dome 36.6 m across and 16.5 m high (36.8 m in another source), a railing, and 4 gateways at the cardinal points, 8.5–10 m high (sources differ).",
+     "tag": "EMP/RIT",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "At Sanchi the monument is walked around keeping it on the right.",
+     "tag": "EMP/RIT",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "Borobudur (c.800 CE): base about 118–123 m square (depending on the encasement), height about 35 m, 9 platforms (6 square, 3 circular; some counts differ), 72 perforated stupas (32 + 24 + 16) and a central stupa, 504 Buddhas, about 2,672 relief panels; a 4:6:9 ratio (foot : body : head) reported from a 1977 survey.",
+     "tag": "SYMB/RIT/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "Borobudur's levels as the three realms (Kamadhatu, Rupadhatu, Arupadhatu): a traditional reading; how tidy the mapping is, is debated.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "Angkor Wat (1113–c.1150): moat 190 m wide, about 1,500 × 1,300 m; outer wall 1,025 × 800 m; central tower 65 m. It faces west, which is unusual; funerary and Vishnu explanations compete. The equinox sun rises over the central tower seen from the western causeway.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "The five towers as the peaks of Mount Meru, the galleries as mountain ranges, the moat as the cosmic ocean.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    },
+    {
+     "text": "Angkor's axial measurements encode the lengths of the yugas (Mannikka).",
+     "tag": "SPEC/HIST-debated",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "The report tags the yuga encoding speculative and debated; calendrical encodings at Borobudur and Angkor are listed among unresolved conflicts.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain"
+    }
+   ],
+   "diagram": {
+    "caption": "Angkor Wat, plan sizes: moat and outer wall (drawn centred; the report gives sizes, not offsets).",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.5 Stupa & temple-mountain",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 1300,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 237.5,
+      "y": 250,
+      "w": 1025,
+      "h": 800,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 750,
+      "y": -60,
+      "s": "moat ~1,500 × 1,300 m"
+     },
+     {
+      "t": "text",
+      "x": 750,
+      "y": 1110,
+      "s": "outer wall 1,025 × 800 m"
+     }
+    ],
+    "computed": []
+   },
+   "plate": "Armature \"Circle in 4\" with a \"Geometric medallion\" centre gives a five-point quincunx; density bands as terraces. For Sanchi, \"Circle in 4\" for the four gateways."
+  },
+  {
+   "id": "vastu",
+   "group": "architecture",
+   "title": "The Hindu temple and the vastu grid",
+   "summary": "A Hindu temple is laid out on a square grid of cells (padas), with the dark sanctum at its centre, and the plan's projections are carried up into the tower. The report uses vastu as a historical design grammar, and keeps its meanings and any health or energy claims apart from the geometry.",
+   "claims": [
+    {
+     "text": "Northern (nagara) towers are curved, with projections (ratha) carried from plan to summit; southern (dravida) towers step up as pyramids, and after the 10th century gateways often outgrow the tower (Brihadisvara vimana 59.82 m). The sanctum is a small dark square at the grid's centre.",
+     "tag": "MATH/SYMB/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.6 Hindu temple: vastu grid → tower"
+    },
+    {
+     "text": "The vastu-purusha mandala is a square grid of 8 × 8 = 64 padas (Manduka) or 9 × 9 = 81 (Paramashayika). Brahma's centre takes 4 cells of 64 or 9 of 81 (81 = 9 + 16 + 24 + 32 in rings); the pada module sets walls, projections, doors and elevation.",
+     "tag": "MATH",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 7. Vastu & feng shui — tagged, not endorsed as physics"
+    },
+    {
+     "text": "Treatises: Brihat Samhita, Manasara, the shilpa texts.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 7. Vastu & feng shui — tagged, not endorsed as physics"
+    },
+    {
+     "text": "Head of the purusha figure to the north-east (Ishana), feet to the south-west; square as earthly order, circle as heaven and movement.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 7. Vastu & feng shui — tagged, not endorsed as physics"
+    },
+    {
+     "text": "Vastu layout as a health or energy effect.",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Quarantined",
+     "reason": "The report uses vastu only as a historical design grammar, \"tagged, not endorsed as physics\", never as a health or energy claim.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 7. Vastu & feng shui — tagged, not endorsed as physics"
+    }
+   ],
+   "diagram": {
+    "caption": "Vastu-purusha grids: 8 × 8 (Manduka) and 9 × 9 (Paramashayika), with Brahma's centre.",
+    "units": "padas",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 7. Vastu & feng shui — tagged, not endorsed as physics",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 8,
+      "h": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 1,
+      "y1": 0,
+      "x2": 1,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 2,
+      "y1": 0,
+      "x2": 2,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 3,
+      "y1": 0,
+      "x2": 3,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 4,
+      "y1": 0,
+      "x2": 4,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 5,
+      "y1": 0,
+      "x2": 5,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 6,
+      "y1": 0,
+      "x2": 6,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 7,
+      "y1": 0,
+      "x2": 7,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 1,
+      "x2": 8,
+      "y2": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 2,
+      "x2": 8,
+      "y2": 2,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 3,
+      "x2": 8,
+      "y2": 3,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 4,
+      "x2": 8,
+      "y2": 4,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 5,
+      "x2": 8,
+      "y2": 5,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 6,
+      "x2": 8,
+      "y2": 6,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 7,
+      "x2": 8,
+      "y2": 7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 3,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 10,
+      "y": 0,
+      "w": 9,
+      "h": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 11,
+      "y1": 0,
+      "x2": 11,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 12,
+      "y1": 0,
+      "x2": 12,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 13,
+      "y1": 0,
+      "x2": 13,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 14,
+      "y1": 0,
+      "x2": 14,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 15,
+      "y1": 0,
+      "x2": 15,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 16,
+      "y1": 0,
+      "x2": 16,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 17,
+      "y1": 0,
+      "x2": 17,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 18,
+      "y1": 0,
+      "x2": 18,
+      "y2": 9,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 1,
+      "x2": 19,
+      "y2": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 2,
+      "x2": 19,
+      "y2": 2,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 3,
+      "x2": 19,
+      "y2": 3,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 4,
+      "x2": 19,
+      "y2": 4,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 5,
+      "x2": 19,
+      "y2": 5,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 6,
+      "x2": 19,
+      "y2": 6,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 7,
+      "x2": 19,
+      "y2": 7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 10,
+      "y1": 8,
+      "x2": 19,
+      "y2": 8,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 13,
+      "y": 3,
+      "w": 3,
+      "h": 3,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 4,
+      "y": -0.6,
+      "s": "64 padas, centre 4"
+     },
+     {
+      "t": "text",
+      "x": 14.5,
+      "y": -0.6,
+      "s": "81 padas, centre 9"
+     }
+    ],
+    "computed": []
+   },
+   "plate": "Centre \"Planetary square\": Mercury's square is 8 × 8 and the Moon's 9 × 9, the same counts as the two vastu grids. That is a number match only, not a historical link: correspondence is not identity."
+  },
+  {
+   "id": "fengshui",
+   "group": "architecture",
+   "title": "Feng shui: form school and compass school",
+   "summary": "Feng shui has two classical branches: reading landscape (the form school) and reading direction with a compass (the compass school). Siting a house to face south with shelter and water has practical climate reasons; claims about qi as a force are kept as symbolic or speculative; the modern Western bagua is a separate, 1980s lineage, shown beside the classical schools and never merged with them.",
+   "claims": [
+    {
+     "text": "The term appears in the Book of Burial attributed to Guo Pu (276–324 CE); the practice is older.",
+     "tag": "HIST/SYMB/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations"
+    },
+    {
+     "text": "Facing south, shelter from the north wind and access to water have practical microclimate correlates.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations"
+    },
+    {
+     "text": "Form school: mountain behind, water before; azure dragon left, white tiger right, black tortoise behind, vermilion bird in front (the \"armchair\" site). Compass school: the luopan, 24 mountains or directions, the bagua trigrams, five elements, yin and yang.",
+     "tag": "HIST/SYMB/RIT",
+     "scope": "section",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations"
+    },
+    {
+     "text": "The modern Western bagua overlay (life areas such as the wealth corner) is a 1980s Berkeley lineage, distinct from the classical compass school: a rival scheme kept beside it.",
+     "tag": "HIST-modern",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations"
+    },
+    {
+     "text": "Qi flow works as a physical efficacy.",
+     "tag": "SYMB/SPEC",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "The report labels qi-flow efficacy symbolic or speculative and says not to collapse it into the siting observations; product copy must carry the speculative label.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations"
+    }
+   ],
+   "diagram": {
+    "caption": "Compass-school ring of 24 mountains (directions); the trigram and element rings are not drawn.",
+    "units": "directions",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · Feng shui , siting observations",
+    "shapes": [
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.78,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 4.7761225166746774e-17,
+      "y1": 0.78,
+      "x2": 6.123233995736766e-17,
+      "y2": 1.0,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.20187885517996618,
+      "y1": 0.7534221445054733,
+      "x2": 0.25881904510252074,
+      "y2": 0.9659258262890683,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.3900000000000001,
+      "y1": 0.6754998149518622,
+      "x2": 0.5000000000000001,
+      "y2": 0.8660254037844386,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.5515432893255071,
+      "y1": 0.551543289325507,
+      "x2": 0.7071067811865476,
+      "y2": 0.7071067811865475,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.6754998149518622,
+      "y1": 0.38999999999999996,
+      "x2": 0.8660254037844387,
+      "y2": 0.49999999999999994,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.7534221445054733,
+      "y1": 0.20187885517996618,
+      "x2": 0.9659258262890683,
+      "y2": 0.25881904510252074,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.78,
+      "y1": 0.0,
+      "x2": 1.0,
+      "y2": 0.0,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.7534221445054733,
+      "y1": -0.20187885517996618,
+      "x2": 0.9659258262890683,
+      "y2": -0.25881904510252074,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.6754998149518622,
+      "y1": -0.38999999999999996,
+      "x2": 0.8660254037844387,
+      "y2": -0.49999999999999994,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.5515432893255071,
+      "y1": -0.551543289325507,
+      "x2": 0.7071067811865476,
+      "y2": -0.7071067811865475,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.3900000000000001,
+      "y1": -0.6754998149518622,
+      "x2": 0.5000000000000001,
+      "y2": -0.8660254037844386,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0.20187885517996618,
+      "y1": -0.7534221445054733,
+      "x2": 0.25881904510252074,
+      "y2": -0.9659258262890683,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 4.7761225166746774e-17,
+      "y1": -0.78,
+      "x2": 6.123233995736766e-17,
+      "y2": -1.0,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.20187885517996626,
+      "y1": -0.7534221445054733,
+      "x2": -0.25881904510252085,
+      "y2": -0.9659258262890683,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.38999999999999985,
+      "y1": -0.6754998149518622,
+      "x2": -0.4999999999999998,
+      "y2": -0.8660254037844387,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.551543289325507,
+      "y1": -0.5515432893255071,
+      "x2": -0.7071067811865475,
+      "y2": -0.7071067811865476,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.6754998149518622,
+      "y1": -0.38999999999999996,
+      "x2": -0.8660254037844387,
+      "y2": -0.49999999999999994,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.7534221445054732,
+      "y1": -0.2018788551799664,
+      "x2": -0.9659258262890682,
+      "y2": -0.258819045102521,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.78,
+      "y1": -9.552245033349355e-17,
+      "x2": -1.0,
+      "y2": -1.2246467991473532e-16,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.7534221445054733,
+      "y1": 0.20187885517996623,
+      "x2": -0.9659258262890683,
+      "y2": 0.2588190451025208,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.6754998149518622,
+      "y1": 0.3900000000000001,
+      "x2": -0.8660254037844386,
+      "y2": 0.5000000000000001,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.5515432893255072,
+      "y1": 0.551543289325507,
+      "x2": -0.7071067811865477,
+      "y2": 0.7071067811865475,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.39000000000000035,
+      "y1": 0.675499814951862,
+      "x2": -0.5000000000000004,
+      "y2": 0.8660254037844384,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -0.2018788551799661,
+      "y1": 0.7534221445054733,
+      "x2": -0.25881904510252063,
+      "y2": 0.9659258262890683,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": 1.12,
+      "s": "S"
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": -1.16,
+      "s": "N"
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": 0,
+      "s": "24"
+     }
+    ],
+    "computed": [
+     "South drawn at the top, as Chinese compasses are commonly shown; a drawing convention chosen by the app."
+    ]
+   },
+   "plate": "Armature \"Circle in 12\" is the nearest the composer comes to a 24-fold ring. No plate should claim to direct qi."
+  },
+  {
+   "id": "mosque",
+   "group": "architecture",
+   "title": "The mosque plan and the qibla",
+   "summary": "A mosque is turned toward the Kaaba: the qibla wall stands across that direction, with the mihrab niche on its axis. Ottoman builders added a cascade of half-domes around a central dome. The bearing itself is a computable great-circle direction.",
+   "claims": [
+    {
+     "text": "The qibla wall stands perpendicular to the direction of the Kaaba; the mihrab niche on the axis marks the prayer direction and the leader; the stepped minbar beside it; a screened maqsura; a courtyard (sahn) with porticoes and an ablution fountain; minarets whose number and balconies mark rank in Ottoman practice. The ideal hall is wide rather than deep, for the front rows.",
+     "tag": "RIT/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.7 Mosque plan"
+    },
+    {
+     "text": "Ottoman central-dome cascade: dome, then 2 or 4 half-domes, exedrae, corner domes and buttresses; the külliye joins mosque, school, hospital, kitchen, baths and tombs.",
+     "tag": "RIT/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.7 Mosque plan"
+    },
+    {
+     "text": "The qibla is a great-circle bearing to the Kaaba, computable from latitude and longitude; the wall is set perpendicular to it.",
+     "tag": "MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    }
+   ],
+   "diagram": null,
+   "plate": "Portrait 2:3 shape with a \"Double rule\" frame and a \"Black void\" centre recalls a mihrab niche. Any inscription must be real text from a named source; the composer only sets psalm verses, so leave the rings empty here."
+  },
+  {
+   "id": "ise",
+   "group": "architecture",
+   "title": "Ise: the shrine rebuilt every twenty years",
+   "summary": "At Ise the main shrines are rebuilt identically on the next plot every 20 years. The building is plain cypress on a raised floor; approach is graded through bridges, gates and four rows of fences, so that worship happens from outside.",
+   "claims": [
+    {
+     "text": "125 shrines; the Naiku (Amaterasu) and the Geku (Toyouke). Shinmei-zukuri style: unpainted cypress, raised floor (about 2.4 m platform), 3 × 2 bays, entrance on the long side, straight gabled thatch, crossed chigi finials, katsuogi ridge logs (10 at the Naiku, 9 at the Geku), no windows.",
+     "tag": "RIT/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.8 Shinto shrine: Ise"
+    },
+    {
+     "text": "Shikinen Sengu: rebuilt identically on the adjacent plot every 20 years (the 62nd in 2013, next in 2033). The Uji Bridge is 102 m with a torii at each end; four rows of fences; worship from outside the third gate.",
+     "tag": "RIT/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.8 Shinto shrine: Ise"
+    },
+    {
+     "text": "The heart pillar (shin-no-mihashira) under the floor is not structural: it is the ritual centre.",
+     "tag": "RIT",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.8 Shinto shrine: Ise"
+    }
+   ],
+   "diagram": {
+    "caption": "Main hall plan: 3 × 2 bays (bay count only; bay sizes are not given, so the cells are equal).",
+    "units": "bays",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 1.8 Shinto shrine: Ise",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 3,
+      "h": 2,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 1,
+      "y1": 0,
+      "x2": 1,
+      "y2": 2,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 2,
+      "y1": 0,
+      "x2": 2,
+      "y2": 2,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 1,
+      "x2": 3,
+      "y2": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 1.5,
+      "y": -0.3,
+      "s": "3 bays, entrance on this long side"
+     },
+     {
+      "t": "text",
+      "x": 3.5,
+      "y": 1,
+      "s": "2 bays"
+     }
+    ],
+    "computed": []
+   },
+   "plate": "Frame \"Double rule\" with density 4 for the four fence rows (a counting echo). Centre \"Black void\": nothing is shown at the heart, as at Ise."
+  },
+  {
+   "id": "orientation",
+   "group": "architecture",
+   "title": "Orientation and astronomy",
+   "summary": "Many sacred buildings are turned to a computable direction: true north, the equinox sunrise, a saint's feast-day sunrise, the winter-solstice sunrise, or the qibla. The report treats orientation as an input that can be calculated, and keeps the textual norm, the built practice and the street-grid compromise side by side.",
+   "claims": [
+    {
+     "text": "Pyramid sides turned to true north, east, south and west within about 3–4 arcminutes.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    },
+    {
+     "text": "Newgrange (c.3200 BCE): the winter-solstice sunrise enters a roof-box above the door, runs the 19 m passage and lights the chamber for about 17 minutes, around 18–23 December. Mound 85 m across, 12–13 m high, corbelled vault about 6 m.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    },
+    {
+     "text": "Churches: texts prefer the equinoctial sunrise for the east end (Honorius: versus ortum aequinoctialem, not the solstice); there are many exceptions, and early basilicas were often apsed to the west (11 of 20 in a Constantinian sample).",
+     "tag": "HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    },
+    {
+     "text": "Some churches are turned to the sunrise on their saint's day or on Marian feasts (25 Mar, 2 Feb, 15 Aug, 8 Sep): supported in some regional surveys (181 Italian churches), not universal.",
+     "tag": "EMP-debated",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    },
+    {
+     "text": "Vastu gnomon: the chord between morning and afternoon shadow tips gives the east–west line; right angles by 3-4-5 and 5-12-13 cords.",
+     "tag": "MATH/HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    },
+    {
+     "text": "Forbidden City: a north–south axis of about 7.8–8 km through the city; palace 961 × 753 m; the ruler sits to the north and faces south, with Jingshan hill behind and Jinshui water in front.",
+     "tag": "HIST/SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings"
+    }
+   ],
+   "diagram": {
+    "caption": "Newgrange plan sizes: mound 85 m across, passage 19 m (drawn radially; the report gives no bearing).",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 2. Orientation & astronomy , meanings",
+    "shapes": [
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 42.5,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": -42.5,
+      "x2": 0,
+      "y2": -23.5,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": -23.5,
+      "r": 3,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": -48,
+      "s": "passage 19 m"
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": 46,
+      "s": "mound 85 m"
+     }
+    ],
+    "computed": [
+     "Chamber drawn as a small circle at the passage end: position only, not a stated size."
+    ]
+   },
+   "plate": "Armature \"Circle in 4\" marks the cardinal directions. The Sky tab computes real sunrise azimuths for a date and place; a plate can only echo the idea."
+  },
+  {
+   "id": "light",
+   "group": "architecture",
+   "title": "Light as material",
+   "summary": "Three kinds of daylight shape sacred interiors: the single moving disc of the Pantheon's oculus, the ring of windows under Hagia Sophia's dome, and the coloured walls of Chartres. Newgrange is the opposite: darkness all year, and light as a short appointment at midwinter.",
+   "claims": [
+    {
+     "text": "The Pantheon's oculus is its only daylight: a disc of sun moves over coffers and floor, and rain falls in and drains through holes in the floor. Aperture : span ≈ 9 : 43.3 ≈ 1 : 4.8.",
+     "tag": "EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    },
+    {
+     "text": "Hagia Sophia: 40 windows at the springing of the dome dissolve its visible support; gold mosaic and book-matched marble spread the light.",
+     "tag": "EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    },
+    {
+     "text": "Procopius wrote that the dome seems hung from heaven, as if on a golden chain.",
+     "tag": "HIST text, SYMB reading",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    },
+    {
+     "text": "The Selimiye is said to have 999 windows: a traditional count, not a survey.",
+     "tag": "SYMB/HIST-claim",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    },
+    {
+     "text": "Newgrange: darkness by default and a 17-minute event once a year.",
+     "tag": "EMP",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology"
+    }
+   ],
+   "diagram": {
+    "caption": "Pantheon, plan of the dome: oculus ~9 m within the 43.3 m span.",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 3. Light as material  + theology",
+    "shapes": [
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 21.65,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 4.5,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": -21.65,
+      "y1": 0,
+      "x2": 21.65,
+      "y2": 0,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": -24.5,
+      "s": "43.3 m"
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": 6.2,
+      "s": "9 m"
+     }
+    ],
+    "computed": [
+     "43.3 / 9 = 4.81 (computed); the report gives about 1 : 4.8."
+    ]
+   },
+   "plate": "Centre \"Black void\" as the oculus, with a \"Double rule\" frame. The 1 : 4.8 aperture cannot be set in the composer."
+  },
+  {
+   "id": "vaults",
+   "group": "architecture",
+   "title": "Vaults and transitions: pendentive, squinch, muqarnas",
+   "summary": "Putting a round dome on a square room needs a transition. The pendentive is a curved triangle cut from a sphere; the squinch is an arch across each corner, turning the square into an octagon; muqarnas build the transition from tiers of small cells. The report warns not to assume muqarnas are structural.",
+   "claims": [
+    {
+     "text": "Pendentive: a spherical triangle carrying square to circle. Over a square of side S the sphere has radius R = S/√2, and the arches are where the sphere meets the side planes. Hagia Sophia used it at unprecedented scale.",
+     "tag": "EMP/MATH",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "Squinch: an arch across the corner, square to octagon to dome; a Sasanian and Iranian lineage.",
+     "tag": "EMP/MATH",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "Muqarnas: tiered niche cells from a small set of plan shapes, corbelled out tier by tier; structural brick or stone in some traditions, suspended gypsum in others.",
+     "tag": "EMP/MATH",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "Muqarnas began in Iraq or in Iran, in the 9th or the 11th century: the dating conflicts.",
+     "tag": "EMP/MATH",
+     "scope": "section",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "The Alhambra's Hall of Two Sisters has about 5,000 cells.",
+     "tag": "EMP-claim",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    },
+    {
+     "text": "The Pantheon's coffers save under 5% of the mass: rhythm matters more than weight saved. Florence's double shell separates structure, weather skin and profile, and houses the stair.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions"
+    }
+   ],
+   "diagram": {
+    "caption": "Pendentive geometry in plan: a square of side S, the sphere of radius S/√2 through its corners, and the circle of radius S/2 on which the dome stands.",
+    "units": "S (side of the square)",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 4. Vaults, domes, transitions",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": -0.5,
+      "y": -0.5,
+      "w": 1,
+      "h": 1,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.7071067811865476,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 0.5,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": -0.62,
+      "s": "S"
+     },
+     {
+      "t": "text",
+      "x": 0.55,
+      "y": 0.62,
+      "s": "R = S/√2"
+     }
+    ],
+    "computed": [
+     "S/√2 = 0.7071 S (computed)."
+    ]
+   },
+   "plate": "Armature \"Squared circle\" is the transition problem itself; \"Octagram {8/2}\" stands for the squinch's octagon."
+  },
+  {
+   "id": "labyrinth",
+   "group": "architecture",
+   "title": "Labyrinths",
+   "summary": "A labyrinth is a single path with no branches, not a maze. The classical seven-circuit form grows from a simple seed of cross, dots and brackets; the Chartres floor has eleven circuits. What medieval people did on them is largely unknown; later and modern uses are labelled as such.",
+   "claims": [
+    {
+     "text": "Classical (Cretan) 7-circuit labyrinth: a seed of cross, 4 dots and 4 L-brackets (16 endpoints) joined in sequence in 8 strokes; one path, no branches or dead ends. Pylos tablet c.1200 BCE, Knossos coins. Only 42 workable 7-circuit types arise from seed combinatorics (typology research).",
+     "tag": "MATH/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested"
+    },
+    {
+     "text": "Chartres 11-circuit labyrinth: 12.88–12.9 m across, path 261–261.5 m, 34 turns (28 half-turns plus 6 on the semi-axes), 4 quadrants, a 6-petal rosette at the centre, a lunation border.",
+     "tag": "MATH/RIT",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested"
+    },
+    {
+     "text": "Its diameter about equals the west rose's, and the distance from rose to floor about equals the distance from labyrinth centre to the west wall: a fold-down correspondence. The measurements are empirical; the meaning is an interpretation.",
+     "tag": "EMP measurement, SYMB interpretation",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested"
+    },
+    {
+     "text": "Modern walking meditation on labyrinths is a revival of the 1990s.",
+     "tag": "RIT-modern",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested"
+    },
+    {
+     "text": "Medieval Christians walked the labyrinth on their knees as a substitute pilgrimage (\"chemin de Jérusalem\").",
+     "tag": "SPEC/HIST-late",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "Medieval sources say little about actual use; the pilgrimage-substitute story is a later inference. Product copy must carry the speculative label.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested"
+    }
+   ],
+   "diagram": {
+    "caption": "Chartres labyrinth: 11 circuits within 12.9 m (rings evenly spaced for illustration; path widths are not given) and the 6-petal centre.",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 5. Labyrinths , use-claims  where unattested",
+    "shapes": [
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 6.45,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 6.03,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 5.61,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 5.19,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 4.7700000000000005,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 4.35,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 3.93,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 3.5100000000000002,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 3.0900000000000003,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 2.6700000000000004,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 2.25,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0,
+      "cy": 0,
+      "r": 1.83,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0.7,
+      "cy": 0.0,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0.35000000000000003,
+      "cy": 0.606217782649107,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": -0.3499999999999998,
+      "cy": 0.6062177826491071,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": -0.7,
+      "cy": 8.572527594031472e-17,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": -0.3500000000000003,
+      "cy": -0.6062177826491069,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "circle",
+      "cx": 0.35000000000000003,
+      "cy": -0.606217782649107,
+      "r": 0.7,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0,
+      "y": -7.3,
+      "s": "12.9 m, 11 circuits"
+     }
+    ],
+    "computed": [
+     "Ring spacing 0.42 m and rosette size are drawing choices, not stated measurements."
+    ]
+   },
+   "plate": "Frame \"Serpent ring\" for the encircling path; armature \"Seed of life\" for the six-petal centre (the Chartres centre is a rosette, not the modern \"Seed of Life\" figure)."
+  },
+  {
+   "id": "city",
+   "group": "architecture",
+   "title": "Sacred city planning",
+   "summary": "Roman colony towns were founded with rites and a ploughed boundary and laid out on two crossing axes; the Chinese capital followed an ideal square of gates and avenues. The city as a diagram of the cosmos is a symbolic reading that sits beside the practical water and defence works.",
+   "claims": [
+    {
+     "text": "Roman founding: auspices, the first furrow, the pomerium boundary (no burials or troops inside), the plough lifted at the gates; the cardo (north–south) crosses the decumanus (east–west) with the forum at the crossing; grid surveyed with the groma. Rome itself was not gridded.",
+     "tag": "HIST/SYMB",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning"
+    },
+    {
+     "text": "Timgad (c.100 CE): a walled square of about 355 m a side, blocks about 20 m, forum about 50 × 43 m.",
+     "tag": "HIST/SYMB",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning"
+    },
+    {
+     "text": "The Chinese ideal capital (Zhou Li, Kao Gong Ji): 9 li square, 3 gates a side, 9 avenues each way. The Forbidden City as built: 961 × 753 m, 72 ha, about 980 buildings, outer and inner courts, rank shown by bays, roof tiers, ridge figures and colour.",
+     "tag": "HIST/SYMB",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning"
+    },
+    {
+     "text": "\"9,999.5 rooms\" in the Forbidden City is a numerological claim, not a count.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning"
+    },
+    {
+     "text": "The temple-city as a mandala or diagram of the cosmos; its water and enclosure works also had practical functions. Both readings are kept, tagged separately.",
+     "tag": "SYMB",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning"
+    }
+   ],
+   "diagram": {
+    "caption": "Timgad: 355 m square, cardo and decumanus, forum 50 × 43 m at the crossing (placed by the general Roman rule, not a survey of Timgad).",
+    "units": "m",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 6. Sacred city planning",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 355,
+      "h": 355,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 177.5,
+      "y1": 0,
+      "x2": 177.5,
+      "y2": 355,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 177.5,
+      "x2": 355,
+      "y2": 177.5,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "rect",
+      "x": 152.5,
+      "y": 156,
+      "w": 50,
+      "h": 43,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 177.5,
+      "y": -18,
+      "s": "~355 m"
+     },
+     {
+      "t": "text",
+      "x": 177.5,
+      "y": 215,
+      "s": "forum ~50 × 43 m"
+     }
+    ],
+    "computed": []
+   },
+   "plate": "Armature \"Circle in 4\" for the crossing axes; \"Squared circle\" for the city as mandala."
+  },
+  {
+   "id": "orders",
+   "group": "architecture",
+   "title": "The orders: a grammar from one diameter",
+   "summary": "The classical orders are rules that derive every part of a column and its entablature from one measure, the lower diameter. Vitruvius and Vignola give different tables, and Greek buildings follow neither exactly: three systems, kept apart.",
+   "claims": [
+    {
+     "text": "Vitruvius, Book IV: Doric at first 6 diameters high, later 7; Ionic at first 8, later 8.5 (also transmitted as 9); Tuscan 7. Flutes: Doric 20, Ionic 24.",
+     "tag": "MATH/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar"
+    },
+    {
+     "text": "Vignola: module M = ½D; pedestal 1/3 of the column, entablature 1/4 (4 : 12 : 3). Tuscan 14M (7D), Doric 16M (8D), Ionic 18M (9D), Corinthian and Composite 20M (10D). Stacked bottom to top: Tuscan, Doric, Ionic, Corinthian, Composite.",
+     "tag": "MATH/HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar"
+    },
+    {
+     "text": "Vitruvius's Corinthian is Ionic proportion with a capital 1 diameter high, against the Ionic capital of 1/3 D in Book IV and 1/2 D with volutes in Book III: an internal conflict.",
+     "tag": "MATH/HIST",
+     "scope": "section",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar"
+    },
+    {
+     "text": "The Doric as a man's proportion (foot = 1/6 of height) is an origin story.",
+     "tag": "SYMB-origin story",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar"
+    },
+    {
+     "text": "Doric for strength and gravity, Ionic for dignity, Corinthian for delicacy and splendour.",
+     "tag": "SYMB/HIST",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar"
+    }
+   ],
+   "diagram": {
+    "caption": "Vignola's columns at 7, 8, 9 and 10 D, each with pedestal 1/3 and entablature 1/4 of the column (4 : 12 : 3).",
+    "units": "D (lower column diameter)",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · 8. Architectural orders as design grammar",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0.0,
+      "y": 0,
+      "w": 1.6,
+      "h": 2.3333333333333335,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0.3,
+      "y": 2.3333333333333335,
+      "w": 1,
+      "h": 7,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0.0,
+      "y": 9.333333333333334,
+      "w": 1.6,
+      "h": 1.75,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0.8,
+      "y": -0.7,
+      "s": "Tuscan"
+     },
+     {
+      "t": "text",
+      "x": 0.8,
+      "y": 11.583333333333334,
+      "s": "7D"
+     },
+     {
+      "t": "rect",
+      "x": 3.2,
+      "y": 0,
+      "w": 1.6,
+      "h": 2.6666666666666665,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 3.5,
+      "y": 2.6666666666666665,
+      "w": 1,
+      "h": 8,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 3.2,
+      "y": 10.666666666666666,
+      "w": 1.6,
+      "h": 2.0,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 4.0,
+      "y": -0.7,
+      "s": "Doric"
+     },
+     {
+      "t": "text",
+      "x": 4.0,
+      "y": 13.166666666666666,
+      "s": "8D"
+     },
+     {
+      "t": "rect",
+      "x": 6.4,
+      "y": 0,
+      "w": 1.6,
+      "h": 3.0,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 6.7,
+      "y": 3.0,
+      "w": 1,
+      "h": 9,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 6.4,
+      "y": 12.0,
+      "w": 1.6,
+      "h": 2.25,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 7.2,
+      "y": -0.7,
+      "s": "Ionic"
+     },
+     {
+      "t": "text",
+      "x": 7.2,
+      "y": 14.75,
+      "s": "9D"
+     },
+     {
+      "t": "rect",
+      "x": 9.600000000000001,
+      "y": 0,
+      "w": 1.6,
+      "h": 3.3333333333333335,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 9.900000000000002,
+      "y": 3.3333333333333335,
+      "w": 1,
+      "h": 10,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 9.600000000000001,
+      "y": 13.333333333333334,
+      "w": 1.6,
+      "h": 2.5,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 10.400000000000002,
+      "y": -0.7,
+      "s": "Corinthian"
+     },
+     {
+      "t": "text",
+      "x": 10.400000000000002,
+      "y": 16.333333333333336,
+      "s": "10D"
+     }
+    ],
+    "computed": [
+     "Pedestal and entablature widths are drawing choices; heights follow Vignola's 1/3 and 1/4."
+    ]
+   },
+   "plate": "A frame built as an order: pilasters at the margins, an entablature band above, a pedestal below. The app's own aedicule frame (ornament kit, Maximal density) is this grammar; in the composer, \"Double rule\" with portrait 2:3 is the nearest echo."
+  },
+  {
+   "id": "aedicule",
+   "group": "architecture",
+   "title": "The frame as a miniature temple (aedicule)",
+   "summary": "The aedicule is a small building used as a frame: two columns or pilasters, an entablature or pediment, and a base, set around a niche, statue, window or picture. It runs from Roman household shrines through Gothic tabernacles to the painted frames of manuscript initials and the winged altarpiece. The report calls it a complete grammar, not decoration, and the direct ancestor of architectural page frames.",
+   "claims": [
+    {
+     "text": "Aedicule is the diminutive of aedes, temple: paired columns or pilasters, pediment or entablature and base around a niche, statue or window. Roman lararia (household shrines), painted aediculae at Pompeii and Herculaneum, Gothic tabernacle frames, and painted aediculae around figures in manuscript initials.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "Renaissance tabernacle frame: pilasters, perspective arch, spandrels, cornice, predella with inscription; the frame-maker could be paid as much as the painter.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "Veit Stoss's altarpiece, Kraków (1477–89): 15.70 m floor to summit in one measurement, 13 m in another (scope differs); shrine 5.28 m wide, wings about 2.6 m each, over 200 figures. The portable Stavelot Triptych (c.1156–58) is 48 × 66 cm open.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "The little building sets its contents apart and lends them a temple's gravity.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "Opening and closing the wings shows different programmes, revealed on feast days.",
+     "tag": "RIT",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "The manuscript page as a building: the initial an aedicule, the border a cloister, the miniature a shrine interior scaled to the figures; the gold ground a field of light, not sky.",
+     "tag": "HIST",
+     "scope": "section",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 10. Miniature architecture: manuscripts, frames, altarpieces"
+    },
+    {
+     "text": "The lab's own frame recipe: pilaster 1D wide, entablature 0.25 × the column (after Vignola), predella 0.5–1.0D carrying real text only, never pseudo-script.",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · C. Frame / shrine grammar"
+    }
+   ],
+   "diagram": {
+    "caption": "Aedicule after the lab's recipe, on a Tuscan column of 7D: pilasters 1D × 7D, entablature 0.25 × the column, predella 0.5–1.0D (dashed: 0.5D).",
+    "units": "D",
+    "cite": "08_ARCHITECTURE_GEOMETRY.md · C. Frame / shrine grammar",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 1,
+      "w": 1,
+      "h": 7,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 4,
+      "y": 1,
+      "w": 1,
+      "h": 7,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 8,
+      "w": 5,
+      "h": 1.75,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 5,
+      "h": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "line",
+      "x1": 0,
+      "y1": 0.5,
+      "x2": 5,
+      "y2": 0.5,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 2.5,
+      "y": -0.6,
+      "s": "predella 0.5–1.0D"
+     },
+     {
+      "t": "text",
+      "x": 2.5,
+      "y": 10.4,
+      "s": "entablature"
+     },
+     {
+      "t": "text",
+      "x": -0.9,
+      "y": 4.5,
+      "s": "7D"
+     }
+    ],
+    "computed": [
+     "Column height 7D is Vignola's Tuscan (§8); the opening between pilasters (3D) is a drawing choice, the recipe leaves it free; entablature 7/4 = 1.75D (computed)."
+    ]
+   },
+   "plate": "This page is the composer's frame question itself. Portrait 2:3 with a \"Double rule\" frame is the nearest echo; the app's aedicule frame in the ornament kit draws the full grammar around texts at Maximal density."
+  },
+  {
+   "id": "stage",
+   "group": "architecture",
+   "title": "Stage and set as sacred space",
+   "summary": "The report has no historical source for modern stage design. It offers a synthesis of its own: proscenium as aedicule, backdrop as apse or rose, wings as altarpiece wings, with lighting taken from the oculus, the ring and the clerestory. That synthesis is speculative by the report's own label; the safety rules are not.",
+   "claims": [
+    {
+     "text": "Safety and access (exits, trip hazards from labyrinth cords, keeping candles and fire apart) are constraints that override symbolic layout.",
+     "tag": "EMP",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 11. Stage / set sacred space"
+    },
+    {
+     "text": "Proscenium as aedicule at room scale; backdrop as apse or rose; side flats as altarpiece wings with reveal states; thrust or central stage as circumambulation; a threshold sequence of gates and fences as entrance choreography.",
+     "tag": "SPEC",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "No historical source covers modern stage design; the report labels this the lab's own synthesis from attested devices.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · 11. Stage / set sacred space"
+    }
+   ],
+   "diagram": null,
+   "plate": "A plate can stand as a backdrop panel: portrait 2:3, \"Double rule\" frame, \"Black void\" centre. Labelled as design, not as tradition."
+  },
+  {
+   "id": "proportion",
+   "group": "architecture",
+   "title": "Proportion systems and the golden ratio",
+   "summary": "Most documented building proportions are simple rational ratios or module counts, not the golden ratio. φ is a real and rich mathematical proportion and a historical design choice, but the claim that people find it most beautiful fails measurement. The report keeps φ as an option, off by default, with a warning.",
+   "claims": [
+    {
+     "text": "Documented systems are mostly rational or modular: Parthenon 4:9, Vignola 4:12:3, vastu 8 × 8 and 9 × 9 grids, Borobudur 4:6:9, Gothic √2 and √3, the pyramid seked of 5½ palms.",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · Headline findings"
+    },
+    {
+     "text": "Golden ratio φ = 1.6180339887, x² = x + 1 (Euclid VI.30); Pacioli, De Divina Proportione, 1509; the name \"golden section\" from the 1830s.",
+     "tag": "MATH; HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    },
+    {
+     "text": "Vitruvian modular proportion: face 1/10, foot 1/6, forearm 1/4, span equal to height: commensurability by a module, not φ. Leonardo's Vitruvian Man (c.1490) follows these fractions.",
+     "tag": "HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    },
+    {
+     "text": "Musical ratios 2:1, 3:2, 4:3, 5:4, 6:5 were used for rooms by Alberti and Palladio: historical practice, and as visual proportion an analogy. Le Corbusier's Modulor (1940s–48): red 70/113/183, blue 86/140/226 cm, steps of φ, on a 183 cm male norm. The 1 : √2 rectangle halves into itself, which is why ISO A-paper works.",
+     "tag": "HIST",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    },
+    {
+     "text": "No strong, consistent preference for φ: a review of 1995–2025 with a preregistered experiment (N = 301) found 1:1 most reliably preferred and φ typically third, effects small. Markowsky (1992): people neither prefer nor identify the φ rectangle (modal choice about 1.83). Höge (1995): no preference found. Fechner's 1876 result (about 35% chose φ) was small and uncontrolled.",
+     "tag": "EMPIRICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2.1 φ-preference empirics [EMPIRICAL — read before writing copy]"
+    },
+    {
+     "text": "Hambidge's root rectangles as the key to all Greek design.",
+     "tag": "MATH; HIST",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 2. Proportion systems"
+    },
+    {
+     "text": "The golden ratio is the proven most beautiful proportion.",
+     "tag": "EMPIRICAL — NEGATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "Fechner's result does not replicate cleanly; later studies find no strong, consistent preference. The lab sells φ as mathematics and as a historical choice, never as proven beauty.",
+     "cite": "07_MATHEMATICS.md · 0. Headline findings"
+    },
+    {
+     "text": "A φ proportion setting in the lab's generators.",
+     "tag": "SPEC-flagged",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "Off by default; it needs an explicit opt-in with a warning, because φ claims are usually loose fits without a primary text.",
+     "cite": "08_ARCHITECTURE_GEOMETRY.md · B. Proportion systems (selectable, labelled by source)"
+    }
+   ],
+   "diagram": {
+    "caption": "Rectangles on one short side, at the ratios the reports name: 1:1, 1:√2, 1:φ, 1:√3, 4:9, and Markowsky's modal choice 1.83.",
+    "units": "ratio to the short side",
+    "cite": "07_MATHEMATICS.md · 2.1 φ-preference empirics [EMPIRICAL — read before writing copy]",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -0.0,
+      "w": 1,
+      "h": 1,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 1.45,
+      "y": 0.5,
+      "s": "1 : 1"
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -1.4,
+      "w": 1.4142135623730951,
+      "h": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 1.864213562373095,
+      "y": -0.8999999999999999,
+      "s": "1 : √2"
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -2.8,
+      "w": 1.618033988749895,
+      "h": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 2.068033988749895,
+      "y": -2.3,
+      "s": "1 : φ"
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -4.199999999999999,
+      "w": 1.7320508075688772,
+      "h": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 2.1820508075688774,
+      "y": -3.6999999999999993,
+      "s": "1 : √3"
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -5.6,
+      "w": 2.25,
+      "h": 1,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 2.7,
+      "y": -5.1,
+      "s": "4 : 9"
+     },
+     {
+      "t": "rect",
+      "x": 0,
+      "y": -7.0,
+      "w": 1.83,
+      "h": 1,
+      "accent": false,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 2.2800000000000002,
+      "y": -6.5,
+      "s": "1.83"
+     }
+    ],
+    "computed": [
+     "√2, φ, √3 and 9/4 drawn from their exact values; 1.83 from Markowsky (§2.1); 4:9 from the Parthenon page."
+    ]
+   },
+   "plate": "Choose φ (\"Golden pentagram series\") as a chosen proportion, not a secret. The Geometry lab draws the golden section and root rectangles with their exact constructions."
+  },
+  {
+   "id": "girih",
+   "group": "architecture",
+   "title": "Girih, zellige and the five-fold problem",
+   "summary": "Islamic star patterns on shrines and mosques were, by about 1200, designed from five equal-edged tiles whose strap lines run on across the joins. In the 15th century a self-similar version produced almost perfect quasi-crystalline order on a shrine in Isfahan. How the designers thought about it is a scholarly reconstruction. Five-fold order cannot repeat periodically, a theorem rather than a choice.",
+   "claims": [
+    {
+     "text": "Lu and Steinhardt (Science, 2007): by about 1200 girih was reconceived as a tiling of 5 equilateral tiles (angles multiples of 36°) with strap lines continuing across edges; by the 15th century self-similar subdivision gave a near-perfect quasi-crystalline pattern (Darb-i Imam shrine, Isfahan, 1453).",
+     "tag": "HISTORICAL reconstruction + MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 4.2 Girih [HISTORICAL reconstruction + MATH]"
+    },
+    {
+     "text": "There is no evidence the designers used matching rules; their intent and method remain a scholarly reconstruction.",
+     "tag": "HISTORICAL reconstruction + MATH",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 4.2 Girih [HISTORICAL reconstruction + MATH]"
+    },
+    {
+     "text": "Five-fold order cannot be periodic (crystallographic restriction): decagonal stars live as motifs inside a periodic supercell, or as quasiperiodic order.",
+     "tag": "MATHEMATICAL/HISTORICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 0. Headline findings"
+    },
+    {
+     "text": "Maghrebi zellige: the circle divided into 8, 12 or 16 (four-fold family dominant); the eight-point khatam is two squares at 45°; a 16-point star by 22.5° bisection; named tesserae, assembled face down, grout hairlines.",
+     "tag": "HISTORICAL craft + MATH",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 4.3 Zellige / hasba [HISTORICAL craft + MATH]"
+    },
+    {
+     "text": "\"The Alhambra contains all 17 wallpaper groups\" is debated in detail (which patterns count, restored or original).",
+     "tag": "MATH",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "07_MATHEMATICS.md · 3. Symmetry groups"
+    }
+   ],
+   "diagram": {
+    "caption": "The five girih tiles, edge a, angles in multiples of 36° (angle lists from the lab's geometry_constructions.json, girih_five_tiles).",
+    "units": "a (tile edge)",
+    "cite": "geometry_constructions.json · girih_five_tiles",
+    "shapes": [
+     {
+      "t": "poly",
+      "pts": [
+       [
+        1.118034,
+        0.0
+       ],
+       [
+        2.118034,
+        0.0
+       ],
+       [
+        2.927051,
+        0.587785
+       ],
+       [
+        3.236068,
+        1.538842
+       ],
+       [
+        2.927051,
+        2.489898
+       ],
+       [
+        2.118034,
+        3.077684
+       ],
+       [
+        1.118034,
+        3.077684
+       ],
+       [
+        0.309017,
+        2.489898
+       ],
+       [
+        0.0,
+        1.538842
+       ],
+       [
+        0.309017,
+        0.587785
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 1.618033988749895,
+      "y": -0.5,
+      "s": "decagon"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        4.145085,
+        0.0
+       ],
+       [
+        5.145085,
+        0.0
+       ],
+       [
+        5.454102,
+        0.951057
+       ],
+       [
+        4.645085,
+        1.538842
+       ],
+       [
+        3.836068,
+        0.951057
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 4.645084971874738,
+      "y": -0.5,
+      "s": "pentagon"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        6.054102,
+        0.0
+       ],
+       [
+        7.054102,
+        0.0
+       ],
+       [
+        7.863119,
+        0.587785
+       ],
+       [
+        8.172136,
+        1.538842
+       ],
+       [
+        7.172136,
+        1.538842
+       ],
+       [
+        6.363119,
+        0.951057
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 7.113118960624632,
+      "y": -0.5,
+      "s": "hexagon"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        8.772136,
+        0.0
+       ],
+       [
+        9.772136,
+        0.0
+       ],
+       [
+        9.463119,
+        0.951057
+       ],
+       [
+        9.772136,
+        1.902113
+       ],
+       [
+        8.772136,
+        1.902113
+       ],
+       [
+        9.081153,
+        0.951057
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 9.27213595499958,
+      "y": -0.5,
+      "s": "bowtie"
+     },
+     {
+      "t": "poly",
+      "pts": [
+       [
+        10.372136,
+        0.0
+       ],
+       [
+        11.372136,
+        0.0
+       ],
+       [
+        11.681153,
+        0.951057
+       ],
+       [
+        10.681153,
+        0.951057
+       ]
+      ],
+      "closed": true,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 11.026644452187053,
+      "y": -0.5,
+      "s": "rhombus"
+     }
+    ],
+    "computed": [
+     "Tile outlines computed from the stated angle lists with every edge equal."
+    ]
+   },
+   "plate": "Armatures \"Decagram {10/3}\" (ten-fold) and \"Octagram {8/3}\"; the khatam is the eight-point star of two squares. The Geometry lab draws the five tiles and their strap lines."
+  },
+  {
+   "id": "acou_method",
+   "group": "acoustics",
+   "title": "Reading archaeoacoustics without fooling yourself",
+   "summary": "Sound in an old building can be measured; meaning cannot be read off the measurement. The report separates three questions: what the space does now, what it did then, and whether anyone intended it. Any closed room of a few metres has low resonances, so finding one near a singing pitch is expected.",
+   "claims": [
+    {
+     "text": "What the space does now: impulse response, reverberation time (T30, RT60), early decay, clarity, speech intelligibility, modal frequencies, measured by ISO 3382-1 practice with several source and receiver positions.",
+     "tag": "EMPIRICAL/MATHEMATICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.1 The three questions, never collapsed"
+    },
+    {
+     "text": "What it did then needs a reconstruction of geometry, furnishings, occupancy and surfaces; each assumption widens the error. Auralization (dry sound convolved with a measured or modelled response) is a model, not a time machine.",
+     "tag": "EMPIRICAL/MATHEMATICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.1 The three questions, never collapsed"
+    },
+    {
+     "text": "Whether it was intended, or what it meant, needs independent archaeological, textual or ethnographic evidence: any enclosed volume of a few metres must have low-frequency modes (half-wavelength about the room size).",
+     "tag": "EMPIRICAL/MATHEMATICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.1 The three questions, never collapsed"
+    }
+   ],
+   "diagram": null,
+   "plate": "None needed. If a plate refers to a sound study, the lab's rule is that it states which of the three questions the number answers."
+  },
+  {
+   "id": "hypogeum",
+   "group": "acoustics",
+   "title": "Ħal Saflieni Hypogeum, Malta",
+   "summary": "The Neolithic underground chambers of the Hypogeum have been measured with sine sweeps. They show a ladder of low resonances whose spacing is close to a whole tone, and simulations show the peaks are room modes of the rock geometry. One team argues the walls were shaped; another reports a different pair of resonances; claims about effects on the brain are quarantined.",
+   "claims": [
+    {
+     "text": "Wolfe, Swanson and Till (2020): first full sine-sweep survey (45 s sweeps, 20 Hz–22.5 kHz, ISO 3382-1) of the inner middle-level chambers. Shared peaks at 37.2, 41.0, 46.1, 50.4, 57.1, 64.3, 72.7, 81.8 and 92.5 Hz; neighbouring ratios about 9:8 or 10:9 (a whole tone). A geometry-only 3-D wave simulation reproduces the peaks: they are room modes.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "The authors' own caveats: cleared bare rock may differ from the ancient deposits; peak amplitudes resolved only to about 10 dB; the box model simplifies very irregular chambers.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "Till (2017, Antiquity): low-frequency reverberation up to about 16 s at 63 Hz; Oracle Chamber resonances about 41, 72 and 76 Hz (not a clean 110 Hz); the study does not set out to prove intent.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "The same authors argue the combined spectrum would need several separate walls tuned together to about 10–25 cm, so is \"unlikely coincidental\": an argument for deliberate shaping, offered as inference.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "Debertolis, Coimbra and Eneix (2015): Oracle Room double resonance 70 + 114 Hz, excited by a male voice at those pitches or by percussion harmonics, sounds hanging 7–8 s. A weaker method, and in conflict with the sweep survey's peaks.",
+     "tag": "EMPIRICAL — weaker method",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "These frequencies strongly affect brain activity.",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "It rests on preliminary EEG work and is tagged speculative pending replication.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    },
+    {
+     "text": "\"The Hypogeum note.\"",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Quarantined",
+     "reason": "70/114 Hz, the 72.7/81.8 Hz peaks with 41 Hz dominant, and the whole-tone ladder 37–93 Hz are kept as a conflict; source position matters, and the report says not to collapse them into one note.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)"
+    }
+   ],
+   "diagram": {
+    "caption": "Shared resonance peaks of the inner chambers (Wolfe, Swanson & Till 2020). Measured room modes, shown as data; nothing is played.",
+    "units": "Hz",
+    "cite": "09_ARCHAEOACOUSTICS.md · 2.1 Ħal Saflieni Hypogeum, Malta (Neolithic, middle level c.3300–3000 BC)",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0.0,
+      "y": 0,
+      "w": 1,
+      "h": 37.2,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0.5,
+      "y": 40.900000000000006,
+      "s": "37.2 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 1.6,
+      "y": 0,
+      "w": 1,
+      "h": 41.0,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 2.1,
+      "y": 44.7,
+      "s": "41 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 3.2,
+      "y": 0,
+      "w": 1,
+      "h": 46.1,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 3.7,
+      "y": 49.800000000000004,
+      "s": "46.1 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 4.800000000000001,
+      "y": 0,
+      "w": 1,
+      "h": 50.4,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 5.300000000000001,
+      "y": 54.1,
+      "s": "50.4 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 6.4,
+      "y": 0,
+      "w": 1,
+      "h": 57.1,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 6.9,
+      "y": 60.800000000000004,
+      "s": "57.1 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 8.0,
+      "y": 0,
+      "w": 1,
+      "h": 64.3,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 8.5,
+      "y": 68.0,
+      "s": "64.3 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 9.6,
+      "y": 0,
+      "w": 1,
+      "h": 72.7,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 10.1,
+      "y": 76.4,
+      "s": "72.7 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 11.2,
+      "y": 0,
+      "w": 1,
+      "h": 81.8,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 11.7,
+      "y": 85.5,
+      "s": "81.8 Hz"
+     },
+     {
+      "t": "rect",
+      "x": 12.799999999999999,
+      "y": 0,
+      "w": 1,
+      "h": 92.5,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 13.299999999999999,
+      "y": 96.2,
+      "s": "92.5 Hz"
+     },
+     {
+      "t": "line",
+      "x1": -0.2,
+      "y1": 0,
+      "x2": 13.999999999999998,
+      "y2": 0,
+      "accent": false,
+      "dash": false
+     }
+    ],
+    "computed": []
+   },
+   "plate": "Armature \"Circle in 9\" counts the nine peaks: a counting echo only. No plate should state a frequency as a power."
+  },
+  {
+   "id": "caves",
+   "group": "acoustics",
+   "title": "Palaeolithic painted caves",
+   "summary": "In several French caves, paintings cluster where the cave answers the voice most strongly. The correlation was measured; that people sang or held ceremonies there is a supposition, and the report quarantines it as intent.",
+   "claims": [
+    {
+     "text": "Reznikoff (from 1983; Acoustics '08) mapped vocal resonance points against painting locations (Niaux Salon Noir, Arcy-sur-Cure, Le Portel, Isturitz and others): most paintings lie at or within about 1 m of a resonance point; the best points are almost always marked; red dots in crawl tunnels sit at resonance maxima where no figure fits.",
+     "tag": "EMPIRICAL correlation",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.2 Palaeolithic painted caves"
+    },
+    {
+     "text": "Caveats: resonance and a smooth paintable wall may both follow chamber size and shape; vocal mapping depends on the observer; correlation is not demonstrated ritual.",
+     "tag": "EMPIRICAL correlation",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.2 Palaeolithic painted caves"
+    },
+    {
+     "text": "Chant or music was part of cave ceremonies around 20,000 BP.",
+     "tag": "SPECULATIVE intent",
+     "scope": "section",
+     "bucket": "Quarantined",
+     "reason": "Scarre's 1989 summary presents it as supposition and notes the risk in the reconstruction.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.2 Palaeolithic painted caves"
+    }
+   ],
+   "diagram": null,
+   "plate": "The lab's labelled design idea: \"place the image where the room answers the voice\". For a plate, a centre that is a void, with the figure placed at the edge."
+  },
+  {
+   "id": "stonehenge",
+   "group": "acoustics",
+   "title": "Stonehenge",
+   "summary": "A 1:12 scale model of Stonehenge as it stood around 2200 BC shows that the stones held sound modestly: a little over half a second of reverberation and a few decibels of help to speech. Open stone circles are not cathedrals, and the authors do not claim acoustics was the purpose.",
+   "claims": [
+    {
+     "text": "Cox, Fazenda and Greaney (2020): a 1:12 model of 157 stones (c.2200 BC), tested at frequencies scaled by 12. Mid-frequency reverberation 0.64 ± 0.03 s inside (about 0.8 s at low frequencies); speech raised about 4.3 dB on average by reflections; no strong echo.",
+     "tag": "EMPIRICAL model",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.3 Stonehenge"
+    },
+    {
+     "text": "The authors do not claim it was built for acoustics.",
+     "tag": "EMPIRICAL model",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.3 Stonehenge"
+    }
+   ],
+   "diagram": null,
+   "plate": "Armature \"Circle in 12\" or \"Circle in 10\" as a ring of standing stones (a form echo; the stone count does not map onto the composer)."
+  },
+  {
+   "id": "chavin",
+   "group": "acoustics",
+   "title": "Chavín de Huántar, Peru",
+   "summary": "The stone galleries at Chavín give short, dense, enveloping reflections, and shell trumpets excavated there are loud and rich in overtones. The idea of a \"sounding oracle\" that joined them is a proposed mechanism, quarantined as interpretation.",
+   "claims": [
+    {
+     "text": "Stanford CCRMA: labyrinthine galleries (c.1500–400 BC) have short reverberation, dense early reflections and low inter-aural correlation, so sound feels enveloping and hard to place.",
+     "tag": "EMPIRICAL + HISTORICAL instruments",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.4 Chavín de Huántar, Peru"
+    },
+    {
+     "text": "Twenty Strombus galeatus shell trumpets (pututus), excavated in 2001, decorated, with cut mouthpieces and a V-notch, have rich overtones and were measured up to about 111 dBA at 1 m (a loudness, not a frequency).",
+     "tag": "EMPIRICAL + HISTORICAL instruments",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.4 Chavín de Huántar, Peru"
+    },
+    {
+     "text": "A \"sounding oracle\" linked the trumpets to the Lanzón Gallery and the Circular Plaza.",
+     "tag": "SPECULATIVE interpretation of EMPIRICAL data",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "It is a proposed mechanism built on the measurements, not shown by them.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.4 Chavín de Huántar, Peru"
+    }
+   ],
+   "diagram": null,
+   "plate": "None. A gallery maze is better echoed by the labyrinth page's plate than by any sound claim."
+  },
+  {
+   "id": "churches",
+   "group": "acoustics",
+   "title": "Cathedrals and great churches",
+   "summary": "Long reverberation in great churches comes from volume, hard surfaces and linked spaces, and falls when the building is full. Measured times range from under a second in an open stone circle to over ten seconds under Hagia Sophia's dome. Chant fits stone through centuries of co-adaptation, not because it was designed by physics.",
+   "claims": [
+    {
+     "text": "Ripon Cathedral: T30 (mid frequencies) 4.3 s in the nave, 2.7 s in the chancel; within the range cited as preferred for organ and Gregorian chant, poor for speech. One building, several acoustic rooms.",
+     "tag": "EMPIRICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    },
+    {
+     "text": "Seville Cathedral: the standard parameters vary with configuration, source position and occupancy; there is no single \"cathedral sound\".",
+     "tag": "EMPIRICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    },
+    {
+     "text": "Hagia Sophia: reverberation about 10 s with the source in the apse to over 11 s under the dome; peak about 12 s at 250–500 Hz, 8–10 s at 1–2 kHz; volume 255,800 m³. Icons of Sound (Pentcheva and Abel) convolved recorded chant with balloon-pop responses.",
+     "tag": "EMPIRICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    },
+    {
+     "text": "Reading Byzantine ekphrasis as saying the church was \"designed for reverberation\".",
+     "tag": "HISTORICAL/SYMBOLIC interpretation",
+     "scope": "claim",
+     "bucket": "Claimed",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    },
+    {
+     "text": "Pisa Baptistery: long reverberation, flutter echo and a whispering-gallery effect; liturgy favoured envelopment over intelligibility. St Paul's whispering gallery (about 34 m across): sound creeps round the wall (Rayleigh 1878/1910; Raman and Sutherland, Nature 1921), unlike focus-to-focus elliptical rooms.",
+     "tag": "EMPIRICAL",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    },
+    {
+     "text": "Why chant fits stone: one melodic line survives the smearing, slow stepwise motion, sustained vowels, modal finals. Co-adaptation over centuries, not proof that chant was designed by physics.",
+     "tag": "EMPIRICAL acoustics + HISTORICAL repertoire",
+     "scope": "section",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches"
+    }
+   ],
+   "diagram": {
+    "caption": "Measured reverberation times from the report (Stonehenge model, §2.3; Ripon and Hagia Sophia, §2.5). Dashed: upper figure where sources give a range.",
+    "units": "s",
+    "cite": "09_ARCHAEOACOUSTICS.md · 2.5 Cathedrals & great churches",
+    "shapes": [
+     {
+      "t": "rect",
+      "x": 0.0,
+      "y": 0,
+      "w": 1,
+      "h": 0.64,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 0.5,
+      "y": 1.08,
+      "s": "0.64 s"
+     },
+     {
+      "t": "text",
+      "x": 0.5,
+      "y": -0.6599999999999999,
+      "s": "Stonehenge (model)"
+     },
+     {
+      "t": "rect",
+      "x": 2.6,
+      "y": 0,
+      "w": 1,
+      "h": 2.7,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 3.1,
+      "y": 3.14,
+      "s": "2.7 s"
+     },
+     {
+      "t": "text",
+      "x": 3.1,
+      "y": -0.6599999999999999,
+      "s": "Ripon chancel"
+     },
+     {
+      "t": "rect",
+      "x": 5.2,
+      "y": 0,
+      "w": 1,
+      "h": 4.3,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "text",
+      "x": 5.7,
+      "y": 4.74,
+      "s": "4.3 s"
+     },
+     {
+      "t": "text",
+      "x": 5.7,
+      "y": -0.6599999999999999,
+      "s": "Ripon nave"
+     },
+     {
+      "t": "rect",
+      "x": 7.800000000000001,
+      "y": 0,
+      "w": 1,
+      "h": 10,
+      "accent": true,
+      "dash": false
+     },
+     {
+      "t": "rect",
+      "x": 7.800000000000001,
+      "y": 0,
+      "w": 1,
+      "h": 11,
+      "accent": false,
+      "dash": true
+     },
+     {
+      "t": "text",
+      "x": 8.3,
+      "y": 11.44,
+      "s": "10–11 s"
+     },
+     {
+      "t": "text",
+      "x": 8.3,
+      "y": -0.6599999999999999,
+      "s": "Hagia Sophia"
+     },
+     {
+      "t": "line",
+      "x1": -0.2,
+      "y1": 0,
+      "x2": 9.0,
+      "y2": 0,
+      "accent": false,
+      "dash": false
+     }
+    ],
+    "computed": []
+   },
+   "plate": "None for sound. For the building, see the Gothic cathedral and domes pages."
+  },
+  {
+   "id": "frequencies",
+   "group": "acoustics",
+   "title": "Quarantined frequency claims: 110/111 Hz, solfeggio, 432 Hz, bowls, cymatics",
+   "summary": "A few measured findings sit underneath a large shell of popular claims about \"healing frequencies\". The report keeps the findings, states where the claims came from, and quarantines every efficacy claim. Nothing on this page plays a sound or claims an effect.",
+   "claims": [
+    {
+     "text": "Jahn, Devereux and Ibison (1996, J. Acoust. Soc. Am.) reported strong resonances at 95–120 Hz in six British and Irish Neolithic chambers.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.2 The 95–120 Hz / “110/111 Hz” cluster — empirical core, speculative shell"
+    },
+    {
+     "text": "Cook, Pajot and Leuchter (2008) played 90, 100, 110, 120 and 130 Hz tones to 30 healthy adults under EEG: left-temporal activity was lower at 110 Hz and prefrontal asymmetry shifted right. The authors called it a pilot needing a wider study; it tested 110 Hz, not 111 Hz; an EEG difference is not a clinical benefit.",
+     "tag": "EMPIRICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.2 The 95–120 Hz / “110/111 Hz” cluster — empirical core, speculative shell"
+    },
+    {
+     "text": "Guido of Arezzo's 11th-century syllables (ut, re, mi …) are historical.",
+     "tag": "HISTORICAL",
+     "scope": "claim",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.3 Solfeggio, 432 Hz, “healing frequencies”"
+    },
+    {
+     "text": "528 Hz is about C5 + 16 cents with A4 = 440.",
+     "tag": "untagged",
+     "scope": "untagged",
+     "bucket": "Established",
+     "reason": "",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.3 Solfeggio, 432 Hz, “healing frequencies”"
+    },
+    {
+     "text": "Ancient temples were tuned to 111 Hz to heal, regenerate cells, release endorphins or shift consciousness.",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "No published human study supports the cell or endorphin versions, intent is contested, and the one EEG pilot tested 110 Hz. The lab may use 110 Hz only as a labelled design tone, never as a health claim.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.2 The 95–120 Hz / “110/111 Hz” cluster — empirical core, speculative shell"
+    },
+    {
+     "text": "The solfeggio frequencies 396/417/528/639/741/852 Hz are medieval healing tones.",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "They are not medieval: popularised through Joseph Puleo's numerology on Numbers 7 and Horowitz's 1999 Healing Codes for the Biological Apocalypse. The most-cited study had n = 9 and 5 minutes of music and cannot separate frequency from music or expectation; DNA-repair claims have no peer-reviewed support.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.3 Solfeggio, 432 Hz, “healing frequencies”"
+    },
+    {
+     "text": "432 Hz is a cosmic standard superior to 440 Hz.",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "The studies are small pilots (for example n = 33, about 4.8 bpm heart-rate difference): interesting, unreplicated, not a standard. Such sets may appear only as modern wellness mythology with their origin stated.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 1.3 Solfeggio, 432 Hz, “healing frequencies”"
+    },
+    {
+     "text": "Singing bowls are ancient Tibetan secret, chakra-tuned healing instruments.",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "Documented Tibetan liturgical sound centres on bell and vajra, tingsha, conch, drums and long horns; bowl meditation studies are small or pre-post. The physics of the bowl is measured; provenance and healing claims are not.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 4.4 Singing bowls"
+    },
+    {
+     "text": "Cymatic figures reveal the inherent sacred or healing geometry of a tone, word or place (Jenny's universal form-principle, CymaScope).",
+     "tag": "SPECULATIVE",
+     "scope": "claim",
+     "bucket": "Quarantined",
+     "reason": "The symmetry largely follows the container: a circular dish cannot help making centred figures. The photographs are real modal patterns; the gloss is not shown by them.",
+     "cite": "09_ARCHAEOACOUSTICS.md · 6.2 Faraday waves, Jenny, CymaScope"
+    }
+   ],
+   "diagram": null,
+   "plate": "None. The lab's rule bars frequency efficacy from product copy, and the composer has no place for it."
+  }
+ ]
+}

@@ -91,6 +91,10 @@ val WORKSHOP_TOOLS = listOf(
     Tool("amulets", "Amulets", "Planetary amulets and phylacteries from the books", 8, "♀"),
     Tool("plate", "Sacred plate composer", "Frame, exact geometry, planetary square and psalm rings, saved as an image", 12, "✡"),
     Tool("arssacra", "Ars Sacra", "Symbols, decans in rival sources, Tree colours and the 72 triads from your lab", 11, "❖"),
+    Tool("geolab", "Sacred geometry lab", "Thirty-one constructions drawn one step at a time", 10, "△"),
+    Tool("sacarch", "Sacred architecture", "Temples, pyramids, cathedrals and acoustics: established, claimed, quarantined", 9, "⌂"),
+    Tool("angels", "Angels", "672 entries: find by name, planet, day or sign; the angel for a date", 8, "✧"),
+    Tool("kemet", "Kemet", "Egyptian temple calendar, hours, ceremonies and Neteru from Clark", 9, "☥"),
     Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
     Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
     Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
@@ -130,6 +134,10 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "amulets" -> AmuletsScreen(Gold, back)
             "plate" -> PlateComposerScreen(back)
             "arssacra" -> ArsSacraScreen(back)
+            "geolab" -> GeometryLabScreen(back)
+            "sacarch" -> SacredArchitectureScreen(back)
+            "angels" -> AngelsScreen(back)
+            "kemet" -> KemetScreen(back)
             "cube" -> CubeOfSpaceScreen(Gold, back)
             "recite" -> RecitationScreen(Gold, back)
             "audio" -> AudioStudioScreen(Gold, back)
