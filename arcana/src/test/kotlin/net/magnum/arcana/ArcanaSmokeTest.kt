@@ -115,7 +115,7 @@ class ArcanaSmokeTest {
         fail("nothing to press called '$text'")
     }
     /** Pumps until [ready] (a screen that loads its data off the main thread), for at most about five seconds. */
-    private fun loaded(ready: () -> Boolean) { repeat(100) { if (ready()) return; rule.pump(2); Thread.sleep(50) } }
+    private fun loaded(ready: () -> Boolean) { repeat(600) { if (ready()) return; rule.pump(2); Thread.sleep(50) } }
     private fun seenSomewhere(text: String): Boolean {
         val list = rule.onAllNodes(hasScrollToIndexAction()).onFirst()
         for (i in 0 until 120) { if (runCatching { list.performScrollToIndex(i) }.isFailure) break; rule.pump(2); if (has(text)) return true }

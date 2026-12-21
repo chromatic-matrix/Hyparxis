@@ -58,14 +58,18 @@ internal fun FixedStarsTab(accent: Color) {
             Modifier.padding(14.dp), fontSize = 14.sp, color = Dim, lineHeight = 19.sp) }; return@LazyColumn }
         val orb = FixedStars.orb(d.rules, custom)
         item { Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
-            Text(FixedStars.PRECESSION_NOTE + " His 1920 places are taken as 1 Jan 1920.", fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
-            FixedStars.hisPrecession(d.rules)?.let { r -> Text("Robson's own rate, for comparison (not used): ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
-            Text("Conjunctions by longitude only (the star's latitude is shown). Orb: ${orb.label}.", Modifier.padding(top = 4.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
+            var how by rememberSaveable { mutableStateOf(false) }
+            Text("Orb: ${orb.label}.", fontSize = 13.sp, color = Dim)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 FilterChip(custom == null, { custom = null; prefs.edit().remove("orb").apply() }, label = { Text("Default", fontSize = 12.sp) })
                 listOf(0.5, 1.0, 1.5, 2.0, 3.0).forEach { o -> FilterChip(custom == o, { custom = o; prefs.edit().putFloat("orb", o.toFloat()).apply() }, label = { Text("$o°", fontSize = 12.sp) }) }
             }
-            d.rules.filter { it.kind == "orb" }.forEach { r -> Text("Robson on orbs: ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
+            TextButton({ how = !how }) { Text(if (how) "Hide how this is worked out" else "How this is worked out") }
+            if (how) {
+            Text(FixedStars.PRECESSION_NOTE + " His 1920 places are taken as 1 Jan 1920.", fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
+            FixedStars.hisPrecession(d.rules)?.let { r -> Text("Robson's own rate, for comparison (not used): ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
+            Text("Conjunctions by longitude only (the star's latitude is shown).", Modifier.padding(top = 4.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
+            d.rules.filter { it.kind == "orb" }.forEach { r -> Text("Robson on orbs: ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) } }
         } }
         val starLons = d.stars.mapNotNull { s -> d.today[s.id]?.let { s to it.first } }
         if (d.natal != null) {

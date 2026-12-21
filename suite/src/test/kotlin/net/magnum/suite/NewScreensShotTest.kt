@@ -35,7 +35,8 @@ class NewScreensShotTest {
         rule.mainClock.autoAdvance = true
         step("lore") { rule.runOnUiThread { SuiteNav.area.value = Area.COSMOS; net.magnum.astra.ExtendedChartState.open.value = true }; rule.waitForIdle(); shot("extended")
             rule.onNodeWithText("Placements in depth").performClick(); shot("lore_top")
-            rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp() }; shot("lore_scrolled"); rule.runOnUiThread { net.magnum.astra.ExtendedChartState.open.value = false; SuiteNav.reset() } }
+            rule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp() }; shot("lore_scrolled")
+            rule.runOnUiThread { net.magnum.astra.ExtendedChartState.open.value = false; SuiteNav.reset() } }
 
         step("daily") { rule.runOnUiThread { net.magnum.ui.DailyPracticeState.open.value = true }; shot("daily_morning")
             rule.onNodeWithText("Bedtime").performClick(); shot("daily_bedtime"); rule.onNodeWithText("Browse the library").performClick(); shot("daily_browse")

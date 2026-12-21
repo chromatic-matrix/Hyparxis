@@ -83,9 +83,20 @@ python3 -I tools/gen_behenian.py core/data/behenian.json >> $LOG/gen_abramelin.l
 python3 -I tools/extract_pentacles.py "/home/claude/lib/Books_3/Books 3/Greater Keys Of Solomon II.pdf" core/build-assets/pentacles >> $LOG/gen_abramelin.log 2>&1
 gradle clean > $LOG/clean.log 2>&1
 # Since 1 Dec 2026 the unit tests include Robolectric smoke tests that really start every screen of all three apps (about 3 extra minutes).
-T="gradle :core:testDebugUnitTest :magus:testDebugUnitTest :astra:testDebugUnitTest :arcana:testDebugUnitTest :suite:testDebugUnitTest"
-# Robolectric/Compose can flake under load ("recordModificationsOf and applyChanges concurrently"): one retry of the failed tasks, then fail for real.
-$T > $LOG/build_three.log 2>&1 || $T > $LOG/build_three_retry.log 2>&1 || { cp $LOG/build_three_retry.log $LOG/build_three.log; tail -30 $LOG/build_three.log; exit 1; }
+# 21 Dec 2026: the gradle daemon (3g), the Kotlin daemon (1.5g) and the test JVM (3g) together overran the 8 GB machine,
+# so tests timed out or were killed. Now: compile first, stop every daemon, then test one module at a time with a small
+# gradle daemon, retrying only the module that failed (up to 3 tries).
+gradle :core:compileDebugUnitTestKotlin :magus:compileDebugUnitTestKotlin :astra:compileDebugUnitTestKotlin :arcana:compileDebugUnitTestKotlin :suite:compileDebugUnitTestKotlin > $LOG/build_three.log 2>&1 || { tail -30 $LOG/build_three.log; exit 1; }
+for m in core magus astra arcana suite; do
+  ok=0
+  for try in 1 2 3; do
+    gradle --stop > /dev/null 2>&1; pkill -f KotlinCompileDaemon 2>/dev/null || true; sleep 2
+    if gradle -Dorg.gradle.jvmargs=-Xmx1536m -Pkotlin.compiler.execution.strategy=in-process :$m:testDebugUnitTest > $LOG/test_$m.log 2>&1; then ok=1; break; fi
+    echo "test $m try $try failed"; grep "FAILED" $LOG/test_$m.log | head -5
+  done
+  cat $LOG/test_$m.log >> $LOG/build_three.log
+  [ $ok = 1 ] || { tail -30 $LOG/test_$m.log; exit 1; }
+done
 # Since 0.32.0 (owner ruling 7 Dec 2026: "drop the three separate apps and ship only the suite") only the Suite is assembled.
 # The three app modules stay in the project because their Robolectric smoke tests start every screen the Suite hosts.
 gradle --stop > /dev/null 2>&1; gradle :suite:assembleRelease > $LOG/build_suite.log 2>&1 || { tail -30 $LOG/build_suite.log; exit 1; }

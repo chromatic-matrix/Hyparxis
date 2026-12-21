@@ -111,6 +111,12 @@ object WhatsNew {
             "Readings are grouped by tradition, Hellenistic and medieval first, modern after, with a filter.",
             "New tab Fixed stars (Robson): stars on your natal chart and in the sky now, with his text and page.",
             "Until Robson's book is read in, that tab says \"no source yet\".")),
+        Note("1.00", listOf(
+            "A checking round: six mined books audited against their pages, the faults found repaired.",
+            "Fixed stars: Robson's missing pages filled from a second scan and 450 misread words corrected; no position changed.",
+            "Fixed stars tab: the orb choice stays on top, method notes fold under \"How this is worked out\".",
+            "Herb and substance entries now carry the book's printed cautions; where a poisonous plant has none, the app's own caution is added and labelled as the app's.",
+            "New in the library: Claves Intelligentiarum (planetary intelligences, seven kameas) and Practical Greek Magic.")),
     )
     /** Major.minor as a comparable number ("0.97.0-beta" -> 97). */
     fun rank(v: String): Int = v.substringBefore('-').split('.').let { (it.getOrNull(0)?.toIntOrNull() ?: 0) * 1000 + (it.getOrNull(1)?.toIntOrNull() ?: 0) }

@@ -1,3 +1,4 @@
+import re
 """Fixed stars from Vivian Robson, The Fixed Stars and Constellations in Astrology (1923), mined into ARCHIVE-BOOK-PDG-0021.
 
 Reads the record's sections as the reader wrote them and writes, without adding anything of the app's own:
@@ -23,7 +24,7 @@ def s(v):
     if v is None: return ''
     if isinstance(v, list): return '; '.join(s(x) for x in v)
     if isinstance(v, dict): return '; '.join(f'{k}: {s(x)}' for k, x in v.items())
-    return str(v).strip()
+    return re.sub(r'(?<=[a-z])- (?=[a-z])', '', str(v).strip())   # a word the scan broke at a line end ("in- temperate") is joined; real hyphens have no space after them
 
 def num(v):
     if isinstance(v, bool) or v is None: return None

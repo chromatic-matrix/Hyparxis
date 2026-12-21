@@ -34,7 +34,7 @@ class ScreenshotTest {
             File(dir, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
         }
     }
-    private fun waitFor(t: String) = rule.waitUntil(60_000) { rule.onAllNodes(hasText(t, substring = true, ignoreCase = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(t: String) = rule.waitUntil(180_000) { rule.onAllNodes(hasText(t, substring = true, ignoreCase = true), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
 
     @Test fun screens() {
         waitFor("Rising degree at the left"); Thread.sleep(500); shot("01_today")
