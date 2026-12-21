@@ -20,7 +20,7 @@ import java.time.ZonedDateTime
 
 private const val ROBSON = "Robson, The Fixed Stars and Constellations in Astrology (1923)"
 
-private class StarData(val stars: List<FixedStars.Star>, val texts: List<FixedStars.WithPoint>, val mansions: List<FixedStars.Mansion>, val rules: List<FixedStars.Rule>,
+private class StarData(val stars: List<FixedStars.Star>, val texts: List<FixedStars.WithPoint>, val mansions: List<FixedStars.Mansion>, val rules: List<FixedStars.Rule>, val magOrbs: List<FixedStars.MagOrb>,
                        val today: Map<Int, Pair<Double, Double>>, val natal: Map<String, Double>?, val now: Map<String, Double>, val moonNow: Double, val nowPlace: String)
 
 /**
@@ -33,6 +33,7 @@ internal fun FixedStarsTab(accent: Color) {
     val ctx = LocalContext.current
     val prefs = remember { ctx.getSharedPreferences("fixed_stars", android.content.Context.MODE_PRIVATE) }
     var custom by remember { mutableStateOf(prefs.getFloat("orb", -1f).takeIf { it > 0 }?.toDouble()) }
+    var byMag by rememberSaveable { mutableStateOf(prefs.getBoolean("orb_by_mag", false)) }
     val data by produceState<StarData?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
         val core = net.magnum.core.CoreDb.get(ctx)
         val stars = core.fixedStars(); val now = ZonedDateTime.now(net.magnum.core.Settings.current.zone)
@@ -46,7 +47,7 @@ internal fun FixedStarsTab(accent: Color) {
         val natal = if (Natal.isSet) { val eng = net.magnum.core.AstroEngine(net.magnum.core.Place(Natal.placeName, Natal.lat, Natal.lon, Natal.BIRTH.zone)); withLots(Natal.points(eng), Natal.ASC) } else null
         val pl = net.magnum.core.Settings.current
         val c = net.magnum.core.AstroToolkit.chart(now, pl.name, pl.lat, pl.lon)
-        StarData(stars, core.fixedStarTexts(), core.fixedStarMansions(), core.fixedStarRules(), today, natal,
+        StarData(stars, core.fixedStarTexts(), core.fixedStarMansions(), core.fixedStarRules(), core.fixedStarMagOrbs(), today, natal,
             withLots(c.bodies + mapOf("Ascendant" to c.asc, "Midheaven" to c.mc), c.asc), c.bodies.getValue("Moon"), pl.name) }.getOrNull() } }
     val d = data
     var q by rememberSaveable { mutableStateOf("") }
@@ -56,34 +57,44 @@ internal fun FixedStarsTab(accent: Color) {
         if (d == null) { item { OuroborosLoader("Placing the stars…") }; return@LazyColumn }
         if (d.stars.isEmpty()) { item { Text("No source yet: Robson's star list has not been read into this build. When it is, this tab shows which stars touch your chart and the sky now.",
             Modifier.padding(14.dp), fontSize = 14.sp, color = Dim, lineHeight = 19.sp) }; return@LazyColumn }
-        val orb = FixedStars.orb(d.rules, custom)
+        val magMode = byMag && d.magOrbs.isNotEmpty()
+        val orb = FixedStars.orb(d.rules, if (magMode) null else custom)
+        // Robson's orb by magnitude per star, when chosen; a star outside his rule keeps the default and says so
+        val starOrb: Map<Int, FixedStars.StarOrb>? = if (magMode) d.stars.associate { it.id to FixedStars.orbByMagnitude(it, d.magOrbs, orb) } else null
+        val magSummary = d.magOrbs.joinToString(", ") { "mag. ${it.magnitude} ${FixedStars.dm(it.degrees)}" }
+        val withinText = if (starOrb != null) "his orb for its magnitude" else "${orb.degrees}°"
         item { Column(Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
             var how by rememberSaveable { mutableStateOf(false) }
-            Text("Orb: ${orb.label}.", fontSize = 13.sp, color = Dim)
+            Text(if (magMode) "Orb: Robson's by magnitude ($magSummary); other stars ${orb.label}." else "Orb: ${orb.label}.", fontSize = 13.sp, color = Dim)
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                FilterChip(custom == null, { custom = null; prefs.edit().remove("orb").apply() }, label = { Text("Default", fontSize = 12.sp) })
-                listOf(0.5, 1.0, 1.5, 2.0, 3.0).forEach { o -> FilterChip(custom == o, { custom = o; prefs.edit().putFloat("orb", o.toFloat()).apply() }, label = { Text("$o°", fontSize = 12.sp) }) }
+                FilterChip(!magMode && custom == null, { custom = null; byMag = false; prefs.edit().remove("orb").putBoolean("orb_by_mag", false).apply() }, label = { Text("Default", fontSize = 12.sp) })
+                if (d.magOrbs.isNotEmpty()) FilterChip(magMode, { custom = null; byMag = true; prefs.edit().remove("orb").putBoolean("orb_by_mag", true).apply() }, label = { Text("Robson (by magnitude)", fontSize = 12.sp) })
+                listOf(0.5, 1.0, 1.5, 2.0, 3.0).forEach { o -> FilterChip(!magMode && custom == o, { custom = o; byMag = false; prefs.edit().putFloat("orb", o.toFloat()).putBoolean("orb_by_mag", false).apply() }, label = { Text("$o°", fontSize = 12.sp) }) }
             }
             TextButton({ how = !how }) { Text(if (how) "Hide how this is worked out" else "How this is worked out") }
             if (how) {
             Text(FixedStars.PRECESSION_NOTE + " His 1920 places are taken as 1 Jan 1920.", fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
             FixedStars.hisPrecession(d.rules)?.let { r -> Text("Robson's own rate, for comparison (not used): ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
             Text("Conjunctions by longitude only (the star's latitude is shown).", Modifier.padding(top = 4.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
-            d.rules.filter { it.kind == "orb" }.forEach { r -> Text("Robson on orbs: ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) } }
+            d.rules.filter { it.kind == "orb" }.forEach { r -> Text("Robson on orbs: ${r.text}" + (if (r.page.isNotBlank()) " (p. ${r.page})" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
+            if (d.magOrbs.isNotEmpty()) Text("\"Robson (by magnitude)\" uses his orb for conjunction and opposition by the star's printed magnitude: $magSummary (" +
+                d.magOrbs.map { it.page }.filter { it.isNotBlank() }.distinct().joinToString("; ").ifBlank { "no page in the record" } +
+                "). Only conjunctions are shown here. A star of a half magnitude (2½), 5th or fainter, or with no printed magnitude is not in his rule and keeps the app's default; its line says so.",
+                Modifier.padding(top = 4.dp), fontSize = 12.sp, color = Dim, lineHeight = 16.sp) }
         } }
         val starLons = d.stars.mapNotNull { s -> d.today[s.id]?.let { s to it.first } }
         if (d.natal != null) {
             // natal: the stars where they stood at birth
             val atBirth = d.stars.mapNotNull { s -> s.lon1920?.let { s to FixedStars.precess(it, s.lat, Natal.BIRTH).first } }
-            val hits = FixedStars.conjunctions(d.natal, atBirth, orb.degrees)
+            val hits = if (starOrb != null) FixedStars.conjunctionsEach(d.natal, atBirth) { s -> starOrb[s.id]?.degrees ?: orb.degrees } else FixedStars.conjunctions(d.natal, atBirth, orb.degrees)
             item { Heading("YOUR NATAL CHART", accent) }
-            if (hits.isEmpty()) item { Text("No star of Robson's list within ${orb.degrees}° of a natal point.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
-            items(hits, key = { "n|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent) }
+            if (hits.isEmpty()) item { Text("No star of Robson's list within $withinText of a natal point.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
+            items(hits, key = { "n|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) }
         } else item { Text("Set your birth data (Settings, Your birth data) to see the stars on your natal chart.", Modifier.padding(14.dp), fontSize = 13.sp, color = Dim) }
-        val nowHits = FixedStars.conjunctions(d.now, starLons, orb.degrees)
+        val nowHits = if (starOrb != null) FixedStars.conjunctionsEach(d.now, starLons) { s -> starOrb[s.id]?.degrees ?: orb.degrees } else FixedStars.conjunctions(d.now, starLons, orb.degrees)
         item { Heading("THE SKY NOW · ${d.nowPlace}", accent) }
-        if (nowHits.isEmpty()) item { Text("No star of Robson's list within ${orb.degrees}° of a planet or angle now.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
-        items(nowHits, key = { "s|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent) }
+        if (nowHits.isEmpty()) item { Text("No star of Robson's list within $withinText of a planet or angle now.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
+        items(nowHits, key = { "s|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) }
         if (d.mansions.isNotEmpty()) {
             val m = FixedStars.mansionAt(d.moonNow, d.mansions)
             item { Heading("THE MOON'S MANSION NOW (ROBSON'S LIMITS)", accent) }
@@ -102,7 +113,7 @@ internal fun FixedStarsTab(accent: Color) {
             trailingIcon = { ClearButton(q) { q = "" } }) }
         val list = d.stars.filter { q.isBlank() || "${it.name} ${it.otherNames} ${it.constellation} ${it.bayer}".contains(q, true) }
             .sortedBy { d.today[it.id]?.first ?: 999.0 }
-        items(list, key = { "all|${it.id}" }) { s -> StarRow(s, d.today[s.id], d.texts, accent) }
+        items(list, key = { "all|${it.id}" }) { s -> StarRow(s, d.today[s.id], d.texts, accent, starOrb?.get(s.id)?.label) }
         item { Spacer(Modifier.height(40.dp)) }
     }
 }
@@ -113,12 +124,13 @@ internal fun FixedStarsTab(accent: Color) {
     Text("A figure here was hard to read in the scan" + (if (what != "yes") " ($what)" else "") + "; check the page.", fontSize = 12.sp, color = Color(0xFFE0A050))
 
 @Composable
-private fun HitRow(h: FixedStars.Hit, texts: List<FixedStars.WithPoint>, accent: Color) {
+private fun HitRow(h: FixedStars.Hit, texts: List<FixedStars.WithPoint>, accent: Color, orbLabel: String) {
     val s = h.star
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp)) {
         Text("${h.point} with ${s.name}", color = accent, fontSize = 15.sp, fontFamily = TitleFont)
         Text("${h.point} ${Natal.format(h.pointLon)} · star ${Natal.format(h.starLon)} · ${"%.2f".format(h.separation)}° apart in longitude" +
             (if (s.latText.isNotBlank() || s.lat != null) " · star's latitude ${s.latText.ifBlank { "%.2f°".format(s.lat) }}" else ""), fontSize = 12.sp, color = Soft, lineHeight = 16.sp)
+        Text("Orb used: $orbLabel" + (if (s.magnitude.isNotBlank()) " · mag. ${s.magnitude}" else ""), fontSize = 12.sp, color = Dim, lineHeight = 16.sp)
         if (s.nature.isNotBlank()) Text("Nature: ${s.nature}", fontSize = 13.sp)
         if (s.influence.isNotBlank()) Text(s.influence, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = BookFont)
         val t = FixedStars.textFor(h.point, s.id, texts)
@@ -132,13 +144,14 @@ private fun HitRow(h: FixedStars.Hit, texts: List<FixedStars.WithPoint>, accent:
 }
 
 @Composable
-private fun StarRow(s: FixedStars.Star, today: Pair<Double, Double>?, texts: List<FixedStars.WithPoint>, accent: Color) {
+private fun StarRow(s: FixedStars.Star, today: Pair<Double, Double>?, texts: List<FixedStars.WithPoint>, accent: Color, orbLabel: String? = null) {
     val ctx = LocalContext.current
     var open by rememberSaveable("star|${s.id}") { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
         Text(s.name + (if (s.bayer.isNotBlank()) " · ${s.bayer}" else ""), color = accent, fontSize = 15.sp, fontFamily = TitleFont)
         Text(listOfNotNull(today?.let { "today ${Natal.format(it.first)}" } ?: "no 1920 longitude in the record", s.lon1920Text.takeIf { it.isNotBlank() }?.let { "1920: $it" },
             s.magnitude.takeIf { it.isNotBlank() }?.let { "mag. $it" }, s.nature.takeIf { it.isNotBlank() }?.let { "nature $it" }).joinToString(" · "), fontSize = 12.sp, color = Soft)
+        if (orbLabel != null) Text("Orb: $orbLabel", fontSize = 12.sp, color = Dim)
         TextButton({ open = !open }, contentPadding = PaddingValues(0.dp)) { Text(if (open) "Hide" else "Robson on this star →", fontSize = 13.sp) }
         if (open) {
             if (s.otherNames.isNotBlank()) KV("Other names", s.otherNames)

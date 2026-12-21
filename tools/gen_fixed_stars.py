@@ -8,6 +8,8 @@ Reads the record's sections as the reader wrote them and writes, without adding 
   fixed_star_mansion(n, name, from_text, from_deg, to_deg, signification, page, unsure)
   fixed_star_constellation(name, nature, influence, page, unsure)
   fixed_star_rule(kind, text, value, page)    kind 'orb' or 'precession' or 'rule'; value only when the text carries exactly one figure
+  fixed_star_mag_orb(magnitude, orb, text, page)  his orb for each whole magnitude, read from an orb rule that states them
+                                                  ("1st magnitude 7 deg 30'"); none when no rule states them
 A star without a page, or without a longitude for 1920, is kept for the list but marked; nothing is guessed. When the record does not
 exist yet the tables are made empty, and the app shows "no source yet".
 
@@ -80,12 +82,29 @@ def rule_rows(d):
         out.append((kind, text[:1200], value, s(it.get('page'))))
     return out
 
+MAG_ORB = re.compile(r"(\d)\s*(?:st|nd|rd|th)\s+magnitude[^0-9]{0,12}?(\d{1,2})\s*(?:deg\b|°)\s*(?:(\d{1,2})\s*['′])?", re.I)
+
+def mag_orbs(d):
+    """[(magnitude, orb_deg, text, page)] from the first orb rule stating an orb for two or more magnitudes; [] when none does."""
+    for it in d.get('computable_rules') or []:
+        if not isinstance(it, dict): continue
+        text = ' '.join(x for x in (s(it.get('procedure')), s(it.get('rule')), s(it.get('value'))) if x)
+        if not re.search(r'\borbs?\b', (s(it.get('name')) + ' ' + text).lower()): continue
+        found = {}
+        for m in MAG_ORB.finditer(text):
+            mag, deg, mn = int(m.group(1)), int(m.group(2)), int(m.group(3) or 0)
+            if mn >= 60 or mag in found: continue
+            found[mag] = deg + mn / 60
+        if len(found) >= 2:
+            return [(k, found[k], text[:600], s(it.get('page'))) for k in sorted(found)]
+    return []
+
 def build(record, core):
     d = json.load(open(record)) if os.path.exists(record) else {}
     if not isinstance(d, dict): d = {}
     aid = s(d.get('archive_id')); title = s(d.get('title')); author = s(d.get('author'))
     db = sqlite3.connect(core)
-    for t in ('fixed_star', 'fixed_star_planet', 'fixed_star_mansion', 'fixed_star_constellation', 'fixed_star_rule'): db.execute(f'DROP TABLE IF EXISTS {t}')
+    for t in ('fixed_star', 'fixed_star_planet', 'fixed_star_mansion', 'fixed_star_constellation', 'fixed_star_rule', 'fixed_star_mag_orb'): db.execute(f'DROP TABLE IF EXISTS {t}')
     db.execute('''CREATE TABLE fixed_star(id INTEGER PRIMARY KEY, name TEXT NOT NULL, other_names TEXT, bayer TEXT, constellation TEXT, lon_1920_text TEXT,
         lon_1920 REAL, lat_text TEXT, lat REAL, ra TEXT, decl TEXT, magnitude TEXT, mag REAL, nature TEXT, influence TEXT, notes TEXT, page TEXT, unsure TEXT,
         archive_id TEXT, book_title TEXT, author TEXT)''')
@@ -93,6 +112,7 @@ def build(record, core):
     db.execute('CREATE TABLE fixed_star_mansion(n INT, name TEXT, from_text TEXT, from_deg REAL, to_deg REAL, signification TEXT, page TEXT, unsure TEXT)')
     db.execute('CREATE TABLE fixed_star_constellation(name TEXT, nature TEXT, influence TEXT, page TEXT, unsure TEXT)')
     db.execute('CREATE TABLE fixed_star_rule(kind TEXT, text TEXT, value REAL, page TEXT)')
+    db.execute('CREATE TABLE fixed_star_mag_orb(magnitude INT, orb REAL, text TEXT, page TEXT)')
     n_star = n_pl = 0; no_lon = no_page = 0
     for it in d.get('fixed_stars') or []:
         if not isinstance(it, dict) or not s(it.get('name')): continue
@@ -129,10 +149,13 @@ def build(record, core):
         db.execute('INSERT INTO fixed_star_constellation VALUES (?,?,?,?,?)', (s(it['name']), s(it.get('nature')), s(it.get('influence') or it.get('notes')), s(it.get('page')), unsure_of(it))); n_c += 1
     rules = rule_rows(d)
     db.executemany('INSERT INTO fixed_star_rule VALUES (?,?,?,?)', rules)
+    mo = mag_orbs(d)
+    db.executemany('INSERT INTO fixed_star_mag_orb VALUES (?,?,?,?)', mo)
     db.execute('CREATE INDEX ix_fixed_star_planet ON fixed_star_planet(star_id)')
     db.commit(); db.close()
     print(f'fixed stars from {record if d else "(no record yet)"}: {n_star} stars ({no_lon} without a 1920 longitude, {no_page} without a page), '
-          f'{n_pl} star-with-planet texts, {n_m} mansions, {n_c} constellations, {len(rules)} rules ({sum(1 for r in rules if r[0] == "orb")} on orbs)')
+          f'{n_pl} star-with-planet texts, {n_m} mansions, {n_c} constellations, {len(rules)} rules ({sum(1 for r in rules if r[0] == "orb")} on orbs), '
+          f'orbs by magnitude for {len(mo)} magnitudes')
     return n_star, n_pl, n_m, n_c, len(rules)
 
 if __name__ == '__main__':

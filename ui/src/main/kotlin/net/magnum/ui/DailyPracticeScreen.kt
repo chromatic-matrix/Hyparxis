@@ -411,7 +411,11 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
             item { Column(Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(DailyPractice.SOURCE_LABEL, color = Night, fontSize = 12.sp, modifier = Modifier.background(accent, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 2.dp))
                 Text(it.sourceLine, color = Ink, fontSize = 14.sp, modifier = Modifier.padding(top = 4.dp))
-                Text(if (it.rights == "public domain") "The book is in the public domain; the record may give its own words." else "Restated from the book in the reader's words; short quotations only.",
+                Text(when (it.rights) {
+                    "public domain" -> "The book is in the public domain; the record may give its own words."
+                    "quoted public domain" -> "The book is in copyright; this is an older public-domain text it quotes, given as printed."
+                    "paraphrase; words public domain" -> "Restated from the book in the reader's words; the words to say are an older public-domain text, as printed."
+                    else -> "Restated from the book in the reader's words; short quotations only." },
                     color = Dim, fontSize = 12.sp)
                 if (it.tradition.isNotBlank()) Text("Tradition: ${it.tradition}", color = Soft, fontSize = 13.sp)
                 if (it.sameAs.isNotBlank()) { Text("Listed once: ${it.sameAsNote}.", color = Soft, fontSize = 13.sp)

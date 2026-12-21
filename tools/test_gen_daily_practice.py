@@ -169,6 +169,44 @@ class Build(unittest.TestCase):
             self.assertEqual(con.execute('SELECT original, translit, english, languages, saying FROM daily_practice WHERE flagged = 0').fetchall(), [('[]', '[]', '[]', '', '')]); con.close()
             self.assertEqual(r, [('routine', 'evening review', 'from a book', '21', 'paraphrase', 'evening,bedtime')])
 
+class ContentInOtherFields(unittest.TestCase):
+    """Items whose content sits in another field than steps or words (1.01): picked up, and an item with none is left out and counted."""
+    LONG = ' '.join(['word'] * 30)
+    def test_conditions_description_and_quoted_text(self):
+        v = row('divine_name_practices', {'name': 'Ya Hayy', 'count': 40, 'timing': 'every day', 'purpose': 'life', 'conditions': 'with salt; repeated in the heart', 'page': '5'})
+        self.assertEqual(v['steps'], ['with salt; repeated in the heart']); self.assertFalse(v['empty'])
+        v = row('practices', {'name': 'libation before the emblem', 'description': 'worshippers pour liquid before the symbols', 'page': '52'})
+        self.assertEqual(v['steps'], ['worshippers pour liquid before the symbols'])
+        pdtext = 'At the ending of the night\nThe voice was vibrated.\n\nSecond paragraph ' + self.LONG
+        v = row('prayers', {'name': 'Formula', 'text': pdtext, 'status': 'verbatim PD (Golden Dawn paper, c.1890s)', 'page': '32'})
+        self.assertEqual(len(v['steps']), 2); self.assertTrue(v['pd_item']); self.assertTrue(v['steps'][1].endswith('word'))
+        v = row('prayers', {'name': 'Formula', 'text': pdtext, 'page': '32'})       # no public-domain mark in a book in copyright: the text is not taken
+        self.assertEqual((v['steps'], v['empty']), ([], True))
+
+    def test_words_marked_public_domain(self):
+        it = {'name': 'Invocation of al-Latif', 'category': 'devotion', 'purpose': 'protection', 'words': [self.LONG], 'pages': '9'}
+        self.assertEqual(row('rituals', it)['words'], [])                                                  # in copyright, over 15 words: dropped
+        ok = dict(it, words_status='names and words exact; Arabic source text public domain, romanised as printed; English translation (c) 2026 not transcribed')
+        v = row('rituals', ok); self.assertEqual(v['words'], [self.LONG]); self.assertTrue(v['pd_words'])
+        mixed = dict(it, words_status="Greek words public domain; editors' English translation in copyright, restated in own words")
+        self.assertEqual(row('rituals', mixed)['words'], [])                                               # a mixed status keeps the 15-word rule
+        self.assertFalse(g.marked_pd('not public domain')); self.assertTrue(g.marked_pd('verbatim PD (Mathers, GD paper)'))
+
+    def test_build_leaves_out_and_counts_empty(self):
+        with tempfile.TemporaryDirectory() as d:
+            rec = {'archive_id': 'ARCHIVE-TEST-0002', 'title': 'Invented', 'author': 'A. Nobody', 'public_domain': False,
+                   'practices': [{'name': 'Evening review', 'type': 'meditation', 'steps': ['Review the day.'], 'page': '1'},
+                                 {'name': 'Morning meditation', 'type': 'meditation', 'purpose': 'calm', 'page': '2'}],
+                   'prayers': [{'name': 'Quoted prayer', 'text': 'O light ' + self.LONG, 'status': 'verbatim PD (old paper)', 'page': '3'}]}
+            with open(os.path.join(d, 'ARCHIVE-TEST-0002.json'), 'w') as h: json.dump(rec, h)
+            db = os.path.join(d, 'core.sqlite')
+            rows, stats, _, _ = g.build(d, db, set(), quiet=True)
+            self.assertEqual(sorted(r['title'] for r in rows), ['Evening review', 'Quoted prayer'])
+            self.assertEqual(stats['left out: the record holds no steps and no words for it'], 1)
+            con = sqlite3.connect(db)
+            self.assertEqual(dict(con.execute('SELECT title, rights FROM daily_practice').fetchall()), {'Evening review': 'paraphrase', 'Quoted prayer': 'quoted public domain'})
+            con.close()
+
 class AppTranslations(unittest.TestCase):
     """The app's own translations (owner's ruling, 15 Dec 2026): merged into their own columns, never over the book's."""
     def base(self, **kw):

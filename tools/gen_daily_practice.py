@@ -438,6 +438,25 @@ DEFAULT_KIND_BY_PRACTICE = {'meditation': 'meditation', 'visualisation': 'medita
                             'reflection/self-study': 'routine', 'discipline': 'routine', 'sex magic (adult, consenting)': 'energy', 'aethyre pathworking - psychological hazard': 'meditation'}
 NOT_DAILY_PRACTICE_TYPES = re.compile(r'study|talisman|evocation|divination|spell|astrolog|call|object charging|ritual', re.I)
 
+PD_MARK = re.compile(r'\bverbatim pd\b|\bpublic[- ]domain\b', re.I)
+NOT_PD = re.compile(r'\bnot (?:in the )?public[- ]domain\b|\bnot pd\b', re.I)
+MIXED = re.compile(r"copyright|\(c\)|©|modern|restated|adapt|author's own|editor|own words|via source", re.I)
+def marked_pd(v):
+    """Whether a status field of one item says its text is public domain ("verbatim PD (Golden Dawn ...)", "Arabic source text public domain,
+    romanised as printed"): the reader's own ruling on that item, in a record whose book is otherwise in copyright. A status that also names
+    an in-copyright part (a modern translation, the editor's prose, a restatement) does not count, unless it says that part was not
+    transcribed: the text may then mix the two, and the 15-word rule stays."""
+    v = clean(j(v))
+    if not v or not PD_MARK.search(v) or NOT_PD.search(v): return False
+    v = re.sub(r'[^;]*(?:copyright|\(c\)|©)[^;]*\bnot transcribed\b', '', v, flags=re.I)
+    return not MIXED.search(v)
+
+def paras(v):
+    """A text field as paragraphs (blank-line breaks), or one paragraph."""
+    out = []
+    for x in strs(v): out.extend(p for p in (clean(y) for y in re.split(r'\n\s*\n', x)) if p)
+    return out
+
 def classify(sec, it, pd=False):
     """One record item -> ('row', fields) | ('out', reason) | ('skip', reason). Pure: no I/O, so the rules can be tested on invented items."""
     name = clean(it.get('name') or it.get('title') or it.get('slot') or (f"Psalm {it['psalm']}" if it.get('psalm') else '') or it.get('purpose'))
@@ -455,7 +474,11 @@ def classify(sec, it, pd=False):
         steps = [clean(re.sub(r'_', '', s)) for k in ('intro', 'preparatory_prayer', 'composition_of_place', 'preludes', 'points', 'colloquy') for s in _texts(it.get(k)) if clean(s)]
     if not steps and pd and isinstance(it.get('source_text'), str) and it['source_text'].strip() and not strs(it.get('words')): steps = [clean(x) for x in re.split(r'\n\s*\n', it['source_text']) if clean(x)]   # a public-domain entry whose whole content is the quoted text
     if sec == 'prayers_hymns': steps = strs(it.get('text'))
-    if sec == 'prayers': steps = strs(it.get('content'))
+    # an item the reader marked public domain (an older text quoted whole in a book in copyright): its text, and separately its words
+    item_pd = pd or marked_pd(it.get('status')); words_pd = item_pd or marked_pd(it.get('words_status'))
+    if sec == 'prayers': steps = strs(it.get('content')) or (paras(it.get('text')) if item_pd else [])
+    if not steps and sec == 'divine_name_practices': steps = strs(it.get('conditions'))   # how the name is used: with what, where, how often
+    if not steps and sec == 'practices': steps = strs(it.get('description'))
     if sec == 'hymns': steps = [clean(v.get('text')) for v in it.get('verses') or [] if isinstance(v, dict) and v.get('text')]; name = clean(it.get('chapter_title') or name) + (f" ({it['sign']})" if it.get('sign') else '')
     if sec == 'psalm_uses' and not steps: steps = strs(it.get('procedure'))
     if sec == 'verse_uses': steps = ['Verses: ' + clean(it.get('verses'))] if it.get('verses') else []
@@ -560,10 +583,11 @@ def classify(sec, it, pd=False):
     if injures: flags.append('withheld')
 
     # 5. text, rights
-    if not pd and long_quote(alltext): return ('drop', 'quotation over 15 words in an in-copyright book')
-    tg = tongues(strs(it.get('words')), spoken, pd)
+    qtext = alltext if not words_pd else ' '.join([name, purpose, cat, scat, ptype, timing, ' '.join(steps), materials])
+    if not item_pd and long_quote(qtext): return ('drop', 'quotation over 15 words in an in-copyright book')
+    tg = tongues(strs(it.get('words')), spoken, words_pd)
     words = tg['words']
-    if not pd:
+    if not words_pd:
         words = [w for w in words if len(w.split()) <= MAXQ]
         for k in ('original', 'translit', 'english'): tg[k] = [w for w in tg[k] if len(w.split()) <= MAXQ]
     if injures:
@@ -594,7 +618,8 @@ def classify(sec, it, pd=False):
         withheld_note=('' if not injures else ('Method withheld' + (' by the record: ' + rec_withheld[:600] if rec_withheld and rec_withheld.lower() not in ('none', 'no') else ': it poisons, drugs or injures a person or an animal.')) if rec_harm
                        else ('A step that kills or injures an animal, or poisons, drugs or injures a person, is withheld; the rest is shown.' if other_steps and steps else
                              'Method withheld: it cuts, burns, poisons or otherwise injures the body.' if not steps else 'A step that cuts, burns, poisons or otherwise injures the body is withheld; the rest is shown.')),
-        flagged=1 if flagged else 0, flag_reason='; '.join(reasons)[:400], offer=1 if offer else 0))
+        flagged=1 if flagged else 0, flag_reason='; '.join(reasons)[:400], offer=1 if offer else 0, pd_item=bool(item_pd and not pd), pd_words=bool(words_pd and not item_pd),
+        empty=not injures and not flagged and not [s for s in steps if clean(s)] and not (words or tg['original'] or tg['translit'] or tg['english'])))
 
 # ------------------------------------------------------------------------------------------------ records
 SECTIONS = ('practices', 'rituals', 'spells', 'prayers_hymns', 'prayers', 'hymns', 'divine_name_practices', 'psalm_uses', 'verse_uses')
@@ -681,6 +706,8 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 page = single_page(raw)
                 if not page: stats['dropped: no page'] += 1; continue
                 r = val
+                if r.pop('empty', False): stats['left out: the record holds no steps and no words for it'] += 1; continue
+                pd_item = r.pop('pd_item', False); pd_words = r.pop('pd_words', False)
                 if re.search(r"my system|strength and how to obtain|physical training|muscle control|jiu-?jitsu|boxing", title, re.I):   # a whole book of bodily exercise
                     if r.get('kind') in ('unclear', 'working'): r['kind'] = 'movement'
                     if r.get('family') in ('unclear', '', None): r['family'] = 'bodyweight exercise and physical culture'
@@ -697,7 +724,7 @@ def build(rdir, core, excluded, quiet=False, translations=TRANSLATIONS):
                 sn.add(sig); sn.add(sig2)
                 if r['flagged']: left_out[r['flag_reason'].split(':')[0].split(' (')[0]] += 1
                 r.update(id=stable_id(aid, r['title'], page, r['steps']), source_kind='from a book', archive_id=aid, work=work, book_title=title[:240], author=author[:160], page=txt_lines(raw) or page,
-                         page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'paraphrase', section=sec)
+                         page_basis=page_basis(d, raw), page_as_recorded=raw[:120], rights='public domain' if pd else 'quoted public domain' if pd_item else 'paraphrase; words public domain' if pd_words else 'paraphrase', section=sec)
                 rows.append(r)
     ids = collections.Counter(r['id'] for r in rows if not r['flagged'])   # unflagged ids exactly as before flagged rows were kept
     for r in rows:

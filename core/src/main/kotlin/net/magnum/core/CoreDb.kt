@@ -322,6 +322,10 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
     fun fixedStarRules(): List<FixedStars.Rule> = if (!hasTable("fixed_star_rule")) emptyList() else
         q("SELECT kind, text, value, page FROM fixed_star_rule ORDER BY rowid").use { c -> fun s(i: Int) = if (c.isNull(i)) "" else c.getString(i)
             buildList { while (c.moveToNext()) add(FixedStars.Rule(s(0), s(1), if (c.isNull(2)) null else c.getDouble(2), s(3))) } }
+    /** Robson's orbs by magnitude (table fixed_star_mag_orb); empty when the build has none. */
+    fun fixedStarMagOrbs(): List<FixedStars.MagOrb> = if (!hasTable("fixed_star_mag_orb")) emptyList() else
+        q("SELECT magnitude, orb, page FROM fixed_star_mag_orb ORDER BY magnitude").use { c ->
+            buildList { while (c.moveToNext()) add(FixedStars.MagOrb(c.getInt(0), c.getDouble(1), if (c.isNull(2)) "" else c.getString(2))) } }
     /** Robson's note on a constellation (nature, influence, page), or null. */
     fun fixedStarConstellation(name: String): List<String>? = if (name.isBlank() || !hasTable("fixed_star_constellation")) null else
         q("SELECT nature, influence, page, unsure FROM fixed_star_constellation WHERE name=? COLLATE NOCASE", name).use { c -> if (c.moveToFirst()) (0..3).map { if (c.isNull(it)) "" else c.getString(it) } else null }

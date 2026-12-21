@@ -64,6 +64,26 @@ fun loadToday(ctx: android.content.Context, now: ZonedDateTime = ZonedDateTime.n
         md?.getJSONObject("P")?.optJSONObject(codex.dayRuler), year, sky)
 }
 
+/** "Continue where you left off" (1.01): the last three things opened, from the Recents store, each a tap to reopen it the way the
+ *  Recently opened page does. Nothing at all when nothing has been opened. */
+@Composable
+private fun ContinueRecents() {
+    val ctx = LocalContext.current
+    val tick by net.magnum.ui.RecentsState.tick
+    val last = remember(tick) { runCatching { Recents.Store(ctx).all().take(3) }.getOrDefault(emptyList()) }
+    if (last.isEmpty()) return
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)
+        .background(Gold.copy(alpha = 0.08f), androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+        Text("CONTINUE WHERE YOU LEFT OFF", color = Gold, fontSize = 11.sp, letterSpacing = 2.sp, fontFamily = TitleFont)
+        last.forEach { e ->
+            Row(Modifier.fillMaxWidth().clickable { net.magnum.ui.RecentsState.reopen(e.ref) }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(e.label, Modifier.weight(1f), color = Ink, fontSize = 14.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                Text(Recents.kindName(e.kind), Modifier.padding(start = 8.dp), color = Dim, fontSize = 12.sp)
+            }
+        }
+    }
+}
+
 object TodayState { val journal = mutableStateOf(false); fun reset() { journal.value = false } }
 
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
@@ -87,6 +107,7 @@ fun TodayScreen() {
         fun androidx.compose.foundation.lazy.LazyListScope.cItem(mark: String?, content: @Composable androidx.compose.foundation.lazy.LazyItemScope.() -> Unit) { if (mark != null) marks[mark] = n; n++; item(content = content) }
         cItem(null) { TodayHeader(now) }
         n++; stickyHeader { TodayChapters(marks, listState.firstVisibleItemIndex) { i -> scope.launch { listState.animateScrollToItem(i) } } }
+        cItem(null) { ContinueRecents() }   // the last three things opened, shown before the sky is read; nothing when the list is empty
         val d = data
         if (d == null) { cItem(null) { val f = failed
             if (f == null) net.magnum.ui.OuroborosLoader("Reading the sky…")

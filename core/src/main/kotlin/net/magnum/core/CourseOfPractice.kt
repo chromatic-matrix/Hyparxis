@@ -146,6 +146,8 @@ object CourseOfPractice {
     fun rightsWords(r: String): String = when (r) {
         "public domain" -> "public domain"
         "paraphrase" -> "in copyright: restated, short quotations only"
+        "quoted public domain" -> "in copyright, quoting an older public-domain text whole"
+        "paraphrase; words public domain" -> "in copyright: restated, with the public-domain words as printed"
         else -> r
     }
 }

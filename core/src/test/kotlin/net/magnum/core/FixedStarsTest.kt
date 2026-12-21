@@ -60,4 +60,25 @@ class FixedStarsTest {
         val w = listOf(FixedStars.WithPoint(1, "Sun", "Sun", "a", "9"), FixedStars.WithPoint(1, "Ascendant", "rising", "b", "9"))
         assertEquals("b", FixedStars.textFor("Ascendant", 1, w)?.text); assertNull(FixedStars.textFor("Moon", 1, w))
     }
+
+    @Test fun orbByMagnitudeIsHisForWholeMagnitudesOneToFourElseTheDefault() {
+        fun st(magnitude: String, mag: Double?) = FixedStars.Star(1, "S", "", "", "", "", 0.0, "", 0.0, "", "", magnitude, mag, "", "", "", "1", "", "Book", "Author")
+        val table = listOf(FixedStars.MagOrb(1, 7.5, "p. 97"), FixedStars.MagOrb(2, 5.5, "p. 97"), FixedStars.MagOrb(3, 3 + 40 / 60.0, "p. 97"), FixedStars.MagOrb(4, 1.5, "p. 97"))
+        val def = FixedStars.Orb(1.0, "1°, default")
+        val one = FixedStars.orbByMagnitude(st("1", 1.0), table, def)
+        assertEquals(7.5, one.degrees, 1e-9); assertTrue(one.his); assertTrue(one.label.contains("7°30′")); assertTrue(one.label.contains("p. 97"))
+        assertEquals(3 + 40 / 60.0, FixedStars.orbByMagnitude(st("3", 3.0), table, def).degrees, 1e-9)
+        val half = FixedStars.orbByMagnitude(st("2½", null), table, def)
+        assertEquals(1.0, half.degrees, 0.0); assertFalse(half.his); assertTrue(half.label.contains("no orb for magnitude 2½"))
+        assertFalse(FixedStars.orbByMagnitude(st("5", 5.0), table, def).his)
+        assertTrue(FixedStars.orbByMagnitude(st("", null), table, def).label.contains("no printed magnitude"))
+        assertFalse(FixedStars.orbByMagnitude(st("1", 1.0), emptyList(), def).his)
+        assertEquals("3°40′", FixedStars.dm(3 + 40 / 60.0)); assertEquals("2°", FixedStars.dm(2.0))
+    }
+
+    @Test fun conjunctionsWithAnOrbPerStar() {
+        val bright = star(1, 0.0); val faint = star(2, 0.0)
+        val hits = FixedStars.conjunctionsEach(mapOf("Sun" to 105.0), listOf(bright to 100.0, faint to 100.0)) { if (it.id == 1) 7.5 else 1.5 }
+        assertEquals(listOf(1), hits.map { it.star.id })
+    }
 }

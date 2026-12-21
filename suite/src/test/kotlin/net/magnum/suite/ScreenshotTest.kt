@@ -23,7 +23,7 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
 class ScreenshotTest {
     @get:Rule val rule = createAndroidComposeRule<SuiteActivity>()
-    @Before fun reset() { rule.runOnUiThread { SuiteNav.reset(); SearchState.reset(); TodayState.reset() } }
+    @Before fun reset() { rule.runOnUiThread { SuiteNav.reset(); SearchState.reset(); TodayState.reset(); CandleState.open.value = false; DataDeskState.open.value = false; net.magnum.astra.ExtendedChartState.open.value = false; net.magnum.ui.DailyPracticeState.open.value = false; net.magnum.ui.OrphicState.open.value = false; net.magnum.ui.OrphicState.num.value = null; net.magnum.ui.PsalmsState.open.value = false; net.magnum.ui.PsalmsState.psalm.value = null } }
     private fun shot(name: String) {
         rule.waitForIdle()
         val dir = File(System.getProperty("magnum.screens") ?: "/home/claude/ship/screens").apply { mkdirs() }

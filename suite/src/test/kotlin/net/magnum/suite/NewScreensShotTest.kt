@@ -23,6 +23,7 @@ class NewScreensShotTest {
         rule.runOnUiThread { val v = rule.activity.window.decorView
             val b = Bitmap.createBitmap(v.width.coerceAtLeast(1), v.height.coerceAtLeast(1), Bitmap.Config.ARGB_8888); v.draw(android.graphics.Canvas(b))
             File(dir, "n_$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } } }
+    @org.junit.After fun closeAll() { runCatching { rule.runOnUiThread { SuiteNav.reset(); SearchState.reset(); TodayState.reset(); CandleState.open.value = false; DataDeskState.open.value = false; net.magnum.astra.ExtendedChartState.open.value = false; net.magnum.ui.DailyPracticeState.open.value = false; net.magnum.ui.OrphicState.open.value = false; net.magnum.ui.OrphicState.num.value = null; net.magnum.ui.PsalmsState.open.value = false; net.magnum.ui.PsalmsState.psalm.value = null } } }
     private fun step(name: String, block: () -> Unit) { runCatching(block).onFailure { File("/home/claude/ship/screens/n_$name.ERROR.txt").writeText(it.toString().take(3000)) } }
 
     @Test fun newScreens() {
