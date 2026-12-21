@@ -68,7 +68,7 @@ fun BookTablesScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
         when (mode) {
             0 -> { val bs = books
                 if (bs == null) item { Text("Reading the index…", Modifier.padding(16.dp), color = Dim) }
-                else if (bs.isEmpty()) item { Text("No extracted tables in this build.", Modifier.padding(16.dp), color = Dim) }
+                else if (bs.isEmpty()) item { Column { EmptyEmblem(); Text("No extracted tables in this build.", Modifier.padding(16.dp), color = Dim) } }
                 else bs.forEach { b -> item { EnamelCard(b[1], "${b[2]} tables · ${b[3]} rows", accent, emblem = { ToolEmblem(6, accent, 40.dp, "📖") }) { book = b[0]; open = null } } } }
             1 -> item { CompareRow(core, accent) }
             else -> item { TableSearch(core, accent) }

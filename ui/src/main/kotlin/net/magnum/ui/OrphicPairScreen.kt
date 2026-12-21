@@ -74,25 +74,26 @@ private fun HymnPair(set: SourcePairs.SetInfo, r: SourcePairs.Row, accent: Color
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar("Hymn ${r.number}", r.label.lowercase().replaceFirstChar { it.uppercase() }, accent, onBack) }
         item { Text(r.basis?.let { "Joined by $it." } ?: "Only one book has this hymn: it is not paired with anything.", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim) }
-        r.a?.let { a -> item { Section("Thomas Taylor, 1824 · ${a.page}", accent) {
+        r.a?.let { a -> item { CompositionLocalProvider(LocalPlate provides true) { Section("Thomas Taylor, 1824 · ${a.page}", accent) {
             Text(a.title, color = accent, fontFamily = TitleFont, fontSize = 16.sp)
             if (a.incense.isNotBlank()) KV("Incense", a.incense)
             if (a.planet.isNotBlank()) KV("Planet", a.planet + if (a.planetBasis.isNotBlank()) " (${a.planetBasis})" else "")
-            if (a.text.isBlank()) Text("No text was captured for this hymn.", fontSize = 13.sp, color = Dim)
-            else SelectionContainer { Text(a.text, fontSize = 16.sp, lineHeight = 24.sp, fontFamily = BookFont, color = Ink, modifier = Modifier.padding(top = 6.dp)) }
+            if (a.text.isBlank()) { EmptyEmblem(accent); Text("No text was captured for this hymn.", fontSize = 13.sp, color = Dim) }
+            else SelectionContainer { DropCapText(a.text, Modifier.padding(top = 6.dp), accent, 16.sp, 24.sp, BookFont, Ink) }
             Row { if (a.ritId.isNotBlank()) TextButton({ onPray(a.ritId) }) { Text("Pray this", color = accent) }
                 if (a.dpId.isNotBlank()) TextButton({ onPractice(a.dpId) }) { Text("Open in Daily practice", color = accent) } }
             Text("Public domain; Taylor's words as printed.", fontSize = 12.sp, color = Dim)
-        } } }
-        r.b?.let { b -> item { Section("Sara L. Mastros, Orphic Hymns Grimoire · pp. ${b.page}", accent) {
+        } } } }
+        r.b?.let { b -> item { CompositionLocalProvider(LocalCornerStyle provides CornerStyle.LUNAR) { Section("Sara L. Mastros, Orphic Hymns Grimoire · pp. ${b.page}", accent) {
             Text(b.title, color = accent, fontFamily = TitleFont, fontSize = 16.sp)
             Text("Her English text is in copyright and not in the app; read it in your copy at pp. ${b.page}. Below: her uses and directions, restated.", fontSize = 12.sp, color = Dim)
             PairDetails(b)
-        } } }
+        } } } }
         if (r.workings.isNotEmpty()) item { Section("Workings Mastros builds on this hymn", accent) {
             r.workings.forEach { w -> if (w.flagged && !showFlagged) Text("A flagged working is hidden (\"${w.title}\"). Turn on \"Show flagged workings\" in Daily practice or Psalms to see it.", fontSize = 12.sp, color = WarnRed)
                 else WorkingCard(w, accent) } } }
         item { Row(Modifier.padding(12.dp)) { onPrev?.let { TextButton(it) { Text("‹ Previous") } }; Spacer(Modifier.weight(1f)); onNext?.let { TextButton(it) { Text("Next ›") } } } }
+        item { Tailpiece(0, accent) }
         item { Text("Two books, each on its own: nothing is merged. A: ${set.aLabel}. B: ${set.bLabel}.", Modifier.padding(16.dp), fontSize = 12.sp, color = Dim) }
         item { Spacer(Modifier.height(40.dp)) }
     }

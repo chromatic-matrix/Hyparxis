@@ -53,7 +53,7 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
     Column(Modifier.fillMaxSize()) {
         TopBar("Psalms", uses?.let { u -> "${u.size} uses from ${u.map { it.book }.distinct().size} books" }, accent, onBack)
         if (uses == null) { OuroborosLoader("Opening…"); return@Column }
-        if (uses.isEmpty()) { Text("This build has no psalm uses yet. They come with the next build of the app's library.", Modifier.padding(16.dp), color = Dim); return@Column }
+        if (uses.isEmpty()) { EmptyEmblem(accent); Text("This build has no psalm uses yet. They come with the next build of the app's library.", Modifier.padding(16.dp), color = Dim); return@Column }
         val vis = remember(uses, showFlagged) { PsalmFinder.visible(uses, showFlagged) }
         val hidden = uses.count { it.flagged }
         TabRow(tab) { listOf("By need", "By psalm").forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t) }) } }
@@ -85,10 +85,11 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
                 item { Column(Modifier.padding(horizontal = 16.dp)) {
                     Text(PsalmFinder.numberingNote(psalm), fontSize = 13.sp, color = Soft, modifier = Modifier.padding(vertical = 4.dp))
                     PsalmFinder.disagreement(byBook)?.let { Text(it, fontSize = 13.sp, color = accent, modifier = Modifier.padding(vertical = 4.dp)) }
+                    if (byBook.isEmpty()) EmptyEmblem(accent)
                     if (byBook.isEmpty()) Text("No book in the library gives a use for this psalm" + if (!showFlagged && uses.any { it.psalm == psalm && it.flagged }) " (flagged uses are hidden)." else ".", color = Dim, fontSize = 13.sp)
                     var read by remember(psalm) { mutableStateOf(false) }
                     TextButton({ read = !read }) { Text(if (read) "Hide the psalm" else "Read Psalm $psalm in full") }
-                    if (read) Psalter.get(ctx, psalm)?.let { PsalmText(it, showHebrew = false) }
+                    if (read) Psalter.get(ctx, psalm)?.let { Column(if (decorOn()) Modifier.plateFrame(accent, 12.dp).padding(14.dp) else Modifier) { PsalmText(it, showHebrew = false) } }
                 } }
                 byBook.forEach { (book, l) -> item(key = "b$psalm$book") {
                     Section(book, accent) {
@@ -96,6 +97,7 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
                         l.forEach { UseCard(it, accent, showBook = false, onPractice = onPractice) } } } }
                 item { Row(Modifier.padding(12.dp)) { if (psalm > 1) TextButton({ psalm -= 1 }) { Text("‹ Psalm ${psalm - 1}") }; Spacer(Modifier.weight(1f)); if (psalm < 150) TextButton({ psalm += 1 }) { Text("Psalm ${psalm + 1} ›") } } }
             }
+            item { Tailpiece(2, accent) }
             item { Text("Each card is one book's use, in that book's words as the reader recorded them (in-copyright books restated), with its page. Books are never merged.",
                 Modifier.padding(16.dp), fontSize = 12.sp, color = Dim) }
             item { Spacer(Modifier.height(40.dp)) }

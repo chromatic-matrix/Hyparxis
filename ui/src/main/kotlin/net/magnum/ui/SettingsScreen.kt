@@ -200,6 +200,8 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
             androidx.compose.foundation.layout.FlowRow { ORNAMENTS.forEach { (k, l) ->
                 FilterChip(s.ornament == k, { Settings.put(ctx, "ornament", k); changed() }, { Text(l) }, Modifier.padding(2.dp)) } }
             ORNAMENT_NOTE[s.ornament]?.let { Text(it, fontSize = 12.sp, color = Dim) }
+            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { val deco = decorOn(); Switch(deco, { Decor.set(ctx, it); changed() })
+                Text("  Decorative touches: corner pieces, flourishes, framed texts, initials and tailpieces", fontSize = 12.sp) }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(s.accentHour, { Settings.put(ctx, "accent_hour", it); changed() })
                 Text("  Headings take the planetary hour's colour", fontSize = 12.sp) }
             Section("Preview") { Text("How cards look with this material and decoration.", fontSize = 12.sp); KV("Hour", LocalCosmos.current.hour) }

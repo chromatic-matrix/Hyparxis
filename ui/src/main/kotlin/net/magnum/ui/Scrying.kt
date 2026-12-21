@@ -307,6 +307,7 @@ fun ScryingScreen(accent: Color, onBack: () -> Unit, onRitual: ((String) -> Unit
         }
         item {
             Section("Your scrying record", accent) {
+                if (past.isEmpty()) EmptyEmblem()
                 if (past.isEmpty()) Text("No sittings recorded yet.", fontSize = 13.sp, color = Dim)
                 past.take(40).forEach { e -> Column(Modifier.padding(vertical = 5.dp)) {
                     Text("${e.at.replace('T', ' ')} · ${e.title}", fontSize = 13.sp, color = accent)

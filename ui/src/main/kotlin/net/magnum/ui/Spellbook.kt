@@ -102,7 +102,7 @@ fun SpellbookScreen(accent: Color = Color(0xFFD9B45A), onBack: () -> Unit) {
             chapters.forEach { (c, n) -> FilterChip(chapter == c, { chapter = if (chapter == c) null else c }, { Text("${c.removeSuffix(" Spells")} · $n") }) } } }
         val a = all
         if (a == null) { item { Text("Opening the spellbook…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
-        if (a.isEmpty()) { item { Text("The spellbook is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
+        if (a.isEmpty()) { item { EmptyEmblem() }; item { Text("The spellbook is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         item { Text("${shown.size} SPELLS", Modifier.padding(start = 16.dp, top = 6.dp), color = accent, fontFamily = TitleFont, fontSize = 12.sp, letterSpacing = 2.sp) }
         items(ordered.take(400), key = { it.name + it.page + it.chapter }) { s ->
             val id = s.name + s.page; val isOpen = open == id; val shape = RoundedCornerShape(14.dp)

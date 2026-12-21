@@ -44,7 +44,7 @@ import net.magnum.ui.*
 
 private const val NOTE_SOURCES = "Sources. Waite: The Pictorial Key to the Tarot (1911, public domain, verbatim). Golden Dawn: Book T (public domain, verbatim; Hebrew re-lettered from the transcription) " +
     "and Liber 777 titles; this is the text Godfrey Dowson's Hermetic Tarot illustrates. Dowson's own booklet is not in your library. Thoth: Crowley's card titles and numbering only; " +
-    "his Book of Thoth is not in your library. Golden Serpent: card art by stalkinghyena from your copy, for private use only; summaries are paraphrases of the artist's booklet, with its page numbers."
+    "his Book of Thoth is not in your library. Golden Serpent: card art by stalkinghyena from your copy; the card descriptions are the deck author's own words from your copy of the deck and its booklet, with its page numbers, for private use only."
 
 /** Tarot display preferences, kept per device. */
 object TarotPrefs {
@@ -158,7 +158,8 @@ fun TarotHome(core: CoreDb, onBack: () -> Unit, onGallery: () -> Unit, onKey: ()
                         CardImage(img(n), rev, 190.dp, 2, onClick = { onCard(n, rev) })
                         Column(Modifier.padding(start = 12.dp)) {
                             Text("$n · ${if (rev) "reversed" else "upright"}", fontSize = 18.sp, color = Gold)
-                            alts[n]?.let { a -> if (a.gsSubtitle.isNotBlank()) Text("“${a.gsSubtitle}”", fontStyle = FontStyle.Italic, fontSize = 13.sp)
+                            alts[n]?.let { a -> val sub = GsText.card(ctx, a.card)?.subtitle?.ifBlank { null } ?: a.gsSubtitle
+                                if (sub.isNotBlank()) Text("“$sub”", fontStyle = FontStyle.Italic, fontSize = 13.sp)
                                 Text("Golden Dawn: ${a.gdMeaning.take(140)}${if (a.gdMeaning.length > 140) "…" else ""}", fontSize = 12.sp, color = Dim) }
                             Text(gist(n, rev).take(200), fontSize = 13.sp)
                             TextButton(onClick = { onCard(n, rev) }) { Text("Read the card") }
@@ -313,6 +314,8 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
     val alts = remember { core.tarotAlts() }
     val alt = alts[name]
     val gs = remember(name) { gsFor(name, alts, TarotPrefs.courtsByName(ctx)) }
+    val gsText = remember(name, gs) { gs?.let { GsText.card(ctx, it.card) } }
+    val gsSub = gsText?.subtitle?.ifBlank { null } ?: gs?.gsSubtitle ?: ""
     val trumpTitles = remember { core.gdTrumpTitles() }
     val gdTitle = if (c[1] == "Major Arcana") trumpTitles.getOrNull(c[2].toIntOrNull() ?: -1) ?: "" else alt?.gdTitle ?: ""
     var tab by remember(name) { mutableStateOf(TarotPrefs.first(ctx)) }
@@ -327,7 +330,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(c[0] + if (reversed) " · reversed" else "", listOfNotNull(c[1], alt?.thoth?.let { "Thoth: $it" }).joinToString(" · "), onBack = onBack) }
         item { Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) { (Decks.image(ctx, name) ?: gs?.image)?.let { CardImage(it, reversed, 440.dp) } } }
-        gs?.let { g -> item { Text("Tarot of the Golden Serpent: ${g.gsName}${if (g.gsSubtitle.isNotBlank()) " — “${g.gsSubtitle}”" else ""}", Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+        gs?.let { g -> item { Text("Tarot of the Golden Serpent: ${g.gsName}${if (gsSub.isNotBlank()) " — “$gsSub”" else ""}", Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             color = Gold, fontSize = 13.sp, fontStyle = FontStyle.Italic) } }
         if (mcc.isNotEmpty()) item { Section("Josephine McCarthy (Tarot Skills)") {
             mcc.forEach { r -> KV(r[1].removeSuffix(" (McCarthy)"), r[2]) }
@@ -349,9 +352,12 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
         when (tab) {
             "Golden Serpent" -> item {
                 Section("Golden Serpent · the image") {
-                    Text(gs?.gsNote ?: "", fontSize = 15.sp, lineHeight = 22.sp)
-                    Text("Summary of the artist's booklet, p. ${gs?.gsPage}. The artist leaves divinatory meaning to the reader and suggests any traditional manual; the other tabs give three.", fontSize = 12.sp, color = Dim)
-                    gs?.let { TextButton(onClick = { onBooklet(it.gsPage) }) { Text("Open booklet page ${it.gsPage}") } }
+                    if (gsText != null) GsCardBody(gsText, onBooklet)
+                    else {
+                        Text(gs?.gsNote ?: "", fontSize = 15.sp, lineHeight = 22.sp)
+                        Text("Summary of the artist's booklet, p. ${gs?.gsPage}; the full text was not bundled in this build. The artist leaves divinatory meaning to the reader; the other tabs give three.", fontSize = 12.sp, color = Dim)
+                        gs?.let { TextButton(onClick = { onBooklet(it.gsPage) }) { Text("Open booklet page ${it.gsPage}") } }
+                    }
                 }
             }
             "Waite" -> {
@@ -391,7 +397,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
             }
             else -> item {
                 Section("Compare") {
-                    KV("Golden Serpent", (gs?.gsSubtitle?.ifBlank { null }?.let { "“$it” — " } ?: "") + (gs?.gsNote ?: "").substringBefore(". ") + ".")
+                    KV("Golden Serpent", (gsSub.ifBlank { null }?.let { "“$it” — " } ?: "") + (gsText?.paragraphs?.firstOrNull() ?: gs?.gsNote ?: "").substringBefore(". ") + ".")
                     KV("Waite", firstPara(if (reversed) c[5].ifBlank { c[4] } else c[4]))
                     KV("Golden Dawn", (if (gdTitle.isNotBlank()) "$gdTitle. " else "") + (alt?.gdMeaning ?: ""))
                     KV("Thoth", alt?.thoth ?: "")

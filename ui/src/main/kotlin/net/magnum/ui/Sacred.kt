@@ -191,9 +191,11 @@ fun PlanetSeal(planet: String, size: Dp, modifier: Modifier = Modifier, onClick:
 fun Folio(title: String, accent: Color = Gold, initiallyOpen: Boolean = false, key: String = title, summary: String = "", content: @Composable ColumnScope.() -> Unit) {
     var open by rememberSaveable(key) { mutableStateOf(initiallyOpen) }
     val shape = RoundedCornerShape(14.dp)
+    val corners = if (decorOn()) LocalCornerStyle.current else null
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp).clip(shape)
         .background(Brush.verticalGradient(listOf(Panel, Panel.mix(Night, 0.35f))))
-        .border(1.dp, Brush.verticalGradient(listOf(accent.copy(alpha = 0.7f), accent.copy(alpha = 0.15f))), shape)) {
+        .border(1.dp, Brush.verticalGradient(listOf(accent.copy(alpha = 0.7f), accent.copy(alpha = 0.15f))), shape)
+        .then(if (corners != null) Modifier.cornerPieces(corners, accent, 14.dp) else Modifier)) {
         Row(Modifier.fillMaxWidth().clickable { open = !open }.semantics { role = Role.Button; stateDescription = if (open) "Open" else "Folded" }
             .padding(horizontal = 12.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             val initial = title.firstOrNull { it.isLetter() }?.uppercase() ?: "✦"
@@ -218,9 +220,11 @@ fun Folio(title: String, accent: Color = Gold, initiallyOpen: Boolean = false, k
 @Composable
 fun EnamelCard(title: String, line: String, accent: Color = Gold, modifier: Modifier = Modifier, emblem: @Composable () -> Unit, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
+    val corners = if (decorOn()) LocalCornerStyle.current else null
     Row(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp).clip(shape)
         .background(Brush.horizontalGradient(listOf(Lapis.mix(Panel, 0.4f), Panel)))
-        .border(1.dp, accent.copy(alpha = 0.45f), shape).clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button }
+        .border(1.dp, accent.copy(alpha = 0.45f), shape)
+        .then(if (corners != null) Modifier.cornerPieces(corners, accent, 16.dp) else Modifier).clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button }
         .padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         emblem()
         Column(Modifier.weight(1f).padding(start = 12.dp)) {

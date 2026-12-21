@@ -60,7 +60,7 @@ fun MiningProgressScreen(accent: Color = Gold, onBack: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("The Library's Ledger", "How much of your mining plan is done", onBack = onBack) }
         val d = data
-        if (d == null) { item { Text("No ledger in this build.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
+        if (d == null) { item { EmptyEmblem() }; item { Text("No ledger in this build.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         val (total, mined, list) = d
         item { Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val f = if (total > 0) mined.toFloat() / total else 0f

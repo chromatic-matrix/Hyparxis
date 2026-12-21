@@ -427,7 +427,7 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
             } }
             if (why.isNotEmpty()) item { Section("Why this today", accent) { why.forEach { w -> Text("• $w", fontSize = 14.sp) } } }
             if (it.physical && (it.offer || it.flagged) && !(it.flagged && it.safetyLevel.isBlank() && it.safetyLoads.isBlank())) item { SafetySection(it) }
-            if (it.purpose.isNotBlank() && !it.flagged) item { Text(it.purpose, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)) }
+            if (it.purpose.isNotBlank() && !it.flagged) item { DropCapText(it.purpose, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), accent, 15.sp, fontFamily = BookFont) }
             if (it.steps.isNotEmpty()) item { Section("Steps", accent) { it.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
             else if (it.withheld) item { Text("The method is withheld.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
             val pics = PracticePictures.of(ctx, it.archiveId, it.page)
@@ -439,10 +439,10 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 Text("Show the words in", color = Soft, fontSize = 13.sp)
                 Row { DailyPractice.Tongue.values().forEach { t -> FilterChip(tongue == t, { tongue = t; DailyPracticeStore.setTongue(ctx, t) }, { Text(t.label) }, Modifier.padding(2.dp)) } }
             } }
-            DailyPractice.blocks(it, tongue).forEach { b -> item { Section(b.label, accent) {
+            DailyPractice.blocks(it, tongue).forEach { b -> item { CompositionLocalProvider(LocalPlate provides true) { Section(b.label, accent) {
                 b.lines.forEach { w -> Text(w, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 2.dp)) }
                 if (b.label.startsWith("Original")) Text("Kept whole, as the record gives it. The tongue is named by its letters (Hebrew letters may also write Aramaic).", color = Dim, fontSize = 12.sp)
-            } } }
+            } } } }
             if (hasTongue && tongue == DailyPractice.Tongue.ENGLISH && it.english.isEmpty() && it.words.isEmpty() && it.englishApp.isEmpty())
                 item { Text("The record holds no English for these words" + (if (it.appNote.isNotBlank()) ", and the app gives none (see the note)" else "") + ". Choose Original or Both.",
                     color = Dim, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 16.dp)) }
@@ -473,6 +473,7 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 Row { (1..5).forEach { s -> FilterChip(rated == s, { DailyPracticeStore.rate(ctx, id, s); rated = s }, { Text("$s") }, Modifier.padding(2.dp)) } }
                 if (rated != null) Text("Saved on this phone.", color = Dim, fontSize = 12.sp)
             } }
+            item { Tailpiece(1, accent) }
             item { Spacer(Modifier.height(32.dp)) }
         }
     }

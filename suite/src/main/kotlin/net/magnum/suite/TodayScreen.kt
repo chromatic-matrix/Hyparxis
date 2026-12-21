@@ -102,7 +102,7 @@ fun TodayScreen() {
     val hm = DateTimeFormatter.ofPattern("h:mm a")
     val listState = androidx.compose.foundation.lazy.rememberLazyListState(); val scope = rememberCoroutineScope()
     val marks = remember { HashMap<String, Int>() }
-    LazyColumn(Modifier.fillMaxSize(), state = listState) {
+    CompositionLocalProvider(LocalCornerStyle provides CornerStyle.PLANETARY) { LazyColumn(Modifier.fillMaxSize(), state = listState) {
         var n = 0
         fun androidx.compose.foundation.lazy.LazyListScope.cItem(mark: String?, content: @Composable androidx.compose.foundation.lazy.LazyItemScope.() -> Unit) { if (mark != null) marks[mark] = n; n++; item(content = content) }
         cItem(null) { TodayHeader(now) }
@@ -223,15 +223,16 @@ fun TodayScreen() {
         } }
         cItem("transits") { Folio("Your transits", Gold, key = "transits", summary = if (!Natal.isSet) "Birth data not set" else "${d.transits.size} close transits") {
             if (!Natal.isSet) Text("Enter your birth data in Archive → Settings to see transits to your chart.", color = Dim)
-            else if (d.transits.isEmpty()) Text("No close transits right now.", color = Dim)
+            else if (d.transits.isEmpty()) { EmptyEmblem(Gold); Text("No close transits right now.", color = Dim) }
             else d.transits.forEach { t -> KV("${t.transiting} ${t.aspect} ${t.natal}", "orb %.1f°".format(t.orb) + if (t.applying) ", applying" else ", separating") }
         } }
         cItem(null) { SevenSpheresCard(Gold) }
         d.reading?.let { (title, text, src) -> cItem("hymn") { Folio("Hymn of the day", Gold, key = "hymn", summary = title) {
             Text(title, color = Gold, fontSize = 15.sp); Text(text + if (text.length >= 900) " …" else "", fontSize = 15.sp, fontFamily = BookFont); Text(src, fontSize = 12.sp, color = Dim)
         } } }
+        cItem(null) { Tailpiece(1, Gold) }
         cItem(null) { Spacer(Modifier.height(24.dp)) }
-    }
+    } }
     inspect?.let { p -> PlanetInspector(p, data?.sky, data?.codex) { inspect = null } }
 }
 

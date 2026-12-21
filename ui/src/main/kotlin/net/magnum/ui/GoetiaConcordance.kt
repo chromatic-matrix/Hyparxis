@@ -79,7 +79,7 @@ fun GoetiaConcordanceScreen(accent: Color = Color(0xFFC9A35A), start: Int = 1, o
         }
         val ts = tables
         if (ts == null) { item { Text("Opening the books…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
-        if (entries.isEmpty()) { item { Text("No book in this build's database has a spirit table for this number yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
+        if (entries.isEmpty()) { item { EmptyEmblem() }; item { Text("No book in this build's database has a spirit table for this number yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         items(entries, key = { it.archiveId }) { e ->
             val shape = RoundedCornerShape(14.dp)
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 5.dp).clip(shape).background(Brush.verticalGradient(listOf(Color(0xFF2A1F12), Panel)))

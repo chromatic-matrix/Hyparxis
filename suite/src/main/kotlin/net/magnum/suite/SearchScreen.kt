@@ -130,7 +130,7 @@ fun SearchScreen(refresh: () -> Unit = {}) {
                 row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f)) { room = t.id } } } } }
             item { AppIconChooser() }
         }
-        if (q.trim().length >= 2 && !busy && hits.isEmpty() && figs.isEmpty() && meaning.isEmpty() && gloss.isEmpty() && rows.isEmpty()) item { Text("Nothing found for \"${q.trim()}\".", Modifier.padding(16.dp), color = Dim) }
+        if (q.trim().length >= 2 && !busy && hits.isEmpty() && figs.isEmpty() && meaning.isEmpty() && gloss.isEmpty() && rows.isEmpty()) item { Column { EmptyEmblem(); Text("Nothing found for \"${q.trim()}\".", Modifier.padding(16.dp), color = Dim) } }
         item { Spacer(Modifier.height(24.dp)) }
     }
     openFig?.let { FigureViewer(it, Gold) { openFig = null } }

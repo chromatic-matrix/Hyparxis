@@ -153,6 +153,7 @@ fun FigureGalleryScreen(accent: Color, onBack: () -> Unit) {
                 FilterChip(comparing, { comparing = !comparing; picked.clear() }, { Text(if (comparing) "Comparing: pick two (${picked.size}/2)" else "Compare two figures") }, Modifier.padding(2.dp))
                 if (comparing && picked.size == 2) Button({ showCompare = true }, Modifier.padding(start = 6.dp)) { Text("Side by side") }
             }
+            if (all.isEmpty()) EmptyEmblem()
             if (all.isEmpty()) Text("No figures in this build yet.", Modifier.padding(12.dp), color = Dim)
         } }
         items(shown, key = { it.fid }) { f ->

@@ -103,13 +103,16 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     val shape = RoundedCornerShape(if (Settings.ornament == "deco" || Settings.ornament == "hud") 6.dp else 18.dp)
     val m = Settings.material
     val edge = if (cos.on) cos.glass.edge.map { it.c() } else emptyList()
+    // ornament kit: corner pieces (or a framed plate for full texts) when decorative touches are on and no card decoration is chosen
+    val deco = decorOn() && Settings.ornament == "none"; val corners = LocalCornerStyle.current; val plate = LocalPlate.current
+    val decoMod = if (!deco) Modifier else if (plate) Modifier.plateFrame(accent, 18.dp) else if (corners != null) Modifier.cornerPieces(corners, accent, 18.dp) else Modifier
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
-        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).padding(16.dp)) {
+        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(16.dp)) {
             Text(title.uppercase(), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)
             Flourish(accent, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
-            Spacer(Modifier.height(8.dp)); content()
+            Spacer(Modifier.height(8.dp)); CompositionLocalProvider(LocalPlate provides false) { content() }
         }
     }
 }
@@ -142,12 +145,13 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = .25f), if (LocalCosmos.current.on) Color.Transparent else Night)))) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
-            Column {
+            Column(Modifier.weight(1f)) {
                 Text(title, color = Ink, fontSize = 22.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp)
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
+            if (decorOn()) SeasonEmblem(accent, 26.dp, Modifier.padding(start = 8.dp))
         }
-        Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
+        if (decorOn()) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
         Spacer(Modifier.height(6.dp))
     }
 }
@@ -240,14 +244,14 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
                     Text("Checked dimension by dimension; gaps are queued for the audit.", fontSize = 12.sp, color = Dim) } }
             if (rec != null) {
                 Section("When") { KV("Timing", rec.optString("timing").ifBlank { shown?.timing ?: "" }); if (r.record != null) KV("Policy", r.timing) }
-                rec.optString("objective").takeIf { it.isNotBlank() }?.let { Section("Purpose") { Text(it) } }
+                rec.optString("objective").takeIf { it.isNotBlank() }?.let { Section("Purpose") { DropCapText(it, fontFamily = null, color = Ink, fontSize = 16.sp) } }
                 val figCtx = LocalContext.current
                 val figs = remember(src) { FigureAtlas.forSources(figCtx, src.associate { it.archiveId to it.pages }, r.name) }
                 if (figs.isNotEmpty()) Section("Figures from the source") { FigureStrip(figs, Gold) }
                 Section("Prepare") { KV("Materials", rec.optString("materials")); KV("Preparation", rec.optString("preparation")); KV("Setup", rec.optString("setup")); KV("Opening", rec.optString("opening")) }
                 val words = rec.optJSONArray("words").strings()
                 val wstat = rec.optString("words_status").replace("prose via source view (in copyright)", "full prose below, from your own copy")
-                if (words.isNotEmpty()) Section("Words · $wstat") { androidx.compose.foundation.text.selection.SelectionContainer { Column { words.forEach { Text(it, Modifier.padding(vertical = 3.dp), fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp) } } } }
+                if (words.isNotEmpty()) CompositionLocalProvider(LocalPlate provides true) { Section("Words · $wstat") { androidx.compose.foundation.text.selection.SelectionContainer { Column { words.forEach { Text(it, Modifier.padding(vertical = 3.dp), fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp) } } } } }
                 // 0.40: the rite as printed, read from the owner's own copy of each source at its cited pages
                 src.filter { it.pages.isNotEmpty() }.take(3).forEach { s0 ->
                     Folio("The full words, as printed: ${s0.title.take(60)}", Gold, initiallyOpen = rec.optString("words_status").contains("source view") || words.isEmpty(),
@@ -286,6 +290,7 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
                         "WORKING INPUT (prepared from the app's ritual library; template: ${t?.second ?: "missing"})")
                 }
             }
+            Tailpiece(0, Gold)
         }
     }
 }

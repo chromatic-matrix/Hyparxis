@@ -79,7 +79,7 @@ fun GlossaryScreen(accent: Color = Gold, onBack: () -> Unit) {
             }
         }
         if (es == null) { item { Text("Opening the glossary…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
-        if (es.isEmpty()) { item { Text("The glossary is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
+        if (es.isEmpty()) { item { EmptyEmblem() }; item { Text("The glossary is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         items(shown, key = { it.term + it.page }) { e ->
             val shape = RoundedCornerShape(14.dp)
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(shape).background(Brush.horizontalGradient(listOf(Lapis.copy(alpha = 0.55f), Panel)))

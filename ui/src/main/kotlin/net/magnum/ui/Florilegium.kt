@@ -78,7 +78,7 @@ fun FlorilegiumScreen(core: CoreDb, accent: Color, onBack: () -> Unit, onPraesid
                 Modifier.padding(horizontal = 16.dp), fontSize = 12.sp, color = Soft) }
             val l = list
             if (l == null) item { Text("Gathering…", Modifier.padding(16.dp), color = Dim) }
-            else if (l.isEmpty()) item { Text("Nothing in the library matches yet.", Modifier.padding(16.dp), color = Dim) }
+            else if (l.isEmpty()) item { Column { EmptyEmblem(); Text("Nothing in the library matches yet.", Modifier.padding(16.dp), color = Dim) } }
             else items(l, key = { it.id }) { r -> Row(Modifier.fillMaxWidth().clickable { rite = r.id }.padding(horizontal = 16.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) { Text(r.name, color = Ink, fontSize = 15.sp); Text(RitualTaxonomyLabel(r.family), color = Soft, fontSize = 12.sp, maxLines = 1) }
                 scores[r.id]?.let { ScoreBadge(it) } } }

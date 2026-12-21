@@ -28,7 +28,7 @@ import kotlin.math.sin
 
 /** What the glass theme needs at this moment: hour ruler, next ruler, day ruler, how far the hour has run. */
 data class Cosmos(val on: Boolean, val hour: String = "Sun", val next: String = "Venus", val day: String = "Sun", val fraction: Double = 0.0,
-                  val glass: Palette.Glass = Palette.glass("Sun", "Venus", "Sun", 0.0, true), val moonLit: Float = 0.5f)
+                  val glass: Palette.Glass = Palette.glass("Sun", "Venus", "Sun", 0.0, true), val moonLit: Float = 0.5f, val moonWaxing: Boolean = true)
 
 val LocalCosmos = compositionLocalOf { Cosmos(false) }
 
@@ -69,9 +69,10 @@ fun rememberCosmos(): Cosmos {
                     val h = eng.currentHour(now); val n = eng.currentHour(h.end.plusSeconds(1)); val day = eng.dayRuler(Daily.planetaryDate(eng, now))
                     val f = Duration.between(h.start, now).seconds.toDouble() / Duration.between(h.start, h.end).seconds.coerceAtLeast(1)
                     val lum = Settings.palette == "lumiere"
-                    val lit = runCatching { eng.moon(now).illuminatedPercent / 100f }.getOrDefault(0.5f)
+                    val mn = runCatching { eng.moon(now) }.getOrNull()
+                    val lit = mn?.let { it.illuminatedPercent / 100f } ?: 0.5f
                     ThemeState.hour.value = h.ruler
-                    Cosmos(lum, h.ruler, n.ruler, day, f, Palette.glass(h.ruler, n.ruler, day, f, lum), lit)
+                    Cosmos(lum, h.ruler, n.ruler, day, f, Palette.glass(h.ruler, n.ruler, day, f, lum), lit, mn?.waxing ?: true)
                 }.getOrDefault(Cosmos(Settings.palette == "lumiere"))
             }
             delay(30_000)

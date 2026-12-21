@@ -7,6 +7,8 @@ cd /home/claude/magnum
 python3 -I -m unittest discover -s tools/hpc/tests > $LOG/hpc_tests.log 2>&1 || { echo "HPC TESTS FAILED"; exit 1; }
 python3 -I tools/tgs_segment.py /home/claude/work/tarot/tgs.txt /home/claude/work/tarot/tgs_sections.json > $LOG/tarot.log 2>&1
 python3 -I tools/build_tarot.py /home/claude/lib/tarot_gs /home/claude/archive/corpus.db /home/claude/work/tarot/tgs_sections.json core/data/tgs_notes.json arcana/src/main/assets/tarot core/data/tarot_alt.json >> $LOG/tarot.log 2>&1
+python3 -I tools/test_gen_golden_serpent.py >> $LOG/tarot.log 2>&1 || { echo "GOLDEN SERPENT TESTS FAILED"; exit 1; }
+python3 -I tools/gen_golden_serpent.py /home/claude/archive/owner_media/golden_serpent/card_descriptions_owner_2026-12-20.txt /home/claude/work/tarot/tgs.txt arcana/src/main/assets/tarot/gs_text.json >> $LOG/tarot.log 2>&1 || exit 1  # full card descriptions, verbatim, for the card page
 python3 -I tools/extract_agrippa_seals.py "/home/claude/lib/Books_1_1/Books 1/Three_Books_of_Occult_Philosophy_by_Heinrich_Cornelius_Agrippa_von.pdf" magus/src/main/assets core/build-assets > $LOG/seals.log 2>&1
 python3 -I tools/cut_scripts.py "/home/claude/lib/Books_1_1/Books 1/Three_Books_of_Occult_Philosophy_by_Heinrich_Cornelius_Agrippa_von.pdf" arcana/src/main/assets >> $LOG/seals.log 2>&1
 python3 -I tools/extract_goetia.py "/home/claude/lib/Books_4/Books 4/The Lesser Key of Solomon - Goetia.pdf" core/build-assets core/data/goetia.json >> $LOG/seals.log 2>&1

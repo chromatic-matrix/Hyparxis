@@ -69,7 +69,7 @@ fun EsotericaDictionaryScreen(accent: Color = Color(0xFFC2CBD7), onBack: () -> U
             listOf("full" to "Read in full", "person" to "People", "movement" to "Currents", "concept" to "Ideas", "text" to "Texts").forEach { (k, l) -> FilterChip(kind == k, { kind = if (kind == k) null else k }, { Text(l) }) } } }
         val a = all
         if (a == null) { item { Text("Opening the dictionary…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
-        if (a.isEmpty()) { item { Text("The dictionary is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
+        if (a.isEmpty()) { item { EmptyEmblem() }; item { Text("The dictionary is not in this build's database yet.", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         item { Text("${shown.size} ARTICLES", Modifier.padding(start = 16.dp, top = 6.dp), color = accent, fontFamily = TitleFont, fontSize = 12.sp, letterSpacing = 2.sp) }
         items(shown, key = { it.headword + it.page }) { e ->
             val isOpen = open == e.headword; val shape = RoundedCornerShape(14.dp)

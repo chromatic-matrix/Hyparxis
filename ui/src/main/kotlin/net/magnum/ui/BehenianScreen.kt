@@ -44,7 +44,7 @@ fun BehenianScreen(accent: Color, onBack: () -> Unit) {
         value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             stars.associate { s -> s.n to Behenian.nextConjunction({ z -> eng.longitude("Moon", eng.time(z)) }, Behenian.longitude(s.lon2021, now), now, days = 30) } } }
     var orb by remember { mutableStateOf(1.0) }
-    LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
+    CompositionLocalProvider(LocalCornerStyle provides CornerStyle.ZODIACAL) { LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Behenian stars", "15 fixed stars of Hermes and Agrippa · live places", accent, onBack) }
         item { StarWheel(stars.map { it.n to Behenian.longitude(it.lon2021, now) }, pl, accent) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { listOf(1.0, 2.0, 3.0).forEach { o -> FilterChip(orb == o, { orb = o }, { Text("Orb ${o.toInt()}°") }, Modifier.padding(2.dp)) } } }
@@ -78,7 +78,8 @@ fun BehenianScreen(accent: Color, onBack: () -> Unit) {
         }
         item { Text((data?.optString("note") ?: "") + " Live places: the translator's March 2021 positions moved by precession (50.29″ a year); planets from Astra's engine for your place.",
             Modifier.padding(14.dp), fontSize = 12.sp, color = Dim) }
-    }
+        item { Tailpiece(2, accent) }
+    } }
 }
 
 /** Zodiac ring with the fifteen stars (numbered) and the seven planets inside, Aries at the left, counter-clockwise like a chart. */
