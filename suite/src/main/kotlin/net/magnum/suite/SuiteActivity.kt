@@ -83,6 +83,7 @@ class SuiteActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         net.magnum.ui.AppStyle.defaultTitle = "cinzel"
         super.onCreate(savedInstanceState)
+        if (!android.os.Build.FINGERPRINT.contains("robolectric")) SuiteIcons.adoptPaintedOnce(this)   // painted launcher icon, once (1.11)
         Settings.defaultPack = "maxgold"   // the bold look for everyone who has not chosen a pack (a stored choice still wins)
         Settings.load(this)
         // The suite starts what the three apps started: Astra's hour chimes and Magus's hour reminders and widgets.

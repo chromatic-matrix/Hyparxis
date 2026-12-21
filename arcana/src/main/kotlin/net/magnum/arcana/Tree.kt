@@ -91,6 +91,8 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
     val title = if (sel == 0) "Daath (Knowledge)" else if (sel <= 10) "${sel}. ${TreeOfLife.SEPHIROTH[sel - 1]}" else "Path $sel · ${TreeOfLife.letter(sel)}"
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Tree of Life", "Tap a Sephirah or a path · Liber 777 colour scales", onBack = onBack) }
+        // art skin: the painted Tree plate, each Sephirah's magical image in its socket; a tap on a socket selects that Sephirah below
+        item { net.magnum.ui.TreeOfLifePlate(height = 420.dp, selected = sel.takeIf { it in 1..10 }) { sel = it } }
         item { LazyRow(Modifier.padding(horizontal = 8.dp)) {
             items(TreeOfLife.SCALES) { (c, l) -> FilterChip(scale == c, { scale = c }, { Text(l, fontSize = 12.sp) }, Modifier.padding(2.dp)) }
             item { FilterChip(showLetters, { showLetters = !showLetters }, { Text("Letters", fontSize = 12.sp) }, Modifier.padding(2.dp)) }
@@ -151,6 +153,7 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
         }
         item {
             Section(title) {
+                if (sel in 1..10) net.magnum.ui.SephirahPainting(sel, size = 160.dp)   // art skin: its magical image (Skinner, after Liber 777), painted
                 if (sel in 11..32) { val e = TreeOfLife.PATHS.getValue(sel)
                     Text("Joins ${TreeOfLife.SEPHIROTH[e.first - 1]} and ${TreeOfLife.SEPHIROTH[e.second - 1]}", fontSize = 13.sp, color = Dim2)
                     val trump = trumpForPath(sel)

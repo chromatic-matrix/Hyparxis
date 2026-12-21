@@ -74,6 +74,7 @@ private fun HymnPair(set: SourcePairs.SetInfo, r: SourcePairs.Row, accent: Color
     val illum = illuminatedOn()
     LazyColumn(Modifier.fillMaxSize().then(readingGround()), state = rememberKeptListState()) {
         item { TopBar("Hymn ${r.number}", r.label.lowercase().replaceFirstChar { it.uppercase() }, accent, onBack) }
+        item { OrphicHymnPainting(r.number) }   // art skin: the shrine painted from this hymn's epithets (Taylor), with its source
         item { Text(r.basis?.let { "Joined by $it." } ?: "Only one book has this hymn: it is not paired with anything.", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim) }
         r.a?.let { a -> item { val orPlate = artPlate("today")   // art skin: Taylor's hymn laid in a painted plate, scrolling inside it
             CompositionLocalProvider(LocalPlate provides (!illum && orPlate == null)) { Section("Thomas Taylor, 1824 · ${a.page}", accent) {

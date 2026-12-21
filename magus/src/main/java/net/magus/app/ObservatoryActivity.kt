@@ -239,6 +239,7 @@ fun Observatory(ctx: Context, onSettings: () -> Unit) {
             item { Section("The Moon", Brass) {
                 KV("Phase", "${s.moon.phaseName} · ${s.moon.illuminatedPercent}% · ${lunationPhase(s.moon.elongation)} phase")
                 KV("Sign", "${s.moon.sign}${if (s.moon.voidNow) " · void of course" else ""} · mansion ${s.moon.mansion} ${s.moon.mansionName}")
+                net.magnum.ui.MansionPaintings(s.moon.mansion, size = 120.dp)   // art skin: the mansion's images in Picatrix, Agrippa and Jackson
                 val bm = remember(s.moon.mansion) { safe { net.magnum.ui.loadBuniMansions(ctx).firstOrNull { it.n == s.moon.mansion } } }
                 if (bm != null) { KV("al-Būnī's letter", "${bm.letter} (${bm.letterName}) = ${bm.value} · ${bm.name}"); KV("Its incense", bm.incense)
                     Text("Shams al-Maʿārif (tr. Inloes), pdf ${bm.page}. The letter's element by Uṣūl ʿIlm al-Ḥurūf: ${bm.letterElement}, angel ${bm.letterAngel}.", fontSize = 12.sp, color = Dim) }

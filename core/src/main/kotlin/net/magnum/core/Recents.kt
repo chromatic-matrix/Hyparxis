@@ -149,6 +149,11 @@ object WhatsNew {
             "\"New in this version\" at the top of Today opens the newest tools with one tap.",
             "Daily practice: favourites, course days and ratings keep their link when a step's wording is corrected.",
             "Lunar mansions: Robson's Arabic, Hindu and Chinese mansions beside Picatrix, Jackson and al-Buni, and the Moon's mansion now by his limits.")),
+        Note("1.11", listOf(
+            "Art skin: each lunar mansion's image in Picatrix, Agrippa and Jackson, side by side, on the Mansions screen, Today's Moon and the Moon tabs.",
+            "Kemet: a painted image for 24 Neteru; Orphic hymns: a shrine at the head of 26 hymns; the Sephiroth's magical images on the Tree screens.",
+            "Tree of Life: a painted plate with each Sephirah's image in its socket. Tap a socket to read it.",
+            "Water and Air medallions complete the four elements. Every picture names the book and page it was painted from, and is in the Art gallery.")),
     )
     /** The newest tools, for the "New in this version" strip on Today: (Workshop tool id, title). "gallery" opens only once the Workshop has it. */
     val NEW_TOOLS = listOf("mytalismans" to "My talismans", "plate" to "Sacred plate composer", "arssacra" to "Ars Sacra", "geolab" to "Sacred geometry lab", "sacarch" to "Sacred architecture",

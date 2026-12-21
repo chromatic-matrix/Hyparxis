@@ -115,6 +115,7 @@ fun MansionScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
             KV("Picatrix span", v("Picatrix", "zodiacal span")); KV("Jackson starts", v("Jackson", "starting degree"))
             KV("Jackson names", listOf(v("Jackson", "Arabic name"), v("Jackson", "medieval names")).filter { it.isNotBlank() }.joinToString(" · "))
         } }
+        item(key = "paintings:$sel") { net.magnum.ui.MansionPaintings(sel) }   // art skin: the mansion's image in Picatrix, Agrippa and Jackson, side by side with sources
         buni.firstOrNull { it.n == sel }?.let { b -> item { Section("al-Būnī: letter ${b.letter} (${b.letterName}) = ${b.value}", accent) {
             Text(b.name, fontSize = 15.sp)
             KV("Degrees", b.sign); KV("Nature of the mansion", b.nature.ifBlank { "not stated" }); KV("Fortune", b.quality); KV("Works", b.works); KV("Incense", b.incense)
@@ -181,6 +182,7 @@ private fun MansionElectionSection(core: CoreDb, eng: AstroEngine, now: ZonedDat
                     Text("Mansion $n · ${w.start.format(F)} to ${w.end.format(F)}", fontSize = 14.sp, color = if (m.good) accent else Color.Unspecified)
                     Text(m.verdict, fontSize = 12.sp, color = if (m.good) Color(0xFF9FD8A0) else Color(0xFFE0A070))
                     Text("Listed for: " + found.joinToString(", "), fontSize = 12.sp, color = Dim)
+                    net.magnum.ui.MansionPaintings(n, size = 72.dp, captions = false, heading = false)   // art skin: the mansion's images, small (tap one for its source)
                 } }
             Text("Tap one to read the mansion below. Moon judged at the middle of the stay; ${if (sidereal) "GD sidereal" else "tropical"} mansions. A mansion \"for\" a purpose means a source lists that work under it.", fontSize = 12.sp, color = Dim, lineHeight = 15.sp)
             if (purpose?.startsWith("Discord") == true) Text("Workings of harm are shown as the historical record of what the sources list, with no procedure here.", fontSize = 12.sp, color = Color(0xFFE0A070))

@@ -257,9 +257,11 @@ private fun AsTreeTab(core: CoreDb, open: (String) -> Unit) {
                     " Where a scale is missing, the lab's data does not give it.", color = Soft, fontSize = 13.sp)
             }
         }
+        item(key = "plate") { TreeOfLifePlate(height = 400.dp) }   // art skin: the painted Tree plate with each Sephirah's magical image in its socket
         items(rows, key = { it.kind + it.n }) { r ->
             val title = if (r.kind == "sephirah") "${r.n} · ${r.name}" else "Path ${r.n} · ${r.name}"
             Section(title, Gold) {
+                if (r.kind == "sephirah") SephirahPainting(r.n, size = 140.dp)   // art skin: its magical image, painted, with caption and source
                 SelectionContainer { Column {
                     if (r.kind == "path") {
                         KV("Letter", listOf(r.letter, r.letterClass).filter { it.isNotBlank() }.joinToString(" · "))

@@ -30,6 +30,11 @@ python3 -I tools/gen_ar_plates.py core/build-assets/ar >> $LOG/owner_images.log 
 python3 -I tools/gen_practice_images.py core/build-assets >> $LOG/owner_images.log 2>&1 || exit 1  # exercise photographs cut from Muller, My System (1912) for the daily practices (manifest practice_img/manifest.json)
 [ -d /home/claude/archive/media/artpack ] && { python3 -I tools/gen_art_skin.py /home/claude/archive/media/artpack ui/src/main/assets/art --painted /home/claude/archive/media/painted > $LOG/art_skin.log 2>&1 || echo "ART SKIN: generator failed (see $LOG/art_skin.log); the committed assets in ui/src/main/assets/art are kept"; }  # art skin: museum CC0 works + painted plates (ui ArtSkin.kt)
 python3 -I tools/gen_psalms.py /home/claude/archive/mining/sources/psalms core/build-assets magus/src/main/assets >> $LOG/owner_images.log 2>&1 || exit 1
+python3 -I tools/gen_genii.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-THE-0022.json --psalms /home/claude/archive/mining/sources/psalms core/build-assets/genii.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_heptarchia_book.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-ENO-0008.json core/build-assets/heptarchia_book.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_rune_builder.py /home/claude/archive/mining/records/agent core/build-assets/rune_builder.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 [ -d /home/claude/archive/media/commons ] && { python3 -I tools/import_commons.py /home/claude/archive/media/commons core/build-assets/commons >> $LOG/owner_images.log 2>&1 || exit 1; }
 rm -rf magus/src/main/assets/commons && cp -r core/build-assets/commons magus/src/main/assets/commons
 cp /home/claude/archive/mining/personal/natal_extended.json core/build-assets/natal_extended.json

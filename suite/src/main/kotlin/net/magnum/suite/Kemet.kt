@@ -563,7 +563,8 @@ private fun KmNeteruTab(d: Kemet.Data, openDeity: (Int) -> Unit) {
         if (list.isEmpty()) item(key = "empty") { EmptyLine("No Neter in the record matches \"${q.trim()}\".") }
         items(list, key = { "g" + it.id }) { g ->
             Row(Modifier.fillMaxWidth().clickable { openDeity(g.id) }.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                DeityStatue(g.name, 52.dp, Modifier.padding(end = 10.dp))   // art skin: the painted statuette for the nine Neteru painted
+                // art skin: the painted statuette for the nine Neteru painted as statuettes, else the devotional image painted for this Neter
+                if (!DeityStatue(g.name, 52.dp, Modifier.padding(end = 10.dp))) NeterThumb(g.name, 52.dp, Modifier.padding(end = 10.dp))
                 Column(Modifier.weight(1f)) {
                 Text(g.name, color = Ink, fontSize = 15.sp)
                 Text(listOf(g.family, listOf(g.principle, g.function).filter { it.isNotBlank() }.joinToString(" / "), g.sources).filter { it.isNotBlank() }.joinToString(" · "),
@@ -594,6 +595,9 @@ private fun KmDeityPage(core: CoreDb, g: Kemet.Deity) {
                 } }
             }
         }
+        // art skin: the devotional image painted for this Neter from Clark's record (matched by exact name only), and Djehuti's shrine
+        item(key = "neterart") { Column { NeterPainting(g.name)
+            if (ArtMath.nameTokens(g.name) == listOf("djehuti")) ExtraPainting("shrine_djehuti") } }
         item(key = "t1") {
             Section("What the book assigns", Gold) {
                 SelectionContainer { Column {

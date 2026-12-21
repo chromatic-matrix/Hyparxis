@@ -46,6 +46,9 @@ class MainActivity : ComponentActivity() {
     private val route = mutableStateOf<android.net.Uri?>(null)
 }
 
+/** The ten Sephiroth in their numbers (Daath has none and no painting). */
+private val SEPH_ORDER = listOf("Kether", "Chokmah", "Binah", "Chesed", "Geburah", "Tiphareth", "Netzach", "Hod", "Yesod", "Malkuth")
+
 private val KIND_NAME = mapOf("PLA" to "Planets", "ZOD" to "Zodiac", "DEC" to "Decans", "SHM" to "Shem ha-Mephorash", "GOE" to "Goetia",
     "ARC" to "Archangels", "ANG" to "Angels of the days", "INT" to "Planetary intelligences", "SPI" to "Planetary spirits", "OLY" to "Olympic spirits",
     "NAME" to "Divine names", "SEP" to "Sephiroth", "QLI" to "Qliphoth", "HEB" to "Hebrew letters", "MAN" to "Lunar mansions")
@@ -515,6 +518,9 @@ fun EntityPage(core: CoreDb, id: String, onBack: () -> Unit, onEntity: (String) 
         // art skin: the painted faces of a decan (Picatrix and Agrippa side by side) and Agrippa's painted images of a planet
         if (e.kind == "DEC") item { DecanPaintings(e.name.substringBefore(' '), when (e.name.substringAfter(' ').trim()) { "II", "2" -> 2; "III", "3" -> 3; else -> 1 }) }
         if (e.kind == "PLA") item { PlanetPaintings(e.name) }
+        // the images of a lunar mansion (Picatrix, Agrippa, Jackson side by side) and the magical image of a Sephirah, painted
+        if (e.kind == "MAN") e.name.substringBefore(' ').toIntOrNull()?.takeIf { it in 1..28 }?.let { n -> item { net.magnum.ui.MansionPaintings(n) } }
+        if (e.kind == "SEP") SEPH_ORDER.indexOf(e.name.trim()).takeIf { it >= 0 }?.let { i -> item { net.magnum.ui.SephirahPainting(i + 1) } }
         // The 144 (Moone): the Shem angel's seal and psalm verse with its Goetia pair, or the spirit's enn with its Shem pair
         item { val ctx = androidx.compose.ui.platform.LocalContext.current
             when (e.kind) {
@@ -740,6 +746,7 @@ fun HymnPage(core: CoreDb, num: Int, onBack: () -> Unit) {
     val h = remember(num) { core.hymn(num) } ?: return
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("${h[0]}. ${h[1]}", h[5].ifBlank { "Orphic hymn" }, onBack = onBack) }
+        item { net.magnum.ui.OrphicHymnPainting(h[0].toIntOrNull()) }   // art skin: the shrine painted from this hymn's epithets (Taylor)
         item {
             Section("Use") {
                 Text(h[2], fontSize = 13.sp)

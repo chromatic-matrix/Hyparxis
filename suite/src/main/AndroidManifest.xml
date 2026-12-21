@@ -14,6 +14,22 @@
     <meta-data android:name="com.google.ar.core" android:value="optional" tools:replace="android:value"/>
     <activity android:name=".SuiteActivity" android:exported="true" android:launchMode="singleTop" android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density" android:windowSoftInputMode="adjustResize"/>
     <!-- Selectable app icons (owner choice C9): exactly one alias is enabled at a time; it carries the launcher entry and shortcuts. -->
+    <activity-alias android:name=".IconPaintedScarab" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_pscarab">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconPaintedStar" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_pstareye">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconPaintedTemple" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_ptemple">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
+    <activity-alias android:name=".IconPaintedBook" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="false" android:icon="@mipmap/suite_launcher_pbook">
+      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+      <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>
+    </activity-alias>
     <activity-alias android:name=".IconHexagram" android:targetActivity=".SuiteActivity" android:exported="true" android:enabled="true" android:icon="@mipmap/suite_launcher_hexagram">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <meta-data android:name="android.app.shortcuts" android:resource="@xml/suite_shortcuts"/>

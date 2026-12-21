@@ -18,8 +18,11 @@ public domain / open access by its museum) and writes WebP assets plus art/manif
               statuettes, archangel figures and zodiac medallions; contact sheets of every slice go to /tmp/art2_sheets/
   painted2/   (stage "batch2"; --batch2 <dir>, or <painted>/batch2 when present) the second batch of painted pictures, each described in
               prompts_batch2.json beside the folder: the 70 decan faces (Picatrix II.11 and Agrippa II.37 streams), the 17 planetary images
-              (Agrippa), the 48 tool tiles and the 8 practice headers. Trimmed to the painted object on its black ground, downscaled (longest
-              side 1024 px; tiles 384 px), WebP q82, and indexed in art/painted2.json with each picture's caption and source exactly as given
+              (Agrippa), the 48 tool tiles and the 8 practice headers; second round: the 28 lunar mansions in three streams (Picatrix, Agrippa,
+              Jackson), 24 Neteru (Clark), 26 Orphic hymn shrines (Taylor's epithets) and the 10 Sephiroth (Skinner after Liber 777). Trimmed to the painted object on its black ground, downscaled (longest
+              side 1024 px; tiles 384 px), WebP q82, and indexed in art/painted2.json with each picture's caption and source exactly as given (the work alone where the pack gives no page).
+              From samples3/ beside it (or --samples3 <dir>): the Tree plate with its ten sockets found and numbered as the Tree of Life,
+              the Regulus medallion and two shrines (set "extras"), and the Water and Air medallions (into the manifest's medallions)
 Every asset keeps its provenance (source file, title, maker, date, museum, object URL) in the manifest.
 Nothing is invented: no lettering is added to any image; the works' own inscriptions are theirs.
 """
@@ -805,7 +808,8 @@ def make_pieces(painted, out, man, preview):
         d.rectangle([text[0] * im.width, text[1] * im.height, text[2] * im.width, text[3] * im.height], outline=(0, 255, 0), width=4)
         ims.append((key, bg)); print("plate", key, shape, text)
     # the Tree plate's ten sockets sit 1, 2, 1, 2, 1, 2, 1 down the plate, which is not the Tree of Life's arrangement
-    # (1, 2, 2, 1, 2, 1, 1): the sephiroth cannot be laid in them faithfully, so it is shown whole in the gallery only
+    # (1, 2, 2, 1, 2, 1, 1): the sephiroth cannot be laid in them faithfully, so it is shown whole in the gallery only. Its successor,
+    # samples3/plate_tree_v2 (stage batch2, set "extras"), is laid as the Tree; its sockets are found and numbered, and the Tree screens use it
     for name, key, title in [("plate_tree", "plate_tree", "Tree plate with ten sockets"), ("plate_temple", "plate_temple", "Temple plate")]:
         pp = pfile(name)
         if pp is None: continue
@@ -829,17 +833,33 @@ def make_pieces(painted, out, man, preview):
     assert all(("letter_" + c) in pieces for c in L_AM + L_NZ), "a letter is missing"
 
 # ---------------------------------------------------------------- batch 2: painted pictures for decans, planetary images, tools and practices
+# (and, second round, the lunar mansions in three streams, the Neteru, the Orphic hymns and the Sephiroth)
 
-BATCH2_SIZE = {"decans": 1024, "planet_images": 1024, "practice_headers": 1024, "tiles": 384}
+BATCH2_SIZE = {"decans": 1024, "planet_images": 1024, "practice_headers": 1024, "tiles": 384,
+               "mansions": 1024, "neteru": 1024, "orphic": 1024, "sephiroth": 1024}
 # WebP quality: 80 for the 1024 px pictures keeps the 143 under the 25 MB cap (82 came to 25.1 MB); 82 for the small tiles
-BATCH2_Q = {"decans": 80, "planet_images": 80, "practice_headers": 80, "tiles": 82}
-BATCH2_DIR = {"decans": "decans", "planet_images": "planets", "practice_headers": "practice", "tiles": "tiles"}
+BATCH2_Q = {"decans": 80, "planet_images": 80, "practice_headers": 80, "tiles": 82, "mansions": 80, "neteru": 80, "orphic": 80, "sephiroth": 80}
+BATCH2_DIR = {"decans": "decans", "planet_images": "planets", "practice_headers": "practice", "tiles": "tiles",
+              "mansions": "mansions", "neteru": "neteru", "orphic": "orphic", "sephiroth": "sephiroth"}
 BATCH2_LABELS = {"decans": "Decan faces (Picatrix and Agrippa)", "planet_images": "Images of the planets (Agrippa)", "tiles": "Tool tiles",
-                 "practice_headers": "Daily practice"}
+                 "practice_headers": "Daily practice", "mansions": "Lunar mansions (Picatrix, Agrippa and Jackson)", "neteru": "Neteru (Clark)",
+                 "orphic": "Orphic hymns (Taylor's epithets)", "sephiroth": "Magical images of the Sephiroth (Skinner, after Liber 777)",
+                 "extras": "Plates, medallions and shrines"}
 BATCH2_NOTE = "Painted for this app with an AI image model from the owner's account, 21 Dec 2026, from the description named; no lettering"
-BATCH2_CAP_MB = 25.0
+# the first round (decans, planets, tiles, practice) came to 23 MB; the second round (mansions, Neteru, Orphic, Sephiroth and the extras) is
+# held under 30 MB on its own, and the whole folder under the sum
+BATCH2_CAP_MB = 55.0
+BATCH2_ROUND2_CAP_MB = 30.0
+ROUND2 = {"mansions", "neteru", "orphic", "sephiroth", "extras"}
+# the sets painted from a book's words: their source line names the work and (when the prompt pack gives one) the page
+PAINTED_FROM = {"decans", "planet_images", "mansions", "neteru", "orphic", "sephiroth"}
 DECAN_KEY = re.compile(r"^decan_([a-z]+)_([123])_([a-z]+)$")
 PLANET_KEY = re.compile(r"^planetimage_([a-z]+)_(\d+)$")
+MANSION_KEY = re.compile(r"^mansion_(\d+)_([a-z]+)$")
+NETER_KEY = re.compile(r"^neter_([a-z-]+)$")
+ORPHIC_KEY = re.compile(r"^orphic_(\d+)_([a-z]+)$")
+SEPHIRAH_KEY = re.compile(r"^sephirah_(\d+)$")
+SEPHIROTH = ["Kether", "Chokmah", "Binah", "Chesed", "Geburah", "Tiphareth", "Netzach", "Hod", "Yesod", "Malkuth"]
 
 def trim_to_object(im, thr=28, pad=0.03):
     """The painted object on its flat black ground: the square around the bright pixels' bounding box (rows and columns with more than
@@ -856,12 +876,126 @@ def trim_to_object(im, thr=28, pad=0.03):
     return out
 
 def batch2_source_line(e):
-    """The caption's source line: "Painted from the description in <source>, <page>" for the pictures painted from a book's words; the tool
-    and practice pictures were composed from what the tool or practice does, and say so."""
-    if e["set"] in ("decans", "planet_images"): return f"Painted from the description in {e['source_work']}, {e['source_page']}"
+    """The caption's source line: "Painted from the description in <source>, <page>" for the pictures painted from a book's words (the work
+    alone when the prompt pack gives no page: no page is ever made up); the tool and practice pictures were composed from what the tool or
+    practice does, and say so."""
+    if e["set"] in PAINTED_FROM:
+        page = (e.get("source_page") or "").strip()
+        return f"Painted from the description in {e['source_work']}, {page}" if page else f"Painted from the description in {e['source_work']}"
     return (e.get("note") or "Interface art; scene chosen from what it is for.").rstrip(".") + "."
 
-def make_batch2(bdir, prompts_path, out):
+def caption_name(caption, before, after):
+    """The name inside a caption: the words between [before] and [after] ("... image of Het-Her according to ..." -> "Het-Her")."""
+    m = re.search(re.escape(before) + r"\s+(.+?)\s+" + re.escape(after), caption)
+    return m.group(1).strip() if m else ""
+
+def name_tokens(s):
+    return [t for t in re.split(r"[^a-z']+", s.lower()) if t]
+
+# ---- samples3: the pieces painted to fill gaps (21 Dec 2026): the Tree plate with ten sockets laid as the Tree of Life, the Water and
+# Air medallions the element set lacked, the Regulus medallion and two shrine scenes. None was painted from a book's words.
+SAMPLES3_NOTE = "Interface art, composed for this app; not painted from a book's description."
+SAMPLES3_PICTURES = {
+    "plate_tree_v2": "A gilded plate of the Tree of Life: ten empty sockets in the Tree's order on lapis, between a black and a white pillar.",
+    "star_regulus": "Regulus, the Heart of the Lion: a crowned lion beneath its star.",
+    "shrine_hekate": "A shrine of Hekate: her three-formed statue at a crossroads by night, with torches, key and two dogs.",
+    "shrine_djehuti": "A shrine of Djehuti: his gilded ibis-headed statue with palette and reed pen in a temple sanctuary.",
+}
+
+def crop_plaque(img, pad=0.006):
+    """A plaque photographed on a grey ground: the box of rows and columns where coloured (gold, lapis) pixels pass a quarter of the line."""
+    a = np.asarray(img, float); H, W = a.shape[:2]
+    m = (a.max(-1) - a.min(-1)) > 45
+    rows = np.nonzero(m.sum(1) > 0.25 * W)[0]; cols = np.nonzero(m.sum(0) > 0.25 * H)[0]
+    px, py = int(W * pad), int(H * pad)
+    return (max(0, cols[0] - px), max(0, rows[0] - py), min(W, cols[-1] + 1 + px), min(H, rows[-1] + 1 + py))
+
+def tree_sockets(img):
+    """The ten sockets of the Tree plate: dark discs found by threshold, each refined to the circle that best fits its gold rim (rim bright,
+    inside dark). Numbered as the Tree of Life is laid out facing the reader: Kether at the top; Chokmah, Chesed, Netzach on the right;
+    Binah, Geburah, Hod on the left; Tiphareth, Yesod, Malkuth down the middle. Asserts the 1, 2, 2, 1, 2, 1, 1 arrangement and the
+    left-right symmetry, so a plate that is not the Tree is refused. Returns [{n, x, y, r}] as fractions of the width (x, r) and height (y)."""
+    a = np.asarray(img, float); L = a.max(-1); H, W = L.shape
+    dark = ndimage.binary_opening(L < 28, iterations=4)
+    lab, _ = ndimage.label(dark)
+    cands = []
+    for sl in ndimage.find_objects(lab):
+        hh = sl[0].stop - sl[0].start; ww = sl[1].stop - sl[1].start
+        cx0 = (sl[1].start + sl[1].stop) / 2   # the pillars at the sides are dark too: sockets lie between them
+        if 0.05 * W <= hh <= 0.15 * W and 0.05 * W <= ww <= 0.15 * W and 0.15 * W < cx0 < 0.85 * W: cands.append(((sl[1].start + sl[1].stop) / 2, (sl[0].start + sl[0].stop) / 2))
+    assert len(cands) == 10, f"tree plate: {len(cands)} sockets found, not 10"
+    th = np.linspace(0, 2 * np.pi, 90, endpoint=False); cs, sn = np.cos(th), np.sin(th)
+    def ring(x, y, R): return L[np.clip((y + R * sn).astype(int), 0, H - 1), np.clip((x + R * cs).astype(int), 0, W - 1)].mean()
+    step = max(2, W // 400); reach = int(0.025 * W)
+    out = []
+    for cx, cy in cands:
+        best = None
+        for R in range(int(0.05 * W), int(0.07 * W), step):
+            for dy in range(-reach, reach + 1, step):
+                for dx in range(-reach, reach + 1, step):
+                    sc = ring(cx + dx, cy + dy, R + 0.005 * W) - ring(cx + dx, cy + dy, R - 0.006 * W)
+                    if best is None or sc > best[0]: best = (sc, cx + dx, cy + dy, R)
+        out.append(best[1:])
+    rmed = float(np.median([o[2] for o in out]))
+    pts = sorted(out, key=lambda o: o[1])
+    rows, cur = [], [pts[0]]
+    for p in pts[1:]:
+        if abs(p[1] - cur[-1][1]) < rmed: cur.append(p)
+        else: rows.append(cur); cur = [p]
+    rows.append(cur)
+    assert [len(r) for r in rows] == [1, 2, 2, 1, 2, 1, 1], f"tree plate: rows {[len(r) for r in rows]}, not the Tree's 1, 2, 2, 1, 2, 1, 1"
+    mid = np.mean([r[0][0] for r in rows if len(r) == 1])
+    order = iter(range(1, 11)); socks = []
+    for r in rows:
+        if len(r) == 1: socks.append((next(order), r[0]))
+        else:
+            left, right = sorted(r, key=lambda p: p[0])
+            assert abs((mid - left[0]) - (right[0] - mid)) < 0.03 * W, "tree plate: a pair of sockets is not symmetric"
+            socks.append((next(order), right)); socks.append((next(order), left))   # the right-hand socket first: Chokmah, Chesed, Netzach
+    return [{"n": n, "x": round(float(p[0] / W), 4), "y": round(float(p[1] / H), 4), "r": round(rmed / W, 4)} for n, p in socks]
+
+def make_samples3(sdir, out, man, pics):
+    def path(name):
+        for ext in (".jpg", ".png", ".webp", ".jpeg"):
+            p = os.path.join(sdir, name + ext)
+            if os.path.exists(p): return p
+        print("samples3: missing", name, "(skipped)"); return None
+    os.makedirs(os.path.join(out, "painted2", "extras"), exist_ok=True)
+    def entry(key, im, rel, **kw):
+        return {"path": rel, "set": "extras", "caption": SAMPLES3_PICTURES[key], "source_work": "", "source_page": "", "stream": "",
+                "source_line": SAMPLES3_NOTE, "w": im.width, "h": im.height, "file": os.path.basename(path(key)), **kw}
+    p = path("plate_tree_v2")
+    if p:
+        src = rgb(p); im = src.crop(crop_plaque(src))
+        socks = tree_sockets(im)
+        if max(im.size) > 1400: sc = 1400 / max(im.size); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        rel = "painted2/extras/plate_tree_v2.webp"; save_webp(im, os.path.join(out, rel), 82)
+        pics["plate_tree_v2"] = entry("plate_tree_v2", im, rel, sockets=socks)
+        print("tree plate", im.size, "sockets", [(s["n"], s["x"], s["y"]) for s in socks])
+    p = path("star_regulus")
+    if p:
+        im = make_painted_medallion(rgb(p), 512)
+        rel = "painted2/extras/star_regulus.webp"; save_webp(im, os.path.join(out, rel), 84)
+        pics["star_regulus"] = entry("star_regulus", im, rel, star="Regulus")
+    for key, deity in (("shrine_hekate", "Hekate"), ("shrine_djehuti", "Djehuti")):
+        p = path(key)
+        if not p: continue
+        im = rgb(p)
+        if max(im.size) > 1400: sc = 1400 / max(im.size); im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        rel = f"painted2/extras/{key}.webp"; save_webp(im, os.path.join(out, rel), 80)
+        pics[key] = entry(key, im, rel, name=deity)
+    # the element medallions Water and Air (Fire and Earth came with the first painted set): into the manifest's medallions, as those are
+    meds = man.setdefault("medallions", {})
+    for name in ("med_water", "med_air"):
+        p = path(name)
+        if not p: continue
+        im = make_painted_medallion(rgb(p))
+        if im is None: print("samples3: no medallion found in", name); continue
+        key = name.replace("med_", ""); rel = f"medallions/painted_{key}.webp"; save_webp(im, os.path.join(out, rel), 86)
+        meds["painted_" + key] = {"path": rel, "image": name, **painted_provenance(name)}
+        print("medallion", key)
+
+def make_batch2(bdir, prompts_path, out, man=None, samples3=None):
     entries = {e["key"]: e for e in json.load(open(prompts_path))}
     files = sorted(f for f in os.listdir(bdir) if os.path.splitext(f)[1].lower() in (".jpg", ".jpeg", ".png", ".webp"))
     pics, unmatched = {}, []
@@ -886,16 +1020,37 @@ def make_batch2(bdir, prompts_path, out):
             p["planet"] = m.group(1).capitalize(); p["n"] = int(m.group(2))
         if e["set"] == "tiles": p["tool"] = key[len("tile_"):]
         if e["set"] == "practice_headers": p["practice"] = key[len("practice_"):]
+        if e["set"] == "mansions":
+            m = MANSION_KEY.match(key)
+            assert m and 1 <= int(m.group(1)) <= 28, f"mansion key not understood: {key}"
+            assert e.get("stream", "").lower() == m.group(2), f"{key}: stream {e.get('stream')!r} is not the key's"
+            p["n"] = int(m.group(1))
+        if e["set"] == "neteru":
+            m = NETER_KEY.match(key); name = caption_name(p["caption"], "image of", "according to")
+            assert m and name and name_tokens(name) == name_tokens(m.group(1)), f"neter key and caption disagree: {key} / {name!r}"
+            p["name"] = name
+        if e["set"] == "orphic":
+            m = ORPHIC_KEY.match(key); name = caption_name(p["caption"], "image of", "built from")
+            assert m and name and name_tokens(name) == name_tokens(m.group(2)), f"orphic key and caption disagree: {key} / {name!r}"
+            assert (p["source_page"] or "").startswith(f"Hymn {int(m.group(1))}:"), f"{key}: its source page is not hymn {m.group(1)}"
+            p["n"] = int(m.group(1)); p["name"] = name
+        if e["set"] == "sephiroth":
+            m = SEPHIRAH_KEY.match(key); name = caption_name(p["caption"], "image of", "according to")
+            assert m and 1 <= int(m.group(1)) <= 10 and name == SEPHIROTH[int(m.group(1)) - 1], f"sephirah key and caption disagree: {key} / {name!r}"
+            p["n"] = int(m.group(1)); p["name"] = name
         pics[key] = p
+    if samples3 and os.path.isdir(samples3) and man is not None: make_samples3(samples3, out, man, pics)
     sub = os.path.join(out, "painted2")
     total = sum(os.path.getsize(os.path.join(dp, x)) for dp, _, fs in os.walk(sub) for x in fs) if os.path.isdir(sub) else 0
+    round2 = sum(os.path.getsize(os.path.join(out, p["path"])) for p in pics.values() if p["set"] in ROUND2)
     assert total / 1e6 <= BATCH2_CAP_MB, f"batch2: {total / 1e6:.1f} MB is over the {BATCH2_CAP_MB} MB cap"
+    assert round2 / 1e6 <= BATCH2_ROUND2_CAP_MB, f"batch2 round 2: {round2 / 1e6:.1f} MB is over the {BATCH2_ROUND2_CAP_MB} MB cap"
     idx = {"version": 1, "note": BATCH2_NOTE, "sets": BATCH2_LABELS, "pictures": pics, "unmatched": unmatched,
-           "streams": ["Picatrix", "Agrippa"]}   # the order streams are shown in; a third scheme is appended here when its pictures come
+           "streams": ["Picatrix", "Agrippa", "Jackson"]}   # the order streams are shown in (decans: the first two; mansions: all three)
     json.dump(idx, open(os.path.join(out, "painted2.json"), "w"), ensure_ascii=False, indent=1)
     by = {}
     for p in pics.values(): by[p["set"]] = by.get(p["set"], 0) + 1
-    print(f"batch2: {len(pics)} pictures {by}, {total / 1e6:.1f} MB; unmatched: {unmatched or 'none'}")
+    print(f"batch2: {len(pics)} pictures {by}, {total / 1e6:.1f} MB (second round {round2 / 1e6:.1f} MB); unmatched: {unmatched or 'none'}")
 
 def main():
     if len(sys.argv) < 3: print(__doc__); sys.exit(2)
@@ -1014,7 +1169,8 @@ def main():
         bdir = sys.argv[sys.argv.index("--batch2") + 1] if "--batch2" in sys.argv else (os.path.join(painted, "batch2") if painted else None)
         if bdir and os.path.isdir(bdir):
             prompts = os.path.join(os.path.dirname(os.path.abspath(bdir)), "prompts_batch2.json")
-            if os.path.exists(prompts): make_batch2(bdir, prompts, out)
+            s3 = sys.argv[sys.argv.index("--samples3") + 1] if "--samples3" in sys.argv else os.path.join(os.path.dirname(os.path.abspath(bdir)), "samples3")
+            if os.path.exists(prompts): make_batch2(bdir, prompts, out, man, s3)
             else: print("batch2: no prompts_batch2.json beside", bdir, "(skipped; the committed painted2 assets are kept)")
     if want("tiles") or want("gallery"):
         works = {}

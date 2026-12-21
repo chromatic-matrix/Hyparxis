@@ -40,6 +40,7 @@ fun HekateMonthScreen(accent: Color, onBack: () -> Unit) {
     val day = DateTimeFormatter.ofPattern("EEE d MMM"); val full = DateTimeFormatter.ofPattern("EEE d MMM HH:mm")
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Hekate's lunar month", "Phases, epithets, the nine nights and the Deipnon (Grayle)", accent, onBack) }
+        item { ExtraPainting("shrine_hekate") }   // art skin: the painted shrine of Hekate (interface art, labelled as such)
         ph?.let { p -> item { Section("Tonight", accent) {
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 Canvas(Modifier.size(64.dp).semantics { contentDescription = "Moon phase ${p.name}" }) {

@@ -107,6 +107,11 @@ internal fun FixedStarsTab(accent: Color) {
                     Text("$ROBSON" + (if (m.page.isNotBlank()) " · p. ${m.page}" else ""), fontSize = 11.sp, color = Dim)
                     if (m.unsure.isNotBlank()) Unsure(m.unsure) }
             } } }
+            // art skin: the painted images of the Moon's mansion by the equal division from 0° Aries (tropical), the app's mansion elsewhere
+            val eq = (((d.moonNow % 360.0) + 360.0) % 360.0 / (360.0 / 28)).toInt().coerceIn(0, 27) + 1
+            item(key = "mansion-paint") { Column { if (net.magnum.ui.MansionPaintings(eq, size = 120.dp))
+                Text("These are the images of mansion $eq by the equal division from 0° Aries (tropical); Robson's limits above may place the Moon in another.",
+                    Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) } }
         }
         item { Heading("ALL STARS (${d.stars.size})", accent) }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Find a star or constellation") }, singleLine = true,
@@ -163,6 +168,7 @@ private fun StarRow(s: FixedStars.Star, today: Pair<Double, Double>?, texts: Lis
             if (s.constellation.isNotBlank()) KV("Constellation", s.constellation)
             if (s.latText.isNotBlank() || s.lat != null) KV("Latitude", s.latText.ifBlank { "%.2f°".format(s.lat) })
             if (s.ra.isNotBlank()) KV("Right ascension", s.ra); if (s.decl.isNotBlank()) KV("Declination", s.decl)
+            if (s.name.equals("Regulus", true)) net.magnum.ui.ExtraPainting("star_regulus", maxHeight = 160.dp)   // art skin: the Regulus medallion
             if (s.influence.isNotBlank()) Text(s.influence, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = BookFont)
             texts.filter { it.starId == s.id }.forEach { t -> Text("With ${t.asPrinted.ifBlank { t.point }}:", Modifier.padding(top = 4.dp), fontSize = 12.sp, color = accent)
                 Text(t.text, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = BookFont) }

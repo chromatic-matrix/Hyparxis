@@ -54,7 +54,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
     remember { ArtSkin.ensure(ctx); 0 }
     val m = ArtSkin.manifest
     var open by remember { mutableStateOf<GalleryItem?>(null) }
-    val p2 = paintedIndex()   // the second painted batch (decans, planetary images, tool tiles, practice headers); art skin only
+    val p2 = paintedIndex()   // the second painted batch (decans, planets, tiles, practice; mansions, Neteru, Orphic, Sephiroth, extras); art skin only
     open?.let { item -> BackHandler { open = null }; GalleryViewer(item) { open = null }; return }
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar("Sacred art gallery", if (m == null) "The art is not in this build" else "${m.works.size} museum works in the public domain · ${m.plates.size} plates painted for the app", Gold, back) }
@@ -87,15 +87,17 @@ fun ArtGalleryScreen(back: () -> Unit) {
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         // the second painted batch, each picture with its caption and the source it was painted from
-        if (p2 != null) listOf("decans", "planet_images", "tiles", "practice_headers").forEach { set ->
+        if (p2 != null) listOf("decans", "mansions", "planet_images", "sephiroth", "neteru", "orphic", "tiles", "practice_headers", "extras").forEach { set ->
             val list = p2.inSet(set); if (list.isEmpty()) return@forEach
             item { GalleryHeading(p2.sets[set] ?: set) }
-            item { Text(p2.note + ".", Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) }
-            val per = if (set == "tiles") 3 else 2
+            item { Text((if (set == "extras") "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering" else p2.note) + ".",
+                Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) }
+            val per = if (set == "tiles" || set == "mansions") 3 else 2   // mansions: one row per mansion, its three streams
             list.chunked(per).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
                 row.forEach { pic -> val a = ArtAsset(pic.key, pic.path, pic.credit(p2.note), w = pic.w, h = pic.h)
                     Column(Modifier.weight(1f)) {
-                        PlateThumb(a, Modifier.fillMaxWidth(), if (per == 3) 104.dp else 150.dp, title = if (set == "decans") pic.stream else pic.caption) {
+                        PlateThumb(a, Modifier.fillMaxWidth(), if (per == 3) 104.dp else 150.dp, title = when (set) { "decans" -> pic.stream; "mansions" -> "${pic.n} · ${pic.stream}"
+                            "orphic" -> "Hymn ${pic.n} · ${pic.name}"; "neteru", "sephiroth" -> pic.name.ifBlank { pic.caption }; else -> pic.caption }) {
                             open = GalleryItem(pic.key, pic.path, a.credit, "", false) }
                         Text(pic.caption, Modifier.padding(horizontal = 6.dp), fontSize = 10.5.sp, lineHeight = 13.sp, color = Soft, maxLines = 4)
                         Text(pic.sourceLine, Modifier.padding(horizontal = 6.dp), fontSize = 10.sp, lineHeight = 12.sp, color = Dim, maxLines = 4) } }

@@ -107,6 +107,11 @@ val WORKSHOP_TOOLS = listOf(
     Tool("kemet", "Kemet", "Egyptian temple calendar, hours, ceremonies and Neteru from Clark", 9, "☥"),
     Tool("mined", "In your books", "Every mined name, table and correspondence by book, and where sources disagree", 12, "❦"),
     Tool("mytalismans", "My talismans", "Your own talismans, amulets and sigil plates: gaze, wallpaper, and the statement sigil bench", 7, "✦"),
+    Tool("genii", "Genii", "The 72 genii of Janos: the genius of the moment, your three, the wheel and The 144 side by side", 9, "✡"),
+    Tool("heptarchia", "Heptarchia", "Dee's seven Kings and Princes: who rules now, by goal, and the nine-phase working", 8, "✠"),
+    Tool("psalmamulet", "Psalm amulets", "Swart Part 2: psalm uses, Names, Atbash, Albam and Achas Beta, counted recitation", 9, "ש"),
+    Tool("geomancy", "Geomancy workbench", "Greer: cast and read a chart, the talisman checker with warnings first, the course", 9, "⁘"),
+    Tool("runebuilder", "Rune builder", "Kelly: the 24 runes and songs, bind runes, the Helm of Awe, breath pacer", 8, "ᚱ"),
     Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
     Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
     Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
@@ -155,6 +160,11 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "gallery" -> ArtGalleryScreen(back)
             "mined" -> MinedLibraryScreen(back)
             "mytalismans" -> MyTalismansScreen(back)
+            "genii" -> GeniiScreen(back)
+            "heptarchia" -> HeptarchiaScreen(back)
+            "psalmamulet" -> PsalmAmuletScreen(back)
+            "geomancy" -> GeomancyScreen(back)
+            "runebuilder" -> RuneBuilderScreen(back)
             "cube" -> CubeOfSpaceScreen(Gold, back)
             "recite" -> RecitationScreen(Gold, back)
             "audio" -> AudioStudioScreen(Gold, back)

@@ -103,4 +103,26 @@ class ArtSkinTest {
         listOf("ribbon_lapis", "cartouche").forEach { k -> assertTrue(k, b.getJSONObject(k).getDouble("contrast") >= 4.5) }
         assertEquals("#F3EAD3", m.pieces.getValue("ribbon_lapis").ink)
     }
+
+    /** The painted index the generator wrote (art/painted2.json): the mansions in three streams in order, a Neter only by its exact name,
+     *  every hymn and Sephirah by number, the Tree plate's ten sockets in the Tree's order, and every source line naming its work. */
+    @Test fun paintedIndexPlacesTheSecondRound() {
+        val f = java.io.File("../ui/src/main/assets/art/painted2.json"); assumeTrue(f.exists())
+        val idx = net.magnum.ui.PaintedIndex.parse(f.readText())
+        (1..28).forEach { n -> assertEquals("mansion $n", listOf("Picatrix", "Agrippa", "Jackson"), idx.mansion(n).map { it.stream }) }
+        assertEquals("Het-Her", idx.neter("het her")?.name); assertEquals("Djehuti", idx.neter("Djehuti")?.name)
+        assertNull(idx.neter("Younger Heru")); assertNull(idx.neter("Heru Ur")); assertNull(idx.neter("Khonshu Neferhotep")); assertEquals("Heru", idx.neter("Heru")?.name)
+        assertEquals("Pan", idx.orphic(11)?.name); assertNull(idx.orphic(2))
+        assertEquals("Tiphareth", idx.sephirah(6)?.name)
+        val socks = idx.treePlate!!.sockets.associateBy { it.n }
+        assertEquals((1..10).toSet(), socks.keys)
+        assertTrue(socks.getValue(1).y < socks.getValue(2).y && socks.getValue(10).y > socks.getValue(9).y)
+        listOf(2 to 3, 4 to 5, 7 to 8).forEach { (r, l) -> assertTrue("$r right of $l", socks.getValue(r).x > socks.getValue(l).x) }
+        listOf("mansions", "neteru", "orphic", "sephiroth").forEach { set -> idx.inSet(set).forEach { p ->
+            assertTrue(p.key, p.sourceLine.startsWith("Painted from the description in " + p.sourceWork))
+            if (p.sourcePage.isNotBlank()) assertTrue(p.key, p.sourceLine.endsWith(", " + p.sourcePage)) else assertEquals("Painted from the description in " + p.sourceWork, p.sourceLine) } }
+        assertEquals(84, idx.inSet("mansions").size); assertEquals(24, idx.inSet("neteru").size); assertEquals(26, idx.inSet("orphic").size); assertEquals(10, idx.inSet("sephiroth").size)
+        val m = ArtManifest.parse(java.io.File("../ui/src/main/assets/art/manifest.json").readText())
+        listOf("fire", "water", "air", "earth").forEach { assertTrue(it, m.medallions.containsKey("painted_$it")) }
+    }
 }

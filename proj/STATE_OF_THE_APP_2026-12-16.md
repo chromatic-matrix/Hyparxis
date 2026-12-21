@@ -132,6 +132,8 @@ Path keys used below:
 - Liber 777 and Skinner's tables with search; Skinner versus 777 differences. R/Skinner.kt, U/BookTables.kt.
 - Runes: Elder (24) and Younger (16) Futhark wheel, cast, write, Thorsson and Skinner rows. R/RunesScreen.kt, C/Runes.kt.
 - Geomancy sand tray; I Ching; Opening Key. R/Sand.kt, C/Geomancy.kt, R/IChing.kt, C/OpeningKey.kt.
+- Geomancy workbench (Greer, Earth Divination, Earth Magic, DIV-0011; 21 Dec, branch rC3, built and tested, Workshop route pending): cast by tapping rows, striking, counts or the sand tray; shield and house charts; automatic reader (Judge check, Way of the Points, triplicities, occupation, conjunction, mutation, translation, aspects, company, projection, Reconciler, Pietro de Abano rules, particular questions, timing), each line with rule and page; talisman checker (warnings first, sources side by side, differences marked, mined-book search, never "safe"); 44 sigils listed by page, not drawn; meditation and scrying course logged to the journal. S/GeomancyWorkbench.kt, C/EarthGeomancy.kt, tools/gen_geomancy_earth.py.
+- Rune builder (Kelly, Aegishjalmur, NOR-0003; 21 Dec, branch rC3, Workshop route pending): 24 runes with meanings, postures and exact rune songs; bind-rune builder on a shared stave with PNG export; Helm of Awe designer (4/8 arms, terminal and midpoint runes, crossbars; only the simplest helm drawn as a preset, the 18 Galdrabok helms listed by page); rune song trainer with breath pacer and nine-song counter; rites with hazard cautions first and flagged ones behind the switch. S/RuneBuilder.kt, C/RuneStaves.kt, tools/gen_rune_builder.py, tools/check_rune_strokes.py.
 - Languages: Hebrew, Greek, gematria, magical scripts, with fonts for Enochian, Theban, Celestial, Malachim, Passing the River. R/Languages.kt, R/LanguagesMore.kt, U/ScriptFonts.kt.
 
 ### Study and library (areas: Archive, Grimoire)
@@ -506,7 +508,7 @@ Nothing here exists in AR. The sky maths and 2D or 3D viewers do (C/AstroEngine.
 
 ### Talismans, scripts, reality (T1 to T3)
 
-- Bindrune builder; Icelandic staves with their manuscripts; Anglo-Saxon runes (medium each).
+- Icelandic staves with their manuscripts; Anglo-Saxon runes (medium each). (Bindrune builder: built 21 Dec, see Rune builder above.)
 - Tracing glass: the design seen through the camera over your paper (large).
 - Materials guide that covers metal, colour, ink and incense with hazard flags (medium).
 
@@ -645,3 +647,9 @@ Things the code alone cannot settle.
 
 ## Art skin (21 Dec 2026) — built
 Museum works (110, public domain per museum) and plates painted for the app, cut by tools/gen_art_skin.py into ui/src/main/assets/art (manifest.json keeps provenance). ui/ArtSkin.kt: per-tab backdrops (SuiteActivity SuiteApp), header bands (Ui.kt TopBar), gilded nine-slice frames on Section cards and text plates (Ui.kt Section; Frames: Auto/Always/Never), painted plates round the psalm (PsalmsScreen) and Taylor's Orphic hymn (OrphicPairScreen), picture tiles (suite EmblemTile, arcana GrimoireTiles), medallions (moment emblem, PlanetDisc, EmptyEmblem, nav bar), Workshop -> Sacred art gallery (suite ArtGallery.kt). Settings -> Look and feel -> Art skin. Default theme pack Maximal Gold in Hyparxis when none was chosen (core Settings.defaultPack). Test: suite ArtSkinTest.
+
+### Genii, Heptarchia (Easy Enochian), Psalm amulets (21 Dec 2026, source and tests only; not built, not on a phone)
+- Genii (Janos, THE-0022): tools/gen_genii.py -> genii.json; core/Genii.kt (5° rule, 20-minute slot by the record's rule and by the printed list, printed date spans with the #62 misprint and the #38/#39 overlap shown, choir); suite/GeniiScreen.kt (Now, Birth from the stored profile, 72-sector wheel, list, page with KJV verse from the Psalter and a side-by-side with The 144). Test C/GeniiTest.kt.
+- Heptarchia (Goldsmith, ENO-0008), beside Dee's Compendium card (ENO-0006): tools/gen_heptarchia_book.py -> heptarchia_book.json; core/HeptarchiaBook.kt (King hour = his planet; Prince hour from the book's table, "the book attributes this to Dee; not checked"; the Best/Good/Acceptable/Backup/Emergency ladder); suite/HeptarchiaScreen.kt (who rules now, Kings and Princes, by goal with next windows, nine-phase step player ending with the licence: the book's opening words and pages, plus the app's general Goetia licence). Test C/HeptarchiaBookTest.kt.
+- Psalm amulets (Swart Part 2, KAB-0014): tools/gen_psalm_amulet.py -> psalm_amulet.json; core/PsalmAmulet.kt (HebrewCiphers: Atbash, Albam, Achas Beta, Ayak Bachar groups); suite/PsalmAmuletScreen.kt (finder merged with the app's psalm_use rows, labelled by source; per-psalm view; Names and ciphers with letters from the WLC Psalter; Psalm 67 disk rows held by the record, row 3 "needs checking against the page image"; counter). Flagged uses follow RiteFlags. Test C/HebrewCiphersTest.kt.
+- Not yet: Workshop tiles and routes (Workshop.kt), build_three.sh generator lines; Guide pages added (U/Guide.kt).

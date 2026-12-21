@@ -58,6 +58,7 @@ fun BehenianScreen(accent: Color, onBack: () -> Unit) {
                     val tz = eng.time(z); val m = MansionElection.moon(eng.longitude("Sun", tz), eng.longitude("Moon", tz))
                     Text("Moon then: ${m.verdict}. " + if (m.good) "A fit window to set the stone and engrave the ring." else "The ring books want the Moon increasing and clear of the Sun for this work; consider the passage after.",
                         fontSize = 12.sp, color = if (m.good) Color(0xFF9FD8A0) else Color(0xFFE0A070)) }
+                if (s.star.substringBefore(" (").trim() == "Regulus") ExtraPainting("star_regulus", maxHeight = 160.dp)   // art skin: the Regulus medallion
                 KV("Agrippa's place (his epoch)", s.agrippaPos)
                 KV("Nature (Agrippa)", s.nature)
                 s.jackson["planetary nature"]?.let { KV("Nature (Jackson)", it) }

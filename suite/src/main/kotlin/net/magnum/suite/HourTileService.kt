@@ -33,10 +33,16 @@ class HourTileService : TileService() {
 
 /** Choose the launcher icon (owner choice C9): enables one icon alias and disables the others. */
 object SuiteIcons {
-    val ALL = listOf("Hexagram" to "IconHexagram", "Crescent Moon" to "IconMoon", "Sun" to "IconSun", "Pentagram" to "IconPentagram", "Heptagram" to "IconHeptagram",
+    val ALL = listOf("Painted winged scarab" to "IconPaintedScarab", "Painted star and eye" to "IconPaintedStar", "Painted temple door" to "IconPaintedTemple", "Painted book and star" to "IconPaintedBook",
+        "Hexagram" to "IconHexagram", "Crescent Moon" to "IconMoon", "Sun" to "IconSun", "Pentagram" to "IconPentagram", "Heptagram" to "IconHeptagram",
         "Tree of Life" to "IconTreeOfLife", "Seed of Life" to "IconSeedOfLife", "Winged sun disk" to "IconWingedDisk", "Enochian Un" to "IconEnochian")
     fun current(ctx: Context): String = ALL.firstOrNull { (_, a) -> ctx.packageManager.getComponentEnabledSetting(ComponentName(ctx, "net.magnum.suite.$a")).let {
         it == PackageManager.COMPONENT_ENABLED_STATE_ENABLED || (it == PackageManager.COMPONENT_ENABLED_STATE_DEFAULT && a == "IconHexagram") } }?.second ?: "IconHexagram"
+    /** Once only (1.11): move to the painted scarab icon; the owner asked for the app icon to be upgraded. Any later choice in Settings stands. */
+    fun adoptPaintedOnce(ctx: Context) {
+        val p = ctx.getSharedPreferences("suite_icons", 0); if (p.getBoolean("painted_v1", false)) return
+        runCatching { choose(ctx, "IconPaintedScarab"); p.edit().putBoolean("painted_v1", true).apply() }
+    }
     fun choose(ctx: Context, alias: String) {
         ALL.forEach { (_, a) -> ctx.packageManager.setComponentEnabledSetting(ComponentName(ctx, "net.magnum.suite.$a"),
             if (a == alias) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP) }

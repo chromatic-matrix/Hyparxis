@@ -1045,6 +1045,34 @@
    "url": "",
    "licence": "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering",
    "painted": true
+  },
+  "painted_water": {
+   "path": "medallions/painted_water.webp",
+   "image": "med_water",
+   "source": "med_water",
+   "title": "med water",
+   "maker": "",
+   "date": "21 Dec 2026",
+   "culture": "",
+   "medium": "",
+   "museum": "",
+   "url": "",
+   "licence": "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering",
+   "painted": true
+  },
+  "painted_air": {
+   "path": "medallions/painted_air.webp",
+   "image": "med_air",
+   "source": "med_air",
+   "title": "med air",
+   "maker": "",
+   "date": "21 Dec 2026",
+   "culture": "",
+   "medium": "",
+   "museum": "",
+   "url": "",
+   "licence": "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering",
+   "painted": true
   }
  },
  "area_medallions": {

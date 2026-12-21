@@ -149,6 +149,7 @@ fun Today(c: Codex, accent: Color, onRitual: (String) -> Unit) {
             KV("Sign", "%.0f° %s".format(c.moon.degreeInSign, c.moon.sign))
             KV("Mansion", "${c.moon.mansion} ${c.moon.mansionName} (GD sidereal ${c.moon.mansionGD})")
             KV("Mansion uses", c.mansionUses)
+            net.magnum.ui.MansionPaintings(c.moon.mansion, size = 120.dp)   // art skin: the tropical mansion's images, Picatrix, Agrippa and Jackson
             KV("Drawing / money", if (c.drawingOk) "Yes — waxing and not void" else "Not now — banish, cleanse, protect")
             c.moon.void?.let { if (!c.moon.voidNow) KV("Next void", "${it.start.format(HM)} → ${it.end.format(HM)} (${it.lastAspect ?: "no aspect"})") }
         }
@@ -347,6 +348,7 @@ fun MoonScreen(c: Codex, accent: Color) {
         Section("Position", accent) {
             KV("Moon", "%.2f° %s".format(m.degreeInSign, m.sign)); KV("Next sign", "${m.void?.nextSign} at ${m.nextIngress.format(HM)}")
             KV("Mansion", "${m.mansion} ${m.mansionName} (GD sidereal ${m.mansionGD})"); KV("Uses (Agrippa)", c.mansionUses)
+            net.magnum.ui.MansionPaintings(m.mansion, size = 120.dp)   // art skin: the tropical mansion's images, Picatrix, Agrippa and Jackson
             KV("Phase work", if (m.waxing) "Waxing: drawing, growth, talismans (not while void)" else "Waning: banishing, cleansing, protection, release")
         }
         Section("Void of course", accent) {
