@@ -35,6 +35,9 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import net.magnum.ui.*
 
 /** What the gallery's viewer shows: a museum work, or a plate painted for the app. */
@@ -56,6 +59,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
     val p2 = paintedIndex()   // the second painted batch (decans, planets, tiles, practice; mansions, Neteru, Orphic, Sephiroth, extras); art skin only
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar("Sacred art gallery", if (m == null) "The art is not in this build" else "${m.works.size} museum works in the public domain · ${m.plates.size} plates painted for the app", Gold, back) }
+        item { PacksPanel() }
         if (m == null) { item { Column { EmptyEmblem(); Text("This build carries no art skin: the app keeps its drawn look.", Modifier.padding(16.dp), color = Dim) } }; return@LazyColumn }
         item { Text("The pictures behind the app's look. The museum works were placed in the public domain by their museums (The Metropolitan Museum of Art Open Access, CC0; the Art Institute of Chicago). " +
             "The plates were painted for this app with an AI image model, without lettering. Tap a picture to see it whole, read where it comes from, or set it behind a tab.",
@@ -90,7 +94,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         // the second painted batch, each picture with its caption and the source it was painted from
-        if (p2 != null) listOf("decans", "mansions", "planet_images", "sephiroth", "neteru", "orphic", "behenian", "archangels", "hekate_month", "mesopotamian", "great", "tiles", "practice_headers", "extras").forEach { set ->
+        if (p2 != null) listOf("decans", "mansions", "planet_images", "sephiroth", "neteru", "orphic", "behenian", "archangels", "hekate_month", "mesopotamian", "great", "tiles", "practice_headers", "extras").let { own -> own + p2.sets.keys.filter { it !in own }.sorted() }.forEach { set ->
             val list = p2.inSet(set); if (list.isEmpty()) return@forEach
             item { GalleryHeading(p2.sets[set] ?: set) }
             item { Text((if (set == "extras") "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering" else p2.note) + ".",

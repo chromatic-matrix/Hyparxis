@@ -1,5 +1,5 @@
 """Full-size pictures for the zoom viewer: every painting, cut piece, plate, medallion, backdrop and museum work at the size it was made, as
-core/build-assets/art_hi/<key>.webp (git-ignored; packed into the app). The small copies stay in assets/art for lists.
+/home/claude/ship/artpack/art_hi/<key>.webp, zipped as the art pack the owner adds from the gallery. The small copies stay in assets/art for lists.
 usage: python3 tools/gen_art_hi.py <painted dir> <artpack images dir>   (skips files already made)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,7 +8,7 @@ from PIL import Image
 from multiprocessing import Pool
 import gen_art_skin as G
 P, W = sys.argv[1], sys.argv[2]
-OUT = 'core/build-assets/art_hi/'; os.makedirs(OUT, exist_ok=True); A = 'ui/src/main/assets/art/'
+OUT = os.environ.get('ART_HI_OUT', '/home/claude/ship/artpack/art_hi/'); os.makedirs(OUT, exist_ok=True); A = 'ui/src/main/assets/art/'   # a separate pack the owner adds on the phone: the APK must stay under the 400 MiB delivery limit
 MAX = 2752
 
 def find(name, dirs):
@@ -16,7 +16,7 @@ def find(name, dirs):
         for e in ('.png', '.jpg', '.jpeg', '.webp'):
             f = os.path.join(d, name + e)
             if os.path.exists(f): return f
-def save(im, key, q=74):
+def save(im, key, q=84):
     if max(im.size) > MAX: im.thumbnail((MAX, MAX), Image.LANCZOS)
     im.save(OUT + key + '.webp', 'WEBP', quality=q, method=4)
 def whole(job):
@@ -35,14 +35,14 @@ def sheet(name):
         for it in items[:cfg['hull']]:
             ys, xs = np.nonzero(it['mask']); pts = np.stack([xs, ys], 1); hm = Image.new('L', (a.shape[1], a.shape[0]), 0)
             ImageDraw.Draw(hm).polygon([tuple(map(float, q)) for q in pts[ConvexHull(pts).vertices]], fill=255); it['mask'] = np.asarray(hm) > 0
-    for it, k in zip(items, keys): save(G.cut_piece(a, it, hole_frac=cfg.get('holes', 0.02), tile=cfg.get('tile', False)), k, 86)
+    for it, k in zip(items, keys): save(G.cut_piece(a, it, hole_frac=cfg.get('holes', 0.02), tile=cfg.get('tile', False)), k, 90)
     return name
 def rnd(job):
     src, key = job
     if not os.path.exists(OUT + key + '.webp'):
         try: im = G.cut_round(np.asarray(G.rgb(src), float), 1800)
         except IndexError: im = Image.open(src).convert('RGB')     # no clear round edge: the whole painting
-        save(im, key, 78)
+        save(im, key, 86)
     return key
 
 if __name__ == '__main__':
@@ -71,5 +71,5 @@ if __name__ == '__main__':
         for _ in pool.imap_unordered(whole, jobs, 4): pass
         for _ in pool.imap_unordered(rnd, rounds): pass
         for _ in pool.imap_unordered(sheet, sheets): pass
-    fs = os.listdir(OUT); json.dump({f[:-5]: list(Image.open(OUT + f).size) for f in sorted(fs) if f.endswith('.webp')}, open('core/build-assets/art_hi.json', 'w'))
+    fs = os.listdir(OUT); json.dump({f[:-5]: list(Image.open(OUT + f).size) for f in sorted(fs) if f.endswith('.webp')}, open(os.path.join(os.path.dirname(OUT.rstrip('/')), 'art_hi.json'), 'w'))
     print('files', len(fs), sum(os.path.getsize(OUT + f) for f in fs) // 1000000, 'MB')

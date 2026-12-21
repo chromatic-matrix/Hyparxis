@@ -357,9 +357,9 @@ object ArtSkin {
     /** Blocking decode (background threads only); null if the asset is missing. */
     fun decode(ctx: Context, path: String, reqW: Int, reqH: Int): ImageBitmap? = runCatching {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        ctx.assets.open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
+        Packs.open(ctx, path).use { BitmapFactory.decodeStream(it, null, bounds) }
         val s = ArtMath.sampleSize(bounds.outWidth, bounds.outHeight, reqW, reqH)
-        cache.get(cacheKey(path, s))?.asImageBitmap() ?: ctx.assets.open(path).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) }
+        cache.get(cacheKey(path, s))?.asImageBitmap() ?: Packs.open(ctx, path).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) }
             ?.also { cache.put(cacheKey(path, s), it) }?.asImageBitmap()
     }.getOrNull()
 }

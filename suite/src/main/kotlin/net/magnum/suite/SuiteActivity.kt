@@ -111,13 +111,15 @@ class SuiteActivity : ComponentActivity() {
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
         setContent { var tick by remember { mutableIntStateOf(0) }
             MagnumTheme(Gold) { key(tick) { Box(Modifier.fillMaxSize()) { SuiteApp(this@SuiteActivity) { tick++ }
-                net.magnum.ui.SacredViewHost()
+                net.magnum.ui.SacredViewHost(); net.magnum.ui.PackInstallHost()
                 net.magnum.ui.UndoHost(Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
                 if (version.isNotBlank()) net.magnum.ui.WhatsNewSheet(version) } } } }
     }
     override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); openArea(intent) }
     /** Shortcuts and the Quick Settings tile pass "area" (TODAY, COSMOS, GRIMOIRE, WORKSHOP, ARCHIVE, the old SKY, LIBRARY, PRACTICE, SEARCH, or JOURNAL). */
     private fun openArea(i: android.content.Intent?) {
+        // a pack opened from the files app or a download
+        if (i?.action == android.content.Intent.ACTION_VIEW && i.data?.scheme == "content") { net.magnum.ui.PackInstall.pending.value = i.data; return }
         when (val a = i?.getStringExtra("area")) { null -> Unit
             "JOURNAL" -> { SuiteNav.area.value = Area.TODAY; TodayState.journal.value = true }
             else -> Area.of(a)?.let { SuiteNav.area.value = it } }

@@ -80,10 +80,10 @@ private fun shade(c: Int, k: Float): Int { val f = k.coerceIn(0f, 1f); return an
 fun LongGalleryScreen(back: () -> Unit) {
     val ctx = LocalContext.current; val idx = paintedIndex()
     val thumbs = remember { HashMap<String, (android.content.Context) -> Bitmap?>() }
-    val halls = remember(idx) {
+    val halls = remember(idx, Packs.generation.intValue) {
         val mine = runCatching { MyPieces.loadAll(ctx).pieces }.getOrDefault(emptyList()).filter { it.images.front.isNotBlank() }.map { p -> thumbs["mine:${p.id}"] = { c -> MyPieces.bitmap(c, p, p.images.front, 640) }; SeeItem("mine:${p.id}", p.title, p.kind.replaceFirstChar { it.uppercase() }, credit = p.claim,
             load = { c -> MyPieces.bitmap(c, p, p.images.front, 4096) }, sections = MyPieces.SECTIONS.mapNotNull { (k, h) -> p.sections[k]?.let { SeeSection(h, listOf(SeeFact("", it, ""))) } }) }
-        val sets = if (idx == null) emptyList() else HALL_ORDER.mapNotNull { s -> val l = idx.inSet(s); if (l.isEmpty()) null else HALL_LOOK[s]!!.let { (st, ac) -> Hall(idx.sets[s]?.substringBefore(" (") ?: s, l.map { SacredView.of(it) }, st, ac) } }
+        val sets = if (idx == null) emptyList() else (HALL_ORDER + idx.sets.keys.filter { it !in HALL_ORDER && it != "tiles" && it != "practice_headers" && it != "extras" }.sorted()).mapNotNull { s -> val l = idx.inSet(s); if (l.isEmpty()) null else (HALL_LOOK[s] ?: (0xFF22283A.toInt() to 0xFFD8B46A.toInt())).let { (st, ac) -> Hall(idx.sets[s]?.substringBefore(" (") ?: s, l.map { SacredView.of(it) }, st, ac) } }
         val works = ArtSkin.manifest?.let { m -> m.works.values.groupBy { it.category }.toSortedMap().map { (c, w) -> Hall(m.categories[c] ?: c, w.map { SacredView.of(it) }, 0xFF3A1F22.toInt(), 0xFFCFA85A.toInt()) } } ?: emptyList()
         listOfNotNull(if (mine.isEmpty()) null else Hall("My talismans", mine, 0xFF241A2E.toInt(), 0xFFF0C96A.toInt())) + sets + works }
     if (halls.isEmpty()) { Column { TopBar("The Long Gallery", "No pictures in this build", Gold, back); Text("The paintings are part of the art skin: switch it on in Settings → Look and feel.", Modifier.padding(16.dp), color = Soft) }; return }

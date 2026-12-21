@@ -127,9 +127,15 @@ object PaintedPictures {
     private val state = mutableStateOf<PaintedIndex?>(null)
     @Volatile private var requested = false
     val index: PaintedIndex? get() = state.value
+    /** After a pack is added or removed: read the index again at the next use. */
+    fun reload() { requested = false; appCtx?.let { ensure(it) } }
+    @Volatile private var appCtx: Context? = null
     fun ensure(ctx: Context) {
+        appCtx = ctx.applicationContext
         if (requested) return; requested = true; val app = ctx.applicationContext
-        Thread { val i = runCatching { app.assets.open("art/painted2.json").bufferedReader().use { PaintedIndex.parse(it.readText()) } }.getOrNull()
+        Thread { val i = runCatching { app.assets.open("art/painted2.json").bufferedReader().use { PaintedIndex.parse(it.readText()) } }.getOrNull()?.let { base ->
+                // pictures brought by expansion packs join the index (data/painted_add.<id>.json)
+                Packs.data(app, "painted_add").fold(base) { acc, f -> runCatching { PaintedIndex.parse(f.readText()).let { add -> PaintedIndex(acc.pictures + add.pictures, acc.sets + add.sets, (acc.streams + add.streams).distinct(), acc.note) } }.getOrDefault(acc) } }
             if (i != null) android.os.Handler(android.os.Looper.getMainLooper()).post { state.value = i } }.apply { isDaemon = true; name = "art-painted2" }.start()
     }
 }

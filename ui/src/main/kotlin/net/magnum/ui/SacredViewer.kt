@@ -95,13 +95,16 @@ object ArtAbout {
     class About(val title: String, val kind: String, val sections: List<SeeSection>)
     @Volatile private var about: JSONObject? = null
     @Volatile private var hiKeys: Set<String>? = null
+    fun reload() { hiKeys = null; about = null }
     @Synchronized private fun load(ctx: Context) {
         if (hiKeys != null) return
         fun read(p: String) = runCatching { JSONObject(ctx.assets.open(p).bufferedReader().use { it.readText() }) }.getOrNull()
-        about = read("art_about.json"); hiKeys = read("art_hi.json")?.keys()?.asSequence()?.toSet() ?: emptySet()
+        about = read("art_about.json")?.also { base -> Packs.data(ctx, "art_about").forEach { f -> runCatching { val o = JSONObject(f.readText()); o.keys().forEach { k -> base.put(k, o.get(k)) } } } }; hiKeys = read("art_hi.json")?.keys()?.asSequence()?.toSet() ?: emptySet()
     }
     /** Background threads only. */
     fun of(ctx: Context, key: String): About? { load(ctx.applicationContext); return about?.optJSONObject(key)?.let { parse(it) } }
+    /** The full-size picture from the art pack the owner added (filesDir/art_hi), if it is there. */
+    fun hiFile(ctx: Context, key: String): java.io.File? = if (key.isBlank() || !key.matches(Regex("[A-Za-z0-9_]+"))) null else Packs.file(ctx, "art_hi/$key.webp")
     fun hiPath(ctx: Context, key: String): String? { load(ctx.applicationContext); return if (key.isNotBlank() && key in hiKeys.orEmpty()) "art_hi/$key.webp" else null }
     fun parse(o: JSONObject): About {
         val s = o.optJSONArray("s"); val out = ArrayList<SeeSection>()
@@ -268,7 +271,7 @@ fun SacredViewHost() {
         CompositionLocalProvider(LocalDensity provides Density(dens.density, dens.fontScale)) { SacredViewer() } }
 }
 
-private fun loadBitmap(ctx: Context, it: SeeItem): Bitmap? = it.load?.invoke(ctx) ?: run {
+private fun loadBitmap(ctx: Context, it: SeeItem): Bitmap? = it.load?.invoke(ctx) ?: ArtAbout.hiFile(ctx, it.hi)?.let { f -> runCatching { BitmapFactory.decodeFile(f.path) }.getOrNull() } ?: run {
     val p = ArtAbout.hiPath(ctx, it.hi) ?: it.path
     runCatching { ctx.assets.open(p).use { s -> BitmapFactory.decodeStream(s, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }) } }.getOrNull() }
 
@@ -392,7 +395,7 @@ private fun SacredViewer() {
                             if (f.source.isNotBlank() && f.source != last) Text(f.source, color = Dim, fontSize = 13.sp, lineHeight = 17.sp); last = f.source } } }
                     if (item.credit.isNotBlank()) { Text("Where the picture comes from", Modifier.padding(top = 16.dp, bottom = 4.dp), color = Gold, fontFamily = TitleFont, fontSize = 18.sp); Text(item.credit, color = Ink, fontSize = 15.sp, lineHeight = 21.sp) }
                     if (item.link.isNotBlank()) TextButton({ runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(item.link)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }) { Text("Open the museum's page", color = Gold) }
-                    bmp?.let { Text("${it.width} × ${it.height} pixels", Modifier.padding(top = 8.dp), color = Dim, fontSize = 13.sp) }
+                    bmp?.let { Text("${it.width} × ${it.height} pixels" + if (item.load == null && ArtAbout.hiFile(ctx, item.hi) == null && item.hi.isNotBlank()) ". The full-size original comes with the full-size art pack (Workshop → Sacred art gallery → Expansion packs)." else "", Modifier.padding(top = 8.dp), color = Dim, fontSize = 13.sp, lineHeight = 17.sp) }
                     item.extra?.invoke(); Spacer(Modifier.height(24.dp))
                 } }
             }

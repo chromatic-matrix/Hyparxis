@@ -54,6 +54,17 @@ class SacredViewShotTest {
         rule.onNode(hasScrollAction()).performScrollToNode(hasText("Draw it again")); calm(); rule.onNodeWithText("Hold it still, full screen").performClick(); calm(2500); shot("sigil_still", true)
         rule.runOnUiThread { SuiteNav.reset() }
     }
+    @Test fun packsTakeOnlyTheirOwnFiles() {
+        assertTrue(Packs.accepts("art_hi/decan_leo_1_picatrix.webp") && Packs.accepts("art/painted2/muses/muse_calliope.webp") && Packs.accepts("data/painted_add.flow1.json"))
+        listOf("../art/x.webp", "art/../../databases/x.json", "art_hi/x.dex", "lib/arm64/x.so", "data/x.sqlite", "/art/x.webp", "art//x.webp", "pack.json").forEach { assertTrue(it, !Packs.accepts(it)) }
+        val ctx = rule.activity; val zip = java.io.File(ctx.cacheDir, "t.zip")
+        java.util.zip.ZipOutputStream(zip.outputStream()).use { z -> fun put(n: String, b: ByteArray) { z.putNextEntry(java.util.zip.ZipEntry(n)); z.write(b); z.closeEntry() }
+            put("pack.json", """{"id":"t1","title":"Test pack","version":"2"}""".toByteArray()); put("art_hi/zz_test.webp", ByteArray(64) { 7 }); put("../evil.json", ByteArray(8)); put("data/art_about.t1.json", """{"zz_test":{"t":"T","k":"K","s":[]}}""".toByteArray()) }
+        val uri = android.net.Uri.fromFile(zip); assertEquals("Test pack", Packs.peek(ctx, uri)?.title)
+        val info = Packs.install(ctx, uri).getOrThrow(); assertEquals(2, info.files); assertTrue(Packs.file(ctx, "art_hi/zz_test.webp") != null && !java.io.File(ctx.filesDir, "evil.json").exists())
+        ArtAbout.reload(); assertEquals("T", ArtAbout.of(ctx, "zz_test")?.title); assertEquals(listOf("t1"), Packs.installed(ctx).map { it.id })
+        Packs.remove(ctx, "t1"); assertTrue(Packs.file(ctx, "art_hi/zz_test.webp") == null && Packs.installed(ctx).isEmpty()); ArtAbout.reload()
+    }
     @Test fun penDrawsInOrderAndStops() {
         val prims = listOf(SigilFigure.Prim.Fill(0), SigilFigure.Prim.Poly(listOf(0f to 0f, 100f to 0f, 100f to 100f), false, 4f, 1), SigilFigure.Prim.Circle(50f, 50f, 10f, 2f, 1))
         assertEquals(1, SigilFigure.partial(prims, 0f).size)                                   // only the ground
