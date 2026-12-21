@@ -279,12 +279,14 @@ class ArcanaSmokeTest {
     @Test fun ritualCategoryBarJumpsFollowsFiltersAndRemembers() {
         val T = net.magnum.core.RitualTaxonomy; val st = net.magnum.ui.RitualBrowserState
         st.forgetMemory(); rule.activity.getSharedPreferences("rituals", 0).edit().clear().commit()
-        val all = core.rituals(); val secs = T.sections(all); val heads = T.headerIndices(secs)
+        val all = net.magnum.core.RiteFlags.visible(core.rituals(), false)   // the list hides flagged workings until the owner's switch is on (1.08)
+        val secs = T.sections(all); val heads = T.headerIndices(secs)
         // A01: every rite is in exactly one section, none lost, none in "Other" without being visible there
         assertEquals(all.map { it.id }.sorted(), secs.flatMap { it.rites }.map { it.id }.sorted()); assertEquals(2209.coerceAtMost(all.size), secs.sumOf { it.rites.size }.coerceAtMost(2209))
         assertTrue("sections ${secs.map { it.category.key }}", secs.size >= 12); assertTrue(secs.all { it.rites.isNotEmpty() })
         rule.onAllNodes(hasText("Rituals") and hasClickAction()).onLast().tap(); rule.pump(8)
-        assertTrue(has("${all.size} rites in ${secs.size} sections"))
+        run { var k = 0; while (k < 60 && !has("${all.size} rites in ${secs.size} sections")) { k++; Thread.sleep(250); rule.pump(4) } }   // the list is read off the main thread since 1.08
+        assertTrue("count line not shown; on screen: " + rule.onAllNodes(hasText("rites", substring = true)).fetchSemanticsNodes().take(4).map { it.config.toString().take(90) }, has("${all.size} rites in ${secs.size} sections"))
         fun tab(i: Int) = rule.onNode(hasContentDescription("${secs[i].category.label}, ${secs[i].rites.size} rites. Jump to this section"))
         fun list() = rule.onAllNodes(hasScrollToIndexAction()).onFirst()
         fun headingTop(i: Int) = rule.onAllNodesWithText(secs[i].category.about).fetchSemanticsNodes().firstOrNull()?.boundsInRoot?.top
@@ -318,10 +320,10 @@ class ArcanaSmokeTest {
         val first = q.first().rites.first()
         run { var k = 0; while (k < 12 && rule.onAllNodes(hasText(first.name) and hasClickAction()).fetchSemanticsNodes().isEmpty()) { k++; runCatching { rule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(k) }; rule.pump(3) } }   // more sections now match, so the first rite can start below the fold
         rule.onAllNodes(hasText(first.name) and hasClickAction()).onFirst().tap(); rule.pump(8); assertFalse("the rite did not open", has("$n of ${all.size} rites"))
-        backButton(); assertTrue("search lost after Back", has("$n of ${all.size} rites")); assertTrue(has(first.name)); assertEquals(listOf(first.id), st.recent.take(1))
+        backButton(); run { var k = 0; while (k < 60 && !has("$n of ${all.size} rites")) { k++; Thread.sleep(250); rule.pump(4) } }; assertTrue("search lost after Back", has("$n of ${all.size} rites")); assertTrue(has(first.name)); assertEquals(listOf(first.id), st.recent.take(1))
         // the app's memory is dropped (process gone): the place comes back from the phone
         rule.onAllNodes(hasText("Notes") and hasClickAction()).onLast().tap(); rule.pump(6); st.forgetMemory()
-        rule.onAllNodes(hasText("Rituals") and hasClickAction()).onLast().tap(); rule.pump(8); assertEquals("jupiter", st.query.text); assertTrue(has("$n of ${all.size} rites"))
+        rule.onAllNodes(hasText("Rituals") and hasClickAction()).onLast().tap(); rule.pump(8); run { var k = 0; while (k < 60 && !has("$n of ${all.size} rites")) { k++; Thread.sleep(250); rule.pump(4) } }; assertEquals("jupiter", st.query.text); assertTrue(has("$n of ${all.size} rites"))
         // favourites: a star on the row, then the filter
         rule.onAllNodes(hasContentDescription("Favourite: ${first.name}")).onFirst().performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick); rule.pump(4)
         assertEquals(setOf(first.id), st.favourites); press("Clear all"); assertTrue(has("${all.size} rites in ${secs.size} sections"))

@@ -55,6 +55,7 @@ class SuiteSmokeTest {
     @Test fun shellInstrumentWorkshopArchive() {
         waitFor("Rising degree at the left")
         assertTrue(rule.onAllNodes(hasContentDescription("Celestial instrument", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        run { var k = 0; while (k < 14 && rule.onAllNodes(hasText("Day of", substring = true)).fetchSemanticsNodes().isEmpty()) { k++; runCatching { rule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(k) }; rule.waitForIdle() } }   // newer cards on Today can push the "now" row below the fold
         rule.onAllNodes(hasText("Day of", substring = true)).onFirst().performClick(); waitFor("Search the books")
         rule.runOnUiThread { SuiteNav.reset() }
         rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Memory palace")
