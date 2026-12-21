@@ -105,10 +105,13 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     val edge = if (cos.on) cos.glass.edge.map { it.c() } else emptyList()
     // ornament kit: corner pieces (or a framed plate for full texts) when decorative touches are on and no card decoration is chosen
     val deco = decorOn() && Settings.ornament == "none"; val corners = LocalCornerStyle.current; val plate = LocalPlate.current
-    val decoMod = if (!deco) Modifier else if (plate) Modifier.plateFrame(accent, 18.dp) else if (corners != null) Modifier.cornerPieces(corners, accent, 18.dp) else Modifier
+    val level = ornamentDensity(); val way = currentColourway()
+    val temple = deco && plate && level == OrnamentDensity.MAXIMAL     // Maximal: a full text stands in a miniature temple (aedicule)
+    val decoMod = if (!deco) Modifier else if (temple) Modifier.aediculeFrame(accent, 18.dp, way) else if (plate) Modifier.plateFrame(accent, 18.dp, level, way)
+        else if (corners != null) Modifier.cornerPieces(corners, accent, 18.dp, level = level, colourway = way) else Modifier
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
-        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(16.dp)) {
+        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(if (temple) AediculePadding else androidx.compose.foundation.layout.PaddingValues(16.dp))) {
             Text(title.uppercase(), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)
             Flourish(accent, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
@@ -151,7 +154,7 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
             }
             if (decorOn()) SeasonEmblem(accent, 26.dp, Modifier.padding(start = 8.dp))
         }
-        if (decorOn()) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
+        if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) SectionFlourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp)) else Flourish(accent, Modifier.fillMaxWidth().padding(horizontal = 28.dp))
         Spacer(Modifier.height(6.dp))
     }
 }

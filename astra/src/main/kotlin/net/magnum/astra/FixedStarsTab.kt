@@ -89,16 +89,16 @@ internal fun FixedStarsTab(accent: Color) {
             val hits = if (starOrb != null) FixedStars.conjunctionsEach(d.natal, atBirth) { s -> starOrb[s.id]?.degrees ?: orb.degrees } else FixedStars.conjunctions(d.natal, atBirth, orb.degrees)
             item { Heading("YOUR NATAL CHART", accent) }
             if (hits.isEmpty()) item { Text("No star of Robson's list within $withinText of a natal point.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
-            items(hits, key = { "n|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) }
+            items(hits, key = { "n|${it.point}|${it.star.id}" }) { h -> OrnateWrap(accent, style = CornerStyle.ZODIACAL) { HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) } }
         } else item { Text("Set your birth data (Settings, Your birth data) to see the stars on your natal chart.", Modifier.padding(14.dp), fontSize = 13.sp, color = Dim) }
         val nowHits = if (starOrb != null) FixedStars.conjunctionsEach(d.now, starLons) { s -> starOrb[s.id]?.degrees ?: orb.degrees } else FixedStars.conjunctions(d.now, starLons, orb.degrees)
         item { Heading("THE SKY NOW · ${d.nowPlace}", accent) }
         if (nowHits.isEmpty()) item { Text("No star of Robson's list within $withinText of a planet or angle now.", Modifier.padding(horizontal = 14.dp), fontSize = 13.sp, color = Dim) }
-        items(nowHits, key = { "s|${it.point}|${it.star.id}" }) { h -> HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) }
+        items(nowHits, key = { "s|${it.point}|${it.star.id}" }) { h -> OrnateWrap(accent, style = CornerStyle.ZODIACAL) { HitRow(h, d.texts, accent, starOrb?.get(h.star.id)?.label ?: orb.label) } }
         if (d.mansions.isNotEmpty()) {
             val m = FixedStars.mansionAt(d.moonNow, d.mansions)
             item { Heading("THE MOON'S MANSION NOW (ROBSON'S LIMITS)", accent) }
-            item { Column(Modifier.padding(horizontal = 14.dp)) {
+            item { OrnateWrap(accent, style = CornerStyle.LUNAR) { Column(Modifier.padding(horizontal = 14.dp, vertical = 4.dp)) {
                 Text("Moon at ${Natal.format(d.moonNow)}.", fontSize = 13.sp, color = Soft)
                 if (m == null) Text("No source yet: the record's mansions carry no limits the app can read.", fontSize = 13.sp, color = Dim)
                 else { Text(listOfNotNull(m.n?.toString(), m.name.ifBlank { null }).joinToString(". "), color = accent, fontSize = 15.sp, fontFamily = TitleFont)
@@ -106,7 +106,7 @@ internal fun FixedStarsTab(accent: Color) {
                     Text(m.signification.ifBlank { "No source yet for its signification." }, fontSize = 14.sp, lineHeight = 20.sp, fontFamily = BookFont)
                     Text("$ROBSON" + (if (m.page.isNotBlank()) " · p. ${m.page}" else ""), fontSize = 11.sp, color = Dim)
                     if (m.unsure.isNotBlank()) Unsure(m.unsure) }
-            } }
+            } } }
         }
         item { Heading("ALL STARS (${d.stars.size})", accent) }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Find a star or constellation") }, singleLine = true,
@@ -114,11 +114,14 @@ internal fun FixedStarsTab(accent: Color) {
         val list = d.stars.filter { q.isBlank() || "${it.name} ${it.otherNames} ${it.constellation} ${it.bayer}".contains(q, true) }
             .sortedBy { d.today[it.id]?.first ?: 999.0 }
         items(list, key = { "all|${it.id}" }) { s -> StarRow(s, d.today[s.id], d.texts, accent, starOrb?.get(s.id)?.label) }
-        item { Spacer(Modifier.height(40.dp)) }
+        item { Tailpiece(1, accent); Spacer(Modifier.height(40.dp)) }
     }
 }
 
-@Composable private fun Heading(t: String, accent: Color) = Text(t, Modifier.padding(start = 14.dp, top = 16.dp, bottom = 2.dp), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp)
+@Composable private fun Heading(t: String, accent: Color) = Column {
+    Text(t, Modifier.padding(start = 14.dp, top = 16.dp, bottom = 2.dp), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp)
+    if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) SectionFlourish(accent, Modifier.fillMaxWidth(0.6f).padding(start = 14.dp))
+}
 
 @Composable private fun Unsure(what: String) =
     Text("A figure here was hard to read in the scan" + (if (what != "yes") " ($what)" else "") + "; check the page.", fontSize = 12.sp, color = Color(0xFFE0A050))

@@ -89,7 +89,7 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
                     if (byBook.isEmpty()) Text("No book in the library gives a use for this psalm" + if (!showFlagged && uses.any { it.psalm == psalm && it.flagged }) " (flagged uses are hidden)." else ".", color = Dim, fontSize = 13.sp)
                     var read by remember(psalm) { mutableStateOf(false) }
                     TextButton({ read = !read }) { Text(if (read) "Hide the psalm" else "Read Psalm $psalm in full") }
-                    if (read) Psalter.get(ctx, psalm)?.let { Column(if (decorOn()) Modifier.plateFrame(accent, 12.dp).padding(14.dp) else Modifier) { PsalmText(it, showHebrew = false) } }
+                    if (read) Psalter.get(ctx, psalm)?.let { Column(if (!decorOn()) Modifier else if (ornamentDensity() == OrnamentDensity.MAXIMAL) Modifier.aediculeFrame(accent, 12.dp).padding(AediculePadding) else Modifier.plateFrame(accent, 12.dp).padding(14.dp)) { PsalmText(it, showHebrew = false) } }
                 } }
                 byBook.forEach { (book, l) -> item(key = "b$psalm$book") {
                     Section(book, accent) {

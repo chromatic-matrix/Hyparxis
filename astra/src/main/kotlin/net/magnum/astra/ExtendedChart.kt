@@ -36,8 +36,11 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
     val rows = remember(tab) { arr(tabs[tab].first) }
     val interp = remember { runCatching { JSONObject(ctx.assets.open("extended_interp.json").bufferedReader().readText()).optJSONObject("entries") }.getOrNull() }
     Column(Modifier.fillMaxSize()) {
+        OrnateWrap(accent, style = CornerStyle.ZODIACAL, radius = 14.dp) { Column {
         TopBar("Extended chart", "From your own chart files · values as printed", accent, onBack)
         ScrollableTabRow(tab, edgePadding = 8.dp, containerColor = Color.Transparent) { tabs.forEachIndexed { i, (k, l) -> Tab(tab == i, { tab = i; q = "" }, text = { Text(if (k == "reading" || k == "techniques" || k == "robson_stars") l else "$l ${arr(k).size}") }) } }
+        } }
+        if (ornamentDensity() >= OrnamentDensity.RICH) BeadedRule(accent, Modifier.padding(horizontal = 24.dp))
         if (tabs[tab].first == "reading") { NatalReadingTab(accent); return@Column }
         if (tabs[tab].first == "techniques") { PlacementLoreTab(accent); return@Column }
         if (tabs[tab].first == "robson_stars") { FixedStarsTab(accent); return@Column }
@@ -48,6 +51,7 @@ fun ExtendedChartScreen(accent: Color, onBack: () -> Unit) {
                 interpKey(tabs[tab].first, o)?.let { k -> interp?.optJSONObject(k) }?.let { e -> InterpBlock(e, accent) }
                 if (tabs[tab].first == "lots") o.optString("name").takeIf { it.isNotBlank() }?.let { LotBooksBlock(it, accent) } } }
             if (tabs[tab].first == "asteroids") item { Text("Asteroid names and signs lost in the astro-seek export are marked unreadable; the astro.com sheets are complete.", Modifier.padding(16.dp), fontSize = 12.sp, color = Dim) }
+            item { Tailpiece(0, accent) }
         }
     }
 }

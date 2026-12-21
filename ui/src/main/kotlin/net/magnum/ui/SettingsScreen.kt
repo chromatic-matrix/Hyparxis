@@ -202,9 +202,19 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
             ORNAMENT_NOTE[s.ornament]?.let { Text(it, fontSize = 12.sp, color = Dim) }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { val deco = decorOn(); Switch(deco, { Decor.set(ctx, it); changed() })
                 Text("  Decorative touches: corner pieces, flourishes, framed texts, initials and tailpieces", fontSize = 12.sp) }
+            run { val decoNow = decorOn(); val level = ornamentDensity()
+                Text("Ornament density", Modifier.padding(top = 4.dp), fontSize = 13.sp)
+                androidx.compose.foundation.layout.FlowRow { OrnamentDensity.values().forEach { lv ->
+                    FilterChip(level == lv, { Decor.setDensity(ctx, lv); changed() }, { Text(lv.label) }, Modifier.padding(2.dp), enabled = decoNow) } }
+                Text(level.note, fontSize = 12.sp, color = Dim) }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(s.accentHour, { Settings.put(ctx, "accent_hour", it); changed() })
                 Text("  Headings take the planetary hour's colour", fontSize = 12.sp) }
-            Section("Preview") { Text("How cards look with this material and decoration.", fontSize = 12.sp); KV("Hour", LocalCosmos.current.hour) }
+            Section("Preview") { Text("How cards look with this material and decoration.", fontSize = 12.sp); KV("Hour", LocalCosmos.current.hour)
+                if (decorOn() && ornamentDensity() != OrnamentDensity.MINIMAL) {
+                    BeadedRule(Gold, Modifier.padding(vertical = 4.dp))
+                    androidx.compose.foundation.layout.Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly) {
+                        net.magnum.core.CHALDEAN.forEach { p -> PlanetDisc(p, size = 34.dp) } }
+                    if (ornamentDensity() == OrnamentDensity.MAXIMAL) KnotworkBand(Gold, Modifier.padding(top = 6.dp)) } }
             Text("Your Lumiere Celestial paints", Modifier.padding(top = 8.dp), fontSize = 13.sp)
             net.magnum.core.Palette.LUMIERE.forEach { w -> Row(Modifier.padding(vertical = 2.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                 androidx.compose.foundation.layout.Box(Modifier.size(28.dp, 16.dp).background(w.argb.c(), androidx.compose.foundation.shape.RoundedCornerShape(6.dp)))
