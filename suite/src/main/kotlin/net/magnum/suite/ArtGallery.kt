@@ -87,7 +87,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         // the second painted batch, each picture with its caption and the source it was painted from
-        if (p2 != null) listOf("decans", "mansions", "planet_images", "sephiroth", "neteru", "orphic", "tiles", "practice_headers", "extras").forEach { set ->
+        if (p2 != null) listOf("decans", "mansions", "planet_images", "sephiroth", "neteru", "orphic", "behenian", "archangels", "hekate_month", "mesopotamian", "great", "tiles", "practice_headers", "extras").forEach { set ->
             val list = p2.inSet(set); if (list.isEmpty()) return@forEach
             item { GalleryHeading(p2.sets[set] ?: set) }
             item { Text((if (set == "extras") "Painted for this app with an AI image model from the owner's account, 21 Dec 2026; no lettering" else p2.note) + ".",
