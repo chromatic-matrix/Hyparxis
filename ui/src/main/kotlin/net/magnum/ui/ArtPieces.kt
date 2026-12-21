@@ -62,7 +62,8 @@ private fun parseHex(s: String): Color? = if (s.isBlank()) null else runCatching
 
 /** A piece fitted into whatever box [modifier] gives it (rows of statuettes, angels). */
 @Composable
-private fun PieceFill(key: String, modifier: Modifier, alignment: Alignment = Alignment.BottomCenter) {
+private fun PieceFill(key: String, modifier0: Modifier, alignment: Alignment = Alignment.BottomCenter) {
+    val modifier = modifier0.tapToSee { SacredView.showPiece(key) }
     val a = ArtSkin.piece(key) ?: return
     val img by rememberArtImage(a.path, 256, 512)
     Box(modifier) { img?.let { Image(it, null, Modifier.fillMaxSize(), alignment = alignment, contentScale = ContentScale.Fit) } }
@@ -144,7 +145,7 @@ fun ArtBanner(key: String, modifier: Modifier = Modifier, height: Dp = 40.dp, co
 /** The zodiac medallion of [sign] (an English name or a glyph) at [size]. False when there is none. */
 @Composable
 fun SignMedallion(sign: String?, size: Dp = 48.dp, modifier: Modifier = Modifier): Boolean =
-    PaintedPiece(ArtSkin.zodiacKey(sign), size, size, modifier.clearAndSetSemantics { })
+    PaintedPiece(ArtSkin.zodiacKey(sign), size, size, modifier.tapToSee { SacredView.showPiece(ArtSkin.zodiacKey(sign)) })
 
 /** The painted statuette of the Neter named [name] (Thoth/Djehuty, Isis/Auset, Osiris/Asar, Horus/Heru, Anubis/Anpu, Hathor/Het-Her, Maat, Ra, Sekhmet), [height] tall. */
 @Composable
@@ -152,7 +153,7 @@ fun DeityStatue(name: String?, height: Dp = 160.dp, modifier: Modifier = Modifie
     val k = if (artSkinOn()) ArtSkin.deityKey(name) else null
     val a = ArtSkin.piece(k) ?: return false
     val w = if (a.w > 0 && a.h > 0) height * (a.w.toFloat() / a.h) else height * 0.5f
-    return PaintedPiece(k, w, height, modifier.clearAndSetSemantics { })
+    return PaintedPiece(k, w, height, modifier.tapToSee { SacredView.showPiece(k) })
 }
 
 private val KEMET_ORDER = listOf("god_thoth", "god_isis", "god_osiris", "god_horus", "god_ra", "god_anubis", "god_hathor", "god_maat", "god_sekhmet")
@@ -161,7 +162,7 @@ private val KEMET_ORDER = listOf("god_thoth", "god_isis", "god_osiris", "god_hor
 @Composable
 fun KemetHeaderArt(modifier: Modifier = Modifier, height: Dp = 96.dp): Boolean {
     if (!artSkinOn() || KEMET_ORDER.none { ArtSkin.piece(it) != null }) return false
-    Row(modifier.fillMaxWidth().height(height).padding(horizontal = 6.dp).clearAndSetSemantics { }, verticalAlignment = Alignment.Bottom) {
+    Row(modifier.fillMaxWidth().height(height).padding(horizontal = 6.dp), verticalAlignment = Alignment.Bottom) {
         KEMET_ORDER.take(4).forEach { PieceFill(it, Modifier.weight(1f).fillMaxHeight()) }
         if (ArtSkin.piece("scarab_hero") != null) PieceFill("scarab_hero", Modifier.weight(1.5f).fillMaxHeight().padding(bottom = 8.dp), Alignment.Center)
         KEMET_ORDER.drop(4).forEach { PieceFill(it, Modifier.weight(1f).fillMaxHeight()) }
@@ -174,7 +175,7 @@ fun KemetHeaderArt(modifier: Modifier = Modifier, height: Dp = 96.dp): Boolean {
 fun AngelsHeaderArt(modifier: Modifier = Modifier, height: Dp = 124.dp): Boolean {
     val keys = listOf("angel_sword", "angel_lily", "angel_staff", "angel_book")
     if (!artSkinOn() || keys.none { ArtSkin.piece(it) != null }) return false
-    Row(modifier.fillMaxWidth().height(height).padding(horizontal = 10.dp).clearAndSetSemantics { }, horizontalArrangement = Arrangement.SpaceEvenly) {
+    Row(modifier.fillMaxWidth().height(height).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
         keys.forEach { PieceFill(it, Modifier.weight(1f).fillMaxHeight().padding(horizontal = 2.dp)) } }
     return true
 }
@@ -194,7 +195,7 @@ fun ScarabHeader(modifier: Modifier = Modifier): Boolean {
     val stones = sealStoneKeys()
     val chosen = ArtSkin.seal.takeIf { ArtSkin.piece(it) != null } ?: "scarab_hero"
     Column(modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        PaintedPiece(chosen, 150.dp, 132.dp, Modifier.clearAndSetSemantics { })
+        PaintedPiece(chosen, 190.dp, 168.dp, Modifier.tapToSee { SacredView.showPiece(chosen) })
         if (stones.isNotEmpty()) {
             Text("Seal stone", Modifier.padding(top = 4.dp), color = Dim, fontSize = 11.sp, fontFamily = ArtTitleFont)
             Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {

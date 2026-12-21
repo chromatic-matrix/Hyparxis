@@ -84,7 +84,7 @@ fun IntentStudioScreen(accent: Color, onBack: () -> Unit) {
 @Composable
 fun SigilGrid(text: String, accent: Color, modifier: Modifier) {
     val cells = remember(text) { StatementSigil.cells(text) }
-    Canvas(modifier.semantics { contentDescription = "Sigil of the statement" }) {
+    Canvas(modifier.magnify("Sigil of the statement", "Sigil").semantics { contentDescription = "Sigil of the statement" }) {
         val st = size.minDimension / 5f; fun c(p: Pair<Int, Int>) = Offset(p.first * st + st / 2, p.second * st + st / 2)
         for (i in 0..5) { drawLine(Color(0xFF2E2B55), Offset(i * st, 0f), Offset(i * st, 5 * st), 1f); drawLine(Color(0xFF2E2B55), Offset(0f, i * st), Offset(5 * st, i * st), 1f) }
         cells.zipWithNext().forEach { (a, b) -> drawLine(accent, c(a), c(b), 4f, StrokeCap.Round) }

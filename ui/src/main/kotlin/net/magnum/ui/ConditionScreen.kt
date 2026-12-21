@@ -95,7 +95,7 @@ fun SolarPhaseDial(chart: Condition.Chart, accent: Color, modifier: Modifier = M
     val rows = chart.rows.filter { it.planet != "Sun" && it.planet != "Moon" }
     val order = listOf("Mercury", "Venus", "Mars", "Jupiter", "Saturn")
     val ink = Ink.toArgb()
-    Canvas(modifier.semantics { contentDescription = "Solar phase dial: " + rows.joinToString { "${it.planet} ${"%.0f".format(it.elongation)} degrees, ${it.side}" } }) {
+    Canvas(modifier.magnify("Solar phase dial", "Dial").semantics { contentDescription = "Solar phase dial: " + rows.joinToString { "${it.planet} ${"%.0f".format(it.elongation)} degrees, ${it.side}" } }) {
         val cx = size.width / 2; val cy = size.height / 2; val R = minOf(cx, cy) * 0.92f
         fun arc(fromDeg: Float, sweep: Float, r: Float, color: Color) = drawArc(color, -90f + fromDeg, sweep, true, Offset(cx - r, cy - r), Size(2 * r, 2 * r))
         val comb = if (chart.medieval) 12f else 9f

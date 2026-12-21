@@ -95,7 +95,7 @@ fun MagnumTheme(accent: Color = Gold, artArea: String? = null, content: @Composa
     MaterialTheme(colorScheme = scheme, typography = typo) {
         val dens = androidx.compose.ui.platform.LocalDensity.current
         CompositionLocalProvider(LocalCosmos provides cos, androidx.compose.material3.LocalContentColor provides Ink,
-            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale * net.magnum.core.Settings.textScale)) {
+            androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale / net.magnum.core.Settings.contextTextScale * net.magnum.core.Settings.textScale)) {
             // art skin (ArtSkin.kt): with [artArea] given and an art backdrop for it, the museum or painted backdrop replaces the star field
             val art = artArea != null && artSkinOn() && ArtSkin.backdropFor(artArea) != null
             Box(Modifier.fillMaxSize().background(Night)) {
@@ -172,7 +172,7 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
     // art skin: the area's header band (an illumination border, tile panel or frieze, darkened for 7:1) lies behind the bar
     val bandOn = artSkinOn() && ArtSkin.band(LocalArtArea.current) != null
     Box(Modifier.fillMaxWidth()) {
-    if (bandOn) ArtHeaderBand(LocalArtArea.current, Modifier.matchParentSize())
+    if (bandOn) { val bandArea = LocalArtArea.current; ArtHeaderBand(bandArea, Modifier.matchParentSize().tapToSee("See the painting behind this hall") { SacredView.showBackdrop(bandArea) }) }
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = if (bandOn) .12f else .25f), if (LocalCosmos.current.on || bandOn || LocalArtBackdrop.current) Color.Transparent else Night)))) {
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
@@ -379,7 +379,7 @@ fun PentagramFigure(element: String, invoking: Boolean, color: Color = Gold) {
     val path = remember(element, invoking) { Pentagram.path(element, invoking) }
     val anim = remember(element, invoking) { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(element, invoking) { anim.snapTo(0f); anim.animateTo(5f, androidx.compose.animation.core.tween(4000, easing = androidx.compose.animation.core.LinearEasing)) }
-    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().aspectRatio(1.1f).padding(16.dp)) {
+    androidx.compose.foundation.Canvas(Modifier.magnify("The pentagram, stroke by stroke", "Ritual figure").fillMaxWidth().aspectRatio(1.1f).padding(16.dp)) {
         val r = size.minDimension / 2.4f; val cx = size.width / 2; val cy = size.height / 2 + r * 0.08f
         fun o(p: String) = Pentagram.XY.getValue(p).let { (x, y) -> androidx.compose.ui.geometry.Offset(cx + r * x.toFloat(), cy + r * y.toFloat()) }
         val ghost = color.copy(alpha = .18f)
@@ -426,7 +426,7 @@ fun HexagramFigure(planet: String, invoking: Boolean, color: Color = Gold) {
     val tris = remember(planet, invoking) { Hexagram.path(planet, invoking) }
     val anim = remember(planet, invoking) { androidx.compose.animation.core.Animatable(0f) }
     LaunchedEffect(planet, invoking) { anim.snapTo(0f); anim.animateTo(6f, androidx.compose.animation.core.tween(4200, easing = androidx.compose.animation.core.LinearEasing)) }
-    androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().aspectRatio(1.1f).padding(16.dp)) {
+    androidx.compose.foundation.Canvas(Modifier.magnify("The hexagram, stroke by stroke", "Ritual figure").fillMaxWidth().aspectRatio(1.1f).padding(16.dp)) {
         val r = size.minDimension / 2.5f; val cx = size.width / 2; val cy = size.height / 2
         fun o(p: String) = Hexagram.XY.getValue(p).let { (x, y) -> androidx.compose.ui.geometry.Offset(cx + r * x.toFloat(), cy + r * y.toFloat()) }
         val ghost = color.copy(alpha = .18f)
@@ -481,21 +481,16 @@ fun HexagramSection(name: String) {
     }
 }
 
-/** A figure image from the bundled assets (e.g. "pentacles/saturn_1.webp"), shown on a paper-white card; pinch to zoom, double-tap to reset. */
+/** A figure image from the bundled assets (e.g. "pentacles/saturn_1.webp"), shown on a paper-white card; tap to see it large. */
 @Composable
-fun AssetFigure(path: String, caption: String, height: androidx.compose.ui.unit.Dp = 320.dp) {
-    val ctx = androidx.compose.ui.platform.LocalContext.current
+fun AssetFigure(path: String, caption: String, height: androidx.compose.ui.unit.Dp = 340.dp) {
     val bmp = rememberAssetBitmap(path).value
     if (bmp == null) { Text("Figure not available ($path).", fontSize = 12.sp, color = Dim); return }
-    var scale by remember(path) { mutableFloatStateOf(1f) }; var off by remember(path) { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
-    val st = androidx.compose.foundation.gestures.rememberTransformableState { z, pan, _ -> scale = (scale * z).coerceIn(1f, 5f); off += pan }
     Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(height).padding(8.dp).background(Color(0xFFF6F1E4), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp))
-            .transformable(st)
-            .pointerInput(path) { detectTapGestures(onDoubleTap = { scale = 1f; off = androidx.compose.ui.geometry.Offset.Zero }) }) {
-            androidx.compose.foundation.Image(bmp, caption, Modifier.fillMaxSize().padding(10.dp).graphicsLayer(scaleX = scale, scaleY = scale, translationX = off.x, translationY = off.y))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(12.dp)).tapToSee { SacredView.showFile(path, caption.substringBefore(". ").take(120), caption) }) {
+            androidx.compose.foundation.Image(bmp, caption, Modifier.fillMaxSize().padding(10.dp))
         }
-        Text(caption, fontSize = 12.sp, color = Dim)
+        Text(caption, fontSize = 13.sp, color = Dim)
     }
 }

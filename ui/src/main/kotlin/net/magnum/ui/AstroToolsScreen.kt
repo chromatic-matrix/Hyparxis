@@ -250,7 +250,7 @@ private fun PlacesTab(accent: Color) {
     val reloc = remember(lat, lon) { runCatching { AstroToolkit.chart(Natal.BIRTH, "relocated", lat, lon) }.getOrNull() }
     LazyColumn(Modifier.fillMaxSize().padding(horizontal = 12.dp), state = net.magnum.ui.rememberKeptListState()) {
         item { Text("Where on Earth each of your planets stood on an angle at your birth. A planet's line through a place brings that planet to the fore there.", fontSize = 12.sp, color = Dim) }
-        item { Canvas(Modifier.fillMaxWidth().aspectRatio(2f).padding(vertical = 8.dp).semantics { contentDescription = "World map of your planetary lines" }) {
+        item { Canvas(Modifier.magnify("World map of your planetary lines", "Astrocartography").fillMaxWidth().aspectRatio(2f).padding(vertical = 8.dp).semantics { contentDescription = "World map of your planetary lines" }) {
             val w = size.width; val h = size.height
             fun x(l: Double) = ((l + 180) / 360 * w).toFloat()
             fun y(p: Double) = ((90 - p) / 180 * h).toFloat()

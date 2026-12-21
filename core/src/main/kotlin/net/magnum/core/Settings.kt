@@ -41,6 +41,10 @@ object Settings {
     @Volatile var universe = "nebula"   // backdrop world: nebula, aether, crystallum, viridarium, hyperion, kemet, logos (hour colours still tint the glass)
     @Volatile var pack = "midnight"     // base colours: a ThemePacks key
     @Volatile var theme = "ruler"   // "ruler" = colour of the day's planet; otherwise a planet name for a fixed colour
+    /** What the activity already multiplied its own text size by (so dialogs grow too); the theme divides it out before applying [textScale]. */
+    @Volatile var contextTextScale = 1f
+    /** The size for anyone who has not chosen one: 1.2 on a phone since 1.13 (the owner found the text small), 1.0 in tests. */
+    val defaultTextScale: Float get() = if (android.os.Build.FINGERPRINT.contains("robolectric")) 1f else 1.2f
     @Volatile var textScale = 1.0f      // larger text: 1.0, 1.15, 1.3, 1.5 (multiplies the phone's own font size)
     @Volatile var journalLock = false   // fingerprint, face or screen lock before journals open
     @Volatile var lockHour = false      // a silent, pinned "Hour of ..." notification shown on the lock screen
@@ -66,7 +70,7 @@ object Settings {
         briefHour = s.getInt("brief_hour", 6); theme = s.getString("theme", "ruler")!!; font = s.getString("font", "system")!!
         palette = s.getString("palette", "lumiere")!!; effects = s.getString("effects", "full")!!; titleFont = s.getString("title_font", "auto")!!
         universe = s.getString("universe", "nebula")!!; pack = s.getString("pack", null) ?: defaultPack
-        textScale = s.getFloat("text_scale", 1.0f); journalLock = s.getBoolean("journal_lock", false); nightPack = s.getString("night_pack", "")!!; lockHour = s.getBoolean("lock_hour", false)
+        textScale = s.getFloat("text_scale", defaultTextScale); journalLock = s.getBoolean("journal_lock", false); nightPack = s.getString("night_pack", "")!!; lockHour = s.getBoolean("lock_hour", false)
         figureEnhanced = s.getBoolean("figure_enhanced", true); effectsAuto = s.getBoolean("effects_auto", true)
         hiFps = s.getBoolean("hi_fps", false); material = s.getString("material", "glass")!!; ornament = s.getString("ornament", "none")!!; accentHour = s.getBoolean("accent_hour", false)
         Natal.load(ctx)

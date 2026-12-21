@@ -203,7 +203,7 @@ fun VisionPlayer(scene: VisionScene, accent: Color = Gold, modifier: Modifier = 
 fun PoseCard(key: String, accent: Color = Gold) {
     val p = POSES[key] ?: return
     Column(Modifier.width(150.dp).padding(4.dp)) {
-        Canvas(Modifier.size(150.dp, 190.dp).semantics { contentDescription = p.name }) { drawRect(Field); bodyFigure(Offset(size.width / 2, size.height * 0.52f), size.height * 0.84f, p) }
+        Canvas(Modifier.magnify("Posture", "Posture card").size(150.dp, 190.dp).semantics { contentDescription = p.name }) { drawRect(Field); bodyFigure(Offset(size.width / 2, size.height * 0.52f), size.height * 0.84f, p) }
         Text(p.name, fontSize = 12.sp, color = accent, lineHeight = 15.sp)
     }
 }

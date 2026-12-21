@@ -80,6 +80,14 @@ object SuiteNav {
 
 /** Hyparxis (formerly Magus Suite; renamed by the owner 8 Dec 2026): the Cosmos, the Grimoire, the Workshop and the Archive in one app, opened on Today. Package id unchanged so updates keep the data. */
 class SuiteActivity : ComponentActivity() {
+    /** The chosen text size reaches dialogs and sheets too: the activity's own configuration carries it (the theme divides it out again). */
+    override fun attachBaseContext(base: android.content.Context) {
+        if (android.os.Build.FINGERPRINT.contains("robolectric")) { super.attachBaseContext(base); return }
+        val k = base.getSharedPreferences("magnum_settings", MODE_PRIVATE).getFloat("text_scale", Settings.defaultTextScale)
+        val c = android.content.res.Configuration(base.resources.configuration); c.fontScale = (c.fontScale * k).coerceAtMost(2f)
+        Settings.contextTextScale = c.fontScale / base.resources.configuration.fontScale
+        super.attachBaseContext(base.createConfigurationContext(c))
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         net.magnum.ui.AppStyle.defaultTitle = "cinzel"
         super.onCreate(savedInstanceState)
@@ -97,11 +105,13 @@ class SuiteActivity : ComponentActivity() {
         openArea(intent)
         // Move the old web pages' stored data into the native stores once (copy-first; WebImport)
         if (!net.magnum.core.WebImport.done(this)) window.decorView.postDelayed({ runCatching { net.magnum.ui.WebStorageImporter.run(this) } }, 4000)
+        net.magnum.ui.SigilHooks.screen = { b -> SigilBenchScreen(b) }
         net.magnum.ui.RecentsState.reopen = { SuiteNav.reopen(this, it) }
         net.magnum.ui.FavState.extra = { SuiteNav.extraFavourites(it) }; net.magnum.ui.FavState.unstarExtra = { c, f -> SuiteNav.toggleExtra(c, f) }
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
         setContent { var tick by remember { mutableIntStateOf(0) }
             MagnumTheme(Gold) { key(tick) { Box(Modifier.fillMaxSize()) { SuiteApp(this@SuiteActivity) { tick++ }
+                net.magnum.ui.SacredViewHost()
                 net.magnum.ui.UndoHost(Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
                 if (version.isNotBlank()) net.magnum.ui.WhatsNewSheet(version) } } } }
     }

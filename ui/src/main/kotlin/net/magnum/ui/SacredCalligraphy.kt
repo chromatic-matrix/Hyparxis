@@ -118,7 +118,7 @@ fun MicrographiaStar(planet: String, size: Dp, modifier: Modifier = Modifier) {
     val cal = rememberCalligraphy()
     val pc = PLANET_COLOR[planet] ?: Gold; val metal = PLANET_METAL[planet] ?: Gold
     val heb = SacredNames.HEBREW[planet] ?: return; val lat = SacredNames.LATIN[planet] ?: ""; val n = SacredNames.NUMBER[planet] ?: 7
-    Canvas(modifier.size(size).semantics { contentDescription = "$planet: its star of $n drawn in the divine name ${SacredNames.LATIN[planet]} (${SacredNames.ENGLISH[planet]}), Theban ring" }) {
+    Canvas(modifier.magnify("Star of $planet written in the divine name", "Micrography").size(size).semantics { contentDescription = "$planet: its star of $n drawn in the divine name ${SacredNames.LATIN[planet]} (${SacredNames.ENGLISH[planet]}), Theban ring" }) {
         val R = this.size.minDimension / 2; val c = center
         drawCircle(Brush.radialGradient(listOf(pc.copy(alpha = 0.28f), Lapis.copy(alpha = 0.9f), Obsidian), c, R), R, c)
         drawCircle(metal, R * 0.985f, c, style = Stroke(R * 0.012f)); drawCircle(metal.copy(alpha = 0.6f), R * 0.86f, c, style = Stroke(R * 0.006f))

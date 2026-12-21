@@ -167,7 +167,7 @@ fun PlateComposerScreen(onBack: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize()) {
         item { TopBar("Sacred plate composer", "Geometry, planetary squares, psalm rings and micrography, saved as an image or a true-size PDF", Gold, onBack) }
         item {
-            Canvas(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).aspectRatio(if (spec.portrait) 2f / 3f else 1f)) {
+            Canvas(Modifier.magnify("Your plate", "Composed plate").fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).aspectRatio(if (spec.portrait) 2f / 3f else 1f)) {
                 drawIntoCanvas { PlateRenderer.draw(it.nativeCanvas, size.width, size.height, spec, rings, if (spec.centre == "kamea") kamea.first else null, extrasFor(micro)) }
             }
         }

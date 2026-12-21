@@ -97,7 +97,7 @@ fun SealGallery(core: CoreDb, onBack: () -> Unit) {
         androidx.activity.compose.BackHandler { open = null }
         Column(Modifier.fillMaxSize().background(Base)) {
             TopBar(p.title, p.group, onBack = { open = null })
-            Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { GlowPlate(ctx, p.file, tint(p), glow, 320.dp, pulse) }
+            Box(Modifier.fillMaxWidth().padding(16.dp).tapToSee { SacredView.showFile(p.file, p.title, p.source) }, contentAlignment = Alignment.Center) { GlowPlate(ctx, p.file, tint(p), glow, 340.dp, pulse) }
             Section("Source") { Text(p.source, fontSize = 13.sp); Text("The printed image itself, recoloured for display only when 'Glow' is on. Switch to Ink to see it as printed.", fontSize = 12.sp, color = Dim) }
             Row(Modifier.padding(horizontal = 16.dp)) { FilterChip(glow, { glow = true }, { Text("Glow") }); Spacer(Modifier.width(8.dp)); FilterChip(!glow, { glow = false }, { Text("Ink") }) }
         }

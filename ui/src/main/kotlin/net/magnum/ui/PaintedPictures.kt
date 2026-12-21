@@ -148,35 +148,18 @@ val LocalToolPicture = compositionLocalOf<String?> { null }
 /** One painted picture: an optional [label] over it (the scheme), the picture at [size], its caption and source under it. Tap: the picture large. */
 @Composable
 fun PaintedPictureCard(p: PaintedPicture, size: Dp, modifier: Modifier = Modifier, label: String? = null, captions: Boolean = true) {
-    var big by remember(p.key) { mutableStateOf(false) }
     val px = with(LocalDensity.current) { size.roundToPx() }
     val img by rememberArtImage(p.path, px, px)
     Column(modifier.width(size).padding(vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         if (label != null) Text(label, color = Gold, fontSize = 12.sp, fontFamily = TitleFont, textAlign = TextAlign.Center, modifier = Modifier.padding(bottom = 2.dp))
-        Box(Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(StyleBible.VoidBlack).clickable { big = true }
+        Box(Modifier.size(size).clip(RoundedCornerShape(10.dp)).background(StyleBible.VoidBlack).clickable { SacredView.show(p) }
             .semantics { role = Role.Button; contentDescription = p.caption }, contentAlignment = Alignment.Center) {
             img?.let { Image(it, null, Modifier.size(size), contentScale = ContentScale.Fit) } }
         if (captions) {
-            Text(p.caption, color = Soft, fontSize = 11.5.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp))
-            Text(p.sourceLine, color = Dim, fontSize = 10.5.sp, lineHeight = 13.sp, textAlign = TextAlign.Center)
+            Text(p.caption, color = Soft, fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp))
+            Text(p.sourceLine, color = Dim, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
         }
     }
-    if (big) PaintedPictureDialog(p) { big = false }
-}
-
-/** A painted picture large, with its caption and source. */
-@Composable
-fun PaintedPictureDialog(p: PaintedPicture, close: () -> Unit) {
-    val px = with(LocalDensity.current) { 360.dp.roundToPx() }
-    val img by rememberArtImage(p.path, px, px)
-    AlertDialog(onDismissRequest = close, confirmButton = { TextButton(close) { Text("Close") } },
-        title = { Text(p.caption, fontSize = 15.sp) },
-        text = { Column(Modifier.heightIn(max = 560.dp).verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.fillMaxWidth().heightIn(min = 200.dp), contentAlignment = Alignment.Center) {
-                img?.let { Image(it, p.caption, Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) } }
-            Text(p.sourceLine + (if (p.sourceLine.endsWith(".")) "" else "."), fontSize = 12.sp, color = Dim, modifier = Modifier.padding(top = 6.dp))
-            PaintedPictures.index?.note?.takeIf { it.isNotBlank() }?.let { Text("$it.", fontSize = 11.sp, color = Dim) }
-        } })
 }
 
 /**
@@ -220,7 +203,7 @@ fun ToolHeaderPicture(size: Dp = 64.dp, modifier: Modifier = Modifier): Boolean 
     val p = paintedIndex()?.tool(LocalToolPicture.current) ?: return false
     val px = with(LocalDensity.current) { size.roundToPx() }
     val img by rememberArtImage(p.path, px, px)
-    Box(modifier.size(size).clip(RoundedCornerShape(8.dp)).border(1.dp, StyleBible.GoldShadow, RoundedCornerShape(8.dp)).semantics { contentDescription = p.caption }) {
+    Box(modifier.size(size).clip(RoundedCornerShape(8.dp)).border(1.dp, StyleBible.GoldShadow, RoundedCornerShape(8.dp)).tapToSee { SacredView.show(p) }.semantics { contentDescription = p.caption }) {
         img?.let { Image(it, null, Modifier.size(size), contentScale = ContentScale.Crop) } }
     return true
 }
@@ -260,7 +243,7 @@ fun NeterThumb(name: String?, size: Dp = 52.dp, modifier: Modifier = Modifier): 
     val p = paintedIndex()?.neter(name) ?: return false
     val px = with(LocalDensity.current) { size.roundToPx() }
     val img by rememberArtImage(p.path, px, px)
-    Box(modifier.size(size).clip(RoundedCornerShape(8.dp)).background(StyleBible.VoidBlack).semantics { contentDescription = p.caption }) {
+    Box(modifier.size(size).clip(RoundedCornerShape(8.dp)).background(StyleBible.VoidBlack).tapToSee { SacredView.show(p) }.semantics { contentDescription = p.caption }) {
         img?.let { Image(it, null, Modifier.size(size), contentScale = ContentScale.Fit) } }
     return true
 }
@@ -285,18 +268,16 @@ fun SephirahPainting(n: Int?, modifier: Modifier = Modifier, size: Dp = 180.dp):
 @Composable
 fun ExtraPainting(key: String, modifier: Modifier = Modifier, maxHeight: Dp = 240.dp): Boolean {
     val p = paintedIndex()?.extra(key) ?: return false
-    var big by remember(p.key) { mutableStateOf(false) }
     val ratio = if (p.w > 0 && p.h > 0) p.w.toFloat() / p.h else 1f
     val px = with(LocalDensity.current) { (maxHeight * ratio).roundToPx() }
     val img by rememberArtImage(p.path, px, px)
     Column(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(Modifier.heightIn(max = maxHeight).aspectRatio(ratio).clip(RoundedCornerShape(10.dp)).background(StyleBible.VoidBlack).clickable { big = true }
+        Box(Modifier.heightIn(max = maxHeight).aspectRatio(ratio).clip(RoundedCornerShape(10.dp)).background(StyleBible.VoidBlack).clickable { SacredView.show(p) }
             .semantics { role = Role.Button; contentDescription = p.caption }, contentAlignment = Alignment.Center) {
             img?.let { Image(it, null, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit) } }
-        Text(p.caption, color = Soft, fontSize = 11.5.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp))
-        Text(p.sourceLine, color = Dim, fontSize = 10.5.sp, lineHeight = 13.sp, textAlign = TextAlign.Center)
+        Text(p.caption, color = Soft, fontSize = 14.sp, lineHeight = 18.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 3.dp))
+        Text(p.sourceLine, color = Dim, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center)
     }
-    if (big) PaintedPictureDialog(p) { big = false }
     return true
 }
 
@@ -331,9 +312,9 @@ fun TreeOfLifePlate(modifier: Modifier = Modifier, height: Dp = 420.dp, selected
             }
         }
         Text(p.caption, color = Soft, fontSize = 11.sp, lineHeight = 14.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp))
-        idx.sephirah(1)?.let { Text("In the sockets: the magical images of the Sephiroth. " + it.sourceLine.trimEnd('.') + ".", color = Dim, fontSize = 10.5.sp, lineHeight = 13.sp,
+        idx.sephirah(1)?.let { Text("In the sockets: the magical images of the Sephiroth. " + it.sourceLine.trimEnd('.') + ".", color = Dim, fontSize = 12.sp, lineHeight = 15.sp,
             textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp)) }
-        Text(p.sourceLine, color = Dim, fontSize = 10.5.sp, lineHeight = 13.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp))
+        Text(p.sourceLine, color = Dim, fontSize = 12.sp, lineHeight = 15.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 16.dp))
     }
     return true
 }

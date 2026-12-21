@@ -57,7 +57,7 @@ fun TelesmaticScreen(accent: Color, onBack: () -> Unit) {
         if (name.isNotEmpty()) {
             val im = Telesmatic.build(name, table)
             item { Section("The figure", accent) {
-                Canvas(Modifier.fillMaxWidth().height(320.dp).semantics { contentDescription = "Telesmatic figure: " + im.parts.joinToString { "${it.body} ${it.colour}" } + ", ${im.sex}" }) {
+                Canvas(Modifier.magnify("Telesmatic figure", "Telesmatic image").fillMaxWidth().height(320.dp).semantics { contentDescription = "Telesmatic figure: " + im.parts.joinToString { "${it.body} ${it.colour}" } + ", ${im.sex}" }) {
                     val n = im.parts.size; val h = size.height / n; val cx = size.width / 2
                     im.parts.forEachIndexed { i, p -> val w = size.width * when (p.body) { "head" -> 0.16f; "neck" -> 0.10f; "shoulders" -> 0.42f; "chest and heart" -> 0.34f; "hips and thighs" -> 0.30f; "legs" -> 0.20f; "feet" -> 0.26f; else -> 0.3f }
                         drawRoundRect(swatch(p.colour), Offset(cx - w / 2, i * h + 2f), Size(w, h - 4f), CornerRadius(if (p.body == "head") w / 2 else 12f)) }

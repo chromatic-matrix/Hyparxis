@@ -179,11 +179,15 @@ private fun RuneWriter() {
 /** Statement sigil: a modern method (see core StatementSigil), drawn as light on the 25-letter grid. */
 @Composable
 fun StatementSigilScreen(onBack: () -> Unit) {
+    net.magnum.ui.SigilHooks.screen?.let { it(onBack); return }
     val ctx = LocalContext.current
     var text by rememberSaveable { mutableStateOf("") }; var showGrid by rememberSaveable { mutableStateOf(true) }; var saved by rememberSaveable { mutableStateOf(false) }
     val cells = remember(text) { StatementSigil.cells(text) }
     val still = Settings.effects != "full" || reducedMotion()
-    val draw by if (still) remember { mutableFloatStateOf(1f) } else rememberInfiniteTransition(label = "sig").animateFloat(0f, 1f, infiniteRepeatable(tween(4000, easing = LinearEasing), RepeatMode.Restart), label = "d")
+    // drawn once, then it holds still (owner, 21 Dec 2026)
+    val anim = remember { androidx.compose.animation.core.Animatable(1f) }
+    LaunchedEffect(text, still) { if (still) anim.snapTo(1f) else { anim.snapTo(0f); anim.animateTo(1f, tween(3500, easing = LinearEasing)) } }
+    val draw = anim.value
     val tint = LocalCosmos.current.let { if (it.on) Color(net.magnum.core.Palette.hourColour(it.hour, it.next, it.fraction).toInt()) else Gold }
     LazyColumn(Modifier.fillMaxSize().background(Base), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Statement sigil", "Modern letter method · not a historical seal", onBack = onBack) }
@@ -194,7 +198,7 @@ fun StatementSigilScreen(onBack: () -> Unit) {
         } }
         if (cells.isNotEmpty()) item {
             Box(Modifier.fillMaxWidth().aspectRatio(1f).padding(24.dp)) {
-                Canvas(Modifier.fillMaxSize()) {
+                Canvas(Modifier.magnify("Statement sigil", "Sigil").fillMaxSize()) {
                     val s = size.width / 5f; fun p(c: Pair<Int, Int>) = Offset((c.first + 0.5f) * s, (c.second + 0.5f) * s)
                     if (showGrid) StatementSigil.GRID.forEachIndexed { i, ch -> drawContext.canvas.nativeCanvas.drawText(if (ch == 'I') "I/J" else "$ch", (i % 5 + 0.5f) * s, (i / 5 + 0.5f) * s + 10f,
                         android.graphics.Paint().apply { color = 0x55FFFFFF; textSize = s * 0.28f; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true }) }

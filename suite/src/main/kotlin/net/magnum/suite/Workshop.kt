@@ -119,6 +119,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("armillary", "Armillary sphere", "The heavenly circles in three dimensions", 6, "⊕"),
     Tool("astrotools", "Astrological tools", "Lots, dignities, returns and other calculators", 8, "♃"),
     Tool("practice", "Original practice pages", "The old web pages, kept until every feature is native", 9, "☿"),
+    Tool("longgallery", "The Long Gallery", "Walk through candle-lit halls of every painting; stand before one, open it, light it, read about it", 9, "⛩"),
     Tool("gallery", "Sacred art gallery", "Museum works and painted plates behind the app's look: view, read the credits, use one as a tab's backdrop", 9, "❖"),
 )
 
@@ -157,6 +158,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "sacarch" -> SacredArchitectureScreen(back)
             "angels" -> AngelsScreen(back)
             "kemet" -> KemetScreen(back)
+            "longgallery" -> LongGalleryScreen(back)
             "gallery" -> ArtGalleryScreen(back)
             "mined" -> MinedLibraryScreen(back)
             "mytalismans" -> MyTalismansScreen(back)

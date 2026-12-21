@@ -200,7 +200,7 @@ private fun GeoLabDetail(c: GeoConstruction, close: () -> Unit) {
         item { TopBar(c.name, c.family.replace('_', ' ') + " · " + c.status.replace('_', ' '), Gold, close) }
         if (build != null) {
             item {
-                Canvas(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).aspectRatio(1f)) {
+                Canvas(Modifier.magnify("Sacred geometry", "Construction").fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).aspectRatio(1f)) {
                     drawIntoCanvas { GeoLabRender.draw(it.nativeCanvas, size.width, size.height, build, at, ink, accent, null) }
                 }
             }

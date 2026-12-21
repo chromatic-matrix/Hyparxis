@@ -7,6 +7,7 @@ import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -495,7 +496,7 @@ fun Medallion(key: String, size: Dp = 48.dp, modifier: Modifier = Modifier, alph
     val px = with(LocalDensity.current) { size.roundToPx() }
     val img by rememberArtImage(a?.path, px, px)
     val bmp = img ?: return false
-    Image(bmp, null, modifier.size(size), alpha = alpha)
+    Image(bmp, null, if (size >= 44.dp) modifier.size(size).tapToSee { SacredView.showMedallion(key) } else modifier.size(size), alpha = alpha)
     return true
 }
 
@@ -503,7 +504,8 @@ fun Medallion(key: String, size: Dp = 48.dp, modifier: Modifier = Modifier, alph
 @Composable
 fun hasMedallion(key: String): Boolean = artSkinOn() && ArtSkin.medallion(key) != null
 
-/** A picture tile: the work cropped square-ish under a gradient scrim, a gilt edge, the title in the ornamental face and a line under it. */
+/** A picture tile (hold it, or tap its corner emblem, to see the picture itself): the work cropped square-ish under a gradient scrim, a gilt edge, the title in the ornamental face and a line under it. */
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Unit, modifier: Modifier = Modifier, mark: String = "", height: Dp = 176.dp, icon: String? = null,
             /** a painted tile picture (art/painted2/tiles) shown as the emblem in the corner, before [icon] */ emblemPath: String? = null) {
@@ -514,7 +516,7 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
     val img by rememberArtImage(w?.tile?.ifBlank { null }, px, px)
     val shape = RoundedCornerShape(14.dp)
     Box(modifier.padding(5.dp).fillMaxWidth().heightIn(min = height).clip(shape).background(VoidColor)
-        .clickable(onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; contentDescription = title }
+        .combinedClickable(onLongClickLabel = "See the picture", onLongClick = { w?.let { SacredView.show(SacredView.of(it)) } }, onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; contentDescription = title }
         .drawWithCache {
             val scrim = Brush.verticalGradient(0f to Color.Transparent, 0.35f to VoidColor.copy(alpha = 0.25f), 1f to VoidColor.copy(alpha = 0.94f))
             val edge = Brush.sweepGradient(listOf(StyleBible.GoldSpecular, StyleBible.GoldShadow, StyleBible.GoldLight, StyleBible.GoldBody, StyleBible.GoldSpecular))
@@ -529,15 +531,15 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
                     androidx.compose.ui.geometry.CornerRadius(11.dp.toPx()), style = Stroke(0.8f * u))
             }
         }, contentAlignment = Alignment.BottomStart) {
-        if (emblemPath != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(58.dp).clip(RoundedCornerShape(8.dp))) {
+        if (emblemPath != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(64.dp).clip(RoundedCornerShape(8.dp)).tapToSee { PaintedPictures.index?.pictures?.values?.firstOrNull { it.path == emblemPath }?.let { SacredView.show(it) } }) {
             val ep by rememberArtImage(emblemPath, with(LocalDensity.current) { 58.dp.roundToPx() }, with(LocalDensity.current) { 58.dp.roundToPx() })
-            ep?.let { Image(it, null, Modifier.size(58.dp), contentScale = ContentScale.Crop) } }
+            ep?.let { Image(it, null, Modifier.size(64.dp), contentScale = ContentScale.Crop) } }
         else if (iconKey != null) Box(Modifier.align(Alignment.TopEnd).padding(6.dp)) { PaintedPiece(iconKey, 46.dp) }
         else if (mark.isNotBlank()) Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(28.dp).background(VoidColor.copy(alpha = 0.7f), RoundedCornerShape(14.dp)),
             contentAlignment = Alignment.Center) { Text(mark, color = StyleBible.GoldLight, fontSize = 14.sp) }
         Column(Modifier.fillMaxWidth().padding(start = 11.dp, end = 11.dp, bottom = 10.dp, top = 40.dp)) {
-            Text(title, color = Ink, fontFamily = ArtTitleFont, fontSize = 14.5.sp, lineHeight = 17.sp, maxLines = 3)
-            if (subtitle.isNotBlank()) Text(subtitle, color = Soft, fontSize = 11.5.sp, lineHeight = 14.sp, maxLines = 3, overflow = TextOverflow.Ellipsis, fontFamily = BookFont)
+            Text(title, color = Ink, fontFamily = ArtTitleFont, fontSize = 16.sp, lineHeight = 19.sp, maxLines = 3)
+            if (subtitle.isNotBlank()) Text(subtitle, color = Soft, fontSize = 13.sp, lineHeight = 16.sp, maxLines = 4, overflow = TextOverflow.Ellipsis, fontFamily = BookFont)
         }
     }
 }

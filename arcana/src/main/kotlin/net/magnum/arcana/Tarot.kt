@@ -83,14 +83,10 @@ fun CardImage(path: String, reversed: Boolean = false, height: Dp = 420.dp, samp
     Image(bmp, null, Modifier.height(height).aspectRatio(bmp.width.toFloat() / bmp.height).alpha(a).rotate(if (turn) 180f else 0f)
         .clip(RoundedCornerShape(10.dp)).border(1.dp, Gold.copy(alpha = 0.7f), RoundedCornerShape(10.dp))
         .clickable { if (onClick != null) onClick() else if (zoomable) full = true }, contentScale = ContentScale.Fit)
-    if (full) Dialog({ full = false }, DialogProperties(usePlatformDefaultWidth = false)) {
-        var scale by remember { mutableFloatStateOf(1f) }; var off by remember { mutableStateOf(androidx.compose.ui.geometry.Offset.Zero) }
-        val st = rememberTransformableState { z, p, _ -> scale = (scale * z).coerceIn(1f, 5f); off += p }
-        Box(Modifier.fillMaxSize().background(Color.Black).clickable { full = false }, contentAlignment = Alignment.Center) {
-            Image(bmp, null, Modifier.fillMaxSize().transformable(st).graphicsLayer(scaleX = scale, scaleY = scale, translationX = off.x, translationY = off.y, rotationZ = if (turn) 180f else 0f), contentScale = ContentScale.Fit)
-            Text("Pinch to zoom · tap to close", Modifier.align(Alignment.BottomCenter).padding(16.dp), color = Dim, fontSize = 12.sp)
-        }
-    }
+    if (full) LaunchedEffect(path) { full = false
+        SacredView.show(SeeItem(path, path.substringAfterLast('/').substringBeforeLast('.').replace('_', ' ').replaceFirstChar { it.uppercase() }, "Tarot card", path = path, load = { c ->
+            runCatching { c.assets.open(path).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()?.let { b -> if (!turn) b else
+                android.graphics.Bitmap.createBitmap(b, 0, 0, b.width, b.height, android.graphics.Matrix().apply { postRotate(180f) }, true) } })) }
 }
 
 private fun firstPara(s: String) = s.substringBefore("\n\n")

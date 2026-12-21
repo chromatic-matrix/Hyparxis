@@ -997,7 +997,7 @@ fun KameaScreen(core: CoreDb, onBack: () -> Unit) {
         item { TopBar("Magic squares", "Kamea of $planet · ${grid.size}×${grid.size} · every line sums to ${grid.size * (grid.size * grid.size + 1) / 2}", onBack = onBack) }
         item { androidx.compose.foundation.lazy.LazyRow(Modifier.padding(horizontal = 8.dp)) { items(CHALDEAN) { p -> FilterChip(planet == p, { planet = p; saved = false }, { Text("${GLYPH[p] ?: ""} $p") }, Modifier.padding(2.dp)) } } }
         item {
-            androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().aspectRatio(1f).padding(12.dp)) {
+            androidx.compose.foundation.Canvas(Modifier.magnify("Magic square", "Kamea").fillMaxWidth().aspectRatio(1f).padding(12.dp)) {
                 val n = grid.size; val cell = size.minDimension / n
                 val paint = android.graphics.Paint().also { it.isAntiAlias = true; it.textAlign = android.graphics.Paint.Align.CENTER; it.textSize = cell * .38f; it.color = android.graphics.Color.rgb(207, 203, 230) }
                 for (r in 0 until n) for (c in 0 until n) {

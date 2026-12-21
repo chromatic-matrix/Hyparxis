@@ -163,6 +163,28 @@ object SigilFigure {
         out += Prim.Poly(listOf(b.first - dy * half to b.second + dx * half, b.first + dy * half to b.second - dx * half), false, w, ink)
     }
 
+    /** The first [f] (0..1) of the figure as a pen would draw it: its ground at once, then each part in order, the one in hand cut short. */
+    fun partial(prims: List<Prim>, f: Float): List<Prim> {
+        if (f >= 1f) return prims
+        fun pts(p: Prim.Poly) = if (p.closed && p.pts.isNotEmpty()) p.pts + p.pts.first() else p.pts
+        fun len(p: Prim): Float = when (p) { is Prim.Fill -> 0f; is Prim.Poly -> pts(p).zipWithNext { a, b -> hypot(b.first - a.first, b.second - a.second) }.sum(); is Prim.Circle -> (2 * PI * p.r).toFloat(); else -> 160f }
+        val target = prims.sumOf { len(it).toDouble() }.toFloat() * f.coerceAtLeast(0f); var acc = 0f; val out = ArrayList<Prim>()
+        for (p in prims) { val l = len(p)
+            if (acc + l <= target) { out += p; acc += l; continue }
+            val k = if (l <= 0f) 0f else (target - acc) / l
+            if (k <= 0f) break
+            when (p) {
+                is Prim.Poly -> { val q = pts(p); var left = l * k; val cut = ArrayList<Pair<Float, Float>>(); if (q.isNotEmpty()) cut += q[0]
+                    for (i in 0 until q.size - 1) { val d = hypot(q[i + 1].first - q[i].first, q[i + 1].second - q[i].second)
+                        if (d <= left) { cut += q[i + 1]; left -= d } else { if (d > 0f) cut += (q[i].first + (q[i + 1].first - q[i].first) * left / d) to (q[i].second + (q[i + 1].second - q[i].second) * left / d); break } }
+                    if (cut.size >= 2) out += Prim.Poly(cut, false, p.w, p.color) }
+                is Prim.Circle -> if (!p.fill && k > 0.01f) out += Prim.Poly((0..(64 * k).toInt().coerceAtLeast(1)).map { val a = -PI / 2 + it * 2 * PI / 64; (p.x + p.r * cos(a)).toFloat() to (p.y + p.r * sin(a)).toFloat() }, false, p.w, p.color)
+                else -> {}
+            }
+            break }
+        return out
+    }
+
     // ---------- painting ----------
     fun paint(cv: Canvas, px: Float, prims: List<Prim>) {
         cv.save(); cv.scale(px / U, px / U)

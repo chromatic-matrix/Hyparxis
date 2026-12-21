@@ -47,7 +47,7 @@ fun loadCircleTables(ctx: android.content.Context): HeptameronCircle.Tables? =
 @Composable
 fun HeptameronCircleDrawing(c: HeptameronCircle.Inscription, accent: Color, modifier: Modifier = Modifier) {
     val ink = Ink.toArgb(); val gold = accent.toArgb(); val dim = Dim.toArgb()
-    Canvas(modifier.semantics { contentDescription = "Heptameron circle for the ${c.hourNumber}${if (c.isDay) "" else " night"} hour of ${c.dayName}: middle ring ${c.middle.joinToString(", ")}; outer ring ${c.outer.joinToString(", ")}" }) {
+    Canvas(modifier.magnify("The Heptameron circle of this hour", "Ritual circle").semantics { contentDescription = "Heptameron circle for the ${c.hourNumber}${if (c.isDay) "" else " night"} hour of ${c.dayName}: middle ring ${c.middle.joinToString(", ")}; outer ring ${c.outer.joinToString(", ")}" }) {
         drawHeptameronCircle(c, accent, ink, dim)
     }
 }

@@ -85,7 +85,7 @@ fun IChingScreen(core: CoreDb, onBack: () -> Unit) {
 
 @Composable
 private fun HexFigure(v: List<Int>) {
-    Canvas(Modifier.fillMaxWidth().height(200.dp).padding(vertical = 12.dp)) {
+    Canvas(Modifier.magnify("Hexagram", "I Ching").fillMaxWidth().height(200.dp).padding(vertical = 12.dp)) {
         val w = size.width * .5f; val x0 = (size.width - w) / 2; val gap = size.height / 6.5f; val th = gap * .45f
         v.forEachIndexed { i, x ->
             val y = size.height - (i + 0.75f) * gap; val col = if (x == 6 || x == 9) Color(0xFFD4AF37) else Color(0xFFE9E4FF)

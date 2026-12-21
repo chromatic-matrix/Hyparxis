@@ -61,7 +61,7 @@ object The144 {
 fun AssetSeal(path: String, size: Dp, dark: Boolean) {
     val ctx = LocalContext.current
     val bmp by produceState<android.graphics.Bitmap?>(null, path) { value = withContext(Dispatchers.IO) { runCatching { ctx.assets.open(path).use { BitmapFactory.decodeStream(it) } }.getOrNull() } }
-    Box(Modifier.size(size).clip(CircleShape).background(if (dark) Color.Black else Color.White), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(size).clip(CircleShape).background(if (dark) Color.Black else Color.White).tapToSee { SacredView.showFile(path, "Seal", The144.SOURCE.takeIf { path.startsWith("the144/") } ?: "") }, contentAlignment = Alignment.Center) {
         bmp?.let { Image(it.asImageBitmap(), null, Modifier.fillMaxSize()) } ?: Text("…", color = Color.Gray)
     }
 }

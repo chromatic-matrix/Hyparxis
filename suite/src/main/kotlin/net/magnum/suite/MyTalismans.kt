@@ -90,7 +90,8 @@ fun MyTalismansScreen(back: () -> Unit) {
     var importing by remember { mutableStateOf<List<Uri>?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> if (uris.isNotEmpty()) importing = uris }
 
-    gaze?.let { g -> BackHandler { gaze = null }; GazingMode(g) { gaze = null }; return }
+    // over everything, so the screen under it (the bench with its statement, a piece's page) is still there when it closes
+    gaze?.let { g -> androidx.compose.ui.window.Dialog({ gaze = null }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) { GazingMode(g) { gaze = null } } }
     importing?.let { uris -> BackHandler { importing = null }; ImportForm(uris, { importing = null }) { importing = null; reload++ }; return }
     if (bench) { BackHandler { bench = false }; StatementSigilBench({ gaze = it }, { reload++ }) { bench = false }; return }
     page?.let { p -> BackHandler { page = null }; PiecePage(p, { gaze = it }, { page = null; reload++ }) { page = null }; return }
@@ -174,10 +175,10 @@ private fun HourCard(all: List<MyPieces.Piece>, open: (MyPieces.Piece) -> Unit) 
 
 /** A picture to pinch-zoom up to 8 ×, double-tap to reset. */
 @Composable
-private fun ZoomImage(img: ImageBitmap?, key: Any, modifier: Modifier, desc: String) {
+private fun ZoomImage(img: ImageBitmap?, key: Any, modifier: Modifier, desc: String, onTap: () -> Unit = {}) {
     var scale by remember(key) { mutableFloatStateOf(1f) }; var off by remember(key) { mutableStateOf(Offset.Zero) }
     val st = rememberTransformableState { z, pan, _ -> scale = (scale * z).coerceIn(1f, 8f); off = if (scale <= 1f) Offset.Zero else off + pan }
-    Box(modifier.clip(RoundedCornerShape(4.dp)).transformable(st).pointerInput(key) { detectTapGestures(onDoubleTap = { scale = 1f; off = Offset.Zero }) }, contentAlignment = Alignment.Center) {
+    Box(modifier.clip(RoundedCornerShape(4.dp)).transformable(st).pointerInput(key) { detectTapGestures(onTap = { onTap() }, onDoubleTap = { scale = 1f; off = Offset.Zero }) }, contentAlignment = Alignment.Center) {
         img?.let { Image(it, desc, Modifier.fillMaxSize().graphicsLayer(scaleX = scale, scaleY = scale, translationX = off.x, translationY = off.y), contentScale = ContentScale.Fit) }
             ?: Text("Loading…", color = Dim, fontSize = 12.sp)
     }
@@ -206,26 +207,23 @@ private fun PiecePage(p: MyPieces.Piece, onGaze: (GazeSpec) -> Unit, onDeleted: 
     var flipped by remember(p.id) { mutableStateOf(false) }
     val still = reducedMotion()
     val rot by animateFloatAsState(if (flipped) 180f else 0f, if (still) snap<Float>() else tween<Float>(600), label = "flip")
-    var full by remember { mutableStateOf(false) }
+    fun large(rel: String) = SacredView.show(SeeItem("mine:${p.id}", p.title, p.kind.replaceFirstChar { it.uppercase() }, credit = p.claim, load = { c -> MyPieces.bitmap(c, p, rel, 4096) },
+        sections = listOf(SeeSection("The piece", listOf("Purpose" to p.purpose, "Planets" to p.planets.joinToString(", "), "Statement" to p.statement, "Election" to p.election).filter { it.second.isNotBlank() }.map { SeeFact(it.first, it.second, "") })) +
+            MyPieces.SECTIONS.mapNotNull { (k, h) -> p.sections[k]?.let { SeeSection(h, listOf(SeeFact("", it, ""))) } } + (if (p.sources.isEmpty()) emptyList() else listOf(SeeSection("Sources", p.sources.map { SeeFact("", it, "") })))))
     var wall by remember { mutableStateOf<Bitmap?>(null) }
     var askDelete by remember { mutableStateOf(false) }
     val density = LocalDensity.current.density
     val showingRel = if (rot > 90f && p.images.back.isNotBlank()) p.images.back else p.images.front.ifBlank { p.gazeImage }
-    if (full) { BackHandler { full = false }
-        Box(Modifier.fillMaxSize().background(Color.Black)) {
-            ZoomImage(if (rot > 90f) backImg else front, "full$rot", Modifier.fillMaxSize(), p.title)
-            TextButton({ full = false }, Modifier.align(Alignment.TopEnd).statusBarsPadding()) { Text("Close", color = Gold) } }
-        return }
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar(p.title, listOf(p.kind.replaceFirstChar { it.uppercase() }, p.purpose, p.planets.joinToString(" ") { "${GLYPH[it] ?: ""} $it" }).filter { it.isNotBlank() }.joinToString(" · "), Gold, back) }
         item { Box(Modifier.fillMaxWidth().height(400.dp).padding(8.dp).background(StyleBible.VoidBlack, RoundedCornerShape(8.dp))
                 .graphicsLayer { rotationY = rot; cameraDistance = 14f * density }) {
-            if (rot <= 90f) ZoomImage(front, "f", Modifier.fillMaxSize(), p.title + ", front")
-            else Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) { ZoomImage(backImg, "b", Modifier.fillMaxSize(), p.title + ", back") } } }
-        item { Text("Pinch to zoom, double-tap to reset.", Modifier.padding(horizontal = 16.dp), color = Dim, fontSize = 11.sp) }
+            if (rot <= 90f) ZoomImage(front, "f", Modifier.fillMaxSize(), p.title + ", front") { large(p.images.front.ifBlank { p.gazeImage }) }
+            else Box(Modifier.fillMaxSize().graphicsLayer { rotationY = 180f }) { ZoomImage(backImg, "b", Modifier.fillMaxSize(), p.title + ", back") { large(p.images.back) } } } }
+        item { Text("Tap to open it large, light it and read about it.", Modifier.padding(horizontal = 16.dp), color = Dim, fontSize = 11.sp) }
         item { FlowRow(Modifier.padding(horizontal = 10.dp)) {
             if (p.images.back.isNotBlank()) OutlinedButton({ flipped = !flipped }, Modifier.padding(3.dp)) { Text(if (flipped) "Show front" else "Turn over") }
-            OutlinedButton({ full = true }, Modifier.padding(3.dp)) { Text("Full screen") }
+            Button({ large(showingRel) }, Modifier.padding(3.dp)) { Text("Open large, with light") }
             Button({ scope.launch { val b = withContext(Dispatchers.IO) { MyPieces.bitmap(ctx, p, p.gazeImage, 2048) }
                 if (b != null) onGaze(GazeSpec(b, p.title, p.statement, p.binding)) else toast(ctx, "This piece has no picture to gaze at.") } }, Modifier.padding(3.dp)) { Text("Gaze") }
             OutlinedButton({ scope.launch { wall = withContext(Dispatchers.IO) { runCatching { wallpaperFor(ctx, p) }.getOrNull() }; if (wall == null) toast(ctx, "No picture for a wallpaper.") } }, Modifier.padding(3.dp)) { Text("Set as wallpaper") }
@@ -306,11 +304,13 @@ fun GazingMode(g: GazeSpec, close: () -> Unit) {
     val reduce = reducedMotion()
     val img = remember(g.bmp) { g.bmp.asImageBitmap() }
     var halo by rememberSaveable { mutableStateOf(false) }
-    var pulse by rememberSaveable { mutableStateOf(!reduce) }
+    var pulse by rememberSaveable { mutableStateOf(false) }
     var period by rememberSaveable { mutableIntStateOf(8) }
-    var fix by rememberSaveable { mutableStateOf(true) }
+    var fix by rememberSaveable { mutableStateOf(false) }
     var words by rememberSaveable { mutableStateOf(false) }
-    var controls by remember { mutableStateOf(true) }
+    var controls by remember { mutableStateOf(false) }
+    var hint by remember { mutableStateOf(true) }
+    LaunchedEffect(Unit) { delay(4500); hint = false }
     var methods by remember { mutableStateOf(false) }
     var timerMin by rememberSaveable { mutableIntStateOf(5) }
     var left by remember { mutableIntStateOf(-1) }             // seconds left on the session timer; -1 = not running
@@ -329,13 +329,15 @@ fun GazingMode(g: GazeSpec, close: () -> Unit) {
     val accent = Gold
     val spoken = listOf(g.statement, g.binding).filter { it.isNotBlank() }.joinToString(" ")
     val taps = remember { MutableInteractionSource() }
-    Box(Modifier.fillMaxSize().background(Color.Black).clickable(taps, null) { controls = !controls }) {
+    val ground = remember(g.bmp) { runCatching { Color(g.bmp.getPixel(0, 0)) }.getOrDefault(Color.Black) }   // the picture's own ground, so no square shows round it
+    Box(Modifier.fillMaxSize().background(ground).clickable(taps, null) { controls = !controls }) {
         BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            val side = minOf(maxWidth, maxHeight) * .72f
+            val side = minOf(maxWidth, maxHeight) * .92f
             if (halo) Canvas(Modifier.size(side * 1.5f)) { drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = .30f * (.75f + .25f * v)), Color.Transparent)), size.minDimension / 2) }
             Image(img, g.title, Modifier.size(side).graphicsLayer { alpha = if (pulse) .8f + .2f * v else 1f; val s = if (pulse) .985f + .03f * v else 1f; scaleX = s; scaleY = s }, contentScale = ContentScale.Fit)
             if (fix) Box(Modifier.size(7.dp).background(Color(0xFFE34234), CircleShape))
         }
+        if (hint && !controls) Text("Still. Tap for the timer, words and other tools; this line fades.", Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(24.dp), color = Color(0xFF6F6A62), fontSize = 14.sp, textAlign = TextAlign.Center)
         if (light > 0f) Box(Modifier.fillMaxSize().background(Color(0xFFE9E6DF).copy(alpha = light)))
         Column(Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             val dim = if (after == AfterPhase.LIGHT) Color(0xFF555555) else Color(0xFF8A8580)
@@ -393,6 +395,14 @@ private fun FigureCanvas(prims: List<SigilFigure.Prim>, modifier: Modifier) {
     Canvas(modifier) { drawIntoCanvas { SigilFigure.paint(it.nativeCanvas, size.minDimension, prims) } }
 }
 
+/** The bench on its own (the Grimoire's Statement sigil tile opens it). */
+@Composable
+fun SigilBenchScreen(back: () -> Unit) {
+    var gaze by remember { mutableStateOf<GazeSpec?>(null) }
+    StatementSigilBench({ gaze = it }, { }, back)
+    gaze?.let { g -> androidx.compose.ui.window.Dialog({ gaze = null }, androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) { GazingMode(g) { gaze = null } } }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit, back: () -> Unit) {
@@ -410,6 +420,9 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
     var hebrew by rememberSaveable { mutableStateOf(listOf<String>()) }
     var chosen by rememberSaveable { mutableStateOf(SigilFigure.Method.GRID) }
     var saving by remember { mutableStateOf(false) }
+    var replay by remember { mutableIntStateOf(0) }
+    val still = reducedMotion()
+    val pen = remember { androidx.compose.animation.core.Animatable(1f) }
     val squares = remember { runCatching { CoreDb.get(ctx).kameaRows() }.getOrDefault(emptyList()) }
     val full = SigilBench.withBinding(statement, binding)
     val flagged = SigilBench.targetsAnother(statement)
@@ -421,6 +434,9 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
         if (full == null || flagged) emptyList() else SigilFigure.Method.values().mapNotNull { m ->
             SigilFigure.plan(m, letters, full, square, numerals, hebrew, rule == SigilBench.Rule.VOWELS_AND_REPEATS)?.let { pl -> Triple(m, pl, SigilFigure.build(pl, style, full)) } } }
     val sel = figures.firstOrNull { it.first == chosen } ?: figures.firstOrNull()
+    // the pen draws the chosen figure once, then it holds still
+    LaunchedEffect(letters, sel?.first, replay, still) { if (still || sel == null) pen.snapTo(1f) else { pen.snapTo(0f); pen.animateTo(1f, tween(4200, easing = androidx.compose.animation.core.LinearEasing)) } }
+    fun hold() { sel?.let { (_, _, prims) -> scope.launch { val b = withContext(Dispatchers.Default) { SigilFigure.bitmap(prims, 2048) }; onGaze(GazeSpec(b, "Statement sigil", statement.trim(), binding.trim())) } } }
     fun name() = "sigil_" + letters.take(12).ifBlank { "figure" } + "_" + (sel?.first?.name?.lowercase() ?: "")
 
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
@@ -472,8 +488,11 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
                 FigureCanvas(prims, Modifier.size(98.dp)); Text(m.label, color = Ink, fontSize = 10.sp, textAlign = TextAlign.Center, maxLines = 2) } } } }
         if (letters.isBlank()) item { EmptyLine("This rule keeps no letters for this statement.") }
         sel?.let { (m, pl, prims) -> item { Section(m.label, Gold) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { FigureCanvas(prims, Modifier.size(320.dp)) }
-            Text(pl.note, color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+            val done = pen.value >= 1f
+            Box(Modifier.fillMaxWidth().aspectRatio(1f).clickable(enabled = done, onClickLabel = "Hold it still, full screen") { hold() }, contentAlignment = Alignment.Center) { FigureCanvas(if (done) prims else SigilFigure.partial(prims, pen.value), Modifier.fillMaxSize()) }
+            Text(if (done) "Complete. It holds still now: tap it to fill the screen with the sigil alone." else "Drawing…", color = if (done) Gold else Dim, fontSize = 14.sp)
+            Row { Button({ hold() }, Modifier.padding(2.dp), enabled = done) { Text("Hold it still, full screen") }; OutlinedButton({ replay++ }, Modifier.padding(2.dp)) { Text("Draw it again") } }
+            Text(pl.note, color = Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
             if (m == SigilFigure.Method.KAMEA) KV("Numbers traced", pl.glyphs.ifBlank { "none" })
             FlowRow {
                 OutlinedButton({ scope.launch(Dispatchers.IO) { FigureTools.share(ctx, FigureTools.png(ctx, SigilFigure.bitmap(prims), name()), "image/png", "Sigil") } }, Modifier.padding(2.dp)) { Text("Share PNG") }
@@ -481,9 +500,9 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
                     FigureTools.share(ctx, f, "image/svg+xml", "Sigil") } }, Modifier.padding(2.dp)) { Text("Share SVG") }
                 OutlinedButton({ scope.launch(Dispatchers.IO) { val r = PlateExport.toDownloads(ctx, FigureTools.png(ctx, SigilFigure.bitmap(prims), name()), "image/png")
                     toast(ctx, r?.let { "Saved to $it" } ?: "Saving needs Android 10 or later; use Share instead.") } }, Modifier.padding(2.dp)) { Text("Save PNG") }
-                Button({ scope.launch { val b = withContext(Dispatchers.Default) { SigilFigure.bitmap(prims, 1600) }; onGaze(GazeSpec(b, "Statement sigil", statement.trim(), binding.trim())) } }, Modifier.padding(2.dp)) { Text("Send to gazing mode") }
                 OutlinedButton({ saving = true }, Modifier.padding(2.dp)) { Text("Save to my pieces") }
             } } } }
+        if (sel != null) SigilRiteItems(planet, { planet = it }, statement.trim(), binding.trim()) { hold() }
         item { Spacer(Modifier.height(24.dp)) }
     }
     if (saving) sel?.let { (m, pl, prims) ->

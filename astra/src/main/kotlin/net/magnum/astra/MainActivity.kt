@@ -599,7 +599,7 @@ fun ChartScreen(c: Codex, accent: Color, onBack: () -> Unit) {
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Natal chart", Natal.summary() + " · tropical · whole sign", accent, onBack = onBack) }
         item {
-            androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().aspectRatio(1f).padding(8.dp)) {
+            androidx.compose.foundation.Canvas(Modifier.magnify("Chart wheel", "Astrology chart").fillMaxWidth().aspectRatio(1f).padding(8.dp)) {
                 val cx = size.width / 2; val cy = size.height / 2; val R = size.minDimension / 2
                 val ascSign0 = (Natal.ASC / 30).toInt() * 30.0
                 // ecliptic longitude -> screen angle: Ascendant degree at 180° (left), increasing counter-clockwise

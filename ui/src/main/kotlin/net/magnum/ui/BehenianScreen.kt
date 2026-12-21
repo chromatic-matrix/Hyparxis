@@ -87,7 +87,7 @@ fun BehenianScreen(accent: Color, onBack: () -> Unit) {
 @Composable
 private fun StarWheel(stars: List<Pair<Int, Double>>, planets: Map<String, Double>, accent: Color) {
     val glyph = mapOf("Sun" to "☉", "Moon" to "☽", "Mercury" to "☿", "Venus" to "♀", "Mars" to "♂", "Jupiter" to "♃", "Saturn" to "♄")
-    Canvas(Modifier.fillMaxWidth().aspectRatio(1f).padding(16.dp)) {
+    Canvas(Modifier.magnify("Wheel of the Behenian stars", "Star wheel").fillMaxWidth().aspectRatio(1f).padding(16.dp)) {
         val c = Offset(size.width / 2, size.height / 2); val R = size.minDimension / 2 * 0.95f
         fun pt(lon: Double, r: Float) = Offset(c.x - r * cos(Math.toRadians(lon)).toFloat(), c.y + r * sin(Math.toRadians(lon)).toFloat())
         drawCircle(accent.copy(alpha = .5f), R, c, style = Stroke(2f)); drawCircle(accent.copy(alpha = .3f), R * .78f, c, style = Stroke(1.5f))

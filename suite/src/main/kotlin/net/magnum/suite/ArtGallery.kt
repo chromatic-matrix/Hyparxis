@@ -53,9 +53,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
     val ctx = LocalContext.current
     remember { ArtSkin.ensure(ctx); 0 }
     val m = ArtSkin.manifest
-    var open by remember { mutableStateOf<GalleryItem?>(null) }
     val p2 = paintedIndex()   // the second painted batch (decans, planets, tiles, practice; mansions, Neteru, Orphic, Sephiroth, extras); art skin only
-    open?.let { item -> BackHandler { open = null }; GalleryViewer(item) { open = null }; return }
     LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
         item { TopBar("Sacred art gallery", if (m == null) "The art is not in this build" else "${m.works.size} museum works in the public domain · ${m.plates.size} plates painted for the app", Gold, back) }
         if (m == null) { item { Column { EmptyEmblem(); Text("This build carries no art skin: the app keeps its drawn look.", Modifier.padding(16.dp), color = Dim) } }; return@LazyColumn }
@@ -66,9 +64,14 @@ fun ArtGalleryScreen(back: () -> Unit) {
             item { GalleryHeading("Painted for this app") }
             val plates = m.plates.values.filter { it.category != "plates" }
             plates.chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { p -> PlateThumb(p, Modifier.weight(1f)) { open = GalleryItem(p.key, p.path, p.credit, "", false) } }
+                row.forEach { p -> PlateThumb(p, Modifier.weight(1f)) { GalleryItem(p.key, p.path, p.credit, "", false).see() } }
                 if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
         }
+        val backs = m.backdrops.filterKeys { it.startsWith("painted_") }
+        if (backs.isNotEmpty()) { item { GalleryHeading("Behind the halls") }
+            backs.values.sortedBy { it.key }.chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                row.forEach { p -> PlateThumb(p, Modifier.weight(1f), title = p.key.removePrefix("painted_").replaceFirstChar { it.uppercase() }) { GalleryItem(p.key, p.path, p.credit, "", false).see() } }
+                if (row.size == 1) Spacer(Modifier.weight(1f)) } } } }
         // the second painted set (21 Dec 2026), by category, each with its provenance line; the planets are the painted medallions,
         // the plates the second set's (round centres) with the Tree and Temple plates shown whole
         val seals = sealStoneKeys().toSet() + "scarab_hero"
@@ -83,7 +86,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
             item { Text(list.first().credit.licence.substringBefore(";") + ".", Modifier.padding(horizontal = 16.dp), fontSize = 11.sp, color = Dim) }
             val per = if (cat in setOf("icons", "letters", "zodiac", "scarabs", "planets")) 3 else 2
             list.chunked(per).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { p -> PlateThumb(p, Modifier.weight(1f), if (per == 3) 104.dp else 150.dp) { open = GalleryItem(p.key, p.path, p.credit, "", false, seal = p.key in seals) } }
+                row.forEach { p -> PlateThumb(p, Modifier.weight(1f), if (per == 3) 116.dp else 176.dp) { GalleryItem(p.key, p.path, p.credit, "", false, seal = p.key in seals).see() } }
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         // the second painted batch, each picture with its caption and the source it was painted from
@@ -96,11 +99,11 @@ fun ArtGalleryScreen(back: () -> Unit) {
             list.chunked(per).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
                 row.forEach { pic -> val a = ArtAsset(pic.key, pic.path, pic.credit(p2.note), w = pic.w, h = pic.h)
                     Column(Modifier.weight(1f)) {
-                        PlateThumb(a, Modifier.fillMaxWidth(), if (per == 3) 104.dp else 150.dp, title = when (set) { "decans" -> pic.stream; "mansions" -> "${pic.n} · ${pic.stream}"
+                        PlateThumb(a, Modifier.fillMaxWidth(), if (per == 3) 116.dp else 176.dp, title = when (set) { "decans" -> pic.stream; "mansions" -> "${pic.n} · ${pic.stream}"
                             "orphic" -> "Hymn ${pic.n} · ${pic.name}"; "neteru", "sephiroth" -> pic.name.ifBlank { pic.caption }; else -> pic.caption }) {
-                            open = GalleryItem(pic.key, pic.path, a.credit, "", false) }
-                        Text(pic.caption, Modifier.padding(horizontal = 6.dp), fontSize = 10.5.sp, lineHeight = 13.sp, color = Soft, maxLines = 4)
-                        Text(pic.sourceLine, Modifier.padding(horizontal = 6.dp), fontSize = 10.sp, lineHeight = 12.sp, color = Dim, maxLines = 4) } }
+                            GalleryItem(pic.key, pic.path, a.credit, "", false).see() }
+                        Text(pic.caption, Modifier.padding(horizontal = 6.dp), fontSize = 14.sp, lineHeight = 18.sp, color = Soft, maxLines = 4)
+                        Text(pic.sourceLine, Modifier.padding(horizontal = 6.dp), fontSize = 12.sp, lineHeight = 15.sp, color = Dim, maxLines = 4) } }
                 repeat(per - row.size) { Spacer(Modifier.weight(1f)) } } } }
         }
         val byCat = m.works.values.groupBy { it.category }.toSortedMap()
@@ -108,7 +111,7 @@ fun ArtGalleryScreen(back: () -> Unit) {
             item { GalleryHeading(m.categories[cat] ?: cat) }
             works.sortedWith(compareByDescending<ArtWork> { it.hero }.thenBy { it.credit.title }).chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
                 row.forEach { w -> ArtTile(w.key, w.credit.title, listOf(w.credit.maker, w.credit.date).filter { it.isNotBlank() }.joinToString(", "),
-                    { open = GalleryItem(w.key, w.gallery, w.credit, w.credit.culture, true) }, Modifier.weight(1f), height = 150.dp, icon = "") }
+                    { GalleryItem(w.key, w.gallery, w.credit, w.credit.culture, true).see() }, Modifier.weight(1f), height = 150.dp, icon = "") }
                 if (row.size == 1) Spacer(Modifier.weight(1f)) } } }
         }
         item { Spacer(Modifier.height(24.dp)) }
@@ -132,42 +135,28 @@ private fun PlateThumb(p: ArtAsset, modifier: Modifier, h: androidx.compose.ui.u
     }
 }
 
-/** One picture whole: pinch to zoom, double-tap to reset; its credit, its link, and "Use as backdrop for…". */
+/** Shows a gallery picture in the app's viewer, with "Use as backdrop for..." and the seal-stone choice under its summary. */
+private fun GalleryItem.see() {
+    val w = if (isWork) ArtSkin.manifest?.works?.get(key) else null
+    val p = PaintedPictures.index?.pictures?.get(key)
+    if (w != null) SacredView.show(SacredView.of(w) { BackdropChoice(key) })
+    else if (p != null) SacredView.show(p)
+    else if (seal) SacredView.show(SeeItem(key, credit.title, "Scarab", path, key, credit.licence + ".") { SealChoice(key) })
+    else if (ArtSkin.piece(key) != null) SacredView.showPiece(key)
+    else SacredView.show(SeeItem(key, credit.title.replaceFirstChar { it.uppercase() }, "Painted for this app", path, if (path.contains("/plates/")) "plate_$key" else if (path.contains("/backdrops/")) "back_$key" else key, credit.licence + "."))
+}
+
 @Composable
-private fun GalleryViewer(item: GalleryItem, close: () -> Unit) {
-    val ctx = LocalContext.current
-    val px = with(LocalDensity.current) { 420.dp.roundToPx() }
-    val img by rememberArtImage(item.path, px, px)
-    var scale by remember(item.key) { mutableFloatStateOf(1f) }; var off by remember(item.key) { mutableStateOf(Offset.Zero) }
-    val st = rememberTransformableState { z, pan, _ -> scale = (scale * z).coerceIn(1f, 6f); off = if (scale <= 1f) Offset.Zero else off + pan }
-    var note by remember(item.key) { mutableStateOf("") }
-    Column(Modifier.fillMaxSize().background(StyleBible.VoidBlack)) {
-        TopBar(item.credit.title.ifBlank { "Picture" }, if (item.isWork) "Public domain" else "Painted for this app", Gold, close)
-        Box(Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(4.dp)).transformable(st)
-            .pointerInput(item.key) { detectTapGestures(onDoubleTap = { scale = 1f; off = Offset.Zero }) }, contentAlignment = Alignment.Center) {
-            img?.let { Image(it, item.credit.title, Modifier.fillMaxSize().padding(8.dp).graphicsLayer(scaleX = scale, scaleY = scale, translationX = off.x, translationY = off.y), contentScale = ContentScale.Fit) }
-                ?: Text("Loading…", color = Dim, fontSize = 12.sp)
-        }
-        Column(Modifier.fillMaxWidth().heightIn(max = 300.dp).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
-            SelectionContainer { Column {
-                Text(item.credit.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 16.sp)
-                if (item.isWork) {
-                    KV("Maker", item.credit.maker); KV("Date", item.credit.date); KV("Culture", item.culture); KV("Museum", item.credit.museum)
-                    if (item.credit.url.isNotBlank()) KV("Link", item.credit.url)
-                    Text("Public domain (CC0) per the museum.", fontSize = 12.sp, color = Dim)
-                } else Text(item.credit.licence + ".", fontSize = 12.sp, color = Dim)
-            } }
-            if (item.isWork) {
-                Text("Use as backdrop for…", Modifier.padding(top = 8.dp), color = Gold, fontSize = 13.sp, fontFamily = TitleFont)
-                LazyRow { items(ArtSkin.AREAS) { (area, label) -> FilterChip(ArtSkin.backdropSetting(area) == item.key,
-                    { ArtSkin.setBackdrop(ctx, area, item.key); note = "Set behind $label. Settings → Look and feel → Backdrop puts the tab's own back (Auto)." }, { Text(label) }, Modifier.padding(2.dp)) } }
-                if (note.isNotBlank()) Text(note, fontSize = 12.sp, color = Gold)
-                if (!ArtSkin.switchedOn) Text("The art skin is off: switch it on in Settings → Look and feel to see backdrops.", fontSize = 12.sp, color = Dim)
-            }
-            if (item.seal) {   // a scarab: choose it as the seal stone shown in the Amulets tool (decoration only)
-                val chosen = (ArtSkin.seal.ifBlank { "scarab_hero" }) == item.key
-                FilterChip(chosen, { ArtSkin.setSeal(ctx, if (item.key == "scarab_hero") "" else item.key) }, { Text(if (chosen) "Your seal stone" else "Use as seal stone") }, Modifier.padding(top = 6.dp)) }
-            TextButton(close) { Text("Close") }
-        }
-    }
+private fun BackdropChoice(key: String) {
+    val ctx = LocalContext.current; var note by remember(key) { mutableStateOf("") }
+    Column { Text("Use as backdrop for…", Modifier.padding(top = 12.dp), color = Gold, fontSize = 18.sp, fontFamily = TitleFont)
+        LazyRow { items(ArtSkin.AREAS) { (area, label) -> FilterChip(ArtSkin.backdropSetting(area) == key, { ArtSkin.setBackdrop(ctx, area, key); note = "Set behind $label. Settings → Look and feel → Backdrop puts the tab's own back (Auto)." }, { Text(label) }, Modifier.padding(2.dp)) } }
+        if (note.isNotBlank()) Text(note, fontSize = 14.sp, color = Gold)
+        if (!ArtSkin.switchedOn) Text("The art skin is off: switch it on in Settings → Look and feel to see backdrops.", fontSize = 14.sp, color = Dim) }
+}
+
+@Composable
+private fun SealChoice(key: String) {
+    val ctx = LocalContext.current; val chosen = (ArtSkin.seal.ifBlank { "scarab_hero" }) == key
+    FilterChip(chosen, { ArtSkin.setSeal(ctx, if (key == "scarab_hero") "" else key) }, { Text(if (chosen) "Your seal stone" else "Use as seal stone") }, Modifier.padding(top = 6.dp))
 }

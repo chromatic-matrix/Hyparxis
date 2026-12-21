@@ -35,6 +35,9 @@ python3 -I tools/gen_heptarchia_book.py /home/claude/archive/mining/records/agen
 python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_rune_builder.py /home/claude/archive/mining/records/agent core/build-assets/rune_builder.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_sigil_rite.py
+python3 -I tools/gen_art_about.py /home/claude/archive/media/painted
+python3 tools/gen_art_hi.py /home/claude/archive/media/painted /home/claude/archive/media/artpack/images
 [ -d /home/claude/archive/media/commons ] && { python3 -I tools/import_commons.py /home/claude/archive/media/commons core/build-assets/commons >> $LOG/owner_images.log 2>&1 || exit 1; }
 rm -rf magus/src/main/assets/commons && cp -r core/build-assets/commons magus/src/main/assets/commons
 cp /home/claude/archive/mining/personal/natal_extended.json core/build-assets/natal_extended.json
