@@ -71,14 +71,18 @@ private fun HymnPair(set: SourcePairs.SetInfo, r: SourcePairs.Row, accent: Color
                      onPrev: (() -> Unit)?, onNext: (() -> Unit)?, onBack: () -> Unit) {
     val ctx = LocalContext.current
     var showFlagged by remember { mutableStateOf(DailyPracticeStore.showFlagged(ctx)) }
-    LazyColumn(Modifier.fillMaxSize(), state = rememberKeptListState()) {
+    val illum = illuminatedOn()
+    LazyColumn(Modifier.fillMaxSize().then(readingGround()), state = rememberKeptListState()) {
         item { TopBar("Hymn ${r.number}", r.label.lowercase().replaceFirstChar { it.uppercase() }, accent, onBack) }
         item { Text(r.basis?.let { "Joined by $it." } ?: "Only one book has this hymn: it is not paired with anything.", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), fontSize = 12.sp, color = Dim) }
-        r.a?.let { a -> item { CompositionLocalProvider(LocalPlate provides true) { Section("Thomas Taylor, 1824 · ${a.page}", accent) {
-            Text(a.title, color = accent, fontFamily = TitleFont, fontSize = 16.sp)
+        r.a?.let { a -> item { CompositionLocalProvider(LocalPlate provides !illum) { Section("Thomas Taylor, 1824 · ${a.page}", accent) {
+            Text(a.title, color = if (illum) Rubric else accent, fontFamily = TitleFont, fontSize = 16.sp)
+            if (illum) Flourish(Rubric, Modifier.fillMaxWidth(0.5f).padding(top = 2.dp, bottom = 4.dp), centered = false)
             if (a.incense.isNotBlank()) KV("Incense", a.incense)
             if (a.planet.isNotBlank()) KV("Planet", a.planet + if (a.planetBasis.isNotBlank()) " (${a.planetBasis})" else "")
             if (a.text.isBlank()) { EmptyEmblem(accent); Text("No text was captured for this hymn.", fontSize = 13.sp, color = Dim) }
+            else if (illum) IlluminatedPage(StoryKeys.of(planets = listOf(a.planet)), accent, Modifier.padding(top = 6.dp), tailpiece = 0) {
+                SelectionContainer { IlluminatedText(a.text, Modifier, accent, 16.sp, 24.sp, BookFont, Ink) } }   // border: the hymn's planet as recorded (basis shown above), else the day's
             else SelectionContainer { DropCapText(a.text, Modifier.padding(top = 6.dp), accent, 16.sp, 24.sp, BookFont, Ink) }
             Row { if (a.ritId.isNotBlank()) TextButton({ onPray(a.ritId) }) { Text("Pray this", color = accent) }
                 if (a.dpId.isNotBlank()) TextButton({ onPractice(a.dpId) }) { Text("Open in Daily practice", color = accent) } }

@@ -144,14 +144,36 @@ object PlateGeometry {
 /** One inscription ring: none, a KJV verse ("kjv"), the Hebrew of a verse ("he"), or the words that did not fit the ring above ("cont"). */
 data class PlateRing(val kind: String = "none", val psalm: Int = 23, val verse: Int = 1)
 
-/** Everything the composer's controls set, encoded as one short line so it can live in rememberSaveable and in the recent list. */
+/**
+ * Everything the composer's controls set, encoded as one short line so it can live in rememberSaveable and in the recent list.
+ * Fields added later (micrography, seal, moment, print size, line-only, paper) are simply absent from older codes and decode to their defaults.
+ */
 data class PlateSpec(
     val portrait: Boolean = false, val frame: String = "rule", val armature: String = "star7_2", val centre: String = "void",
     val planet: String = "Sun", val colour: String = "void", val stroke: Float = 1f, val density: Int = 2, val small: Boolean = false,
     val rings: List<PlateRing> = listOf(PlateRing("kjv", 19, 1), PlateRing(), PlateRing()),
+    /** Micrography: region ("none", "centre", "annulus", "figure", "border"), fill algorithm, the psalm laid in it (KJV, whole). */
+    val micro: String = "none", val microAlgo: String = "rings", val microPsalm: Int = 23,
+    /** Stated print width of the plate, and its unit ("in" or "cm"); the legibility guard and the PDF use it. */
+    val printW: Float = 8f, val printUnit: String = "in",
+    /** Only letters at or above the lab's 1.6 mm pass line (otherwise down to its 1.0 mm floor, with a warning). */
+    val strict: Boolean = false,
+    /** Kamea seal: "none", "latin" (typed name, Latin letters only) or "he" (a held Hebrew name, by key). */
+    val sealMode: String = "none", val sealLatin: String = "", val sealKey: String = "",
+    /** The moment the plate is set for, epoch seconds; 0 = not set. */
+    val moment: Long = 0L,
+    /** Colouring-page variant: black line on white, no fills. */
+    val lineOnly: Boolean = false,
+    /** Paper for the tiled PDF: "a4" or "letter". */
+    val paper: String = "a4",
 ) {
     fun encode(): String = listOf("p=" + (if (portrait) 1 else 0), "f=$frame", "a=$armature", "c=$centre", "pl=$planet", "cw=$colour", "s=$stroke", "d=$density",
-        "sm=" + (if (small) 1 else 0)).joinToString(";") + rings.mapIndexed { i, r -> ";r$i=${r.kind},${r.psalm},${r.verse}" }.joinToString("")
+        "sm=" + (if (small) 1 else 0)).joinToString(";") + rings.mapIndexed { i, r -> ";r$i=${r.kind},${r.psalm},${r.verse}" }.joinToString("") +
+        ";mr=$micro;ma=$microAlgo;mp=$microPsalm;pw=$printW;pu=$printUnit;st=" + (if (strict) 1 else 0) +
+        ";sn=$sealMode;sl=${cleanLatin(sealLatin)};sk=$sealKey;mo=$moment;lo=" + (if (lineOnly) 1 else 0) + ";pp=$paper"
+
+    /** The stated print width in millimetres. */
+    val printWidthMm: Double get() = printW * (if (printUnit == "cm") 10.0 else 25.4)
 
     companion object {
         val FRAMES = listOf("rule" to "Double rule", "knot" to "Knot corners", "serpent" to "Serpent ring")
@@ -165,12 +187,25 @@ data class PlateSpec(
             "star12_5" to "Dodecagram {12/5}", "vesica" to "Vesica piscis", "seed" to "Seed of life", "flower" to "Flower of life",
             "metatron" to "Metatron's cube", "pentagrams" to "Golden pentagram series", "squared" to "Squared circle")
         val RING_KINDS = listOf("none" to "Empty", "kjv" to "Psalm verse (English, KJV)", "he" to "Psalm verse (Hebrew)", "cont" to "Continue the ring above")
+        val MICRO_REGIONS = listOf("none" to "No micrography", "centre" to "Centre disc", "annulus" to "Band round the figure", "figure" to "Inside the figure", "border" to "Border band")
+        val MICRO_ALGOS = listOf("rings" to "Concentric rings", "spiral" to "Archimedean spiral", "scan" to "Lines clipped to the shape", "spokes" to "Radial spokes")
+        val SEAL_MODES = listOf("none" to "No seal", "he" to "A Hebrew name the app holds", "latin" to "A name typed in Latin letters")
+        val PAPERS = listOf("a4" to "A4", "letter" to "US Letter")
+        /** Largest plate the tiled PDF accepts, in inches. */
+        const val MAX_PRINT_IN = 108.0
+
+        /** A typed name keeps Latin letters and single spaces only (so it can never break the code), at most 40 characters. */
+        fun cleanLatin(s: String): String = s.filter { it in 'A'..'Z' || it in 'a'..'z' || it == ' ' }.replace(Regex(" +"), " ").take(40)
+
+        /** Print width bounded to 1 cm .. 108 in. */
+        fun clampPrint(w: Float, unit: String): Float = if (unit == "cm") w.coerceIn(1f, (MAX_PRINT_IN * 2.54).toFloat()) else w.coerceIn(0.5f, MAX_PRINT_IN.toFloat())
 
         fun decode(s: String): PlateSpec {
             val m = s.split(";").mapNotNull { kv -> kv.split("=", limit = 2).takeIf { it.size == 2 }?.let { it[0] to it[1] } }.toMap()
             val d = PlateSpec()
             fun ring(i: Int): PlateRing = m["r$i"]?.split(",")?.takeIf { it.size == 3 }?.let { p ->
                 PlateRing(p[0].takeIf { k -> RING_KINDS.any { it.first == k } } ?: "none", p[1].toIntOrNull()?.coerceIn(1, 150) ?: 23, p[2].toIntOrNull()?.coerceAtLeast(1) ?: 1) } ?: d.rings[i]
+            val unit = m["pu"]?.takeIf { it == "in" || it == "cm" } ?: d.printUnit
             return PlateSpec(
                 portrait = m["p"] == "1",
                 frame = m["f"]?.takeIf { k -> FRAMES.any { it.first == k } } ?: d.frame,
@@ -181,7 +216,19 @@ data class PlateSpec(
                 stroke = m["s"]?.toFloatOrNull()?.coerceIn(0.4f, 3f) ?: d.stroke,
                 density = m["d"]?.toIntOrNull()?.coerceIn(0, 6) ?: d.density,
                 small = m["sm"] == "1",
-                rings = List(3) { ring(it) })
+                rings = List(3) { ring(it) },
+                micro = m["mr"]?.takeIf { k -> MICRO_REGIONS.any { it.first == k } } ?: d.micro,
+                microAlgo = m["ma"]?.takeIf { k -> MICRO_ALGOS.any { it.first == k } } ?: d.microAlgo,
+                microPsalm = m["mp"]?.toIntOrNull()?.coerceIn(1, 150) ?: d.microPsalm,
+                printW = m["pw"]?.toFloatOrNull()?.let { clampPrint(it, unit) } ?: d.printW,
+                printUnit = unit,
+                strict = m["st"] == "1",
+                sealMode = m["sn"]?.takeIf { k -> SEAL_MODES.any { it.first == k } } ?: d.sealMode,
+                sealLatin = m["sl"]?.let { cleanLatin(it) } ?: d.sealLatin,
+                sealKey = m["sk"]?.filter { it.isLetterOrDigit() || it == '_' || it == '-' }?.take(40) ?: d.sealKey,
+                moment = m["mo"]?.toLongOrNull()?.coerceAtLeast(0L) ?: d.moment,
+                lineOnly = m["lo"] == "1",
+                paper = m["pp"]?.takeIf { k -> PAPERS.any { it.first == k } } ?: d.paper)
         }
     }
 }

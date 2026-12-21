@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.draw.drawWithCache
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
@@ -92,7 +93,7 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
             Text("Night colours (used from sunset to sunrise, the night planetary hours)", fontSize = 13.sp)
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 FilterChip(Settings.nightPack.isBlank(), { Settings.putString(ctx, "night_pack", ""); changed() }, { Text("Same as day") }, Modifier.padding(end = 4.dp))
-                ThemePacks.ALL.forEach { pk -> FilterChip(Settings.nightPack == pk.key, { Settings.putString(ctx, "night_pack", pk.key); changed() }, { Text(pk.label) }, Modifier.padding(end = 4.dp)) } }
+                (ThemePacks.ALL + SacredThemes.ALL).forEach { pk -> FilterChip(Settings.nightPack == pk.key, { Settings.putString(ctx, "night_pack", pk.key); changed() }, { Text(pk.label) }, Modifier.padding(end = 4.dp)) } }
         }
         Section("Your birth data") {
             Text("Used for your natal chart, transits, profections, time lords and talismans for your chart. Stored only in this app on this phone; it is not in the app's code and is excluded from cloud backup.", fontSize = 12.sp, color = Dim)
@@ -207,6 +208,21 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
                 androidx.compose.foundation.layout.FlowRow { OrnamentDensity.values().forEach { lv ->
                     FilterChip(level == lv, { Decor.setDensity(ctx, lv); changed() }, { Text(lv.label) }, Modifier.padding(2.dp), enabled = decoNow) } }
                 Text(level.note, fontSize = 12.sp, color = Dim) }
+            // 21 Dec 2026: illuminated reader, background field and the reading switch (Illumination.kt)
+            run { val ill = illuminatedPages(); val decoNow = decorOn()
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(ill, { ReaderArt.setIlluminated(ctx, it); changed() }, enabled = decoNow)
+                    Text("  Illuminated pages", fontSize = 13.sp) }
+                Text("Long texts (hymns, psalms, a rite's purpose and words, a practice's purpose) are set as manuscript pages: a vermilion heading with a flourish, a decorated initial, line-fillers, a border telling the text's own correspondences with a legend, and a tailpiece. " +
+                    if (ReaderArt.illuminatedChoice == null) "Now following the density: on at Rich and Maximal." else "Set by you; the density no longer decides.", fontSize = 12.sp, color = Dim)
+                if (ReaderArt.illuminatedChoice != null) TextButton({ ReaderArt.followDensity(ctx); changed() }) { Text("Follow the density again") }
+                Text("Background", Modifier.padding(top = 8.dp), fontSize = 13.sp)
+                val bf = backgroundField()
+                androidx.compose.foundation.layout.FlowRow { ReaderArt.FIELDS.forEach { (k, l) ->
+                    FilterChip(bf == k, { ReaderArt.setField(ctx, k); changed() }, { Text(l) }, Modifier.padding(2.dp)) } }
+                ReaderArt.FIELD_NOTE[bf]?.let { Text(it, fontSize = 12.sp, color = Dim) }
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(reduceForReading(), { ReaderArt.setReduce(ctx, it); changed() })
+                    Text("  Reduce decoration for reading", fontSize = 13.sp) }
+                Text("Text pages stay plain (no illumination, story borders or background field under them) whatever the density.", fontSize = 12.sp, color = Dim) }
             Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { Switch(s.accentHour, { Settings.put(ctx, "accent_hour", it); changed() })
                 Text("  Headings take the planetary hour's colour", fontSize = 12.sp) }
             Section("Preview") { Text("How cards look with this material and decoration.", fontSize = 12.sp); KV("Hour", LocalCosmos.current.hour)
@@ -263,7 +279,7 @@ fun BackupSection() {
 fun themeAccent(dayRuler: String?): Color = (PLANET_COLOR[if (Settings.theme == "ruler") dayRuler else Settings.theme] ?: Gold).legibleOnPanel()
 
 /** The same hue, lightened only as far as needed to read as a heading on the pack's panels (WCAG 4.5:1). Saturn, Jupiter and Mars need it. */
-fun Color.legibleOnPanel(): Color = ThemePacks.legible(this.toArgb().toLong() and 0xFFFFFFFFL, ThemeState.pack.panel).c()
+fun Color.legibleOnPanel(): Color = SacredThemes.legibleArgb(this.toArgb().toLong() and 0xFFFFFFFFL, ThemeState.pack.panel).c()   // darkens instead on the light parchment page
 
 /** Writes a pack's colours and the look-and-feel settings that go with it. Each setting can still be changed afterwards. */
 fun applyPack(ctx: android.content.Context, p: ThemePacks.Pack) {
@@ -271,6 +287,7 @@ fun applyPack(ctx: android.content.Context, p: ThemePacks.Pack) {
     p.palette?.let { Settings.put(ctx, "palette", it) }; p.universe?.let { Settings.put(ctx, "universe", it) }
     p.titleFont?.let { Settings.put(ctx, "title_font", it) }; p.font?.let { Settings.put(ctx, "font", it) }; p.accent?.let { Settings.put(ctx, "theme", it) }
     p.material?.let { Settings.put(ctx, "material", it) }; p.ornament?.let { Settings.put(ctx, "ornament", it) }
+    ReaderArt.setField(ctx, SacredThemes.suggestedField(p) ?: "stars")   // the sacred themes bring their background field; the others the backdrop as before
     ThemeState.sync()
 }
 
@@ -281,7 +298,7 @@ fun ThemePackPicker(onChanged: () -> Unit) {
     val current = ThemeState.pack.key
     Section("Theme packs") {
         Text("A pack sets the colours, backdrop, title face and accent together. Every one of them can still be changed below afterwards.", fontSize = 12.sp, color = Dim)
-        ThemePacks.ALL.forEach { p ->
+        (ThemePacks.ALL + SacredThemes.ALL).forEach { p ->
             val on = p.key == current
             val checks = ThemePacks.audit(p)
             androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth().padding(top = 10.dp)
@@ -293,11 +310,14 @@ fun ThemePackPicker(onChanged: () -> Unit) {
                     Text("Inspiration: ${p.inspiration}.", color = p.dim.c(), fontSize = 12.sp)
                     Row(Modifier.padding(top = 6.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                         CHALDEAN.forEach { pl -> Text(GLYPH[pl] ?: "", Modifier.padding(end = 8.dp), fontSize = 16.sp, fontFamily = SymbolFont,
-                            color = ThemePacks.legible((PLANET_COLOR.getValue(pl).toArgb().toLong() and 0xFFFFFFFFL), p.panel).c()) }
+                            color = SacredThemes.legibleArgb((PLANET_COLOR.getValue(pl).toArgb().toLong() and 0xFFFFFFFFL), p.panel).c()) }
                         androidx.compose.foundation.layout.Box(Modifier.padding(start = 4.dp).size(34.dp, 16.dp).background(p.raised.c(), androidx.compose.foundation.shape.RoundedCornerShape(6.dp)))
                     }
                     Text("Contrast: text ${"%.1f".format(checks[1].ratio)}:1 · secondary ${"%.1f".format(checks[3].ratio)}:1 · headings ${"%.1f".format(checks[5].ratio)}:1  (4.5:1 is the readable minimum)",
                         color = p.dim.c(), fontSize = 12.sp)
+                    ThemeSwatch(p, Modifier.padding(top = 6.dp))
+                    if (SacredThemes.byKey(p.key) != null) SacredThemes.accents(p).let { a ->
+                        Text("Rubric ${"%.1f".format(SacredThemes.wcagContrast(a.rubric, p.panel))}:1 · lapis ${"%.1f".format(SacredThemes.wcagContrast(a.lapis, p.panel))}:1 on panels", color = p.dim.c(), fontSize = 12.sp) }
                 }
                 Row(Modifier.padding(top = 6.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     if (on) Text("In use", Modifier.padding(8.dp).semantics { contentDescription = "${p.label}: in use" }, color = p.gold.c(), fontSize = 13.sp)
@@ -317,3 +337,34 @@ private fun previewFace(k: String): androidx.compose.ui.text.font.FontFamily = a
     "pirataone" -> R.font.pirataone; "grenze" -> R.font.grenze; "noto_serif_display" -> R.font.noto_serif_display; "metamorphous" -> R.font.metamorphous
     "eagle_lake" -> R.font.eagle_lake; "fondamento" -> R.font.fondamento; "new_rocker" -> R.font.new_rocker
     "auto" -> when (AppStyle.defaultTitle) { "orbitron" -> R.font.orbitron; "im_fell" -> R.font.im_fell; else -> R.font.cinzel }; else -> R.font.cinzel }))
+
+/**
+ * A small live preview of a pack: its ground, a panel on it, a modelled-gold rule, a vermilion rubric bar, a lapis lozenge and an
+ * illuminated-initial square (lapis enamel in a gold frame with corner leaves). Colour and geometry only: nothing in it is lettering.
+ */
+@Composable
+fun ThemeSwatch(p: ThemePacks.Pack, modifier: Modifier = Modifier) {
+    val acc = SacredThemes.accents(p)
+    androidx.compose.foundation.layout.Spacer(modifier.fillMaxWidth().height(34.dp).semantics { contentDescription = "${p.label} colour preview" }.drawWithCache {
+        val u = 1.dp.toPx(); val w = size.width; val h = size.height
+        val night = p.night.c(); val panel = p.panel.c(); val raised = p.raised.c(); val gold = p.gold.c(); val rubric = acc.rubric.c(); val lapis = acc.lapis.c(); val ink = p.ink.c()
+        val pen = GoldPen(GoldRamp.of(gold, Colourway.forTheme(p.key)), 0.9f * u, 0.95f)
+        val sq = androidx.compose.ui.geometry.Rect(w * 0.06f + 3f * u, 6f * u, w * 0.06f + h - 9f * u, h - 6f * u)
+        val frame = androidx.compose.ui.graphics.Path().apply { addRect(sq) }
+        val rule = androidx.compose.ui.graphics.Path().apply { moveTo(w * 0.26f, h * 0.38f); lineTo(w * 0.62f, h * 0.38f) }
+        val leaves = androidx.compose.ui.graphics.Path()
+        for ((cx, cy, sx, sy) in listOf(listOf(sq.left, sq.top, -1f, -1f), listOf(sq.right, sq.top, 1f, -1f), listOf(sq.left, sq.bottom, -1f, 1f), listOf(sq.right, sq.bottom, 1f, 1f))) {
+            val l = 3f * u; leaves.moveTo(cx, cy); leaves.quadraticBezierTo(cx + sx * l, cy, cx + sx * l, cy + sy * l); leaves.quadraticBezierTo(cx, cy + sy * l, cx, cy); leaves.close() }
+        val loz = androidx.compose.ui.graphics.Path().apply { val cx = w * 0.86f; val cy = h / 2; val s = 5f * u; moveTo(cx, cy - s); lineTo(cx + s, cy); lineTo(cx, cy + s); lineTo(cx - s, cy); close() }
+        onDrawBehind {
+            drawRect(night)
+            drawRoundRect(panel, androidx.compose.ui.geometry.Offset(w * 0.03f, 3f * u), androidx.compose.ui.geometry.Size(w * 0.94f, h - 6f * u), androidx.compose.ui.geometry.CornerRadius(5f * u))
+            drawRect(StyleBible.LapisBlue, sq.topLeft, sq.size); pen.stroke(this, frame); pen.fill(this, leaves)
+            pen.stroke(this, rule)
+            drawRect(rubric, androidx.compose.ui.geometry.Offset(w * 0.26f, h * 0.56f), androidx.compose.ui.geometry.Size(w * 0.16f, 2.6f * u))
+            drawRect(ink.copy(alpha = 0.9f), androidx.compose.ui.geometry.Offset(w * 0.45f, h * 0.56f), androidx.compose.ui.geometry.Size(w * 0.17f, 2.6f * u))
+            drawRect(raised, androidx.compose.ui.geometry.Offset(w * 0.68f, h * 0.3f), androidx.compose.ui.geometry.Size(w * 0.1f, h * 0.4f))
+            drawPath(loz, lapis)
+        }
+    })
+}

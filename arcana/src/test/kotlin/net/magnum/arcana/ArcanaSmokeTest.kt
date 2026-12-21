@@ -316,6 +316,7 @@ class ArcanaSmokeTest {
         press("Filters"); press("Full text"); val nf = T.sections(all, net.magnum.core.RitualTaxonomy.Query(text = "jupiter", fullOnly = true)).sumOf { it.rites.size }; assertTrue(has("$nf of ${all.size} rites")); press("Full text"); press("Hide filters")
         // A04: open a rite and come back: same search, same count, same rite on screen
         val first = q.first().rites.first()
+        run { var k = 0; while (k < 12 && rule.onAllNodes(hasText(first.name) and hasClickAction()).fetchSemanticsNodes().isEmpty()) { k++; runCatching { rule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(k) }; rule.pump(3) } }   // more sections now match, so the first rite can start below the fold
         rule.onAllNodes(hasText(first.name) and hasClickAction()).onFirst().tap(); rule.pump(8); assertFalse("the rite did not open", has("$n of ${all.size} rites"))
         backButton(); assertTrue("search lost after Back", has("$n of ${all.size} rites")); assertTrue(has(first.name)); assertEquals(listOf(first.id), st.recent.take(1))
         // the app's memory is dropped (process gone): the place comes back from the phone

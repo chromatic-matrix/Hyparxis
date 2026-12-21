@@ -108,7 +108,11 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
             if (speak) Text("Steps are read in the phone's own voice. Names that carry a pronunciation note are shown, not spoken.", color = Dim, fontSize = 12.sp)
             Text("Step ${i + 1} of ${steps.size}", color = Dim, fontSize = 13.sp)
             Column(Modifier.weight(1f).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.Center) {
-                Text(step, fontSize = if (big) 34.sp else 22.sp, lineHeight = if (big) 45.sp else 31.sp, color = Ink)
+                if (illuminatedOn()) {   // illuminated reader: the step as a page, its corner medallions the day's planet (the player knows no planet of the rite)
+                    val day = LocalCosmos.current.day
+                    IlluminatedText(step, Modifier.illuminatedBorder(accent, legibleOnTheme(PLANET_COLOR[day] ?: accent), StoryKey(StoryKind.PLANET, day, "planet of the day")).padding(horizontal = 18.dp, vertical = 20.dp),
+                        accent, if (big) 34.sp else 22.sp, if (big) 45.sp else 31.sp, fontFamily = null, color = Ink)
+                } else Text(step, fontSize = if (big) 34.sp else 22.sp, lineHeight = if (big) 45.sp else 31.sp, color = Ink)
                 val g = remember(step) { net.magnum.core.StepGuide.guide(step) }
                 if (g.figure != null || g.poses.isNotEmpty() || g.says.isNotEmpty()) {
                     var open by remember(i) { mutableStateOf(false) }

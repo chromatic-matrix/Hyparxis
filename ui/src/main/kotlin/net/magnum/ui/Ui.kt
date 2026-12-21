@@ -51,7 +51,7 @@ object ThemeState {
     private val key = mutableStateOf(net.magnum.core.Settings.pack)
     /** The current planetary hour's ruler (set by the cosmos clock), for "headings take the hour's colour". */
     val hour = mutableStateOf<String?>(null)
-    val pack: ThemePacks.Pack get() = ThemePacks.byKey(key.value)
+    val pack: ThemePacks.Pack get() = SacredThemes.byKey(key.value) ?: ThemePacks.byKey(key.value)   // the four ARS SACRA themes live in ui (SacredThemes.kt)
     @Volatile private var nightCache: Pair<java.time.LocalDate, Pair<java.time.ZonedDateTime, java.time.ZonedDateTime>>? = null
     /** True during the night planetary hours (sunset to sunrise) at the chosen place. */
     fun isNight(now: java.time.ZonedDateTime = java.time.ZonedDateTime.now(net.magnum.core.Settings.current.zone)): Boolean = runCatching {
@@ -69,7 +69,7 @@ val Ink: Color get() = ThemeState.pack.ink.c()
 /** Secondary text that follows the theme (was a fixed lilac in 7 places, which vanished on the light parchment themes). */
 val Soft: Color get() = Ink.copy(alpha = 0.78f)
 /** Warnings and cautions: one red for the whole app (was 6 different reds). */
-val Warn: Color = Color(0xFFE57373)
+val Warn: Color get() = if (LightPage) Color(0xFF9B2C1F) else Color(0xFFE57373)   // a darker red on the light parchment page (7:1 on ivory)
 val Night: Color get() = ThemeState.pack.night.c()
 val Panel: Color get() = ThemeState.pack.panel.c()
 /** Raised surfaces: chips, fields, dialogs. */
@@ -87,18 +87,24 @@ fun MagnumTheme(accent: Color = Gold, content: @Composable () -> Unit) {
         labelLarge = base.labelLarge.copy(fontFamily = body), titleMedium = base.titleMedium.copy(fontFamily = body))
     val cos = rememberCosmos()
     ThemeState.sync()
-    MaterialTheme(colorScheme = darkColorScheme(primary = accent, secondary = Gold, background = if (cos.on) Color.Transparent else Night, surface = Panel,
-        onBackground = Ink, onSurface = Ink, surfaceVariant = Raised, onSurfaceVariant = Dim), typography = typo) {
+    val scheme = if (LightPage) lightColorScheme(primary = accent, secondary = Gold, background = if (cos.on) Color.Transparent else Night, surface = Panel,
+        onBackground = Ink, onSurface = Ink, surfaceVariant = Raised, onSurfaceVariant = Dim)
+        else darkColorScheme(primary = accent, secondary = Gold, background = if (cos.on) Color.Transparent else Night, surface = Panel,
+        onBackground = Ink, onSurface = Ink, surfaceVariant = Raised, onSurfaceVariant = Dim)
+    val field = backgroundField()
+    MaterialTheme(colorScheme = scheme, typography = typo) {
         val dens = androidx.compose.ui.platform.LocalDensity.current
         CompositionLocalProvider(LocalCosmos provides cos, androidx.compose.material3.LocalContentColor provides Ink,
             androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale * net.magnum.core.Settings.textScale)) {
-            Box(Modifier.fillMaxSize().background(Night)) { CosmicBackdrop(cos); content() }
+            Box(Modifier.fillMaxSize().background(Night)) {
+                when (field) { "plain" -> Unit; "lattice", "guilloche" -> BackgroundField(field); else -> CosmicBackdrop(cos) }   // Settings -> Look and feel -> Background
+                content() }
         }
     }
 }
 
 @Composable
-fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, titleColor: Color = accent, content: @Composable ColumnScope.() -> Unit) {
     val cos = LocalCosmos.current
     val shape = RoundedCornerShape(if (Settings.ornament == "deco" || Settings.ornament == "hud") 6.dp else 18.dp)
     val m = Settings.material
@@ -112,9 +118,9 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
         Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).ornament(Settings.ornament, accent).then(decoMod).padding(if (temple) AediculePadding else androidx.compose.foundation.layout.PaddingValues(16.dp))) {
-            Text(title.uppercase(), color = accent, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
+            Text(title.uppercase(), color = titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)
-            Flourish(accent, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
+            Flourish(titleColor, Modifier.padding(top = 3.dp).fillMaxWidth(0.6f), centered = false)
             Spacer(Modifier.height(8.dp)); CompositionLocalProvider(LocalPlate provides false) { content() }
         }
     }
@@ -178,7 +184,12 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
     val src = remember(shown?.id ?: id) { core.ritualSources(shown?.id ?: id) }
     val steps = rec?.optJSONArray("steps").strings()
     var playing by rememberSaveable(shown?.id) { mutableStateOf(false) }
-    Column(Modifier.fillMaxSize().background(Base)) {
+    // illuminated reader (21 Dec 2026): the rite's own planet when its name or timing names one, else the day's planet; and the Moon now
+    val illum = illuminatedOn(); val cz = LocalCosmos.current
+    val story = remember(shown?.id ?: id, cz.day, cz.moonWaxing, cz.moonLit > 0.97f) {
+        val own = StoryKeys.planet(listOf(r.name, r.timing, rec?.optString("timing") ?: "").joinToString(" "), "the rite's planet")
+        listOf(own ?: StoryKey(StoryKind.PLANET, cz.day, "planet of the day")) + StoryKeys.moment(cz).drop(1) }
+    Column(Modifier.fillMaxSize().background(Base).then(readingGround())) {
         TopBar(r.name, "${r.id} · ${r.family} · ${r.layer}", onBack = onBack)
         src.firstOrNull()?.let { Box(Modifier.padding(horizontal = 12.dp)) { SourceBadge(it.title.take(90) + (it.author?.takeIf { a -> a.isNotBlank() }?.let { a -> " ($a)" } ?: ""), it.pages.take(3).joinToString(", "), if (src.size > 1) "first of ${src.size} sources" else "", Gold) } }
         if (playing && steps.isNotEmpty()) RitualPlayer(shown?.name ?: r.name, shown?.id ?: r.id, steps.map { it.toString() }, Gold) { playing = false }
@@ -247,14 +258,17 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
                     Text("Checked dimension by dimension; gaps are queued for the audit.", fontSize = 12.sp, color = Dim) } }
             if (rec != null) {
                 Section("When") { KV("Timing", rec.optString("timing").ifBlank { shown?.timing ?: "" }); if (r.record != null) KV("Policy", r.timing) }
-                rec.optString("objective").takeIf { it.isNotBlank() }?.let { Section("Purpose") { DropCapText(it, fontFamily = null, color = Ink, fontSize = 16.sp) } }
+                rec.optString("objective").takeIf { it.isNotBlank() }?.let { Section("Purpose", titleColor = if (illum) Rubric else Gold) {
+                    if (illum) IlluminatedPage(story, Gold) { IlluminatedText(it, fontFamily = null, color = Ink, fontSize = 16.sp) } else DropCapText(it, fontFamily = null, color = Ink, fontSize = 16.sp) } }
                 val figCtx = LocalContext.current
                 val figs = remember(src) { FigureAtlas.forSources(figCtx, src.associate { it.archiveId to it.pages }, r.name) }
                 if (figs.isNotEmpty()) Section("Figures from the source") { FigureStrip(figs, Gold) }
                 Section("Prepare") { KV("Materials", rec.optString("materials")); KV("Preparation", rec.optString("preparation")); KV("Setup", rec.optString("setup")); KV("Opening", rec.optString("opening")) }
                 val words = rec.optJSONArray("words").strings()
                 val wstat = rec.optString("words_status").replace("prose via source view (in copyright)", "full prose below, from your own copy")
-                if (words.isNotEmpty()) CompositionLocalProvider(LocalPlate provides true) { Section("Words · $wstat") { androidx.compose.foundation.text.selection.SelectionContainer { Column { words.forEach { Text(it, Modifier.padding(vertical = 3.dp), fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp) } } } } }
+                if (words.isNotEmpty()) CompositionLocalProvider(LocalPlate provides true) { Section("Words · $wstat", titleColor = if (illum) Rubric else Gold) { androidx.compose.foundation.text.selection.SelectionContainer { Column { words.forEachIndexed { wi, wl ->
+                    if (illum) IlluminatedText(wl, Modifier.padding(vertical = 3.dp), fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp, initial = wi == 0)
+                    else Text(wl, Modifier.padding(vertical = 3.dp), fontFamily = FontFamily.Serif, fontSize = 16.sp, lineHeight = 23.sp) } } } } }
                 // 0.40: the rite as printed, read from the owner's own copy of each source at its cited pages
                 src.filter { it.pages.isNotEmpty() }.take(3).forEach { s0 ->
                     Folio("The full words, as printed: ${s0.title.take(60)}", Gold, initiallyOpen = rec.optString("words_status").contains("source view") || words.isEmpty(),
@@ -270,7 +284,7 @@ fun RitualDetail(core: CoreDb, id: String, onBack: () -> Unit, onOpen: ((String)
                 if (steps.isNotEmpty()) Row(Modifier.padding(horizontal = 12.dp)) {
                     androidx.compose.material3.Button({ playing = true }) { Text("Start the ritual player") }
                     TextButton({ PracticeLog.log(figCtx, r.name, r.id); PracticeLogState.reset() }) { Text("Log as done") } }
-                Section("Steps") { steps.forEachIndexed { i, s -> Text("${i + 1}. $s", Modifier.padding(vertical = 4.dp)) }; rec.optString("steps_note").takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 12.sp, color = Dim) } }
+                Section("Steps", titleColor = if (illum) Rubric else Gold) { steps.forEachIndexed { i, s -> if (illum) Text(rubricPrefix("${i + 1}. $s", Rubric), Modifier.padding(vertical = 4.dp)) else Text("${i + 1}. $s", Modifier.padding(vertical = 4.dp)) }; rec.optString("steps_note").takeIf { it.isNotBlank() }?.let { Text(it, fontSize = 12.sp, color = Dim) } }
                 rec.optString("visualization").takeIf { it.isNotBlank() }?.let { Section("Visualisation") { Text(it) } }
                 Section("Close and record") { KV("Closing", rec.optString("closing").ifBlank { if (steps.isNotEmpty()) "As in the final steps above" else "" }); KV("Follow-up", rec.optString("followup")); KV("Journal", rec.optString("journal")) }
                 Section("Alternatives and safety") { KV("Alternatives", rec.optString("alternatives")); KV("Safety and notes", rec.optString("safety")) }

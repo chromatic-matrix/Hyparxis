@@ -81,5 +81,20 @@ class PlateGeometryTest {
         assertEquals(a, PlateSpec.decode(a.encode()))
         assertEquals(PlateSpec(), PlateSpec.decode("nonsense"))
         assertEquals("div3", PlateSpec.decode("a=div3;d=99").armature); assertEquals(6, PlateSpec.decode("d=99").density)
+        // the new fields survive their code too
+        val b = a.copy(micro = "figure", microAlgo = "spiral", microPsalm = 119, printW = 36.5f, printUnit = "cm", strict = true, sealMode = "latin",
+            sealLatin = "Raphael", sealKey = "agiel", moment = 1798000000L, lineOnly = true, paper = "letter")
+        assertEquals(b, PlateSpec.decode(b.encode()))
+        assertEquals(108f, PlateSpec.decode("pw=500;pu=in").printW); assertEquals("Ra", PlateSpec.decode("sl=Ra;;ph").sealLatin)
+    }
+
+    @Test fun olderSavedCodesStillLoad() {
+        // a code saved by the composer before micrography, seals, moments and PDFs existed
+        val old = "p=0;f=knot;a=star8_3;c=kamea;pl=Venus;cw=lapis;s=1.2;d=3;sm=0;r0=kjv,91,1;r1=cont,91,1;r2=none,23,1"
+        val s = PlateSpec.decode(old)
+        assertEquals("knot", s.frame); assertEquals("star8_3", s.armature); assertEquals("Venus", s.planet); assertEquals(PlateRing("cont", 91, 1), s.rings[1])
+        val d = PlateSpec()
+        assertEquals(d.micro, s.micro); assertEquals(d.printW, s.printW); assertEquals(d.sealMode, s.sealMode); assertEquals(0L, s.moment); assertFalse(s.lineOnly); assertEquals("a4", s.paper)
+        assertEquals(s, PlateSpec.decode(s.encode()))
     }
 }

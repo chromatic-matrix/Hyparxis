@@ -102,6 +102,10 @@ object StyleBible {
     val LapisBlue = Color(0xFF20306B)
     val VoidBlack = Color(0xFF09090B)
     val Parchment = Color(0xFFE9E4D0)
+    /** Enamel red (vermilion_core / vermilion_bright) and lit lapis, for fills; text uses the theme's Rubric and LapisAccent. */
+    val Vermilion = Color(0xFF933629)
+    val VermilionBright = Color(0xFFC44F3A)
+    val LapisBright = Color(0xFF2B3E87)
 }
 
 /** The four colourways of the style bible. [pull] is how far each line's ramp is drawn toward the bible's gold from the screen's accent. */
@@ -116,9 +120,9 @@ enum class Colourway(internal val pull: Float) {
     companion object {
         /** The default colourway for a theme pack. */
         fun forTheme(key: String = ThemeState.pack.key): Colourway = when (key) {
-            "techno", "hud", "crystal" -> DIAGRAM_NOIR
+            "techno", "hud", "crystal", "noir" -> DIAGRAM_NOIR
             "void" -> MINIMAL_DISCS
-            "grimoire", "scriptorium", "emerald", "fractal", "hypersigil" -> PAINTERLY_SCENE
+            "grimoire", "scriptorium", "emerald", "fractal", "hypersigil", "parchment" -> PAINTERLY_SCENE
             else -> MAXIMAL_GOLD
         }
     }

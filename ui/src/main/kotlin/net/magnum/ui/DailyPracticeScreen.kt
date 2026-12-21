@@ -392,7 +392,8 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
     var tongue by remember { mutableStateOf(DailyPracticeStore.tongue(ctx)) }
     var readTr by remember { mutableStateOf(DailyPracticeStore.readTranslit(ctx)) }
     val it = item
-    Column(Modifier.fillMaxSize()) {
+    val illum = illuminatedOn()
+    Column(Modifier.fillMaxSize().then(readingGround())) {
         TopBar(it?.title ?: "Practice", it?.let { x -> DailyPractice.kindLabel(x.kind) + if (x.family != "unclear") " · ${x.family}" else "" }, accent, onBack)
         if (it == null) { OuroborosLoader("Opening…"); return@Column }
         val mins = DailyPractice.minutesFor(it)
@@ -427,8 +428,14 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
             } }
             if (why.isNotEmpty()) item { Section("Why this today", accent) { why.forEach { w -> Text("• $w", fontSize = 14.sp) } } }
             if (it.physical && (it.offer || it.flagged) && !(it.flagged && it.safetyLevel.isBlank() && it.safetyLoads.isBlank())) item { SafetySection(it) }
-            if (it.purpose.isNotBlank() && !it.flagged) item { DropCapText(it.purpose, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), accent, 15.sp, fontFamily = BookFont) }
-            if (it.steps.isNotEmpty()) item { Section("Steps", accent) { it.steps.forEachIndexed { i, s -> Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
+            // illuminated reader: the border tells the item's own correspondences (planet, sign, element, Moon, sephirah) in order
+            val story = StoryKeys.of(it.planets, it.sign, it.element, it.lunarPhases, it.sephirah)
+            if (it.purpose.isNotBlank() && !it.flagged) item { if (illum) IlluminatedPage(story, accent, Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
+                    IlluminatedText(it.purpose, accent = accent, fontSize = 15.sp, fontFamily = BookFont) }
+                else DropCapText(it.purpose, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), accent, 15.sp, fontFamily = BookFont) }
+            if (it.steps.isNotEmpty()) item { Section("Steps", accent, titleColor = if (illum) Rubric else accent) { it.steps.forEachIndexed { i, s ->
+                if (illum) Text(rubricPrefix("${i + 1}. $s", Rubric), fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp))
+                else Text("${i + 1}. $s", fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 3.dp)) } } }
             else if (it.withheld) item { Text("The method is withheld.", color = DpWarn, modifier = Modifier.padding(16.dp)) }
             val pics = PracticePictures.of(ctx, it.archiveId, it.page)
             if (pics.isNotEmpty()) item { Section("Pictures from the book", accent) { pics.forEach { p -> val bmp = remember(p.file) { PracticePictures.bitmap(ctx, p.file) }
@@ -439,8 +446,9 @@ fun DailyPracticeItemScreen(core: CoreDb, id: String, why: List<String>, accent:
                 Text("Show the words in", color = Soft, fontSize = 13.sp)
                 Row { DailyPractice.Tongue.values().forEach { t -> FilterChip(tongue == t, { tongue = t; DailyPracticeStore.setTongue(ctx, t) }, { Text(t.label) }, Modifier.padding(2.dp)) } }
             } }
-            DailyPractice.blocks(it, tongue).forEach { b -> item { CompositionLocalProvider(LocalPlate provides true) { Section(b.label, accent) {
-                b.lines.forEach { w -> Text(w, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 2.dp)) }
+            DailyPractice.blocks(it, tongue).forEach { b -> item { CompositionLocalProvider(LocalPlate provides true) { Section(b.label, accent, titleColor = if (illum) Rubric else accent) {
+                b.lines.forEachIndexed { li, w -> if (illum) IlluminatedText(w, Modifier.padding(vertical = 2.dp), accent, 15.sp, fontFamily = BookFont, initial = li == 0)
+                    else Text(w, fontSize = 15.sp, fontFamily = BookFont, modifier = Modifier.padding(vertical = 2.dp)) }
                 if (b.label.startsWith("Original")) Text("Kept whole, as the record gives it. The tongue is named by its letters (Hebrew letters may also write Aramaic).", color = Dim, fontSize = 12.sp)
             } } } }
             if (hasTongue && tongue == DailyPractice.Tongue.ENGLISH && it.english.isEmpty() && it.words.isEmpty() && it.englishApp.isEmpty())

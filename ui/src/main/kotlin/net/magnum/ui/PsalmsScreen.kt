@@ -50,7 +50,7 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
     var family by rememberSaveable { mutableStateOf<String?>(null) }
     var q by rememberSaveable { mutableStateOf("") }
     val uses = all
-    Column(Modifier.fillMaxSize()) {
+    Column(Modifier.fillMaxSize().then(readingGround())) {
         TopBar("Psalms", uses?.let { u -> "${u.size} uses from ${u.map { it.book }.distinct().size} books" }, accent, onBack)
         if (uses == null) { OuroborosLoader("Opening…"); return@Column }
         if (uses.isEmpty()) { EmptyEmblem(accent); Text("This build has no psalm uses yet. They come with the next build of the app's library.", Modifier.padding(16.dp), color = Dim); return@Column }
@@ -89,7 +89,10 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
                     if (byBook.isEmpty()) Text("No book in the library gives a use for this psalm" + if (!showFlagged && uses.any { it.psalm == psalm && it.flagged }) " (flagged uses are hidden)." else ".", color = Dim, fontSize = 13.sp)
                     var read by remember(psalm) { mutableStateOf(false) }
                     TextButton({ read = !read }) { Text(if (read) "Hide the psalm" else "Read Psalm $psalm in full") }
-                    if (read) Psalter.get(ctx, psalm)?.let { Column(if (!decorOn()) Modifier else if (ornamentDensity() == OrnamentDensity.MAXIMAL) Modifier.aediculeFrame(accent, 12.dp).padding(AediculePadding) else Modifier.plateFrame(accent, 12.dp).padding(14.dp)) { PsalmText(it, showHebrew = false) } }
+                    // illuminated reader: the psalm as a manuscript page, its border from the day's planet and the Moon (a psalm carries no planet of its own here)
+                    val cz = LocalCosmos.current; val illumP = illuminatedOn()
+                    if (read && illumP) Psalter.get(ctx, psalm)?.let { IlluminatedPage(StoryKeys.moment(cz), accent, tailpiece = 2) { CompositionLocalProvider(LocalIlluminated provides true) { PsalmText(it, showHebrew = false) } } }
+                    else if (read) Psalter.get(ctx, psalm)?.let { Column(if (!decorOn()) Modifier else if (ornamentDensity() == OrnamentDensity.MAXIMAL) Modifier.aediculeFrame(accent, 12.dp).padding(AediculePadding) else Modifier.plateFrame(accent, 12.dp).padding(14.dp)) { PsalmText(it, showHebrew = false) } }
                 } }
                 byBook.forEach { (book, l) -> item(key = "b$psalm$book") {
                     Section(book, accent) {
@@ -121,7 +124,9 @@ private fun PsalmPicker(psalm: Int, accent: Color, onPick: (Int) -> Unit) {
         }
         if (greek) txt.toIntOrNull()?.takeIf { it in 1..150 }?.let { n -> val h = PsalmFinder.hebrewOf(n)
             Text("Greek/Latin $n is Hebrew/KJV ${h.joinToString(" and ")}" + if (h.size > 1) " (shown: ${h.first()})" else "", fontSize = 12.sp, color = accent) }
-        Text("Psalm $psalm", color = accent, fontFamily = TitleFont, fontSize = 22.sp, modifier = Modifier.padding(top = 8.dp))
+        val illum = illuminatedOn()
+        Text("Psalm $psalm", color = if (illum) Rubric else accent, fontFamily = TitleFont, fontSize = 22.sp, modifier = Modifier.padding(top = 8.dp))
+        if (illum) Flourish(Rubric, Modifier.fillMaxWidth(0.5f).padding(top = 2.dp), centered = false)
     }
 }
 

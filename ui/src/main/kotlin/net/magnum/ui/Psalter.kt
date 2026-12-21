@@ -49,7 +49,9 @@ fun PsalmText(p: Psalm, showHebrew: Boolean = true) {
             Text("${i + 1} " + (if (accents) v else Psalter.plain(v)), Modifier.fillMaxWidth().padding(vertical = 3.dp), fontSize = 20.sp, lineHeight = 32.sp, color = Ink,
                 style = LocalTextStyle.current.copy(textDirection = TextDirection.Rtl, textAlign = TextAlign.Start)) } }
     }
-    p.kjv.forEachIndexed { i, v -> Row(Modifier.padding(vertical = 3.dp)) { Text("${i + 1}", color = Gold, fontSize = 12.sp, modifier = Modifier.width(26.dp)); Text(v, fontSize = 16.sp, lineHeight = 24.sp, fontFamily = BookFont, color = Ink) } }
+    val illum = LocalIlluminated.current   // inside an illuminated page: rubric verse numbers in the margin, the first verse's initial, line-fillers
+    p.kjv.forEachIndexed { i, v -> Row(Modifier.padding(vertical = 3.dp)) { Text("${i + 1}", color = if (illum) Rubric else Gold, fontSize = 12.sp, modifier = Modifier.width(26.dp))
+        if (illum) IlluminatedText(v, fontSize = 16.sp, lineHeight = 24.sp, fontFamily = BookFont, color = Ink, initial = i == 0) else Text(v, fontSize = 16.sp, lineHeight = 24.sp, fontFamily = BookFont, color = Ink) } }
     Text(Psalter.source, fontSize = 12.sp, color = Dim, modifier = Modifier.padding(top = 6.dp))
 }
 

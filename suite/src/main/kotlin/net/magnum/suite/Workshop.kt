@@ -90,6 +90,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("telesmatic", "Telesmatic images", "Angelic figures built letter by letter from a Hebrew name", 5, "א"),
     Tool("amulets", "Amulets", "Planetary amulets and phylacteries from the books", 8, "♀"),
     Tool("plate", "Sacred plate composer", "Frame, exact geometry, planetary square and psalm rings, saved as an image", 12, "✡"),
+    Tool("arssacra", "Ars Sacra", "Symbols, decans in rival sources, Tree colours and the 72 triads from your lab", 11, "❖"),
     Tool("cube", "Cube of Space", "The Hebrew letters on faces, edges and centre", 4, "◇"),
     Tool("recite", "Recitation", "Prayers, calls and hymns read aloud, with counters", 9, "☽"),
     Tool("audio", "Audio studio", "Tones, drones and planetary chords", 7, "♪"),
@@ -128,6 +129,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "telesmatic" -> TelesmaticScreen(Gold, back)
             "amulets" -> AmuletsScreen(Gold, back)
             "plate" -> PlateComposerScreen(back)
+            "arssacra" -> ArsSacraScreen(back)
             "cube" -> CubeOfSpaceScreen(Gold, back)
             "recite" -> RecitationScreen(Gold, back)
             "audio" -> AudioStudioScreen(Gold, back)
