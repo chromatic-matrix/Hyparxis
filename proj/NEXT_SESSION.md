@@ -1,3 +1,11 @@
+# STATE, 22 December 2026, night: Hyparxis 1.15.0-beta shipped (tag v1.15)
+- New: FlowArt.kt (pictures and films from packs, Living Pictures, 21 Visual Palaces), packs accept `film/*.mp4|webm`, seven more books (374 in all).
+- Checks: FlowArtTest and BookPackTest passed, release build, dex, 16 KB and signature checks passed. Not run: the full test suite; nothing checked on the phone.
+- Audit of his Flow folder: FLOW_INTAKE_AUDIT_2026-12-22.md. Cards not installed (72 of 78 changed). Do not write prompts that repaint a living painter's cards more closely; offer an original deck instead.
+- Waiting for him: 13 book reviews (6 + 7), whether the four cloth photos are his, what to do about the deck.
+- Next: when he says the Flow folder is ready, run intake_art.py, look at every picture, flow_pack.py. Then Summa Sacre Magice and the next first-subject books.
+- Work only on his message; no automatic continuation.
+
 # Next session (written 22 Dec 2026, after 1.14.0-beta)
 
 - Shipped 1.14: kinds Theory, Worked rules and Chapter by chapter in "In your books"; 31 more books in the database; several packs at once, from the phone or Google Drive; packs can now bring books (`core/BookPacks.kt`, `tools/make_book_pack.py`).

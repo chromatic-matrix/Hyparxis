@@ -64,6 +64,7 @@ fun IChingScreen(core: CoreDb, onBack: () -> Unit) {
             val p = IChing.primary(v); val r = IChing.relating(v); val ch = IChing.changing(v)
             val n1 = byPair[p]; val n2 = if (ch.isEmpty()) null else byPair[r]
             item { HexFigure(v) }
+            if (n1 != null) item { net.magnum.ui.FlowPicture("hexagram__%02d".format(n1)) }
             item { Section(if (n1 != null) "${IChing.glyph(n1)}  $n1. ${field(n1, "Wade-Giles & Pinyin)")}" else "Hexagram not found") {
                 if (n1 != null) { KV("Meaning", field(n1, "Literal Meaning in English")); KV("Other meanings", field(n1, "Other Meanings"))
                     KV("Trigrams", "${p.first} above ${p.second}") }

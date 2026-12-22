@@ -9,7 +9,9 @@ from PIL import Image
 SETS = {'decan', 'mansion', 'planet', 'trump', 'hall', 'scarab', 'muse', 'frame', 'icon', 'star', 'god', 'angel', 'sephirah', 'talisman', 'amulet', 'misc',
         # the sets of the Flow library (tools/flow/gen_flow.py, 22 Dec 2026)
         'identity', 'door', 'tile', 'ui', 'state', 'practice', 'implement', 'palace', 'hour', 'sign', 'house', 'phase', 'spirit', 'genius', 'hymn', 'hekate', 'meso', 'path', 'card',
-        'trigram', 'hexagram', 'geomancy', 'rune', 'alchemy', 'plant', 'stone', 'architecture', 'psalm', 'cover', 'letter', 'texture', 'loop', 'film', 'sound', 'own'}
+        'trigram', 'hexagram', 'geomancy', 'rune', 'alchemy', 'plant', 'stone', 'architecture', 'psalm', 'cover', 'letter', 'texture', 'loop', 'film', 'sound', 'own',
+        # the sets of the master prompt (tools/flow/more.py)
+        'aethyr', 'allegory', 'altar', 'beast', 'border', 'building', 'candle', 'cloth', 'constellation', 'cosmos', 'dream', 'elemental', 'enochian', 'geometry', 'incense', 'jewel', 'kemet', 'light', 'line', 'magus', 'movement', 'placement', 'qliphoth', 'seal', 'season', 'still', 'texts', 'tool', 'uipart'}
 ALPHA = {'ui', 'implement'}          # the app lays these over other things, so they need a transparent background
 NAME = re.compile(r'^([a-z]+)__([a-z0-9-]+)__([a-z0-9-]+)\.(png|jpe?g|webp|svg|mp4|webm|gif|wav|mp3|m4a)$')
 MAGIC = {'mp4': (4, b'ftyp'), 'm4a': (4, b'ftyp'), 'webm': (0, b'\x1aE\xdf\xa3'), 'gif': (0, b'GIF8'), 'wav': (0, b'RIFF')}

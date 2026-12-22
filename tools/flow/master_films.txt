@@ -1,0 +1,19 @@
+
+
+=====================================================================
+PART 3. THE FILMS
+{FILMS} films in {FBATCHES} film batches. 10 credits each on Veo 3.1 Lite.
+=====================================================================
+
+HOW FILMS WORK
+1. Every film starts from a finished picture of this project. Make that picture first; pictures cost no credits. If it does not exist yet, stop and say which one is missing. Never film without it.
+2. Model: Veo 3.1 Lite, frames mode. Put the named first picture in as first frame. If a last picture is named, put it in as last frame. "The same one" means the same picture in both places: that makes the film repeat without a seam.
+3. One film for each numbered item, one try each. Name it with the file name given.
+4. The first time, make only films 1, 2 and 3 of FILM BATCH 01, then stop and write: "Three test films ready, 30 credits used. Say next." After that make one film batch at a time and stop, naming the credits used and the credits left.
+5. Never spend credits on a retake without being told "again" and the number.
+
+RULES FOR EVERY FILM
+Animate only what the three numbered moments say, in that order, spread evenly over the length. Movement is slow, natural and has weight. One continuous shot, no cut. Everything else stays exactly as in the picture: architecture, objects, faces, ornament, colour, light and crop. "Locked" means no pan, tilt, zoom, focus change or shake. Nothing enters or leaves unless the film says so. No people or hands unless named, no writing or signs, no added objects, no morphing, no flicker, no flash, no lens flare, no floating particles. Sound "none" means silence. No speech and no music in any film.
+
+SPENDING 1,050 CREDITS
+Film batches of the first group ({W1} films) and the second group ({W2} films) come first. Keep 200 credits for 20 retakes. What is left goes to the third group ({W3} films); finish that group with the free daily credits.

@@ -132,6 +132,8 @@ val PRACTICE_TOOLS = listOf(
     Tool("habits", "Habits", "The thirteen daily practices, streaks, 90-day map and analytics", 9, "✓"),
     Tool("counter", "Counter", "Mantras, names and affirmations, with a goal and haptic rounds", 8, "◎"),
     Tool("palace", "Memory palace", "The method of loci: rooms, items, images and a recall walk", 4, "⌂"),
+    Tool("visualpalaces", "Visual memory palaces", "Twenty-one painted places to walk, five landmarks each, with your own things to remember", 9, "⌂"),
+    Tool("living", "Living pictures", "Flames, water, smoke and halls to gaze into, full screen, with a timer", 8, "◉"),
     Tool("findhour", "Find an hour", "The next hours of any planet, and a study timer", 7, "⌛"),
     Tool("timeline", "Timeline", "Elections, lunations, ingresses and stations ahead", 6, "⟿"),
     Tool("graph", "Correspondence graph", "Where the planets' tables share a word; copy as outline or mind map", 7, "✶"),
@@ -177,6 +179,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "portae" -> PortaeScreen(net.magnum.core.CoreDb.get(act), Gold, back)
             "habits" -> HabitsScreen(Gold, back)
             "counter" -> CounterScreen(Gold, onBack = back)
+            "visualpalaces" -> net.magnum.ui.VisualPalacesScreen(Gold, back)
+            "living" -> net.magnum.ui.LivingPicturesScreen(Gold, back)
             "palace" -> PalaceScreen(net.magnum.core.CoreDb.get(act), Gold, back)
             "findhour" -> HourFinderScreen(Gold, back)
             "timeline" -> TimelineScreen(Gold, back)

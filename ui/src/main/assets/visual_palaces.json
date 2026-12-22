@@ -1,0 +1,275 @@
+[
+{
+"key": "akashic-library",
+"title": "The Akashic Library",
+"tradition": "invented, no single culture",
+"plan": "a cylindrical library cut into deep blue crystal, seven ring galleries climbing out of sight around an open shaft",
+"places": [
+"a reading desk of pale stone",
+"a spiral stair of clear quartz",
+"a hanging lamp like a cage of gold wire",
+"a niche holding one closed white book",
+"a round pool that mirrors the galleries"
+]
+},
+{
+"key": "halls-of-amenti",
+"title": "The Halls of Amenti",
+"tradition": "ancient Egyptian",
+"plan": "a long underground temple of polished black granite with twelve square bays, its pillars sheathed in electrum lotus reliefs, a star-painted ceiling, a shallow water channel down the middle",
+"places": [
+"a pair of seated jackals in basalt",
+"a great balance with empty pans",
+"a still black pool",
+"a row of twelve unlit bronze lamps",
+"a tall sealed door of electrum"
+]
+},
+{
+"key": "hall-of-records",
+"title": "The Hall of Records",
+"tradition": "ancient Egyptian",
+"plan": "a square limestone chamber lined from floor to ceiling with small cubic niches, a stepped ceiling narrowing overhead",
+"places": [
+"a scribe’s mat and palette",
+"a tall cedar ladder",
+"a stone chest with bronze corners",
+"a papyrus-bundle column",
+"a window slit throwing a line of sun"
+]
+},
+{
+"key": "temple-of-thoth",
+"title": "The Temple of Djehuti",
+"tradition": "ancient Egyptian",
+"plan": "a moonlit court of lotus columns around a sanctuary, ibises standing in shallow water",
+"places": [
+"a seated baboon in quartzite",
+"an ibis perch of gilded wood",
+"a water clock dripping between two bowls",
+"a reed bed",
+"a silver crescent and disc on a tall standard"
+]
+},
+{
+"key": "palace-of-the-muses",
+"title": "The Palace of the Nine Muses",
+"tradition": "classical Greek",
+"plan": "a round white marble hall with nine tall arches, each opening on a different sky",
+"places": [
+"a lyre on a tripod",
+"a heap of theatre masks",
+"a celestial globe in bronze",
+"a blank scroll on a couch",
+"a central spring rising through a marble basin"
+]
+},
+{
+"key": "zodiacal-chambers",
+"title": "The Twelve Zodiacal Chambers",
+"tradition": "late antique Hellenistic",
+"plan": "a twelve-sided hall of alternating porphyry and green marble, twelve bronze doors around one round floor",
+"places": [
+"a ram’s fleece of gold on a stand",
+"a lion couchant in yellow jasper",
+"a pair of empty scales",
+"a goat-fish fountain",
+"an oculus in the dome"
+]
+},
+{
+"key": "elemental-realms",
+"title": "The Four Elemental Realms",
+"tradition": "invented, no single culture",
+"plan": "four great doorless arches at the ends of a cross-shaped platform, each arch opening on its own weather",
+"places": [
+"a bowl of living fire on a basalt pillar",
+"a silver bell in moving wind",
+"a green glass basin brimming over",
+"a cube of black earth with one sprout",
+"a white disc where the arms cross"
+]
+},
+{
+"key": "chamber-of-quintessence",
+"title": "The Chamber of Quintessence",
+"tradition": "invented, no single culture",
+"plan": "a perfectly spherical room of mother-of-pearl, entered by a thin bridge to a floating disc",
+"places": [
+"the bridge itself, a single plank of white wood",
+"a glass egg on a stem",
+"five rods of different metals standing in a ring",
+"a thread of light hanging from above",
+"a black mirror lying flat"
+]
+},
+{
+"key": "alchemical-laboratory",
+"title": "The Alchemical Laboratory",
+"tradition": "Northern Renaissance Europe",
+"plan": "a vaulted brick workshop with a tower furnace, a long scarred oak bench and one leaded window",
+"places": [
+"the brick athanor with a banked fire",
+"a tall pelican flask of green glass",
+"a shelf of stoppered jars",
+"a bellows on a hook",
+"a mortar of grey stone"
+]
+},
+{
+"key": "hermetic-library",
+"title": "The Hermetic Library",
+"tradition": "Italian Renaissance",
+"plan": "a long barrel-vaulted reading room in walnut and gold, a double row of sloping desks",
+"places": [
+"a bronze armillary sphere",
+"a revolving book wheel",
+"a small fountain in a niche",
+"a globe under a linen cloth",
+"a door disguised as a bookcase"
+]
+},
+{
+"key": "temple-of-languages",
+"title": "The Temple of Sacred Languages",
+"tradition": "invented, no single culture",
+"plan": "an octagonal temple whose eight walls are smooth blank slabs of eight different stones",
+"places": [
+"a tuning fork taller than a person",
+"a stylus rack",
+"a still tray of sand",
+"a hanging bronze sheet",
+"a speaking tube of carved horn"
+]
+},
+{
+"key": "hall-of-geometry",
+"title": "The Hall of Sacred Geometry",
+"tradition": "medieval Islamic and Gothic craft, kept apart by wall",
+"plan": "a bare white hall where the five regular solids stand as large sculptures on a pale floor",
+"places": [
+"a crystal tetrahedron",
+"a dark stone cube",
+"a hanging bronze octahedron",
+"a cedar icosahedron",
+"a gold-ribbed dodecahedron at the centre"
+]
+},
+{
+"key": "celestial-observatory",
+"title": "The Celestial Observatory",
+"tradition": "Timurid and early modern observatories",
+"plan": "a round tower with a slotted copper dome, a great stone meridian arc sunk into the floor",
+"places": [
+"the meridian arc with its stair",
+"a brass quadrant on the wall",
+"a folding observer’s chair",
+"a chest of rolled star charts",
+"the open slot of the dome"
+]
+},
+{
+"key": "chamber-of-names",
+"title": "The Chamber of Divine Names",
+"tradition": "invented, no figure and no script",
+"plan": "a small cubic room of white onyx lit from behind, its walls completely empty",
+"places": [
+"a seven-branched rail of unlit wicks",
+"a folded white cloth",
+"a bowl of clear oil",
+"a threshold strip of beaten gold",
+"an empty niche at eye height"
+]
+},
+{
+"key": "angelic-archives",
+"title": "The Angelic Archives",
+"tradition": "Byzantine and Romanesque",
+"plan": "a high narrow nave of gold mosaic whose side aisles are stacked with sealed white jars",
+"places": [
+"a pair of folded stone wings",
+"a tall ladder on a rail",
+"a brass handbell",
+"a table of white candles",
+"a round window of pale glass"
+]
+},
+{
+"key": "egyptian-mysteries",
+"title": "The Egyptian Mystery Temple",
+"tradition": "ancient Egyptian, New Kingdom",
+"plan": "a hypostyle hall of painted papyrus columns leading to a dark granite shrine",
+"places": [
+"a pylon gate with four flag masts",
+"an offering table with lotus and bread",
+"a sacred barque on poles",
+"a lion-headed statue in shadow",
+"the open shrine with folding gold doors"
+]
+},
+{
+"key": "greek-mysteries",
+"title": "The Greek Mystery Temple",
+"tradition": "classical Greek",
+"plan": "a square hall like a dark forest of columns with stepped seats on every side and one small inner house",
+"places": [
+"a basket under a cloth",
+"a torch in a stone socket",
+"a well with a worn rim",
+"a sheaf of cut wheat",
+"the inner house with one bright doorway"
+]
+},
+{
+"key": "temple-of-correspondences",
+"title": "The Temple of Correspondences",
+"tradition": "invented, no single culture",
+"plan": "a seven-tiered round tower seen from inside, each tier faced in a different metal, joined by silver threads that cross the open centre",
+"places": [
+"a loom strung with seven colours",
+"a drawer cabinet of gems",
+"a garden trough of seven plants",
+"a wall of seven bells",
+"a glass chain running from top to bottom"
+]
+},
+{
+"key": "infinite-library",
+"title": "The Infinite Library",
+"tradition": "invented, no single culture",
+"plan": "identical hexagonal rooms of dark wood opening one into another without end, joined by narrow bridges over a shaft",
+"places": [
+"a hexagonal table with one green lamp",
+"a missing shelf with a sleeping cat",
+"a bridge with a broken rail",
+"a clock without hands",
+"a window onto falling snow"
+]
+},
+{
+"key": "sacred-garden",
+"title": "The Sacred Garden",
+"tradition": "Persian walled garden",
+"plan": "a walled garden in four quarters with water channels, cypresses and a tiled pavilion",
+"places": [
+"a pomegranate tree in fruit",
+"a tiled star-shaped pool",
+"a peacock on a wall",
+"a beehive of woven straw",
+"the pavilion with a rug and a closed book"
+]
+},
+{
+"key": "gold-hypercube",
+"title": "The Gold-Lined Hypercube",
+"tradition": "invented, no single culture",
+"plan": "a vast gold-lined cube holding a smaller cube whose corners are joined to it by gold beams, every face a coffered wall",
+"places": [
+"a stepped pyramid rising from the lower face",
+"a tall gold staff standing upright",
+"a solar orb at the exact centre",
+"a doorway in the ceiling that is also a floor",
+"one plain grey stone"
+]
+}
+]

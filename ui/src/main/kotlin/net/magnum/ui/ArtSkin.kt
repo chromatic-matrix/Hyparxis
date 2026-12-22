@@ -396,13 +396,18 @@ fun AreaBackdrop(areaKey: String, modifier: Modifier = Modifier) {
     val on = artSkinOn()
     // the light "Illuminated parchment" theme: its page is the painted parchment, not a dark painting
     if (on && LightPage && ParchmentGround(modifier)) return
-    val a = if (on) ArtSkin.backdropFor(areaKey) else null
+    // a hall made in Flow for this tab, by day or by night, and its film when moving backgrounds are on; only while the tab's backdrop is on Auto
+    val ctx = LocalContext.current; val night = remember { java.time.LocalTime.now().hour.let { it < 7 || it >= 18 } }
+    val hall = if (on && ArtSkin.backdropSetting(areaKey) == "auto") paintedIndex()?.let { ix -> FlowArt.find(ix, "hall__$areaKey-${if (night) "night" else "day"}") ?: FlowArt.find(ix, "hall__$areaKey") } else null
+    val film = remember(areaKey, night, Packs.generation.intValue, hall?.key) { if (hall != null && FlowArt.moving(ctx)) FlowArt.film(ctx, "loop__hall-$areaKey${if (night) "" else "-day"}") else null }
+    val a = hall?.let { ArtAsset(it.key, it.path, it.credit(""), scrim = 0.45f, w = it.w, h = it.h) } ?: if (on) ArtSkin.backdropFor(areaKey) else null
     var size by remember { mutableStateOf(IntSize.Zero) }
     val img by rememberArtImage(if (size.width > 0) a?.path else null, size.width, size.height)
     if (a == null) return
     val dim = if (reduceForReading()) 0.25f else 0f
     Box(modifier.fillMaxSize().onSizeChanged { size = it }) {
         val bmp = img ?: return@Box
+        if (film != null) { FilmView(film, Modifier.fillMaxSize()); Box(Modifier.fillMaxSize().background(VoidColor.copy(alpha = (0.45f + dim).coerceAtMost(0.95f)))); return@Box }
         Box(Modifier.fillMaxSize().drawWithCache {
             val w = this.size.width.roundToInt().coerceAtLeast(1); val h = this.size.height.roundToInt().coerceAtLeast(1)
             val src = ArtMath.coverRect(bmp.width, bmp.height, w, h)

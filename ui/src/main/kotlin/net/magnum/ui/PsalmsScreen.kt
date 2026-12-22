@@ -81,6 +81,7 @@ fun PsalmsScreen(accent: Color = Gold, startPsalm: Int? = null, onPractice: (Str
                 }
             } else {
                 item { PsalmPicker(psalm, accent) { psalm = it } }
+                item { FlowPicture("psalm__%03d".format(psalm), height = 180.dp) }
                 val byBook = PsalmFinder.forPsalm(vis, psalm)
                 item { Column(Modifier.padding(horizontal = 16.dp)) {
                     Text(PsalmFinder.numberingNote(psalm), fontSize = 13.sp, color = Soft, modifier = Modifier.padding(vertical = 4.dp))

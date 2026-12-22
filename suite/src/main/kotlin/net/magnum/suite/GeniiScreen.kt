@@ -209,6 +209,7 @@ private fun GnDetail(b: Genii.Book, n: Int, open: (Int) -> Unit) {
     val g = b.byNumber(n) ?: run { BtEmpty("No genius #$n."); return }
     val pair = remember(n) { runCatching { The144.byNumber(ctx, n) }.getOrNull() }
     LazyColumn(Modifier.fillMaxSize()) {
+        item { net.magnum.ui.FlowPicture("genius__%02d".format(n), height = 340.dp) }
         item { Section("#${g.n} ${g.heading}  ·  p. ${g.page}") {
             BtField("Name as printed (Roman-letter heading)", g.heading)
             BtField("Pronunciation as printed", g.pronunciation)

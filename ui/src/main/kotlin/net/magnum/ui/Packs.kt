@@ -35,7 +35,7 @@ import java.io.InputStream
  */
 object Packs {
     class Info(val id: String, val title: String, val version: String, val about: String, val files: Int, val bytes: Long, val date: String)
-    private val NAME = Regex("(art_hi|art|data)/[A-Za-z0-9_][A-Za-z0-9_./-]*\\.(webp|png|jpg|jpeg|json)")
+    private val NAME = Regex("(art_hi|art|data)/[A-Za-z0-9_][A-Za-z0-9_./-]*\\.(webp|png|jpg|jpeg|json)|film/[A-Za-z0-9_][A-Za-z0-9_-]*\\.(mp4|webm)")
     /** True for a zip entry the app will take. */
     fun accepts(name: String): Boolean = NAME.matches(name) && !name.contains("..") && !name.contains("//")
     fun root(ctx: Context) = File(ctx.filesDir, "overlay")

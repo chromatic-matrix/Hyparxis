@@ -61,6 +61,7 @@ fun GoetiaSpirit(core: CoreDb, n: Int, onBack: () -> Unit, onEntity: (String) ->
     val checks = remember(n) { sealChecks(s[3]) }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("$n. ${s[1].substringBefore(",")}", s[1].substringAfter(", ", "").ifBlank { "Goetia" }, onBack = onBack) }
+        item { net.magnum.ui.FlowPicture("spirit__%02d".format(n), height = 340.dp) }
         item { LazyRow(Modifier.padding(8.dp)) { items(seals.size) { i -> val (f, pg) = seals[i]
             Column(Modifier.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.background(Paper, RoundedCornerShape(50)).padding(6.dp)) { CardImage(f, false, 230.dp, 1) }

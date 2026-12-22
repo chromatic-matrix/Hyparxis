@@ -1,5 +1,13 @@
 # Google Flow system, 22 December 2026
 
+**Main route since the evening of 22 December: one text file, `Hyparxis_Flow_MASTER_PROMPT.txt`** (the owner finds the page too complicated). 2,666 pictures in 134 batches of 20, 108 films in 7 batches, 33 music pieces. Waves one and two of the films cost 650 credits; 200 more are kept for retakes. Built by `tools/flow/gen_master.py` from `more.py`, `films.py` and the texts beside them. Untested inside Flow itself.
+
+Accepted files become an app pack with `tools/flow_pack.py`. In 1.15 these appear in place: tab backgrounds and loops, palaces, spirits, genii, runes, hexagrams, psalms, tool tiles. Films need 1.15.
+
+Three films were tested on Veo 3.1 Lite: a candle loop that ends on its first frame, a gate that failed, and the same gate working once the last frame was plain light.
+
+## Older record
+
 The working copy is the artifact "Hyparxis Flow prompt library": https://claude.ai/artifact/BzFbzpJVKziytm8Vy6gzmn. Source: `tools/flow/`. Text copies are in Drive, "Hyparxis project (main storage)".
 
 | Asked for | Where |

@@ -32,6 +32,24 @@ At about 800 pages a round, the books to read in full take about 59 rounds. The 
 
 Until the owner answers, all six are in version 1.14 marked with their book and page.
 
+## Second round, 22 December: seven books, 601 pages (in version 1.15)
+
+| Book | Pages | Suggestion | Best thing | Main weakness |
+|---|---|---|---|---|
+| Ars Geomantica | 69 | use all | full casting method with a worked example; elemental talisman rite | 1st Witness figure is wrong on p. 29; Earth talisman picture missing |
+| Ars Salomonis | 95 | use all | all 44 pentacles; evocation with licence to depart | Hebrew not transcribed; hexagram chart broken pp. 88-89; check against Mathers |
+| Modern Grimoire of Renaissance Magic (Rufus Opus) | 65 | use parts | why conjuration works (8-19); altar layout (57-62) | Books 2-3 missing, so few complete rites |
+| The Magic of the Sword of Moses (Roth) | 198 | use all | complete three-day rite with vocalised names (95-106); about 60 operations | pronunciation method never explained; Hebrew blocks need checking before use |
+| Clavis Arcana Magica (Hockley) | 59 | use parts | complete crystal method with dismissal (12-15) | unfinished; the text itself calls most experiments evil |
+| Clavis Inferni (Skinner and Rankine) | 84 | use all, labelled coercive | full Latin sequence from calling to licence (53-72) | no circle, day or preparation; Latin came from OCR |
+| Manipulation Through Astral Correspondences | 31 | use parts | letter-to-image rules with four colour scales (3-15) | sigil method promised but never given |
+
+Together: 1,895 entries and 140 rites, 46 of them flagged. Reading usage: about 943,000 tokens.
+
+Left after this round: 236 books to read in full, about 46,283 pages; the parts list is unchanged (202 books, 36,494 pages).
+
+Add to the missing-books list: Rufus Opus, Books 2 and 3.
+
 ## Next books
 
-Solomonic and spirits first: Ars Geomantica (69 pages), Ars Salomonis (95), Clavis Arcana Magica (59), Manipulation Through Astral Correspondences (31, scan), Rufus Opus's Modern Grimoire of Renaissance Magic (65), Summa Sacre Magice (237), Clavis Inferni (84). Then the Sword of Moses (198). Total 838 pages.
+Summa Sacre Magice (237 pages, a scan that must be read from page images) first, then the next titles in the "Solomonic and spirits" list up to about 800 pages.

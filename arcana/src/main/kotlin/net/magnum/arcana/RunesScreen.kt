@@ -113,6 +113,7 @@ fun RunesScreen(core: CoreDb, onBack: () -> Unit) {
                 } else {
                 item { RuneWheel(sel) { sel = it } }
                 sel?.let { i -> val r = Runes.FUTHARK[i]; val (sk, th) = runeRows(core, r)
+                    item { net.magnum.ui.FlowPicture("rune__" + r.name.lowercase().filter { it in 'a'..'z' }) }
                     item { Section("${r.n}. ${r.name}  ${r.glyph}") {
                         KV("Aett", "${Runes.AETTIR[r.aett]}, rune ${r.inAett} of 8"); KV("Sound", r.sound); KV("Unicode", "U+%04X RUNIC LETTER %s".format(r.glyph.codePointAt(0), r.unicodeName))
                     } }
