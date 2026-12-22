@@ -21,10 +21,10 @@ object MinedLibrary {
     data class Stats(val items: Int, val books: Int, val byKind: Map<String, Int>, val flagged: Int)
 
     /** The kinds, in the order the screens list them. */
-    val KINDS = listOf("correspondence", "name", "timing", "table", "materia", "disagreement", "source_text")
+    val KINDS = listOf("theory", "correspondence", "name", "timing", "rule", "table", "materia", "disagreement", "source_text", "chapter")
     fun kindLabel(k: String): String = when (k) {
         "correspondence" -> "Correspondences"; "name" -> "Names"; "timing" -> "Timing rules"; "table" -> "Tables"; "materia" -> "Materia"
-        "disagreement" -> "Disagreements"; "source_text" -> "Source texts"; else -> k.replace('_', ' ') }
+        "theory" -> "Theory"; "rule" -> "Worked rules"; "chapter" -> "Chapter by chapter"; "disagreement" -> "Disagreements"; "source_text" -> "Source texts"; else -> k.replace('_', ' ') }
 
     /** A full-text query from what the owner typed: each word (letters and digits of any script) as a prefix, all words required. */
     fun ftsQuery(q: String): String = q.split(Regex("\\s+")).map { w -> w.filter { it.isLetterOrDigit() } }.filter { it.isNotEmpty() }.take(8).joinToString(" ") { "$it*" }

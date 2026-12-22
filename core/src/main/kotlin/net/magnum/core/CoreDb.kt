@@ -45,9 +45,12 @@ class CoreDb private constructor(val db: SQLiteDatabase) {
                     val tmp = File(ctx.filesDir, "core.sqlite.part")   // unpack to a temporary file, then swap, so an interrupted first launch never leaves half a database
                     val src = runCatching { java.util.zip.GZIPInputStream(ctx.assets.open("core.sqlite.gzdb"), 1 shl 16) }.getOrElse { ctx.assets.open("core.sqlite") }
                     src.use { i -> tmp.outputStream().buffered(1 shl 16).use { o -> i.copyTo(o, 1 shl 16) } }
+                    listOf("-wal", "-shm", "-journal").forEach { File(f.path + it).delete() }   // left by book packs; must never meet a new database
                     if (!tmp.renameTo(f)) { f.delete(); tmp.renameTo(f) }
                     stamp.writeText(ver)
                 }
+                val packs = BookPacks.files(ctx)   // books brought by expansion packs; a fresh database after an update gets them back here
+                if (packs.isNotEmpty() || File(ctx.filesDir, "overlay/installed.json").exists()) runCatching { BookPacks.sync(f, packs) }
                 CoreDb(SQLiteDatabase.openDatabase(f.path, null, SQLiteDatabase.OPEN_READONLY)).also { inst = it }
             }
         }

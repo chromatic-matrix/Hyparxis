@@ -25,14 +25,17 @@ from harm_rules import clean, ethics_out  # noqa: E402
 from gen_flags import canonical_records, item_reason, texts  # noqa: E402
 
 SECTIONS = [('correspondences', 'correspondence'), ('names', 'name'), ('timing_rules', 'timing'), ('tables', 'table'), ('materia', 'materia'),
-            ('disagreements', 'disagreement'), ('source_texts', 'source_text')]
+            ('disagreements', 'disagreement'), ('source_texts', 'source_text'),
+            # theory (owner ruling 22 Dec 2026): what a method rests on; definitions, doctrines and glossaries of the older records are the same thing
+            ('theory', 'theory'), ('definitions', 'theory'), ('doctrines', 'theory'), ('glossary', 'theory'), ('computable_rules', 'rule'), ('chapter_map', 'chapter')]
 NAME_KEYS = {'correspondence': ('entity',), 'name': ('name',), 'timing': ('applies_to', 'name'), 'table': ('name', 'title', 'id'),
              'materia': ('name', 'item', 'substance', 'entry', 'latin'), 'disagreement': ('topic', 'issue', 'point', 'claim', 'kind'),
-             'source_text': ('name', 'title', 'label', 'kind', 'work')}
+             'source_text': ('name', 'title', 'label', 'kind', 'work'), 'theory': ('topic', 'term', 'name', 'title', 'entry', 'concept'),
+             'rule': ('name', 'title'), 'chapter': ('chapter', 'title', 'name', 'section', 'heading')}
 PAGE_KEYS = ('page', 'pages', 'pdf_page', 'p', 'book_page')
 WORD_RULE_KINDS = {'timing', 'materia'}   # things to do: the word rule applies; elsewhere (quoted texts such as the Enochian Calls included) only the record's own ethics flag
 SKIP_KEYS = set(PAGE_KEYS) | {'ethics_flag', 'pages_all', 'extraction', 'heading_source', 'text_checked', 'second_scan'}
-MAX_MB = 60
+MAX_MB = 120
 TRIM = 600
 
 
@@ -90,6 +93,10 @@ def row_of(kind, it, rec_pd):
         body = [f"{plain(it.get('key'))}: {plain(it.get('value'))}".strip(': ')]; used |= {'key', 'value'}
     elif kind == 'timing':
         body = [plain(it.get('rule'))]; used |= {'rule'}
+    elif kind == 'theory':
+        body = [plain(it.get('claim') or it.get('definition') or it.get('meaning'))]; used |= {'claim', 'definition', 'meaning'} if not (it.get('claim') and it.get('definition')) else {'claim'}
+        if plain(it.get('how_to_use')): body.append('In practice: ' + plain(it['how_to_use'])); used.add('how_to_use')
+        if plain(it.get('applies_to')): body.append('Explains: ' + plain(it['applies_to'])); used.add('applies_to')
     elif kind == 'source_text':
         body = [plain(it.get('text'))]; used |= {'text'}
     elif kind == 'table':

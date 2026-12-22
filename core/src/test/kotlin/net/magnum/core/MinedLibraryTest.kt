@@ -19,6 +19,6 @@ class MinedLibraryTest {
         assertTrue(d.flagged); assertTrue(d.publicDomain); assertFalse(d.unsure)
         assertEquals(listOf("Dee: red", "Golden Dawn: yellow"), d.lines())
         assertEquals("p. 8", MinedLibrary.pageLabel("8")); assertEquals("", MinedLibrary.pageLabel(" ")); assertEquals("txt lines 3-4", MinedLibrary.pageLabel("txt lines 3-4"))
-        assertEquals(7, MinedLibrary.KINDS.size); assertEquals("Disagreements", MinedLibrary.kindLabel("disagreement"))
+        assertEquals(10, MinedLibrary.KINDS.size); assertEquals("Disagreements", MinedLibrary.kindLabel("disagreement"))
     }
 }

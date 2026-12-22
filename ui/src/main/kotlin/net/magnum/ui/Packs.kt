@@ -80,8 +80,13 @@ object Packs {
 }
 
 /** A pack the owner opened from his files (the app is offered for zip files): asked about once, then copied in. Placed at the app's root. */
-object PackInstall { val pending = mutableStateOf<Uri?>(null) }
+object PackInstall { val pending = mutableStateOf<Uri?>(null); private val queue = ArrayDeque<Uri>()
+    /** Several packs chosen at once are asked about one after another. */
+    fun offer(uris: List<Uri>) { queue.addAll(uris); if (pending.value == null) next() }
+    fun next() { pending.value = queue.removeFirstOrNull() } }
 
+/** Books in packs go into the content database (off the main thread). */
+private fun syncBooks(ctx: Context) { runCatching { net.magnum.core.CoreDb.get(ctx); net.magnum.core.BookPacks.sync(File(ctx.filesDir, "core.sqlite"), net.magnum.core.BookPacks.files(ctx)) } }
 private fun reloadAfterPack() { Packs.generation.intValue++; PaintedPictures.reload(); ArtAbout.reload() }
 
 @Composable
@@ -99,9 +104,9 @@ fun PackInstallHost() {
                 Packs.installed(ctx).firstOrNull { it.id == i.id }?.let { Text("You have version ${it.version} of this pack; this replaces it.", fontSize = 14.sp, color = Dim) } }
             if (state.isNotBlank()) Text(state, Modifier.padding(top = 8.dp), fontSize = 16.sp, color = Gold) } },
         confirmButton = { if (info != null && !done) TextButton(enabled = !busy, onClick = { busy = true; state = "Adding…"
-            scope.launch { val r = withContext(Dispatchers.IO) { Packs.install(ctx.applicationContext, uri) { n -> state = "Adding… $n files" } }
+            scope.launch { val r = withContext(Dispatchers.IO) { Packs.install(ctx.applicationContext, uri) { n -> state = "Adding… $n files" }.onSuccess { syncBooks(ctx.applicationContext) } }
                 state = r.fold({ "Added: ${it.files} files, ${Packs.size(it.bytes)}. It is in use now." }, { it.message ?: "It could not be added." }); if (r.isSuccess) reloadAfterPack(); busy = false; done = true } }) { Text("Add it to the app") } },
-        dismissButton = { TextButton(enabled = !busy, onClick = { PackInstall.pending.value = null }) { Text(if (done || (looked && info == null)) "Close" else "Not now") } })
+        dismissButton = { TextButton(enabled = !busy, onClick = { PackInstall.next() }) { Text(if (done || (looked && info == null)) "Close" else "Not now") } })
 }
 
 /** The packs on this phone, with a way to add one by hand and to take one out. */
@@ -109,12 +114,13 @@ fun PackInstallHost() {
 fun PacksPanel(modifier: Modifier = Modifier) {
     val ctx = LocalContext.current; val gen = Packs.generation.intValue
     val list = remember(gen) { Packs.installed(ctx) }
-    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) PackInstall.pending.value = uri }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenMultipleDocuments()) { uris -> if (uris.isNotEmpty()) PackInstall.offer(uris) }
+    val scope = rememberCoroutineScope()
     Column(modifier.padding(horizontal = 16.dp, vertical = 6.dp)) {
         Text("EXPANSION PACKS", color = Gold, fontFamily = TitleFont, fontSize = 15.sp, letterSpacing = 2.sp)
-        Text(if (list.isEmpty()) "None added yet. A pack brings pictures and data into the app without a new version: download it, open it and choose Hyparxis, or add it here." else "On this phone:", color = Soft, fontSize = 14.sp, lineHeight = 19.sp)
+        Text(if (list.isEmpty()) "None added yet. A pack brings pictures and data into the app without a new version: download it, open it and choose Hyparxis, or add it here. The button opens your files; choose Drive in its side menu to take packs straight from Google Drive, several at once if you like." else "On this phone:", color = Soft, fontSize = 14.sp, lineHeight = 19.sp)
         list.forEach { p -> Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(p.title, color = Ink, fontSize = 16.sp); Text("Version ${p.version} · ${p.files} files · ${Packs.size(p.bytes)} · added ${p.date}", color = Dim, fontSize = 13.sp) }
-            TextButton({ Packs.remove(ctx, p.id); reloadAfterPack() }) { Text("Remove") } } }
-        OutlinedButton({ pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")) }) { Text("Add a pack from my files") }
+            TextButton({ Packs.remove(ctx, p.id); reloadAfterPack(); scope.launch(Dispatchers.IO) { syncBooks(ctx.applicationContext) } }) { Text("Remove") } } }
+        OutlinedButton({ pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")) }) { Text("Add packs from my phone or Google Drive") }
     }
 }

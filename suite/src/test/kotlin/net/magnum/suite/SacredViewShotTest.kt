@@ -65,6 +65,18 @@ class SacredViewShotTest {
         ArtAbout.reload(); assertEquals("T", ArtAbout.of(ctx, "zz_test")?.title); assertEquals(listOf("t1"), Packs.installed(ctx).map { it.id })
         Packs.remove(ctx, "t1"); assertTrue(Packs.file(ctx, "art_hi/zz_test.webp") == null && Packs.installed(ctx).isEmpty()); ArtAbout.reload()
     }
+    /** A real pack file, when one is given in HYP_PACK: every picture is found, decodes and has its summary. */
+    @Test fun aRealPackInstalls() {
+        val f = java.io.File(System.getenv("HYP_PACK") ?: return); assertTrue(f.isFile); val ctx = rule.activity
+        val info = Packs.install(ctx, android.net.Uri.fromFile(f)).getOrThrow(); ArtAbout.reload()
+        val add = net.magnum.ui.PaintedIndex.parse(Packs.data(ctx, "painted_add").single().readText()); assertTrue(add.pictures.isNotEmpty())
+        add.pictures.forEach { (k, p) ->
+            assertTrue(p.set, p.set in add.sets); val o = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            Packs.open(ctx, p.path).use { android.graphics.BitmapFactory.decodeStream(it, null, o) }; assertTrue("$k small", o.outWidth > 0)
+            android.graphics.BitmapFactory.decodeFile(ArtAbout.hiFile(ctx, k)!!.path, o); assertEquals("$k full size", p.w, o.outWidth)
+            val a = ArtAbout.of(ctx, k); assertTrue("$k summary", a != null && a.sections.isNotEmpty()) }
+        println("REALPACK ${info.title} ${info.files} files, ${add.pictures.size} pictures, sets ${add.sets.values}"); Packs.remove(ctx, info.id); ArtAbout.reload()
+    }
     @Test fun penDrawsInOrderAndStops() {
         val prims = listOf(SigilFigure.Prim.Fill(0), SigilFigure.Prim.Poly(listOf(0f to 0f, 100f to 0f, 100f to 100f), false, 4f, 1), SigilFigure.Prim.Circle(50f, 50f, 10f, 2f, 1))
         assertEquals(1, SigilFigure.partial(prims, 0f).size)                                   // only the ground

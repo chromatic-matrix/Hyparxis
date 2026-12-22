@@ -1,3 +1,12 @@
+# Next session (written 22 Dec 2026, after 1.14.0-beta)
+
+- Shipped 1.14: kinds Theory, Worked rules and Chapter by chapter in "In your books"; 31 more books in the database; several packs at once, from the phone or Google Drive; packs can now bring books (`core/BookPacks.kt`, `tools/make_book_pack.py`).
+- Google Flow library: FLOW_SYSTEM_2026-12-22.md. When he writes "Flow folder ready", follow its last section.
+- Next mining: the eight books at the end of MINING_PLAN_FINAL_2026-12-22.md (838 pages), Sonnet readers, one at a time. New books go out as a pack.
+- Waiting for him: the six reviews in the mining plan.
+- Next building: tab backgrounds, spirits and genii pictures beside their entries, so Flow art lands in its place; Drive listing inside the app needs an OAuth client from him.
+- Not tested on a phone: adding a book pack; choosing packs from Drive.
+
 # Start here (new chat) — written 7 Dec 2026
 
 > 13 Dec 2026: NO automatic continuation (owner ruling). Do not schedule send_later; work only on the owner's message.

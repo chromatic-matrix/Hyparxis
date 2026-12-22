@@ -6,8 +6,17 @@ Refuses (never fixes silently): bad name, unknown set, short side under 1024 px,
 import sys, os, re, json, hashlib, shutil
 import numpy as np
 from PIL import Image
-SETS = {'decan', 'mansion', 'planet', 'trump', 'hall', 'scarab', 'muse', 'frame', 'icon', 'star', 'god', 'angel', 'sephirah', 'talisman', 'amulet', 'misc'}
-NAME = re.compile(r'^([a-z]+)__([a-z0-9-]+)__([a-z0-9-]+)\.(png|jpe?g|webp)$')
+SETS = {'decan', 'mansion', 'planet', 'trump', 'hall', 'scarab', 'muse', 'frame', 'icon', 'star', 'god', 'angel', 'sephirah', 'talisman', 'amulet', 'misc',
+        # the sets of the Flow library (tools/flow/gen_flow.py, 22 Dec 2026)
+        'identity', 'door', 'tile', 'ui', 'state', 'practice', 'implement', 'palace', 'hour', 'sign', 'house', 'phase', 'spirit', 'genius', 'hymn', 'hekate', 'meso', 'path', 'card',
+        'trigram', 'hexagram', 'geomancy', 'rune', 'alchemy', 'plant', 'stone', 'architecture', 'psalm', 'cover', 'letter', 'texture', 'loop', 'film', 'sound', 'own'}
+ALPHA = {'ui', 'implement'}          # the app lays these over other things, so they need a transparent background
+NAME = re.compile(r'^([a-z]+)__([a-z0-9-]+)__([a-z0-9-]+)\.(png|jpe?g|webp|svg|mp4|webm|gif|wav|mp3|m4a)$')
+MAGIC = {'mp4': (4, b'ftyp'), 'm4a': (4, b'ftyp'), 'webm': (0, b'\x1aE\xdf\xa3'), 'gif': (0, b'GIF8'), 'wav': (0, b'RIFF')}
+def tidy(f):
+    """Flow and Drive add things to a name: spaces, a copy number, capitals, a missing variant. The file itself is never renamed."""
+    b, e = os.path.splitext(f); b = re.sub(r'[ _-]*(\(\d+\)|copy|upscaled|2k|4k)$', '', b.strip().lower().replace(' ', '_')); b = re.sub(r'_{3,}', '__', b)
+    return (b + '__v1' if b.count('__') == 1 else b) + e.lower()
 
 def dhash(im):
     g = np.asarray(im.convert('L').resize((17, 16)), dtype=np.int16); return (g[:, 1:] > g[:, :-1]).flatten()
@@ -28,13 +37,25 @@ def main(folder, out=None):
         for f in sorted(files):
             if f.lower().endswith('.txt') or f == 'intake_report.json': continue
             p = os.path.join(root, f); r = {'file': os.path.relpath(p, folder), 'ok': False, 'why': []}; rep.append(r)
-            m = NAME.match(f)
+            f0 = f; f = tidy(f); m = NAME.match(f)
+            if f != f0: r['read_as'] = f
             if not m: r['why'].append('name is not <set>__<key>__<variant>.png in lower case'); continue
             if m.group(1) not in SETS: r['why'].append('unknown set "%s"' % m.group(1)); continue
+            ext = m.group(4)
+            if ext in ('svg', 'mp4', 'webm', 'gif', 'wav', 'mp3', 'm4a'):
+                raw = open(p, 'rb').read(); r.update(set=m.group(1), key=m.group(2), variant=m.group(3), kind=ext, bytes=len(raw)); h = hashlib.sha256(raw).hexdigest()
+                if ext == 'svg' and (b'<svg' not in raw[:4000].lower() or re.search(rb'<script|<image|<foreignobject|\son\w+=|<text', raw, re.I)): r['why'].append('not a clean vector file (script, picture or text inside)')
+                if ext in MAGIC and raw[MAGIC[ext][0]:][:len(MAGIC[ext][1])] != MAGIC[ext][1]: r['why'].append('the file is not really .' + ext)
+                if h in seen: r['why'].append('exact duplicate of ' + seen[h])
+                seen.setdefault(h, r['file']); r['ok'] = not r['why']
+                if r['ok'] and out: os.makedirs(os.path.join(out, r['set']), exist_ok=True); shutil.copy(p, os.path.join(out, r['set'], f))
+                continue
             try: im = Image.open(p); im.load()
             except Exception as e: r['why'].append('cannot open: %s' % type(e).__name__); continue
             r.update(set=m.group(1), key=m.group(2), variant=m.group(3), w=im.width, h=im.height)
-            if min(im.size) < 1024: r['why'].append('short side under 1024 px')
+            if min(im.size) < 1024: r['why'].append('short side under 1024 px: download it as 2K')
+            r['alpha'] = im.mode in ('RGBA', 'LA') and im.getchannel('A').getextrema()[0] < 10
+            if r['set'] in ALPHA and not r['alpha']: r['why'].append('no transparent background: open it in Flow, tap Remove background and download again')
             h = hashlib.sha256(open(p, 'rb').read()).hexdigest()
             if h in seen: r['why'].append('exact duplicate of ' + seen[h])
             seen.setdefault(h, r['file'])
