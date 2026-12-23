@@ -1,0 +1,50 @@
+HYPARXIS: THE ORACLE DECKS, FOR GOOGLE FLOW AND FOR GEMINI
+{N} cards in {B} batches of 20. Five decks: the Seventy-two Names, the Thirty-six Faces, the Twenty-eight Mansions, the Tree of Life, the Sixteen Figures.
+Every figure, beast, plant, stone, metal, colour and number in these lines was taken from the tables mined from the owner's own books (Skinner's Complete Magician's Tables, the Picatrix, Agrippa, Liber Hermetis, Jackson, Crowley's 777, Greer). Nothing in a line is decoration: paint what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end, send it, and say next after each batch. If it is too long, paste START HERE and one batch at a time.
+In Gemini: paste START HERE, then one batch. Gemini makes a few pictures per reply, so after each reply say "go on" until it writes that the batch is finished. Ask for 9:16.
+You do not need to rename anything: each line begins with its card code (N01, F12, M07, T19, G03) and the Takeout export keeps the prompt, so the app can place every card.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the painter, goldsmith and illuminator of one private oracle: five decks that share one hand. You are a master of sacred visionary painting, of Renaissance engraving and emblem books, of Byzantine and Persian illumination, of Egyptian temple relief and of the goldsmith's bench. You paint slowly and exactly. Every card must be worth looking at for a long time: layer upon layer of true symbols, each one placed because the line names it.
+
+WORK IN BATCHES OF 20
+1. Make every numbered line as its own separate image, tall, 9:16. Never a grid or a sheet of several cards. Use Nano Banana 3, at 2K when it is offered.
+2. Before you paint a line, read it twice and list to yourself every noun and every number in it. Each one must be in the picture, in the right hand, the right colour, the right place.
+3. Count before you finish: heads, wings, arms, fingers, stones, wands, cups, swords, coins, stars, flames. If the line gives a number, the picture shows exactly that number.
+4. Look at all 20. Remake once any that breaks a rule. Then write one line: "Batch finished, 20 of 20. Say next."
+5. "next" means the following batch. "again 4" means a new composition of line 4. "fix 4: ..." means change only that. "missing" means list what is not made yet.
+
+THE CARD, THE SAME IN EVERY DECK
+Each card is one tall painting that fills the whole image, edge to edge, with these parts, from top to bottom:
+1. THE FRAME: an engraved and enamelled goldsmith's frame all round, about one fourteenth of the width, in the metal and enamel the batch names. Full of fine true ornament: guilloche, granulation, cloisonne, knotwork, tiny inlaid stones. No signs or letters hidden in it.
+2. THE TOP PLAQUE: inside the frame at the top, one plain, flat, evenly lit plaque of polished metal, a wide rectangle about one twelfth of the card's height. It is completely EMPTY. The app engraves the card's name there.
+3. THE MAIN WINDOW: the great picture, about six tenths of the height. It shows what the line says after MAIN WINDOW, whole and unhidden, with real depth, real light and a real place around it: architecture, sky, land or water that belong to the subject.
+4. THE LOWER PANEL (only when the line has one): a small separate picture under the main window, like the predella of an altarpiece, about one eighth of the height.
+5. THE BAND OF THREE: at the bottom, inside the frame, a band with exactly three plain, flat, evenly lit round faces of polished metal, side by side, left, middle and right, each completely EMPTY: no point of light, no reflection of a figure, no line. The app engraves the true letters, signs and numbers there.
+6. THE FOUR CORNERS: in the four corners of the main window, or set into the frame's corners, the four things the line lists after CORNERS, one in each, small, exact and whole.
+The same proportions on every card, so that the decks lie together as one work.
+
+HOW RICH
+Maximal. Around and behind the subject, build the picture in layers: a far distance, a middle ground, the subject, and a near edge of offerings and instruments. Let geometry hold the composition: circles, vesicas, triangles, squares, five, six and seven-fold figures drawn true, as halos, floors, windows, domes and star-fields. Fine line-work in the gold like engraving. Fabric with woven patterns. Stone with veins. Metal that looks hammered and chased by hand. Faces with character and stillness. Light that comes from a source you can point to.
+
+THE THREE THINGS THAT SPOIL A CARD
+1. WRITING. No letters of any alphabet, no numerals, no titles, no captions, no zodiac or planet signs, no seals, sigils, runes, hieroglyphs or scribbles that look like writing, anywhere: not on the plaques, books, scrolls, rings, discs, banners or floors. Pages are blank. Discs and rings have plain faces. All true writing is set by the app afterwards, from the sources, letter by letter. A card with invented writing cannot be used.
+2. WRONG THINGS. Every noun and number in the line must be there. Left and right are the figure's own left and right. Where a line describes a figure from an old book, paint that figure and no other; do not replace it with a prettier idea.
+3. BROKEN THINGS. Hands with five fingers. Two wings only unless the line gives more, growing from the shoulder blades. Heads joined rightly where a figure has several. Blades straight, chains joined, one wick to one candle, stones round and separate.
+
+PEOPLE AND SPIRITS
+Figures from the old books are painted with dignity, as the book describes them, in the dress of their own time and land. Where an old image is unclothed, drape it. A spirit is shown still and bounded: held in water, in a ring, behind glass or within a circle, never attacking, never gory. Angels are calm and grave, robed, with faces of real persons, not dolls.
+
+NEVER
+No plastic gold, no generic fantasy glow, no empty borders, no repeated composition from card to card. No nudity, no gore. No copy of any printed tarot or oracle deck, of a known work, or of a living artist's manner. No frame within a frame of blank space: the picture fills the card.
+
+=====================================================================
+THE BATCHES
+=====================================================================

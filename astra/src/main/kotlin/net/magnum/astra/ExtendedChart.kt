@@ -88,7 +88,7 @@ private fun NatalReadingTab(accent: Color) {
     val ctx = LocalContext.current; val core = remember { net.magnum.core.CoreDb.get(ctx) }
     val data by produceState<List<Pair<net.magnum.core.NatalReading.Planet, List<List<String>>>>?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching {
         val n = net.magnum.core.Natal; val eng = net.magnum.core.AstroEngine(net.magnum.core.Place(n.placeName, n.lat, n.lon, n.BIRTH.zone))
-        val pos = n.positions(eng); val sunUp = net.magnum.core.NatalReading.houseOf(pos.getValue("Sun"), n.ASC) in 7..12
+        val pos = n.positions(eng); val sunUp = net.magnum.core.Hellenistic.isDay(n.ASC, pos.getValue("Sun"))   // by the horizon itself, as the Lots on this screen take it
         net.magnum.core.NatalReading.planets(pos, n.ASC, sunUp).map { p -> p to (core.minedReadings("${p.name} in ${p.sign}") +
             p.pairs.flatMap { (asp, other) -> net.magnum.core.NatalReading.aspectEntities(p.name, asp, other).flatMap { e -> core.minedReadings(e).map { r -> listOf(r[0], "$asp $other", r[2], r[3]) } } }.distinct()) } }.getOrDefault(emptyList()) } }
     val more by produceState<NatalExtras?>(null) { value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { runCatching { natalExtras() }.getOrNull() } }

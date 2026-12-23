@@ -83,11 +83,22 @@ object Assistant {
     suspend fun localSurvey(): List<Pair<String, String>> = LOCAL_MODELS.map { (name, stage, pref) -> name to runCatching { word(client(stage, pref).checkStatus()) }.getOrDefault("unavailable") }
     suspend fun downloadLocal(progress: (String) -> Unit) { (localClient ?: com.google.mlkit.genai.prompt.Generation.getClient()).download().collect { progress(it.toString().substringAfterLast('.').take(60)) } }
 
-    suspend fun ask(ctx: Context, engine: Engine, prompt: String, longest: Int = 1500): String = withContext(Dispatchers.IO) {
+    /** What Claude has been sent and has written this calendar month through this app: tokens in, tokens out, calls. Counted from the usage each answer reports. */
+    fun usage(ctx: Context): Triple<Long, Long, Int> { val m = java.time.YearMonth.now().toString(); val p = prefs(ctx); return Triple(p.getLong("in_$m", 0), p.getLong("out_$m", 0), p.getInt("calls_$m", 0)) }
+    private fun count(ctx: Context, r: JSONObject) { val u = r.optJSONObject("usage") ?: return; val m = java.time.YearMonth.now().toString(); val p = prefs(ctx)
+        p.edit().putLong("in_$m", p.getLong("in_$m", 0) + u.optLong("input_tokens") + u.optLong("cache_creation_input_tokens") + u.optLong("cache_read_input_tokens")).putLong("out_$m", p.getLong("out_$m", 0) + u.optLong("output_tokens")).putInt("calls_$m", p.getInt("calls_$m", 0) + 1).apply() }
+    /** Whether Claude may be sent a matter without the approval box each time (the owner's own switch). */
+    fun freely(ctx: Context) = prefs(ctx).getBoolean("claude_freely", false)
+    fun setFreely(ctx: Context, on: Boolean) = prefs(ctx).edit().putBoolean("claude_freely", on).apply()
+    val CLAUDE_MODELS = listOf("claude-haiku-5-5" to "Quick", "claude-sonnet-5-6" to "Full", "claude-opus-5-6" to "Deepest")
+
+    suspend fun ask(ctx: Context, engine: Engine, prompt: String, longest: Int = 1500, image: ByteArray? = null, system: String? = null): String = withContext(Dispatchers.IO) {
         when (engine) {
             Engine.LOCAL -> (localClient ?: com.google.mlkit.genai.prompt.Generation.getClient()).generateContent(prompt).candidates.firstOrNull()?.text ?: "(no answer)"
             Engine.CLAUDE -> post("https://api.anthropic.com/v1/messages", mapOf("x-api-key" to key(ctx, engine), "anthropic-version" to "2023-06-01"),
-                JSONObject().put("model", model(ctx, engine)).put("max_tokens", longest).put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))).let { r ->
+                JSONObject().put("model", model(ctx, engine)).put("max_tokens", longest).apply { if (system != null) put("system", system) }.put("messages", JSONArray().put(JSONObject().put("role", "user").put("content",
+                    if (image == null) prompt else JSONArray().put(JSONObject().put("type", "image").put("source", JSONObject().put("type", "base64").put("media_type", "image/jpeg").put("data", android.util.Base64.encodeToString(image, android.util.Base64.NO_WRAP)))).put(JSONObject().put("type", "text").put("text", prompt)))))).let { r ->
+                runCatching { count(ctx, JSONObject(r)) }
                 JSONObject(r).optJSONArray("content")?.let { a -> (0 until a.length()).joinToString("") { a.getJSONObject(it).optString("text") } } ?: r }
             Engine.GEMINI -> post("https://generativelanguage.googleapis.com/v1beta/models/${model(ctx, engine)}:generateContent", mapOf("x-goog-api-key" to key(ctx, engine)),
                 JSONObject().put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))))).let { r ->

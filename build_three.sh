@@ -37,7 +37,6 @@ python3 -I tools/gen_abramelin18.py /home/claude/archive/mining/records/agent/AR
 python3 -I tools/flow/gen_vision.py $LOG/vision.txt $LOG/vision.json core/build-assets/visions.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/flow/gen_works.py $LOG core/build-assets/statements.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_book_reviews.py /home/claude/archive/mining/records/agent proj/decisions/book_use.json core/build-assets/book_reviews.json >> $LOG/gen_dossier.log 2>&1 || exit 1
-python3 -I tools/gen_tarot_evidence.py core/build-assets/core.sqlite /home/claude/archive/mining/records/agent core/build-assets/tarot_evidence.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_rune_builder.py /home/claude/archive/mining/records/agent core/build-assets/rune_builder.json >> $LOG/gen_dossier.log 2>&1 || exit 1
@@ -67,6 +66,7 @@ python3 -I tools/gen_flags.py /home/claude/archive/mining/records/agent core/bui
 # texts as rows with a full-text index (tables mined_book, mined_item, mined_item_fts, mined_item_count): read by core/MinedLibrary.kt, suite MinedLibraryScreen
 python3 -I tools/test_gen_mined_items.py >> $LOG/gen_dossier.log 2>&1 || { echo "MINED ITEM TESTS FAILED"; exit 1; }
 python3 -I tools/gen_mined_items.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_tarot_evidence.py core/build-assets/core.sqlite /home/claude/archive/mining/records/agent core/build-assets/tarot_evidence.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 # Psalm finder (tables psalm_use, psalm_weekday) and two books side by side (source_pair, paired_text; Orphic hymns): after daily_practice, which they link to (20 Dec 2026)
 python3 -I tools/test_gen_psalm_uses.py >> $LOG/gen_dossier.log 2>&1 || { echo "PSALM / SOURCE PAIR TESTS FAILED"; exit 1; }
 python3 -I tools/gen_psalm_uses.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/sources/swart_psalm_uses.json core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1

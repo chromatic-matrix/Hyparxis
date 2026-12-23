@@ -1,0 +1,26 @@
+HYPARXIS: THE ORACLE DECKS, SHORT PROMPTS FOR FREE IMAGE SITES
+{N} cards in {B} batches of 20. The same cards as the Flow and Gemini pack, each line whole in itself, because these sites remember nothing between pictures.
+
+HOW TO USE IT
+Copy one numbered line at a time, from after the "::" to its end, into the site's prompt box. Set the shape to 9:16 (or 2:3 where 9:16 is not offered). Make two or three of each and keep the best. Save each picture under its card code (the letters and number before the "::", for example N01), so the app can place it.
+If a site has a "negative prompt" box, put this in it: text, letters, numbers, writing, watermark, signature, logo, extra fingers, extra limbs, blurry, flat, plastic.
+
+WHERE TO PAINT THEM (the free sites listed on fmhy.net's AI page, 22 December 2026, best first for this work)
+1. Google Flow (flow.google.com): Nano Banana 3, the most exact with long lines and counted things. Use the long pack there, not this one.
+2. Gemini (gemini.google.com) and Google AI Mode (google.com/aimode): Nano Banana 3, a daily allowance each. Long pack.
+3. Qwen (chat.qwen.ai): 30 pictures in 24 hours, follows long prompts well, can also edit a picture ("remove the writing on the plaque").
+4. ModelScope Images (modelscope.ai/civision/image-generation): Qwen Image, Z-Image Turbo and Krea Turbo, 200 credits a day. The largest free allowance for the short lines.
+5. AI Gallery (aigallery.app): Z-Image Turbo and Krea Turbo, listed as unlimited and without sign-up. Good for many tries of one card.
+6. Bing Create (bing.com/images/create) and Meta AI (meta.ai): listed as unlimited. Softer and less exact; useful for the simpler Tree and Figure cards.
+7. Dreamina (dreamina.capcut.com): Seedream, 120 credits a day. Rich colour and ornament.
+8. ChatGPT Images (chatgpt.com/images): 8 a day, very exact; keep it for the hardest cards (the many-headed spirits, the counted stones).
+9. Recraft (recraft.ai): 30 a day; Arena (arena.ai/image/direct): 15 a day across several models; Vheer (vheer.com): listed as unlimited, and it can edit.
+To repair a good picture that has writing or a wrong count, use an editing site (Qwen, Vheer, Gemini) and say exactly what to change; do not start again.
+These allowances are as that page gave them and change often.
+
+THE RULE THAT MATTERS MOST
+No writing of any kind in the picture. The plaque at the top and the three round faces at the bottom stay empty: the app engraves the true names, letters and signs there from your books.
+
+=====================================================================
+THE BATCHES
+=====================================================================

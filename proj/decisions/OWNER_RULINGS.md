@@ -1,4 +1,10 @@
 
+## 23 December 2026 (evening): pictures left out, Claude credits, what the books calculate
+
+- **All the Flow pictures.** "You removed alot of images i wanted in the app, the coins, picatrix and agrippa, just add all of the images I guess, remove duplications where there are images that are the exact same twice or more, if it is same image but different variation/alternative then keep it, I dont want to overload the app with images though I need to make sure the app runs fast, smooth". Done as a second pack (flow-rest-1): every picture the audit left out, exact repeats removed, each with the reviewer's note and "lettering not checked". The five pictures made from his likeness stay out until he asks.
+- **Claude Console credits.** "I also want you to use all of my monthly Claude console credits on and in tbe app in every conceivable way possible, i have 100$ Claude console credits that will get wasted otherwise so i want them integrated and baked into the app, it can use all of the credits". The key is his and is typed into the app on his phone; it is never put in chat, files, Git or docs.
+- **Calculate what the books tell how to calculate.** "Why arent those things being computed if the knowledge on how to is in the books?" A note of "not computed" is a debt, not an answer. Audit: proj/RULES_AUDIT_2026-12-23.md.
+
 ## 23 December 2026
 - Flow pictures: "I only want the best of the best in the app dont automatically add everything you must critically examine and review everything before adding it". Applied: score 8 or 9 only; 7 only for working parts. Audit: proj/FLOW_AUDIT_2026-12-23.md.
 - Tarot reading: must interpret from the mined tarot books and all relevant books; all correspondences are universal whichever deck is used; differing interpretations are kept and explained in relation to the reading, the question and the spread. Built as core TarotReader + suite TarotReaderScreen.

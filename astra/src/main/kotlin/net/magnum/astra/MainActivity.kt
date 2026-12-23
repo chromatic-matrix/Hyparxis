@@ -143,6 +143,8 @@ fun Today(c: Codex, accent: Color, onRitual: (String) -> Unit) {
             ang?.let { KV("Angel of the hour (Ars Paulina)", it[1] + if (it[0].isNotBlank()) " · hour ${it[0]}" else "") }
             c.nextHour?.let { KV("Next hour", "${GLYPH[it.ruler]} ${it.ruler} at ${it.start.format(HM)}") }
             KV("Sunrise / sunset", "${c.sunrise.format(HM)} / ${c.sunset.format(HM)}")
+            AskBooks("My reading for today", "Write my reading for today from my books: what this day, hour and Moon favour, what they warn against, and one working, one study and one devotion that fit the day.", "Write today's reading from my books") {
+                "Date ${c.date}. Day of ${c.dayRuler}. Planetary hour now: ${c.currentHour.ruler} (${if (c.currentHour.isDay) "day" else "night"} hour ${(c.currentHour.index - 1) % 12 + 1}). Moon in ${c.moon.sign}, ${c.moon.phaseName}, ${c.moon.illuminatedPercent}% lit, ${if (c.moon.waxing) "waxing" else "waning"}; mansion ${c.moon.mansion} ${c.moon.mansionName}; void of course now: ${c.moon.voidNow}. Day intent in the app: ${c.dayIntent}" }
         }
         Section("Moon", accent) {
             if (c.moon.voidNow) Text("☽ VOID OF COURSE until ${c.moon.void?.end?.format(HM)} — no new workings", color = net.magnum.ui.Warn, fontWeight = FontWeight.Bold)
@@ -352,6 +354,7 @@ fun MoonScreen(c: Codex, accent: Color) {
             net.magnum.ui.MansionPaintings(m.mansion, size = 120.dp)   // art skin: the tropical mansion's images, Picatrix, Agrippa and Jackson
             KV("Phase work", if (m.waxing) "Waxing: drawing, growth, talismans (not while void)" else "Waning: banishing, cleansing, protection, release")
         }
+        MoonByBooksSection(c.now, accent)
         Section("Void of course", accent) {
             m.void?.let {
                 KV("Status", if (m.voidNow) "VOID now" else "Not void")
@@ -482,6 +485,7 @@ fun ElectionScreen(c: Codex, accent: Color) {
             }
         }
         }
+        item { SealWindowsSection(c.now, accent) }
     }
 }
 
@@ -548,6 +552,8 @@ fun TimeLordsSection(c: Codex, accent: Color) {
     data.getOrNull()?.let { FirdariaCard(accent, it["day"] as Boolean, c.date) }
     DecennialsCard(accent, c.date)
     LilithCard(accent, java.time.ZonedDateTime.now(Settings.current.zone))
+    LifeTimesSection(c.now, accent)
+    TestimonySection(accent)
     Section("Time lords (Hellenistic, Brennan)", accent) {
         val d = data.getOrNull()
         if (d == null) { Text("Could not calculate: ${data.exceptionOrNull()?.message}", color = net.magnum.ui.Warn); return@Section }

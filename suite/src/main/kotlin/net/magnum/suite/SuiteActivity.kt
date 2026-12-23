@@ -139,6 +139,13 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     CommandPalette()
     // Overlays sit in the same state holder as the areas, each under its own key: closing one and opening it again finds the tab,
     // item, search and scroll it had (they used to start over, since nothing saved them once they left the screen).
+    // "Ask about this screen": the screen is photographed as it stands (scaled to 1280 px, JPEG), then the reader opens over it
+    LaunchedEffect(net.magnum.ui.AskDesk.capture.value) { val t = net.magnum.ui.AskDesk.capture.value ?: return@LaunchedEffect; net.magnum.ui.AskDesk.capture.value = null
+        val img = runCatching { kotlinx.coroutines.withTimeoutOrNull(1500) { kotlinx.coroutines.suspendCancellableCoroutine<ByteArray?> { k -> val v = act.window.decorView; val b = android.graphics.Bitmap.createBitmap(v.width, v.height, android.graphics.Bitmap.Config.ARGB_8888)
+            android.view.PixelCopy.request(act.window, b, { r -> k.resumeWith(Result.success(if (r == android.view.PixelCopy.SUCCESS) { val f = 1280f / maxOf(b.width, b.height); val q = if (f < 1f) android.graphics.Bitmap.createScaledBitmap(b, (b.width * f).toInt(), (b.height * f).toInt(), true) else b
+                java.io.ByteArrayOutputStream().also { q.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, it) }.toByteArray() } else null)) }, android.os.Handler(android.os.Looper.getMainLooper())) } } }.getOrNull()
+        net.magnum.ui.AskDesk.open.value = net.magnum.ui.AskAbout(t, "", "Explain what this screen is showing me now, what my books say about it, and how I can use it today.", img) }
+    net.magnum.ui.AskDesk.open.value?.let { rq -> androidx.activity.compose.BackHandler { net.magnum.ui.AskDesk.open.value = null }; holder.SaveableStateProvider("o:ask${System.identityHashCode(rq)}") { AskAboutScreen(rq) { net.magnum.ui.AskDesk.open.value = null } }; return }
     if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; holder.SaveableStateProvider("o:circle") { ArCircleScreen { ArCircleState.open.value = false } }; return }
     if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; holder.SaveableStateProvider("o:desk") { DataDeskScreen { DataDeskState.open.value = false } }; return }
     net.magnum.ui.ReadingDesk.open.value?.let { rq -> androidx.activity.compose.BackHandler { net.magnum.ui.ReadingDesk.open.value = null }; holder.SaveableStateProvider("o:reader${rq.hashCode()}") { TarotReaderScreen(rq) { net.magnum.ui.ReadingDesk.open.value = null } }; return }

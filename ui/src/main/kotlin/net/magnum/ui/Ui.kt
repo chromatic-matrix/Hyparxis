@@ -184,6 +184,8 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
                     if (painted) IlluminatedTitle(title, 30.dp, Modifier.fillMaxWidth(), semantic = false) }
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
+            // ask about the screen as it stands: the suite photographs it and opens the reader
+            if (AskDesk.open.value == null) Text("✦", Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable(onClickLabel = "Ask about this screen") { AskDesk.capture.value = listOfNotNull(title, subtitle).joinToString(": ") }.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf("Ask about this screen") }.padding(horizontal = 12.dp, vertical = 8.dp), color = accent, fontSize = 20.sp)
             // an open Workshop or Archive tool: its painted tile as the header picture (art skin), in place of the moment emblem
             if (!scene && !ToolHeaderPicture(64.dp, Modifier.padding(start = 8.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
         }

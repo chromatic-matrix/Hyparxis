@@ -180,7 +180,7 @@ private fun KmTodayTab(d: Kemet.Data, openRite: (Int) -> Unit) {
                     if (sid != null) {
                         KmLine("By Table 13's printed sidereal dates", "Season of ${sid.deity} (${sid.sign}), from ${Kemet.detailMap(sid)["sidereal ingress"] ?: sid.altMd}",
                             "Table 13, " + kmPage(sid), sid.unsure,
-                            "The sidereal season by the printed dates only: the app does not compute when the Sun enters the constellation.")
+                            "These are the dates as the table prints them. The Sun's true entry into the constellation this year, with its New and Full Moon, is worked out below under \"Worked out for your place\".")
                     }
                     val ingress = Kemet.seasons(d.times).filter { Kemet.md(it.startMd)?.let { m -> m.monthValue == today.monthValue && m.dayOfMonth == today.dayOfMonth } == true ||
                         Kemet.md(it.altMd)?.let { m -> m.monthValue == today.monthValue && m.dayOfMonth == today.dayOfMonth } == true }
@@ -251,17 +251,8 @@ private fun KmTodayTab(d: Kemet.Data, openRite: (Int) -> Unit) {
                 } }
             }
         }
-        item(key = "not") {
-            Section("Not computed here", Gold) {
-                SelectionContainer { Column {
-                    (n.missing.map { "Could not be read now: $it." } + listOf(
-                        "The dekan of the ten-day week: the book ties it to the dekan rising at dusk (p. 106, PDF 140); the app does not compute these stars' risings.",
-                        "The constellation (sidereal) of each New and Full Moon, which the book uses to open a season (p. 120, PDF 154): only the tropical sign is shown.",
-                        "Sopdet's heliacal rising at your place: the printed date (Table 13) is used.",
-                        "Eclipses, when the book says temple ritual was suspended (p. 92, PDF 126).")).forEach { Text("• $it", color = Soft, fontSize = 13.sp, modifier = Modifier.padding(vertical = 2.dp)) }
-                } }
-            }
-        }
+        item(key = "sky") { KmSkySection(d, n) }
+        if (n.missing.isNotEmpty()) item(key = "not") { Section("Could not be read now", Gold) { n.missing.forEach { Text("• $it", color = Soft, fontSize = 13.sp) } } }
         item(key = "tail") { Spacer(Modifier.height(24.dp)) }
     }
 }
@@ -731,5 +722,50 @@ private fun KmAboutTab(d: Kemet.Data) {
             }
         }
         item(key = "tail") { Tailpiece(2, Gold, Modifier.fillMaxWidth().padding(vertical = 16.dp)) }
+    }
+}
+
+
+/** What the book tells how to find, worked out for this place and night: the dekan at dusk, the dekan hours, the sidereal season, Sopdet's rising and eclipses. */
+private data class KmSky(val dusk: net.magnum.core.KemetSky.Dusk?, val night: List<Pair<ZonedDateTime, Int>>, val season: net.magnum.core.KemetSky.Season?, val nextSeason: net.magnum.core.KemetSky.Season?,
+                         val rising: ZonedDateTime?, val early: ZonedDateTime?, val late: ZonedDateTime?, val yearHere: ZonedDateTime?, val eclipses: List<net.magnum.core.KemetSky.Eclipse>)
+
+@Composable
+private fun KmSkySection(d: Kemet.Data, n: KmNow) {
+    val ctx = LocalContext.current; val day = n.now.toLocalDate()
+    val names = remember { runCatching { CoreDb.get(ctx).minedCorrespondences("ARCHIVE-BOOK-HGA-0003", "Transit dekan ").filter { it[1] == "spirit" }.associate { it[0].substringAfterLast(' ').toInt() to it[2] } }.getOrDefault(emptyMap()) }
+    val sky by produceState<KmSky?>(null, day) { value = withContext(Dispatchers.Default) { val eng = AstroEngine(); val K = net.magnum.core.KemetSky
+        val evening = if (n.now.isBefore(runCatching { eng.sunEvent(day, true) }.getOrDefault(n.now))) day.minusDays(1) else day
+        val se = runCatching { K.season(eng, n.now) }.getOrNull(); val year = if (n.now.monthValue >= 9) n.now.year + 1 else n.now.year
+        fun rise(av: Double) = runCatching { K.heliacal(Settings.current, year, av) }.getOrNull()
+        val r = rise(K.ARCUS)
+        KmSky(runCatching { K.dusk(eng, evening) }.getOrNull(), runCatching { K.night(eng, evening) }.getOrDefault(emptyList()), se, se?.let { runCatching { K.after(eng, it) }.getOrNull() }, r, rise(8.0), rise(10.0),
+            r?.let { runCatching { eng.nextPhase(it, 0.0) }.getOrNull() }, runCatching { K.eclipses(eng, n.now) }.getOrDefault(emptyList())) } }
+    val k = sky
+    Section("Worked out for your place", Gold) {
+        if (k == null) { Text("Reading the stars…", color = Dim, fontSize = 14.sp); return@Section }
+        val dm = DateTimeFormatter.ofPattern("EEE d MMM"); val dmy = DateTimeFormatter.ofPattern("EEE d MMM yyyy"); fun nm(i: Int) = names[i]?.let { "$it (dekan $i)" } ?: "dekan $i"
+        SelectionContainer { Column {
+            net.magnum.core.KemetSky.eclipseNow(k.eclipses, n.now)?.let { e -> KmLine("An eclipse is under way", "${if (e.solar) "Solar" else "Lunar"} eclipse, greatest at ${e.peak.format(KM_HM)}. The book: temple ritual was suspended and the priesthood stayed within the Divine House.", "p. 92, PDF 126") }
+            k.dusk?.let { u -> KmLine("Dekan of this ten-day week", "${nm(u.dekan)} rises as the Sun sets (${u.sunset.format(KM_HM)}). It has held the dusk since ${u.since.format(dm)}; ${nm(u.dekan % 36 + 1)} takes its place on ${u.next.format(dm)}.",
+                "pp. 105-109, PDF 139-143", app = "The book counts 36 dekans in ten-degree steps from Sirius (Table 12). The app finds the degree on your eastern horizon at your sunset and counts from Sirius's place tonight. The last evening of each week was a day for offerings to the dead (p. 106).") }
+            if (k.night.size > 2) KmLine("Tonight's hours by the dekans", k.night.joinToString("\n") { (t, i) -> "${t.format(KM_HM)}  ${nm(i)}" }, "p. 106, PDF 140", app = "Each line is the moment that dekan's first degree rises, from sunset to sunrise. The book: about eighteen cross the night, some forty minutes apart at the equinox.")
+            k.season?.let { se -> val neter = Kemet.seasonOfSign(d.times, SIGNS[se.sign])?.deity.orEmpty()
+                fun moons(x: net.magnum.core.KemetSky.Season) = (x.newMoons.map { it to "New Moon" } + x.fullMoons.map { it to "Full Moon" }).sortedBy { it.first }.joinToString("; ") { "${it.second} ${it.first.format(dm)} ${it.first.format(KM_HM)}" }
+                KmLine("Season by the stars: ${SIGNS[se.sign]}${if (neter.isNotBlank()) ", $neter" else ""}", "The Sun entered the constellation on ${se.start.format(dmy)} and leaves it on ${se.end.format(dmy)}. Its moons: ${moons(se).ifBlank { "none inside these dates" }}." +
+                    (k.nextSeason?.let { x -> "\nNext: ${SIGNS[x.sign]} from ${x.start.format(dm)}. Its moons: ${moons(x)}." } ?: ""), "p. 120, PDF 154",
+                    app = "The book's rule: a season begins when the Sun enters the constellation, and its New and Full Moon are the ones that fall while the Sun is there. Checked against the book's own example (January 2002: 15 January, Full Moon 28 January, New Moon 12 February). Sidereal places are counted from Sirius at 19°15' Gemini (p. 107).") }
+            if (k.rising != null) KmLine("Sopdet's rising at your place", "Sirius is first seen before sunrise on ${k.rising.format(dmy)}, rising at ${k.rising.format(KM_HM)}." + (if (k.early != null && k.late != null && k.early.toLocalDate() != k.late.toLocalDate()) " In very clear air a day or two sooner (${k.early.format(dm)}); in haze later (${k.late.format(dm)})." else "") +
+                (k.yearHere?.let { " The lunar year by this rising opens with the New Moon of ${it.format(dmy)}." } ?: ""), "pp. 90, 116, PDF 124, 150",
+                app = "The rule used: the first morning Sirius rises while the Sun is still 9 degrees below your horizon. That figure gives the book's own date, 3 August 2000, for Egypt. The printed table keeps 3 August for everyone; your latitude moves it.")
+            else KmLine("Sopdet's rising at your place", "Sirius has no such morning at your latitude.", "")
+            if (k.eclipses.isNotEmpty()) KmLine("Eclipses", k.eclipses.joinToString("\n") { e -> "${e.peak.format(dmy)} ${e.peak.format(KM_HM)}: ${e.kind} ${if (e.solar) "solar" else "lunar"} eclipse, " + (if (e.seenHere) "seen from your place" else if (e.solar) "not seen from your place" else "Moon below your horizon") },
+                "p. 92, PDF 126", app = "The book: ritual is suspended during an eclipse. At a solar eclipse the seventy-five names of Ra are recited; a lunar eclipse is kept as a vigil. Times are of the greatest eclipse, in your zone.")
+        } }
+        net.magnum.ui.AskBooks("The Egyptian sky tonight: dekan, season, Sopdet and eclipses", "What do my books say about this dekan and this season, their Neteru and observances, and what should I do tonight and this ten-day week?") { buildString {
+            k.dusk?.let { append("Dekan rising at dusk: ${nm(it.dekan)}, since ${it.since}, until ${it.next}.\n") }
+            k.season?.let { append("Sidereal season: ${SIGNS[it.sign]}, ${it.start.toLocalDate()} to ${it.end.toLocalDate()}; New Moons ${it.newMoons.map { m -> m.toLocalDate() }}, Full Moons ${it.fullMoons.map { m -> m.toLocalDate() }}.\n") }
+            k.rising?.let { append("Heliacal rising of Sirius here: ${it.toLocalDate()}.\n") }
+            append("Eclipses ahead: " + k.eclipses.joinToString("; ") { e -> "${e.peak.toLocalDate()} ${e.kind} ${if (e.solar) "solar" else "lunar"}${if (e.seenHere) ", seen here" else ""}" }) } }
     }
 }
