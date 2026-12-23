@@ -19,6 +19,8 @@ object RiteRules {
             .thenByDescending { method in it.byTopic }.thenByDescending { it.weight[method] ?: 0.0 }).take(most)
         /** The whole working of a method that best meets the words of the aim; never one that is marked. */
         fun workFor(method: String, words: List<String>): Work? = works.filter { method in it.methods && !it.flagged }.maxByOrNull { w -> val t = (w.name + " " + w.purpose).lowercase(); words.count { t.contains(it) } * 10 + (if (w.methods.size == 1) 2 else 0) + minOf(w.steps.size, 9) / 3 }
+        /** The workings of a method that their readers marked as aimed against a person or as coercive: named so the owner knows they are in his books; never built into a rite. */
+        fun markedFor(method: String, most: Int = 6): List<Work> = works.filter { method in it.methods && it.flagged }.distinctBy { it.name }.take(most)
         /** Whole workings of a method whose name or purpose carries a word of the aim, best first; never a marked one. */
         fun worksFor(method: String, words: List<String>, most: Int = 3): List<Work> = works.filter { method in it.methods && !it.flagged }.map { w -> val t = (w.name + " " + w.purpose).lowercase(); w to words.count { t.contains(it) } }
             .filter { it.second > 0 }.sortedByDescending { it.second }.distinctBy { it.first.name }.take(most).map { it.first }

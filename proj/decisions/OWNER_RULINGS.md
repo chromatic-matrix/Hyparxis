@@ -1,4 +1,30 @@
 
+## 23 December 2026 (late night, second message): first pictures as the display; a brainstorm that must not be built
+
+Verbatim: "the way the app looked when we had all the original matching coins statues and first images for the tree of life, beings, astrology, i want to show the first images as the display, with the alternate images easily viewable somehow ... I dont want to remove any images".
+- From 1.24: the first pictures are the display (Upgrades.on defaults to false). Open any picture large and "Alternate" shows its new version; "First picture" goes back. Nothing is removed. Next: link the other Flow pictures to their subjects so every alternate of a subject is in one strip.
+
+Verbatim, on plugging into the Earth's systems (Schumann resonance, solar activity, weather, ley lines, astrocartography, local space, calendrics): "[Experimental brainstorm if this is feasible, pros and cons, if it is worth looking into?] ... Do not automatically add this or change the app with this this is an idea we can look at and weigh the options ... i dont want it to mess up the app or all the work we have done".
+- Not to be built until he says so. Options were laid out in the report of 1.24.
+
+Also asked for, to plan and build over coming rounds: many more statues, shrines, altars, steles, tablets, papyri, sacred sites and architecture, sound-healing instruments, shaman's tools, clothing and furnishings, a plant and materia apothecary, for every deity, angel, spirit and star in the app, each with source-based descriptions; more shadow work, Jungian psychology and healing.
+
+## 23 December 2026 (late night): harmful material, Leitch, personal use
+
+Verbatim: "Remember also I need you to be way less strict on harmful things, anything that is potentially harmful i need included because i need to know about it. If I dont know something is harmful, including knowing and understanding the aims, methods, techniques, how to, instructions, and everything related to it, then I won't be prepared to deal with it. I need to know EVERYTHING the books say. Don't leave anything out just because it is harmful, I have very clearly stated and specified the no harm rule, that doesnt mean leave out harmful information leaving it out can cause more harm, I also need to know these things so that I understand how to defend and protect myself from them ... It is important to have the full picture and understanding of both light and dark, yin and yang, balance."
+
+What this changes (from 1.24):
+- "Show flagged workings" is ON unless he turns it off. Flagged workings are listed everywhere with their red tag and warning. (Before: off by default.)
+- The rite designer names the marked workings of each chosen method ("Kept apart"), with book and page, so he knows they exist. It still does not build one into a rite, and they are still never put in a daily set or course: that is his own no-harm rule, which he restated.
+- Readers keep recording everything in full, as the brief already says.
+- One line stays, and he has been told: where a book gives a physical way to poison, drug or injure a person or animal, the app names the working, its aim, the substances and why they are dangerous, and gives the page in his own copy; the builder does not write the preparation out as steps.
+
+Verbatim: "For enochian and angelic pronunciation I prefer Aaron Leitch, and Laycock the others may be useful for comparison".
+- Word finder order: Leitch, then Laycock, then Vinci. Leitch's lexicon (vol. II) to be read in full; the first pass had only sampled it.
+
+Verbatim: "What do you man about Brands sigils personal use? This entire app is for my personal use?"
+- He is right: a book's personal-use limit on its figures is met inside this app. Figures from his own copies may be shown in the app; they stay out of Git and the Project docs like his other private pictures. Brand's 49 rites with their sigil pages: next round.
+
 ## 23 December 2026 (night): "Continue research and development" (second time)
 
 - No new ruling. Carried on by the standing plan: readers on the next books of the queue, building beside them.

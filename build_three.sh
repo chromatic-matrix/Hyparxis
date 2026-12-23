@@ -105,6 +105,7 @@ python3 -I tools/gen_suite_assets.py >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_lib_manifests.py >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_rite_rules.py /home/claude/archive/mining/records/agent core/build-assets/rite_rules.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_angelic_words.py /home/claude/archive/mining/records/agent core/build-assets/angelic_words.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_mansion_dhikr.py /home/claude/archive/mining/records/agent core/build-assets/mansion_dhikr.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/flow/gen_oracle.py core/build-assets/core.sqlite core/build-assets/oracle.json /home/claude/ship >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I -c "import gzip,shutil;shutil.copyfileobj(open('core/build-assets/core.sqlite','rb'),gzip.open('core/build-assets/core.sqlite.gzdb','wb',9))" || exit 1
 python3 -I tools/gen_abramelin.py magus/src/main/assets/abramelin.json > $LOG/gen_abramelin.log 2>&1

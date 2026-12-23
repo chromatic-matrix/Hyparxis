@@ -24,7 +24,7 @@ def methods(text, topic=None):
 def short(t): return re.sub(r'\s*[:(\[].*$', '', t or '').strip()[:60] or (t or '')[:60]
 def page(x): p = x.get('page') or x.get('pages') or ''; return re.sub(r'[\[\]]', '', str(p))
 rules, works, purpose = [], [], []; books = []
-for f in sorted(glob.glob(os.path.join(rec, '*.json'))):
+for f in [x for x in sorted(glob.glob(os.path.join(rec, '*.json'))) if '.lexicon.' not in x and '.proofed.' not in x]:
     if re.search(r'\.v\d+\.json$', f): continue
     try: d = json.load(open(f))
     except Exception: continue

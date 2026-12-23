@@ -286,7 +286,7 @@ private fun savePicture(ctx: Context, b: Bitmap, title: String): Boolean = runCa
 private fun SacredViewer() {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope()
     val list = SacredView.items; val raw = list.getOrNull(SacredView.at) ?: return
-    var firstVersion by remember(raw) { mutableStateOf(false) }; val better = remember(raw) { Upgrades.item(ctx, raw) }; val item = if (firstVersion) raw else better ?: raw
+    var firstVersion by remember(raw) { mutableStateOf(!Upgrades.on(ctx)) }; val better = remember(raw) { Upgrades.alt(ctx, raw) }; val item = if (firstVersion) raw else better ?: raw
     var bmp by remember(item) { mutableStateOf<Bitmap?>(null) }; var failed by remember(item) { mutableStateOf(false) }
     var about by remember(item) { mutableStateOf<ArtAbout.About?>(null) }
     LaunchedEffect(item) { withContext(Dispatchers.IO) { val b = loadBitmap(ctx, item); val a = ArtAbout.of(ctx, item.key); withContext(Dispatchers.Main) { bmp = b; failed = b == null; about = a } } }
@@ -363,6 +363,7 @@ private fun SacredViewer() {
                 if (gpu) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp)) { SeeLight.entries.forEach { l -> FilterChip(light == l, { light = l; note = "" }, { Text(l.label) }, Modifier.padding(horizontal = 3.dp)) } }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     TextButton({ reading = true }) { Text("Read about it", color = Gold, fontSize = 16.sp) }
+                    if (better != null) TextButton({ firstVersion = !firstVersion }) { Text(if (firstVersion) "✦ Alternate" else "First picture", color = Gold, fontSize = 16.sp) }
                     if (list.size > 1) { TextButton({ go(-1) }) { Text("‹ Previous", color = Ink) }; TextButton({ go(1) }) { Text("Next ›", color = Ink) } }
                     TextButton({ val bb = bmp
                         if (bb != null && !busy) { val r = SeeMath.visible(o, s, bb.width, bb.height, view.width, view.height)

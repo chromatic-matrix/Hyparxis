@@ -1,23 +1,24 @@
-# Next session (written 23 December 2026, night)
+# Next session (written 23 December 2026, late night)
 
-State: 1.23.0-beta (versionCode 123).
+State: 1.24.0-beta (versionCode 124).
 
-Built in 1.23:
-- core RiteSteps: a design sheet or a written rite cut into steps for the ritual player (ui RitualPlayer). A sheet gives its own order with each chosen method opened into the numbered steps of the book's whole working; prose is cut at paragraphs and numbered items. "Perform it step by step" on a design and on every kept rite (RiteForgeScreen).
-- Designer: prayers by need under The words (RiteRules.worksFor); angels by need under The power called (purpose rows of kind Angel, from tables keyed "angel by purpose" / "need -> angel"; tools/gen_rite_rules.py).
-- Engraving bench, first form: "Print to size" in the large viewer of any picture (ui FigureTools.pdfTrue/drawTrue/trueBox; 25 to 180 mm on A4 with a 50 mm rule).
-- Angelic word finder (Workshop, Powers and names): tools/gen_angelic_words.py -> core/build-assets/angelic_words.json (in the rebuild chain), core AngelicWords, suite AngelicWordsScreen. Laycock and Vinci side by side; pronunciation only where printed; Laycock's source codes; his filing rule for search.
-- BookElections.quarter: Trithemius's quarters of the planetary day (audit #1534), at the foot of Elections.
-- Mined (878 pages): ENO-0029 Laycock, ENO-0003 Vinci, ENO-0026 Brand Success Magick with Enochian Rituals, THE-0004 Angel Wealth Magic, HGA-0005 Hessle.
-- Audit: /home/claude/audit/audit_after_123.json. The triplicity "fault" is two named schemes, not a fault.
+Rulings of this round (proj/decisions/OWNER_RULINGS.md, newest entry): flagged workings ON by default and named by the designer; Leitch first for Angelic pronunciation, then Laycock; a book's personal-use limit is met inside this app.
+
+Built in 1.24:
+- Call reader in the Angelic word finder: the nineteen Calls in Leitch's, Laycock's and Vinci's text; tap a word to look it up; Leitch's Keys are interlinear (his English under each word); Aethyr name set into Key 30.
+- Leitch's lexicon read in full (records/side/ARCHIVE-BOOK-ENO-0002.lexicon.json: 2,651 rows, 2,282 pronunciations, 19 Keys). Laycock's dictionary proofread against the page images (records/side/ARCHIVE-BOOK-ENO-0029.proofed.json: 255 corrections). Side files live in records/side so the book build never takes them for books; tools/gen_angelic_words.py reads them.
+- BookElections.gain (The Magus p. 155) with a 45-day search, BookElections.business (Thabit pp. 31-32), MansionDhikr (Manba' pp. 658-671) under The Moon by the books. tools/gen_mansion_dhikr.py in the chain.
+- RiteFlags/DailyPracticeStore: show_flagged defaults to true. RiteRules.markedFor: "Kept apart" lines in each method of the designer.
+- Mined (840 pages): THE-0023 Greater Magickal Angels, SOL-0070 Key to Solomon's Key, ENO-0007 DeSalvo, ENO-0005 Enochian Entities, SOL-0082 Tarot of Necromancy.
+- Audit: /home/claude/audit/audit_after_124.json.
 
 Next:
-1. Designer: two planets in one rite; transits to the natal planet at each window; a hymn or psalm opened in full inside the player; Brand's 49 Enochian rites as a paced course (his sigils stay in the owner's own copy; publisher's limit p. 3).
-2. Engraving bench, second form: lamen and name-square with border names; floor circles at full size; flagged figures told apart in the viewer (SeeItem carries no flag today).
-3. Angelic: interlinear Call reader with word lookup (both records hold the 19 Calls); proof pass of Laycock's OCR glosses; letter names from a better copy of Vinci's plate.
-4. Oracle: run tools/oracle_pack.py on his paintings when they come.
-5. Audit: keep closing (#469 and #1217 gain and business elections; #1624 mansion dhikr; #698 Liber Lunae squares); the 5,200 timing rules.
-6. Queue next: THE-0023 Greater Magickal Angels, ENO-0007 DeSalvo, ENO-0005, THE-0001; the two Solomon titles the duplicate check matched loosely (SOL-0071 Lesser Key, SOL-0070 Key to Solomon's Key) need a look by hand before reading.
+1. Brand's 49 Enochian rites as a paced course WITH the sigil pages cut from the owner's copy (he confirmed personal use covers the app); same for The Greater Magickal Angels (48 angels, 11-day Master Ritual) and Angel Wealth Magic. Pictures from his books stay out of Git and Project docs.
+2. Goetia from DuQuette's record: spirit finder by office, the conjuration ladder in the ritual player (fire stages with the book's text and a caution), rank rules for day, metal and hour.
+3. Angelic: Leitch's 51 sub-entries that print a different reading from their main entry are shown with a note; decide whether to speak the Calls (Read aloud) from Leitch's readings; second spot check of the Laycock proof.
+4. Flagged figures told apart in the large viewer; lamen and name-square at true size; floor circles.
+5. Audit: #698 Liber Lunae squares; the 5,200 timing rules.
+6. Queue next: THE-0001 "144", SOL-0032, SOL-0001; Peterson's Lesser Key (SOL-0071) is another edition of a text already mined from Henson: read only its variants and notes.
 
 Open from before:
 2. Open faults from the audit: water triplicity lord differs between Talisman.kt and Dignities.kt; releasing Capricorn 27 or 30; talisman windows admit a peregrine planet; ImageMagic RELATION omits the mother; Moon phase names binned two ways; horary radicality against Lilly.

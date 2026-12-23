@@ -72,6 +72,10 @@ Built 519, partly 458, not built 736, cannot be calculated 133. Closed in 1.21:
 
 The six books read on 23 December evening (Cord Magic, the two candle handbooks, Buckland, Cunningham's stones, Blum's runes) add 244 design rules; they are not yet in this count. The rite designer reads them from the search index.
 
+## After 1.24
+
+Built 525, partly 456, not built 732, cannot be calculated 133. Closed: the gain-talisman election (The Magus p. 155) with a 45-day search; Thabit's business election (De Imaginibus pp. 31-32, both versions); al-Kattani's mansion practice (Manba' pp. 658-671), three entries behind flagged workings.
+
 ## After 1.23
 
 Built 522, partly 456, not built 735, cannot be calculated 133. Closed: Trithemius's quarters of the planetary day and night (Steganographia III, pp. 28, 30, 38, 40-41), at the foot of Elections. One listed fault withdrawn: the water triplicity lord differs between Talisman.kt and Dignities.kt because they follow two named schemes (Lilly's in the talisman check, as Warnock does; the Dorothean in the Hellenistic work), each labelled on its screen.

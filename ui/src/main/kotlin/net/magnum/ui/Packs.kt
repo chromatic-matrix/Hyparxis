@@ -123,7 +123,7 @@ fun PacksPanel(modifier: Modifier = Modifier) {
             TextButton({ Packs.remove(ctx, p.id); reloadAfterPack(); scope.launch(Dispatchers.IO) { syncBooks(ctx.applicationContext) } }) { Text("Remove") } } }
         val better = remember(gen) { Upgrades.count(ctx) }
         if (better > 0) { var on by remember(gen) { mutableStateOf(Upgrades.on(ctx)) }
-            Row(verticalAlignment = Alignment.CenterVertically) { Text("Show the $better upgraded pictures in place of the first ones", Modifier.weight(1f), color = Ink, fontSize = 15.sp); androidx.compose.material3.Switch(on, { on = it; Upgrades.set(ctx, it) }) } }
+            Row(verticalAlignment = Alignment.CenterVertically) { Text("Show the $better new versions in place of the first pictures (off: the first pictures are shown, and each alternate is one tap away when you open a picture large)", Modifier.weight(1f), color = Ink, fontSize = 15.sp); androidx.compose.material3.Switch(on, { on = it; Upgrades.set(ctx, it) }) } }
         OutlinedButton({ pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")) }) { Text("Add packs from my phone or Google Drive") }
     }
 }

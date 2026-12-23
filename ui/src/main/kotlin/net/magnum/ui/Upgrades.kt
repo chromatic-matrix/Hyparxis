@@ -35,7 +35,11 @@ object Upgrades {
     /** art/painted2/decans/decan_leo_1_picatrix.webp -> up__decan_leo_1_picatrix; art/pieces/ankh.webp -> up__pieces_ankh; null where no upgrade may stand in. */
     fun key(path: String): String? { val m = ART.matchEntire(path) ?: return null; val (dir, name) = m.destructured
         return "up__" + (if (dir.startsWith("painted2/")) name else "${dir}_$name").lowercase() }
-    fun on(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).getBoolean(PREF, true)
+    /** Whether the new versions stand in for the first pictures. Off unless he turns it on: the first, matching pictures are the display and the others are alternates (owner, 23 Dec 2026). */
+    fun on(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).getBoolean(PREF, false)
+    /** The alternate of a first picture when a pack holds one, whichever of the two is on display; null when there is none. */
+    fun alt(ctx: Context, i: SeeItem): SeeItem? { val k = key(i.path) ?: return null; val up = "art/flow/$k.webp"; if (Packs.file(ctx, up) == null) return null
+        return i.copy(path = up, hi = k, credit = "A new version made for this app, not a historical picture. The first version: " + i.credit, first = i) }
     fun set(ctx: Context, v: Boolean) { ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).edit().putBoolean(PREF, v).apply(); ArtSkin.forget(); Packs.generation.intValue++ }
     fun count(ctx: Context): Int = java.io.File(Packs.root(ctx), "art/flow").list { _, n -> n.startsWith("up__") }?.size ?: 0
     /** The path to draw for [path]: its upgrade when a pack holds one and upgrades are on. */

@@ -2,6 +2,7 @@ package net.magnum.suite
 
 import android.graphics.Bitmap
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.*
@@ -40,10 +41,15 @@ class New123Test {
         assertTrue(p.parts.first { it.title == "The words" }.lines.any { it.text.startsWith("A prayer for this need in your books") && it.source.contains("p.") }) }
     @Test fun performFromTheScreen() { RiteStore.add(rule.activity, "Jupiter: kept test", "sheet", "1. Light the lamp and breathe until quiet.\n\n2. Say the aim three times.\n\n3. Close and give thanks to the power named.")
         screen { RiteForgeScreen {} }; rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Jupiter: kept test")); rule.onNodeWithText("Jupiter: kept test").performClick(); see("Perform it step by step"); shot("rite_kept")
-        rule.onNodeWithText("Perform it step by step").performClick(); see("Light the lamp and breathe until quiet"); shot("rite_player"); RiteStore.remove(rule.activity, 0) }
-    @Test fun angelicFinder() { screen { AngelicWordsScreen {} }; see("Angelic word finder"); rule.onNode(hasSetTextAction()).performTextInput("abai"); see("stooping"); see("a-bai"); shot("angelic")
+        rule.onNodeWithText("Perform it step by step").performClick(); see("Step 1 of 3"); see("Large type") /* words only the player shows */; RiteStore.remove(rule.activity, 0) }
+    @Test fun angelicFinder() { screen { AngelicWordsScreen {} }; see("Angelic word finder"); rule.onNode(hasSetTextAction()).performTextInput("abai"); see("stooping"); see("a-bai"); rule.onNode(hasSetTextAction()).performTextReplacement("zong"); see("Said, by Leitch"); shot("angelic")
         rule.onNodeWithText("English to Angelic").performClick(); rule.onNode(hasSetTextAction()).performTextReplacement("harlot"); see("BABALOND"); see("own English indexes"); shot("angelic_english")
         assertTrue(ALL_TOOLS.any { it.id == "angelic" }); assertTrue(WORKSHOP_GROUPS.any { "angelic" in it.second }) }
+    @Test fun callReader() { screen { AngelicWordsScreen {} }; see("Angelic word finder"); rule.onNodeWithText("The nineteen Calls").performClick(); see("Tap a word"); see("Leitch numbers the Call of the Aethyrs Key 30"); rule.onAllNodesWithText("reign").onFirst().assertExists() /* Leitch's English under its word */; shot("calls"); rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("I reign over you", substring = true)); rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Tap a word", substring = true))
+        rule.onAllNodesWithText("Iad").onFirst().performClick(); see("in your dictionaries"); shot("calls_word")
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Aethyrs")); rule.onNodeWithText("Aethyrs").performScrollTo().performClick() /* the last of nineteen chips in a row that scrolls sideways */; see("Name the Aethyr"); rule.onNodeWithText("2 ARN").performScrollTo().performClick(); see("ARN is set where the book prints LIL"); shot("calls_aethyr") }
+    @Test fun gainBusinessAndMansion() { screen { androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) { net.magnum.astra.BookElectionsSection(now, "Jupiter", Gold); net.magnum.astra.MoonByBooksSection(now, Gold) } }
+        see("A talisman for gain now"); see("A business begun now"); see("The Magus, p. 155"); see("The practice of this mansion"); see("pp. 658-671"); shot("gain_business") }
     @Test fun printToSize() { val b = FigureTools.trueBox(1000, 500, 100); val pt = 72f / 25.4f
         assertEquals(100 * pt, b[2], 0.01f); assertEquals(50 * pt, b[3], 0.01f); assertEquals((595 - 100 * pt) / 2, b[0], 0.01f)
         val tall = FigureTools.trueBox(500, 1000, 60); assertEquals(60 * pt, tall[3], 0.01f); assertEquals(30 * pt, tall[2], 0.01f)

@@ -14,7 +14,7 @@ object RiteFlags {
     const val BADGE = "flagged"
 
     /** The shared switch (store "daily_practice", key "show_flagged"; the same one Daily practice, Psalms, Angels and Kemet use). */
-    fun showFlagged(ctx: Context): Boolean = ctx.getSharedPreferences("daily_practice", Context.MODE_PRIVATE).getBoolean("show_flagged", false)
+    fun showFlagged(ctx: Context): Boolean = ctx.getSharedPreferences("daily_practice", Context.MODE_PRIVATE).getBoolean("show_flagged", true)   /* on unless he turns it off (owner, 23 Dec 2026: nothing of the books is to be hidden) */
     fun setShowFlagged(ctx: Context, on: Boolean) = ctx.getSharedPreferences("daily_practice", Context.MODE_PRIVATE).edit().putBoolean("show_flagged", on).apply()
 
     /** Flagged by the rule, or filed by build_core under "Baneful / coercive" (or "Historical"). */

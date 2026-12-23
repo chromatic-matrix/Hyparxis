@@ -98,4 +98,43 @@ object BookElections {
         val i = hs.indexOfFirst { !it.start.isAfter(z) && it.end.isAfter(z) }; if (i < 0) return null; val planet = hs.first().ruler; val names = QUARTERS[planet] ?: return null
         val h = i % 12 + 1; val q = (h - 1) / 3; val base = i - i % 12
         return Quarter(planet, i >= 12, h, q + 1, names[q], hs[base + q * 3].start, hs[base + q * 3 + 2].end, names.getOrNull(q + 1)) }
+
+    // ---------- two elections for gain (audit #469, #1217) ----------
+    private val MALEFIC = listOf("Mars", "Saturn")
+    private fun lordOf(houseNo: Int, asc: Double) = Dignities.DOMICILE_LORD[((n(asc) / 30).toInt() + houseNo - 1) % 12]
+    /** Whether the aspect between two planets is a trine or sextile within [orb] and closing over the next six hours. */
+    private fun closingSoft(eng: AstroEngine, a: String, b: String, z: ZonedDateTime, L: Map<String, Double>, orb: Double = 6.0): String? { if (a == b) return null
+        for ((ang, name) in listOf(60.0 to "sextile", 120.0 to "trine")) { val d0 = abs(sep(L.getValue(a), L.getValue(b)) - ang); if (d0 > orb) continue
+            val t = eng.time(z.plusHours(6)); if (abs(sep(eng.longitude(a, t), eng.longitude(b, t)) - ang) < d0) return "$name, ${"%.1f".format(d0)}° from exact and closing" }
+        return null }
+    private fun receivedBy(host: String, guest: String, L: Map<String, Double>) = Dignities.receives(host, L.getValue(guest), true).filter { it == "domicile" || it == "exaltation" }
+    /** What stands against a planet, in the app's reading of "fortunate" and "unafflicted": retrograde, within 8°30' of the Sun, or in hard aspect of Mars or Saturn within 6°. */
+    private fun against(eng: AstroEngine, p: String, z: ZonedDateTime, L: Map<String, Double>): List<String> = listOfNotNull(if (retro(eng, p, z)) "retrograde" else null, if (p != "Sun" && sep(L.getValue(p), L.getValue("Sun")) <= 8.5) "combust" else null) +
+        MALEFIC.filter { it != p }.mapNotNull { m -> hard(L.getValue(p), L.getValue(m))?.let { "$it $m" } }
+    private fun houseCheck(eng: AstroEngine, label: String, no: Int, asc: Double, z: ZonedDateTime, L: Map<String, Double>, withLord: Boolean = true): MoonRules.Check { val inIt = MALEFIC.filter { house(L.getValue(it), asc) == no && lordOf(no, asc) != it }; val lord = lordOf(no, asc); val ag = if (withLord) against(eng, lord, z, L) else emptyList()
+        return MoonRules.Check(label, inIt.isEmpty() && ag.isEmpty(), (if (inIt.isEmpty()) "No malefic in the house" else inIt.joinToString(" and ") + " in the house") + (if (withLord) "; its lord $lord " + (if (ag.isEmpty()) "is free" else "is ${ag.joinToString(", ")}") else "") + ".") }
+    /** The Part of Fortune: Ascendant + Moon - Sun by day, reversed by night. */
+    fun fortune(asc: Double, L: Map<String, Double>) = if (Hellenistic.isDay(asc, L.getValue("Sun"))) n(asc + L.getValue("Moon") - L.getValue("Sun")) else n(asc + L.getValue("Sun") - L.getValue("Moon"))
+    private fun lordsCheck(eng: AstroEngine, asc: Double, z: ZonedDateTime, L: Map<String, Double>): List<MoonRules.Check> { val l1 = lordOf(1, asc); val l2 = lordOf(2, asc)
+        if (l1 == l2) return listOf(MoonRules.Check("Lord of the 2nd applies to the lord of the Ascendant", null, "$l1 rules both houses now, so the test of an aspect between them does not arise."))
+        val asp = closingSoft(eng, l2, l1, z, L); val r12 = receivedBy(l1, l2, L); val r21 = receivedBy(l2, l1, L)
+        return listOf(MoonRules.Check("Lord of the 2nd ($l2) applies to the lord of the Ascendant ($l1) by trine or sextile", asp != null, asp?.let { "$l2 $it." } ?: "No trine or sextile between them is closing within 6°."),
+            MoonRules.Check("They are in reception", r12.isNotEmpty() || r21.isNotEmpty(), listOfNotNull(if (r12.isNotEmpty()) "$l1 receives $l2 by ${r12.joinToString(" and ")}" else null, if (r21.isNotEmpty()) "$l2 receives $l1 by ${r21.joinToString(" and ")}" else null).joinToString("; ").ifBlank { "Neither is in the other's sign or exaltation" } + ".")) }
+    /** Barrett, The Magus, p. 155: the election for a talisman of gain. Whole-sign houses from the Ascendant of the moment. */
+    fun gain(eng: AstroEngine, z: ZonedDateTime): List<MoonRules.Check> { val L = lonAll(eng, z); val asc = KemetSky.rising(eng, z); val pf = house(fortune(asc, L), asc)
+        return lordsCheck(eng, asc, z, L) + listOf(houseCheck(eng, "The 11th and its lord unafflicted", 11, asc, z, L), houseCheck(eng, "The 8th unafflicted", 8, asc, z, L, withLord = false),
+            MoonRules.Check("Part of Fortune in the 1st or 2nd (the book's addition, not a condition)", if (pf == 1 || pf == 2) true else null, "Part of Fortune in house $pf.")) }
+    /** Thabit ibn Qurra, De Imaginibus, pp. 31-32: the election for a business. Versions I and J differ on the Part of Fortune and J adds the 10th. */
+    fun business(eng: AstroEngine, z: ZonedDateTime): List<MoonRules.Check> { val L = lonAll(eng, z); val asc = KemetSky.rising(eng, z); val pf = house(fortune(asc, L), asc); val l1 = lordOf(1, asc); val disp = Dignities.DOMICILE_LORD[(n(L.getValue("Moon")) / 30).toInt()]
+        fun planet(label: String, p: String): MoonRules.Check { val ag = against(eng, p, z, L); return MoonRules.Check(label, ag.isEmpty(), if (ag.isEmpty()) "$p is free." else "$p is ${ag.joinToString(", ")}.") }
+        val onAsc = MALEFIC.filter { house(L.getValue(it), asc) == 1 && l1 != it } + MALEFIC.mapNotNull { m -> hard(asc, L.getValue(m))?.let { "$it $m" } }.filter { it.startsWith("square") || it.startsWith("opposite") }
+        return listOf(MoonRules.Check("The Ascendant fortunate", onAsc.isEmpty(), if (onAsc.isEmpty()) "No malefic in the rising sign or in square or opposition to the degree." else onAsc.joinToString("; ") + "."), planet("The lord of the Ascendant fortunate", l1), planet("The Moon fortunate", "Moon"), planet("The Moon's lord fortunate", disp)) +
+            lordsCheck(eng, asc, z, L) + listOf(houseCheck(eng, "The 10th and its lord fortunate (version J)", 10, asc, z, L), houseCheck(eng, "The 11th and its lord fortunate", 11, asc, z, L), houseCheck(eng, "The 8th and its lord fortunate", 8, asc, z, L),
+            MoonRules.Check("Part of Fortune in the 1st or 11th (version I), or the 1st or 10th (version J)", pf == 1 || pf == 10 || pf == 11, "Part of Fortune in house $pf" + (when (pf) { 1 -> ": both versions."; 11 -> ": version I."; 10 -> ": version J."; else -> "." }))) }
+    data class Span(val start: ZonedDateTime, val end: ZonedDateTime)
+    /** The times in the next [days] when every condition of [test] holds (a test with no verdict does not count against). Stepped by 20 minutes. */
+    fun spans(eng: AstroEngine, from: ZonedDateTime, days: Int = 45, most: Int = 5, test: (AstroEngine, ZonedDateTime) -> List<MoonRules.Check>): List<Span> { val out = ArrayList<Span>(); var z = from; var start: ZonedDateTime? = null; val end = from.plusDays(days.toLong())
+        while (z.isBefore(end) && out.size < most) { val ok = runCatching { test(eng, z).none { it.pass == false } }.getOrDefault(false)
+            if (ok && start == null) start = z; if (!ok && start != null) { out += Span(start!!, z); start = null }; z = z.plusMinutes(20) }
+        if (start != null && out.size < most) out += Span(start!!, z); return out }
 }

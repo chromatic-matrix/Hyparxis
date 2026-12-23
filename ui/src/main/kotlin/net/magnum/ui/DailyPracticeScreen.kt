@@ -58,7 +58,7 @@ object DailyPracticeStore {
     fun adult(ctx: Context) = p(ctx).getBoolean("adult", false)
     fun setAdult(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("adult", on).apply()
     /** Whether Browse lists flagged workings (harm, binding, compelling); off unless the owner turns it on (ruling of 16 Dec 2026). */
-    fun showFlagged(ctx: Context) = p(ctx).getBoolean("show_flagged", false)
+    fun showFlagged(ctx: Context) = p(ctx).getBoolean("show_flagged", true)   /* on unless he turns it off (owner, 23 Dec 2026: nothing of the books is to be hidden) */
     fun setShowFlagged(ctx: Context, on: Boolean) = p(ctx).edit().putBoolean("show_flagged", on).apply()
     fun budget(ctx: Context) = p(ctx).getInt("budget", 15).takeIf { it in DailyPractice.BUDGETS } ?: 15
     /** Starred items (string set "favourites"). [favTick] changes when a star does, so lists read them again. */
