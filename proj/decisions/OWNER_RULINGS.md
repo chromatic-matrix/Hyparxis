@@ -1,4 +1,20 @@
 
+## 23 December 2026 (night, third message): real inscriptions; yes to the offline Earth module; Claude set-up
+
+Verbatim: "Dont leave inscriptions blank when doing the statues shrines steles etc. Use the real source based inscriptions, you can do it i have faith in you".
+- Replaces "leave inscriptions blank". The standing rule still holds beneath it: an inscription is only ever a spelling checked against the page of his own copy (never invented, never pseudo-script). So: each treasury line gives the exact characters and names the letters in reading order; every returned picture is checked letter by letter against the manifest (proj/treasury/treasury_batch_NN.json); a wrong one is remade or the inscription is set by the app's own engraver. A piece whose spelling is not yet checked waits.
+- Checked so far: 777 col. V God-names for spheres 1-7, 9, 10 (read by eye from p. 10 of his copy); three Greek names from Greek and Egyptian Magical Formularies vol. I (pp. 74, 472, 480).
+- Open for him: his 777 prints the God-name of Hod with two letters transposed (the second word; compare Netzach on the same page). Carve the usual form or the copy's?
+- Egyptian: Hieroglyphic Words of Power (DIV-0012) prints no sign-list codes and its drawings and photographs disagree, so it cannot authorise an inscription. A grammar or sign list must be chosen before any hieroglyphic inscription is set.
+
+Verbatim: "Everything else sounds good" / "Sounds good counts as a yes".
+- Yes to the Earth module in its offline form (astrocartography, local space, calendrics), as a separate optional part that cannot touch the rest. Order agreed: Brand's rites with sigils (done, 1.25), the treasury (batch 1 written), shadow work, then the Earth module.
+
+Verbatim: "for the Claude features with my Claude console API credits, are you able to integrate it for me and get it setup and configured correctly? I give full permission I want to use all my Claude console credits for this".
+- The app's request to Claude was checked against the current documentation and against the live service with a dummy key (it answered as documented). 1.25 adds: Test the Claude key, refusals in plain words, a monthly cost meter by list prices, the fourth model, and the set-up steps. The key itself is only ever typed by him into the app on his phone; it is never to pass through chat, files, Git or docs.
+
+Image routes tried on 23 Dec: Hugging Face daily quota was used up; the FLUX space returned errors; the Qwen tool rejected its own size setting; Pollinations (free, no account) gave low quality with a watermark. No treasury picture was generated here today.
+
 ## 23 December 2026 (late night, second message): first pictures as the display; a brainstorm that must not be built
 
 Verbatim: "the way the app looked when we had all the original matching coins statues and first images for the tree of life, beings, astrology, i want to show the first images as the display, with the alternate images easily viewable somehow ... I dont want to remove any images".

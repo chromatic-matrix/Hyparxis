@@ -1,0 +1,245 @@
+[
+ {
+  "code": "T01",
+  "title": "Shrine of Kether",
+  "inscription": "אהיה",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Brilliance (777 p. 13)",
+   "XL": "Diamond (777 p. 20)",
+   "XXXIX": "Almond in Flower [[Banyan]] (777 p. 19)",
+   "XLII": "Ambergris (777 p. 21)",
+   "XLI": "Swastika or Fylfot Cross, Crown [[The Lamp]] (777 p. 20)",
+   "XXXVIII": "God [[Swan, Hawk]] (777 p. 19)"
+  }
+ },
+ {
+  "code": "T02",
+  "title": "Shrine of Chokmah",
+  "inscription": "יה",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Pure soft blue (777 p. 13)",
+   "XL": "Star Ruby, Turquoise (777 p. 20)",
+   "XXXIX": "Amaranth [[Mistletoe, Bo or Pipal Tree]] (777 p. 19)",
+   "XLII": "Musk (777 p. 21)",
+   "XLI": "Lingam, the Inner Robe of Glory [[The Word]] (777 p. 20)",
+   "XXXVIII": "Man (777 p. 19)"
+  }
+ },
+ {
+  "code": "T03",
+  "title": "Shrine of Binah",
+  "inscription": "יהוה אלהים",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Crimson (777 p. 13)",
+   "XL": "Star Sapphire, Pearl (777 p. 20)",
+   "XXXIX": "Cypress, Opium Poppy [[Lotus, Lily, Ivy]] (777 p. 19)",
+   "XLII": "Myrrh, Civet (777 p. 21)",
+   "XLI": "Yoni, the Outer Robe of Concealment [[The Cup, the Shining Star]] (777 p. 20)",
+   "XXXVIII": "Woman [[Bee]] (777 p. 19)"
+  }
+ },
+ {
+  "code": "T04",
+  "title": "Shrine of Chesed",
+  "inscription": "אל",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Deep violet (777 p. 13)",
+   "XL": "Amethyst, Sapphire [[Lapis Lazuli]] (777 p. 20)",
+   "XXXIX": "Olive, Shamrock [[Opium Poppy]] (777 p. 19)",
+   "XLII": "Cedar (777 p. 21)",
+   "XLI": "The Wand, Sceptre, or Crook (777 p. 20)",
+   "XXXVIII": "Unicorn (777 p. 19)"
+  }
+ },
+ {
+  "code": "T05",
+  "title": "Shrine of Geburah",
+  "inscription": "אלהים גבור",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Orange (777 p. 13)",
+   "XL": "Ruby (777 p. 20)",
+   "XXXIX": "Oak, Nux Vomica, Nettle [[Hickory]] (777 p. 19)",
+   "XLII": "Tobacco (777 p. 21)",
+   "XLI": "The Sword, Spear, Scourge, or Chain (777 p. 20)",
+   "XXXVIII": "Basilisk (777 p. 19)"
+  }
+ },
+ {
+  "code": "T06",
+  "title": "Shrine of Tiphareth",
+  "inscription": "יהוה אלוה ודעת",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Clear pink rose (777 p. 13)",
+   "XL": "Topaz, Yellow Diamond (777 p. 20)",
+   "XXXIX": "Acacia, Bay, Laurel, Vine [[Oak, Gorse, Ash, Aswata]] (777 p. 19)",
+   "XLII": "Olibanum (777 p. 21)",
+   "XLI": "The Lamen or Rosy Cross (777 p. 20)",
+   "XXXVIII": "Phœnix, Lion, Child [[Spider, Pelican]] (777 p. 19)"
+  }
+ },
+ {
+  "code": "T07",
+  "title": "Shrine of Netzach",
+  "inscription": "יהוה צבאות",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Amber (777 p. 13)",
+   "XL": "Emerald (777 p. 20)",
+   "XXXIX": "Rose [[Laurel]] (777 p. 19)",
+   "XLII": "Benzoin, Rose, Red Sandal (777 p. 21)",
+   "XLI": "The Lamp and Girdle (777 p. 20)",
+   "XXXVIII": "Iynx [[Raven, all carrion birds]] (777 p. 19)"
+  }
+ },
+ {
+  "code": "T08",
+  "title": "Shrine of Yesod",
+  "inscription": "שדי אל חי",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Indigo (777 p. 13)",
+   "XL": "Quartz (777 p. 20)",
+   "XXXIX": "[Banyan], Mandrake, Damiana [[Ginseng, Yohimba]] (777 p. 19)",
+   "XLII": "Jasmine, Jinseng, all Odoriferous Roots (777 p. 21)",
+   "XLI": "The Perfumes and Sandals [[The Altar and Sacrifice]] (777 p. 20)",
+   "XXXVIII": "Elephant [[Tortoise, Toad]] (777 p. 19)"
+  }
+ },
+ {
+  "code": "T09",
+  "title": "Shrine of Malkuth",
+  "inscription": "אדני מלך",
+  "script": "Hebrew",
+  "direction": "right to left",
+  "source": "Crowley, 777, col. V (God-Names in Assiah), p. 10; checked against the page image 23 Dec 2026",
+  "facts": {
+   "XV": "Yellow (777 p. 13)",
+   "XL": "Rock Crystal (777 p. 20)",
+   "XXXIX": "Willow, Lily, Ivy [[Pomegranete, all cereals]] (777 p. 19)",
+   "XLII": "Dittany of Crete (777 p. 21)",
+   "XLI": "The Magical Circle and Triangle (777 p. 20)",
+   "XXXVIII": "Sphinx (777 p. 19)"
+  }
+ },
+ {
+  "code": "T10",
+  "title": "Gold lamella of the palindrome",
+  "inscription": "ΑΒΛΑΝΑΘΑΝΑΛΒΑ",
+  "script": "Greek capitals",
+  "direction": "left to right",
+  "source": "Greek and Egyptian Magical Formularies: Text and Translation, vol. I, p. 480: a palindrome spoken in a charm for favour. The object is a new piece made for this app, not a historical one.",
+  "facts": {}
+ },
+ {
+  "code": "T11",
+  "title": "Amulet stone of Abrasax",
+  "inscription": "ΑΒΡΑϹΑΞ",
+  "script": "Greek capitals",
+  "direction": "left to right",
+  "source": "Greek and Egyptian Magical Formularies: Text and Translation, vol. I, p. 74: a god whose strength is asked for; the edition prints it Αβραϲαξ. The object is a new piece made for this app, not a historical one.",
+  "facts": {}
+ },
+ {
+  "code": "T12",
+  "title": "Egg shrine of Chnoub",
+  "inscription": "ΧΝΟΥΒ",
+  "script": "Greek capitals",
+  "direction": "left to right",
+  "source": "Greek and Egyptian Magical Formularies: Text and Translation, vol. I, p. 472: Khnum, Chnoubis, named in a rite of love worked with an egg. The object is a new piece made for this app, not a historical one.",
+  "facts": {}
+ },
+ {
+  "code": "T13",
+  "title": "Ankh of blue faience",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T14",
+  "title": "Tibetan singing bowl",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T15",
+  "title": "Crystal singing bowl",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T16",
+  "title": "Temple gong",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T17",
+  "title": "Frame drum of the journey",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T18",
+  "title": "Tuning forks",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T19",
+  "title": "Didgeridoo",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ },
+ {
+  "code": "T20",
+  "title": "Cedar flute",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "",
+  "facts": {}
+ }
+]

@@ -66,6 +66,14 @@ fun AskScreen(onSearch: () -> Unit) {
                 OutlinedTextField(k, { k = it }, Modifier.fillMaxWidth(), label = { Text("Key") }, singleLine = true, visualTransformation = PasswordVisualTransformation())
                 OutlinedTextField(m, { m = it }, Modifier.fillMaxWidth(), label = { Text("Model") }, singleLine = true)
                 TextButton({ Assistant.save(ctx, e, k, m); status = "${e.label} key saved on this phone." }) { Text("Save ${e.label}") } }
+            var testing by remember { mutableStateOf(false) }; var tested by rememberSaveable { mutableStateOf("") }; var bud by remember { mutableStateOf(Assistant.budget(ctx).toString()) }
+            Button({ testing = true; tested = "Asking Claude…"; scope.launch { tested = Assistant.test(ctx); testing = false } }, enabled = !testing && Assistant.key(ctx, Assistant.Engine.CLAUDE).isNotBlank()) { Text("Test the Claude key") }
+            if (tested.isNotBlank()) Text(tested, color = if (tested.startsWith("The key works")) Gold else Ink, fontSize = 14.sp, lineHeight = 20.sp)
+            run { val (i, o, n) = Assistant.usage(ctx); val (usd, unpriced) = Assistant.spent(ctx)
+                Text("Claude this month, through this app: $n calls, ${(i + o) / 1000} thousand tokens, about $%.2f of your $%d.".format(usd, Assistant.budget(ctx)) + (if (unpriced > 0) " (${unpriced / 1000} thousand tokens could not be priced.)" else ""), Modifier.padding(top = 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp)
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { OutlinedTextField(bud, { v -> bud = v.filter { it.isDigit() }.take(6); bud.toIntOrNull()?.let { Assistant.setBudget(ctx, it) } }, Modifier.width(150.dp), label = { Text("Monthly credit, $") }, singleLine = true) }
+                Text("The amount is an estimate by the list prices read on 23 Dec 2026 (a million tokens in / out: Haiku $0.10 / $0.50, Sonnet $2 / $10, Opus $4 / $20, Fable $8 / $40). The Console's Cost page is the true figure. Nothing here stops a call when the amount is reached.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) }
+            Text("To set Claude up: 1. In the Claude Console (platform.claude.com), open API keys and tap Create key; name it and copy it. 2. Paste it in the Claude box above and tap Save Claude. 3. Tap Test the Claude key. 4. Choose the model: Quick for small questions, Full for most work, Deepest or Most advanced for composing rites and hard questions.", Modifier.padding(top = 8.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
             Text("Keys are excluded from cloud backup; they are included in your own encrypted backup file.", fontSize = 12.sp, color = Dim) } }
         if (status.isNotBlank()) item { Text(status, Modifier.padding(16.dp), color = Dim) }
         if (answer.isNotBlank()) item { Section("Answer (${engine.label})", Gold) { Text(answer, fontSize = 15.sp, lineHeight = 22.sp) } }

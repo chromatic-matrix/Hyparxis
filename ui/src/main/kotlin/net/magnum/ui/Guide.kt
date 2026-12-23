@@ -24,6 +24,16 @@ data class GuidePage(val title: String, val area: String, val what: String, val 
 /** The How-to guide (owner request 14 Dec 2026): every main tool, where it lives and how to use it. Searchable; the palette opens it too. */
 object Guide {
     val PAGES = listOf(
+        GuidePage("Setting up Claude", "Ask (the books' answer desk), API keys", "Use your own Claude Console credit inside the app: your key stays on this phone.",
+            listOf("In the Claude Console (platform.claude.com) open API keys, tap Create key, name it and copy it. Paste it in the Claude box under API keys and tap Save Claude. The key is kept only in this app on this phone; it is left out of cloud backup.",
+                "Tap Test the Claude key. If it fails, the app says why in plain words: the key was not accepted, the account has no credit, the model is not open to the key, or the phone is offline.",
+                "Models: Quick (Haiku) for small questions, Full (Sonnet) for most work, Deepest (Opus) and Most advanced (Fable) for composing rites and hard questions. The dearer the model, the faster the credit is used.",
+                "Under the keys the app shows this month's calls, tokens and about what they cost against your monthly credit. It is an estimate by list prices; the Console's Cost page is the true figure, and the app never stops a call on its own.",
+                "Where Claude is used: Ask, the ✦ star on every screen (ask about what you see), the rite designer's composer, and the tarot reader. Each sends only what it shows you first, unless you turn on sending freely.")),
+        GuidePage("The forty-nine rites", "Workshop, Rites, The forty-nine rites", "Damon Brand's Enochian course, one rite at a time, with each sigil from your own copy.",
+            listOf("Where you are shows the rite the course is at: the first not yet done for three days. The book's pacing is one rite at a time, in order, once a day; three days at least, seven as the rule, rest or move on after eleven.",
+                "Open a rite to see its purpose, its sigil (tap to see it large or print it to size), the names with the pronunciations the book prints, and the steps restated. Perform it step by step opens the ritual player. The words of the call are read from your copy at the page given.",
+                "I did it today counts one day for the rite, once a day. The sigils are pictures from your own copy for your own use and are not in the app's code on GitHub.")),
         GuidePage("Flagged workings", "Any list with the Show flagged workings switch", "Workings your books aim against a person, or that compel one, are kept in full and shown with a red tag and a warning.",
             listOf("The switch is on unless you turn it off: nothing your books say is hidden. One switch serves Daily practice, the Psalms, the Spellbook, the library and the rest.",
                 "They are never put into a daily set or a course, and the rite designer does not build one into a rite. Under each method it names the marked workings your books hold, with book and page, so you know them.",
