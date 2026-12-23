@@ -33,4 +33,11 @@ class BookRules124Test {
         assertEquals(2, s.size); assertEquals(3, s[0].start.hour); assertEquals(4, s[0].end.hour); assertEquals(0, s[0].end.minute); assertEquals(25, s[1].start.dayOfMonth)
         assertEquals(1, BookElections.spans(eng, start, 2, most = 1) { _, t -> listOf(MoonRules.Check("x", t.hour == 3, "")) }.size)
         BookElections.spans(eng, now, 4) { e, t -> BookElections.gain(e, t) }.forEach { w -> val mid = w.start.plusMinutes(java.time.Duration.between(w.start, w.end).toMinutes() / 40 * 20); assertTrue(BookElections.gain(eng, mid).none { it.pass == false }) } }
+    @org.junit.Test fun foundationMarriageAndFirstRing() { val eng = AstroEngine(); val z = java.time.ZonedDateTime.of(2026, 12, 23, 12, 0, 0, 0, java.time.ZoneId.of("UTC"))
+        val f = BookElections.foundation(eng, z); org.junit.Assert.assertEquals(2, f.size); org.junit.Assert.assertTrue(f.all { it.pass != null && it.page == "53" })
+        val m = BookElections.marriage(eng, z); org.junit.Assert.assertEquals(3, m.size); org.junit.Assert.assertTrue(m[0].detail.startsWith("Venus in "))
+        /* a found time must pass the very test it was found by */
+        BookElections.spans(eng, z, days = 60, most = 2) { e, x -> BookElections.foundation(e, x) }.forEach { sp -> org.junit.Assert.assertTrue(BookElections.foundation(eng, sp.start).all { it.pass == true }); org.junit.Assert.assertTrue(sp.end.isAfter(sp.start)) }
+        val r = BookElections.firstRing(eng, z, 3); org.junit.Assert.assertEquals(3, r.size)
+        r.forEach { org.junit.Assert.assertEquals(java.time.DayOfWeek.WEDNESDAY, it.make.start.dayOfWeek.let { d -> if (it.make.start.toLocalDate() == it.make.end.toLocalDate()) d else d }); org.junit.Assert.assertEquals("Moon", it.make.ruler); org.junit.Assert.assertEquals(2, it.make.index); org.junit.Assert.assertEquals(2, it.friday.index); org.junit.Assert.assertEquals("Venus", eng.planetaryHours(it.friday.start.toLocalDate())[0].ruler) } }
 }

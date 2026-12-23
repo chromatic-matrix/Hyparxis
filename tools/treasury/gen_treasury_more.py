@@ -226,3 +226,41 @@ _H = open(__file__.replace('gen_treasury_more.py', 'treasury_head.txt')).read().
 open(f'{out}/Hyparxis_Treasury_Batch_09_Shrine_of_Hod.txt', 'w').write(_H + '\n\nBATCH 9: THE SHRINE OF HOD, IN BOTH SPELLINGS\n\n' + '\n\n'.join(f"{i}. {h['code']} {h['title'].upper()}. {h['line']}" for i, h in enumerate(H9, 1)) + '\n\nEnd of batch 9. Write: "Batch finished, 2 of 2."\n')
 json.dump([{k: v for k, v in h.items() if k != 'line'} for h in H9], open(f'{out}/treasury_batch_09.json', 'w'), ensure_ascii=False, indent=1)
 print('batch 9 written:', _printed, '|', _usual)
+
+# Batch 10: twenty gods of Greece as shrine statues, each with the fumigation its Orphic hymn names burning before it. The fumigation is read from the app's table
+# of the hymns (Dunn's edition with Taylor's 1792 text); the form of each god is the usual one in Greek art, which is general reference and not from the book. No writing.
+GREEK = [(15, 'Zeus', 'A seated statue of a mature bearded man, bare to the waist with a mantle over his knees, a sceptre topped by an eagle in his left hand and a thunderbolt in his right, of ivory-coloured marble with a gilded mantle, on a high-backed throne in a columned hall.'),
+ (16, 'Hera', 'A standing statue of a stately woman in a long robe and veil, a tall cylindrical crown on her head, a sceptre in one hand and a pomegranate in the other, a peacock at her side, of white marble, in a garden sanctuary.'),
+ (17, 'Poseidon', 'A striding statue of a powerful bearded man, nude, his right arm drawn back to cast a trident, of dark sea-green bronze, on a rock above breaking waves, a dolphin carved at his foot.'),
+ (40, 'Demeter', 'A seated statue of a veiled woman in heavy robes, a sheaf of wheat ears and poppy heads in one hand and a long torch in the other, of warm golden limestone, at the edge of a ripe wheat field.'),
+ (34, 'Apollon', 'A standing statue of a beardless youth with long hair bound by a laurel wreath, a lyre held against his left side and a plectrum in his right hand, of white marble, before a laurel tree on a mountain terrace.'),
+ (36, 'Artemis', 'A striding statue of a young woman in a short tunic and hunting boots, a quiver on her back, her right hand reaching for an arrow, her left holding a bow, a deer leaping beside her, of pale marble, in a moonlit forest clearing.'),
+ (32, 'Athena', 'A standing statue of a tall woman in a long belted robe, a crested helmet pushed back on her head, a breastplate fringed with snakes bearing a gorgon\'s face, a spear in her right hand and a round shield resting at her left side, an owl on her shoulder, of marble with gilded arms, in a temple porch.'),
+ (28, 'Hermes', 'A standing statue of a slim beardless youth with a traveller\'s broad hat and a short cloak, winged sandals on his feet, a herald\'s staff with two entwined snakes in his hand, of bronze, at a crossroads marked by a stone pillar.'),
+ (55, 'Aphrodite', 'A standing statue of a woman rising from a great scallop shell, drawing her long hair back with one hand, a dove at her feet, of translucent white marble, at the edge of a calm sea at dawn, roses and myrtle laid before her.'),
+ (65, 'Ares', 'A standing statue of a young warrior, nude but for a crested helmet, a spear in his right hand and a round shield on his left arm, a sword hanging at his side, of dark bronze, in a bare stone court.'),
+ (66, 'Hephaistos', 'A statue of a strong bearded man in a workman\'s short tunic and a close round cap, standing at an anvil with a hammer raised in his right hand and tongs in his left, of blackened bronze, in a forge lit by glowing coals.'),
+ (30, 'Dionysos', 'A standing statue of a long-haired youth crowned with ivy and grapes, a fawn skin over one shoulder, a staff wound with ivy and tipped with a pine cone in one hand and a two-handled wine cup in the other, a panther at his feet, of honey-coloured marble, in a vineyard.'),
+ (1, 'Hekate', 'A statue of three young women standing back to back round a central pillar, each in a long robe, each holding two torches, of dark grey marble, at a place where three roads meet at night, a key and a coiled rope laid at the base.'),
+ (8, 'Helios', 'A statue of a beardless young man crowned with a ring of pointed rays, standing in a chariot drawn by four rearing horses, his right arm raised, of gilded bronze, on a high rock facing the rising sun.'),
+ (9, 'Selene', 'A statue of a veiled woman with a crescent moon upon her brow, riding sideways on a horse, a billowing veil arched over her head like a sail, of silvered marble, on a hilltop under the full moon.'),
+ (11, 'Pan', 'A seated statue of a figure with a man\'s body, a goat\'s shaggy legs and hooves, small horns and a pointed beard, playing a pipe of seven reeds of unequal length, of weathered brown stone, at the mouth of a mountain cave, pine branches around.'),
+ (67, 'Asklepios', 'A standing statue of a kindly bearded man, a mantle leaving his chest bare, leaning on a rough staff around which a single snake is coiled, of white marble, in a quiet courtyard with a spring.'),
+ (84, 'Hestia', 'A seated statue of a veiled woman in plain heavy robes, her hands in her lap, beside a round hearth of stone on which a fire burns steadily, of pale marble, in the middle of a simple hall.'),
+ (13, 'Kronos', 'A seated statue of an old bearded man with his mantle drawn up over the back of his head, a curved sickle in his right hand, his chin resting on his left, of dark grey stone, in a shadowed vault.'),
+ (29, 'Persephone', 'A standing statue of a young woman in a long robe, a pomegranate held in one hand and a torch in the other, a wreath of spring flowers and ears of grain on her head, of marble shading from white above to dark below, at the mouth of a cavern with narcissus growing before it.')]
+G10 = []
+for num, god, form in GREEK:
+    t, fd, ft, pg = _k.execute('select title,fum_dunn,fum_taylor,pages from hymn where num=?', (str(num),)).fetchone()
+    assert god.lower()[:5] in t.lower() or god == 'Demeter', (god, t)
+    fum = '' if ft.strip().lower() in ('none given', '') else re.sub(r'^The FUMIGATION (from|with)\s*', '', ft).strip(' .').lower()
+    burn = (f' Before the statue a bronze censer in which {fum} burns, the smoke rising.' if fum and 'torch' not in ft.lower() else ' Before the statue an empty bronze tripod: the hymn names no fumigation.' if not fum else ' Before the statue burning torches set in the ground.')
+    G10.append((god, form + burn + ' No writing anywhere: no letters, no names, no signs.', {'Orphic hymn': f'{num}, {t}', 'Fumigation, as Taylor gives it': ft.strip() or 'none given', 'Fumigation, as Dunn gives it': fd.strip()}, pg))
+assert len(G10) == 20
+write(10, 'G', 'treasury_head.txt', [(g, l) for g, l, f, p in G10], 'Gods_of_Greece_by_the_Orphic_Hymns', 'TWENTY GODS OF GREECE, EACH WITH THE FUMIGATION OF ITS ORPHIC HYMN', '')
+m = json.load(open(f'{out}/treasury_batch_10.json'))
+for x, (g, l, f, p) in zip(m, G10):
+    x['facts'] = f; x['facts_source'] = f'The Orphic Hymns (Dunn, with Thomas Taylor\'s text of 1792), pp. {p}'
+    x['source'] = "The fumigation is the one the god's Orphic hymn names. The form shown is the god's usual form in Greek art, which is general reference and not from the book. The statue carries no writing."
+json.dump(m, open(f'{out}/treasury_batch_10.json', 'w'), ensure_ascii=False, indent=1)
+print('batch 10 written')

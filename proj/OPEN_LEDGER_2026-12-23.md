@@ -37,8 +37,11 @@ Everything the owner has asked for that is not finished, in one place. Checked a
 2. Which sign list or grammar may authorise hieroglyphic inscriptions (proposal: crops of the real printed text in Budge's Papyrus of Ani from his library).
 3. (Decided: yes.)
 4. Tyson's solar banner; Abbé Julio's John 1 wording; DuQuette's "Prelates".
-5. The Key of Solomon's Table 2 of hours, rows 5 and 12, is misprinted in his copy (p. 11): use the printed rows, or the corrected ones, or both.
+5. (Decided: corrected. Built in 1.28.)
 6. The Chaldean grimoire's hour table has gaps (p. 23).
-7. 13 Goetic Mantras: his file holds only the even pages; a full copy is needed.
+7. (13 Goetic Mantras: move forward with the half that is there.)
 8. Hermes books: use the public-domain German of 1782 word for word? Add a public-domain Corpus Hermeticum (Mead 1906) for the full wording? Plate I needs a better scan.
 9. The "144" book offers a variant worked on a picture of a person (marked coercive): show for study only, as with the other marked workings?
+10. Peterson's Lesser Key: the Ars Notoria part is scanned text only partly proofread: proofread before it is used?
+11. Karlsson: tunnels 10, 11 and 21 unreadable on p. 79; legions of Foras and Valac missing in the copy.
+12. Rituals to Travel: the "Shower Man" rite is adult and physically risky; it is marked and has no step-by-step. One entry, a suicide story, is kept out of the app altogether.

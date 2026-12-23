@@ -1,21 +1,24 @@
-# NEXT SESSION (written at 1.27, 23 Dec 2026 night)
+# NEXT SESSION (written at 1.28, 23 Dec 2026 late night)
 
-## What 1.27 added
-- App size: the upgraded tarot (tarot/gsu, 230 pictures) and the painted pictures (all sets but tiles and practice headers) moved to `packs_src/` and ship as picture packs built by `tools/make_asset_packs.py`. `Packs.has` + filters: `Decks.upgraded` and the painted index list only what is on the phone. `Packs.NAME` now takes `tarot/` and `~`. `AssetImages`, `Tarot.rememberAsset`, `ArCircle.asset` read through `Packs.open`.
-- The Making Bench (Workshop, Make): `tools/gen_makes.py` -> `makes.json` + pack `book-figures` (the books' own drawings, private); `core/Makes.kt` (with `prompt`), `suite/MakesScreen.kt`. 420 things from 10 books. Reader brief 4d makes every future book feed it.
-- The Papyrus of Ani: 35 facsimile plates from his Budge vol. 3 (`tools/treasury/gen_ani_plates.py`, manifest batch 90, `own_file` entries) in the Treasury; full size in the Treasury pack.
-- Claude and API keys: own page in the Archive (`ApiKeysScreen`, `ApiKeysSection`).
-- New127Test: every tool and room opens; keys page; pack pictures listed only when present; Making Bench.
-- Prompt files: batch 8 inscription trials (X01-X10, five methods, references zip of four Ani plates), batch 9 Hod in both spellings (T21, T22).
-- Mined: THE-0001, THE-0015, THE-0026, THE-0013, THE-0020, SOL-0032, SOL-0033, SOL-0034, SOL-0030, SOL-0001 (876 pages).
+## Start of every round
+Check Drive for everything created since the last check (last check: 23 Dec 2026 22:07 UTC). His Gemini pictures land in folder "Hyparxis_Backup_2026-12-23" (id 15Uw36pJ7o55AN43TgiaCuzzdvnL_FtQx) and its batch folders. Code letters are shared between the oracle decks (K N F M T G S R) and the Treasury batches (T M N F E S R A X G): place by code AND name. `tools/treasury/intake.py` now refuses a file whose name does not name its piece; oracle cards go through `tools/oracle_pack.py`.
+
+## What 1.28 added
+- Hours and letters of the days (Workshop, Powers and names): `tools/gen_day_tables.py` -> `day_tables.json`; `core/DayTables.kt`; `suite/DayTablesScreen.kt`. The Key of Solomon's 24 hours (rows 5 and 12 corrected, by his choice), the seven day letters with squares (rule vs print), casting a number.
+- Elections: `BookElections.foundation`, `marriage` (Treasure of Alexander pp. 53, 32), `firstRing` (Summa Sacre Magice pp. 108-110), shown in astra/BookRules.kt.
+- Treasury: 19 Egyptian statues (E01-E19; E20 Anpu not made yet) taken in: 92 pieces. Oracle: ten cards of the 72 Names (N01-N10) as pack `Hyparxis-pack-oracle-names-1.zip`.
+- Making Bench: 1,189 things from 14 books after the Lesser Key (Peterson, 680 makes, 213 variants), Rituals to Travel, Ritual (Echols), Karlsson.
+- Prompt batch 10: twenty Greek gods, each with its Orphic hymn's fumigation (code G).
+- Audit: /home/claude/audit/audit_after_128.json (built 530, partly 456, not 724, not computable 136).
+- THE-0018: one entry (a suicide story) moved out of `rituals` into `not_for_apps` in the record: never offered.
 
 ## Next, in order
-0. Google Drive link (see OWNER_RULINGS "keys page, Drive link"): AuthorizationClient, scope drive.file, one folder, fetch on demand with a clearable cache. He must first make the Android OAuth client (package and SHA-1 are in the ruling).
-1. More slimming: art/gallery (18 MB, needs a fall-back to the tile), figures (44 MB), commons, ar, my_talismans, owner_images, meaning, tarot/gs. Target under 200 MB.
-2. Score the inscription trials when X01-X10 come back (overlay on the source plate; count signs changed). The winning method becomes the rule; else lay the real writing in by code.
-3. Take in what he makes: batch 2 second versions as alternates, batches 3-7, 9; T21/T22 letter check.
-4. From this round's books: pentacle typesetter that sets the Hebrew rings from the record (SOL-0033); planetary hour and angel calculator (SOL-0032; Table 2 rows 5 and 12 are misprinted in the source, p. 11: needs his decision); 144 pair lookup and seal gazing (THE-0001: is the existing "144" tool the same book?); angel finder and sigils (THE-0015); alchemy stage and colour tracker and the 32 signs (THE-0013); dawn and dusk hymn reminder (THE-0020).
-5. Offline Earth module; shadow work v2; older open items (see OPEN_LEDGER).
+0. Google Drive link (needs his Android OAuth client; details in OWNER_RULINGS).
+1. More slimming (gallery, figures, commons, ar, my_talismans, owner_images, meaning, tarot/gs). Target under 200 MB. App is 300 MB.
+2. Build the not-built content, family by family, from audit_after_128.json joined to rules_all.json. ALWAYS test a rule against the book's own printed example before building; three rules this round turned out not computable as printed. Largest families: names numbers letters (128), natal chart (94), talismans seals squares (84), divination method (67), rite counts and timers (61).
+3. From the new books: Goetia browser from Peterson's edition with the 213 variants beside Henson's; Pauline Art hour seals; 360-degree genius finder; pentacle typesetter from SOL-0033; 144 pair lookup; angel finder (THE-0015); alchemy stages (THE-0013); Rose Cross sigil generator (THE-0017); Qliphotic tree map (SOL-0051).
+4. Score inscription trials X01-X10 when they come back. Take in batches 3, 4, 6, 7, 9, 10 and batch 2's second versions as they appear.
+5. Offline Earth module; shadow work v2; older items in OPEN_LEDGER.
 
 
 ---

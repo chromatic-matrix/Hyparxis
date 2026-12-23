@@ -270,3 +270,8 @@ Built 521, partly 456, not built 736, cannot be calculated 133. Closed: Warnock'
 - Via Combusta was bounded differently on two screens (Picatrix's 8 Libra to 3 Scorpio in elections, 15 Libra to 15 Scorpio in horary). 1.20 shows the three sources side by side on the Moon screen; the two older screens are unchanged and each names its bounds.
 - The natal reading took day or night from whole-sign houses 7 to 12 while the Lots used the horizon. 1.20 uses the horizon in both.
 - Open: the water triplicity lord differs between the talisman screen (Mars, after Lilly) and the dignity tables (Venus and Mars); zodiacal releasing gives Capricorn 27 years (Brennan) where George gives 30; talisman windows do not refuse a peregrine planet; the image-magic relation table omits the mother (10th house); Moon phase names are binned differently in two places; the horary radicality test should be checked against Lilly.
+
+## After 1.28
+Built: #1 marriage election and #3 foundation election (Treasure of Alexander, pp. 32, 53); #1547 the first ring's window (Summa Sacre Magice, pp. 108-110); #1686 the seven-letter day squares and #1709 casting a number (Shams al-Ma'arif, ch. 13 and 34). New, not in the audit: the Key of Solomon's hours with names and angels, rows 5 and 12 corrected.
+Found not computable as printed, and marked so: #1599 and #1602 (the table for making a number speak is corrupt in the edition), #1710 (the book's own examples do not follow its stated rule).
+Counts: built 530, partly 456, not built 724, not computable 136, of 1,846. File: /home/claude/audit/audit_after_128.json.

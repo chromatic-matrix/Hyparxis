@@ -109,6 +109,7 @@ python3 -I tools/gen_mansion_dhikr.py /home/claude/archive/mining/records/agent 
 python3 -I tools/gen_brand_rites.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib core/build-assets >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_shadow.py /home/claude/archive/mining/records/agent core/build-assets/shadow_work.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_makes.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib core/build-assets/makes.json /home/claude/ship/pack_figures >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_day_tables.py /home/claude/archive/mining/records/agent core/build-assets/day_tables.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/flow/gen_oracle.py core/build-assets/core.sqlite core/build-assets/oracle.json /home/claude/ship >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I -c "import gzip,shutil;shutil.copyfileobj(open('core/build-assets/core.sqlite','rb'),gzip.open('core/build-assets/core.sqlite.gzdb','wb',9))" || exit 1
 python3 -I tools/gen_abramelin.py magus/src/main/assets/abramelin.json > $LOG/gen_abramelin.log 2>&1

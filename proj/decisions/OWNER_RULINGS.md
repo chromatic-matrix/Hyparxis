@@ -216,3 +216,10 @@ Also this evening: upgraded tarot cards go into the app; all old art is to be up
 - Owner: "Ive run the app, everything looks good and working but I havent had time to test absolutely everything". First report from a phone since 1.19.
 - Owner: "I think there are some things missing from the app or not displaying on the frontend, please check everything". Done 23 Dec: every composable screen is called from somewhere; all 72 tools and rooms have a route and now a test opens each one (none throws; none is empty; the Long Gallery never rests because it animates). What is missing is content not yet built from the books: the audit's 732 not-built and 456 partly-built features.
 - Knight's book in Ask: "Yes". Nothing in the code held it back; no change needed.
+
+## 23 Dec 2026 (night, 3)
+- The Key of Solomon's table of hours, rows 5 and 12 misprinted (Book One, p. 11): "Corrected". Show the corrected rows; say on the page which two rows were corrected and what the copy prints.
+- 13 Goetic Mantras (half the pages missing): "just move forward unless you can find what you are looking for".
+- Owner, verbatim: "you said what is missing is content not yet built from the books, start building all of that content, as well as new content as you continue mining and development".
+- Owner: "Im currently generating more images and assets in Gemini and they are automatically being saved to my google drive so keep monitoring my drive for new folders and new files". There is no automatic continuation (his own rule of 13 Dec), so the Drive is checked at the start of every round, for everything created since the last check.
+- Code clash found: the oracle decks use K, N, F, M, T, G, S, R; the Treasury batches use T, M, N, F, E, S, R, A, X. A picture is therefore placed by its code AND the name in its file name (N01_Vehuiah is an oracle card of the 72 names; N01_The_Parthenon is a Treasury place).

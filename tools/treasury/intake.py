@@ -16,6 +16,8 @@ for f in sorted(glob.glob(f'{src}/*.jpg') + glob.glob(f'{src}/*.png') + glob.glo
     m = re.match(r'([A-Z]\d\d)[_ .-]', os.path.basename(f))
     if not m or m.group(1) not in pieces: held.append((os.path.basename(f), 'no piece with this code')); continue
     code = m.group(1); p = pieces[code]; c = checked.get(code, {})
+    words = [w for w in re.findall(r'[a-z]{4,}', p['title'].lower())]; fn = os.path.basename(f).lower()
+    if words and not any(w in fn for w in words): held.append((os.path.basename(f), f'the file name does not name the piece {code} ({p["title"]}): the oracle decks use some of the same code letters')); continue
     if c.get('hold'): held.append((code, c['hold'])); continue
     if p.get('inscription') and not (c.get('ok') and c.get('read') == p['inscription']): held.append((code, 'inscription not yet checked, or it does not match')); continue
     im = Image.open(f).convert('RGB'); W, H = im.size
@@ -24,7 +26,7 @@ for f in sorted(glob.glob(f'{src}/*.jpg') + glob.glob(f'{src}/*.png') + glob.glo
         mask = Image.new('L', patch.size, 0); mask.paste(255, (40, 40, patch.width - 40, patch.height)); im.paste(patch, box, mask.filter(ImageFilter.GaussianBlur(22)))
     big = im.copy(); big.thumbnail((2600, 2600) if p.get('own_file') else (1600, 1600), Image.LANCZOS); big.save(f'{pack}/art_hi/treasury_{code}.webp', 'WEBP', quality=84, method=4)
     th = im.copy(); th.thumbnail((760, 600), Image.LANCZOS); th.save(f'{out}/treasury/t/{code}.webp', 'WEBP', quality=76)
-    group = 'Shrines of the Tree' if p.get('script') == 'Hebrew' else 'From the Greek formularies' if p.get('script', '').startswith('Greek') and code[0] == 'T' else {'A': 'The Papyrus of Ani', 'R': 'As they were new', 'S': 'Things of the papyri', 'E': 'Gods of Egypt', 'M': 'Pyramids, megaliths and Egypt', 'N': 'Temples of the world', 'F': 'Furnishings, tools and the apothecary'}.get(code[0], 'Sacred things')
+    group = 'Shrines of the Tree' if p.get('script') == 'Hebrew' else 'From the Greek formularies' if p.get('script', '').startswith('Greek') and code[0] == 'T' else {'G': 'Gods of Greece', 'A': 'The Papyrus of Ani', 'R': 'As they were new', 'S': 'Things of the papyri', 'E': 'Gods of Egypt', 'M': 'Pyramids, megaliths and Egypt', 'N': 'Temples of the world', 'F': 'Furnishings, tools and the apothecary'}.get(code[0], 'Sacred things')
     facts = [[(COLS[k] + f', col. {k}') if k in COLS else k, v] for k, v in (p.get('facts') or {}).items()]
     rows.append({'code': code, 'title': p['title'], 'group': group, 'file': f'art_hi/treasury_{code}.webp', 'thumb': f'treasury/t/{code}.webp', 'inscription': p.get('inscription', ''), 'script': p.get('script', ''),
                  'direction': p.get('direction', ''), 'source': p.get('source', ''), 'facts': facts, 'facts_source': p.get('facts_source', 'Crowley, 777' if facts else ''), 'checked': ('Read letter by letter against the source line on ' + c['on']) if p.get('inscription') else '', 'note': c.get('retouch_note', ''), 'flag': p.get('flag', ''), 'shows': p.get('shows', ''), 'batch': p['batch'], 'facsimile': bool(p.get('own_file'))})

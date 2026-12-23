@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 10: TWENTY GODS OF GREECE, EACH WITH THE FUMIGATION OF ITS ORPHIC HYMN
+
+1. G01 ZEUS. A seated statue of a mature bearded man, bare to the waist with a mantle over his knees, a sceptre topped by an eagle in his left hand and a thunderbolt in his right, of ivory-coloured marble with a gilded mantle, on a high-backed throne in a columned hall. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+2. G02 HERA. A standing statue of a stately woman in a long robe and veil, a tall cylindrical crown on her head, a sceptre in one hand and a pomegranate in the other, a peacock at her side, of white marble, in a garden sanctuary. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+3. G03 POSEIDON. A striding statue of a powerful bearded man, nude, his right arm drawn back to cast a trident, of dark sea-green bronze, on a rock above breaking waves, a dolphin carved at his foot. Before the statue a bronze censer in which myrrh burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+4. G04 DEMETER. A seated statue of a veiled woman in heavy robes, a sheaf of wheat ears and poppy heads in one hand and a long torch in the other, of warm golden limestone, at the edge of a ripe wheat field. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+5. G05 APOLLON. A standing statue of a beardless youth with long hair bound by a laurel wreath, a lyre held against his left side and a plectrum in his right hand, of white marble, before a laurel tree on a mountain terrace. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+6. G06 ARTEMIS. A striding statue of a young woman in a short tunic and hunting boots, a quiver on her back, her right hand reaching for an arrow, her left holding a bow, a deer leaping beside her, of pale marble, in a moonlit forest clearing. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+7. G07 ATHENA. A standing statue of a tall woman in a long belted robe, a crested helmet pushed back on her head, a breastplate fringed with snakes bearing a gorgon's face, a spear in her right hand and a round shield resting at her left side, an owl on her shoulder, of marble with gilded arms, in a temple porch. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+8. G08 HERMES. A standing statue of a slim beardless youth with a traveller's broad hat and a short cloak, winged sandals on his feet, a herald's staff with two entwined snakes in his hand, of bronze, at a crossroads marked by a stone pillar. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+9. G09 APHRODITE. A standing statue of a woman rising from a great scallop shell, drawing her long hair back with one hand, a dove at her feet, of translucent white marble, at the edge of a calm sea at dawn, roses and myrtle laid before her. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+10. G10 ARES. A standing statue of a young warrior, nude but for a crested helmet, a spear in his right hand and a round shield on his left arm, a sword hanging at his side, of dark bronze, in a bare stone court. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+11. G11 HEPHAISTOS. A statue of a strong bearded man in a workman's short tunic and a close round cap, standing at an anvil with a hammer raised in his right hand and tongs in his left, of blackened bronze, in a forge lit by glowing coals. Before the statue a bronze censer in which frankincense and manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+12. G12 DIONYSOS. A standing statue of a long-haired youth crowned with ivy and grapes, a fawn skin over one shoulder, a staff wound with ivy and tipped with a pine cone in one hand and a two-handled wine cup in the other, a panther at his feet, of honey-coloured marble, in a vineyard. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+13. G13 HEKATE. A statue of three young women standing back to back round a central pillar, each in a long robe, each holding two torches, of dark grey marble, at a place where three roads meet at night, a key and a coiled rope laid at the base. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+14. G14 HELIOS. A statue of a beardless young man crowned with a ring of pointed rays, standing in a chariot drawn by four rearing horses, his right arm raised, of gilded bronze, on a high rock facing the rising sun. Before the statue a bronze censer in which frankincense and manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+15. G15 SELENE. A statue of a veiled woman with a crescent moon upon her brow, riding sideways on a horse, a billowing veil arched over her head like a sail, of silvered marble, on a hilltop under the full moon. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+16. G16 PAN. A seated statue of a figure with a man's body, a goat's shaggy legs and hooves, small horns and a pointed beard, playing a pipe of seven reeds of unequal length, of weathered brown stone, at the mouth of a mountain cave, pine branches around. Before the statue a bronze censer in which various odors burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+17. G17 ASKLEPIOS. A standing statue of a kindly bearded man, a mantle leaving his chest bare, leaning on a rough staff around which a single snake is coiled, of white marble, in a quiet courtyard with a spring. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+18. G18 HESTIA. A seated statue of a veiled woman in plain heavy robes, her hands in her lap, beside a round hearth of stone on which a fire burns steadily, of pale marble, in the middle of a simple hall. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+19. G19 KRONOS. A seated statue of an old bearded man with his mantle drawn up over the back of his head, a curved sickle in his right hand, his chin resting on his left, of dark grey stone, in a shadowed vault. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+20. G20 PERSEPHONE. A standing statue of a young woman in a long robe, a pomegranate held in one hand and a torch in the other, a wreath of spring flowers and ears of grain on her head, of marble shading from white above to dark below, at the mouth of a cavern with narcissus growing before it. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+End of batch 10. Write: "Batch finished, 20 of 20."

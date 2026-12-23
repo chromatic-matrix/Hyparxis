@@ -131,6 +131,27 @@ object BookElections {
         return listOf(MoonRules.Check("The Ascendant fortunate", onAsc.isEmpty(), if (onAsc.isEmpty()) "No malefic in the rising sign or in square or opposition to the degree." else onAsc.joinToString("; ") + "."), planet("The lord of the Ascendant fortunate", l1), planet("The Moon fortunate", "Moon"), planet("The Moon's lord fortunate", disp)) +
             lordsCheck(eng, asc, z, L) + listOf(houseCheck(eng, "The 10th and its lord fortunate (version J)", 10, asc, z, L), houseCheck(eng, "The 11th and its lord fortunate", 11, asc, z, L), houseCheck(eng, "The 8th and its lord fortunate", 8, asc, z, L),
             MoonRules.Check("Part of Fortune in the 1st or 11th (version I), or the 1st or 10th (version J)", pf == 1 || pf == 10 || pf == 11, "Part of Fortune in house $pf" + (when (pf) { 1 -> ": both versions."; 11 -> ": version I."; 10 -> ": version J."; else -> "." }))) }
+    private val SIGN = listOf("Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces")
+    private fun sign(l: Double) = SIGN[(n(l) / 30).toInt()]
+    private fun maleficsOn(L: Map<String, Double>, p: String) = MALEFIC.filter { any(L.getValue(p), L.getValue(it)) }
+    /** The Book of the Treasure of Alexander, p. 53: a foundation is laid when the Moon is in trine to Jupiter and no malefic aspects her. */
+    fun foundation(eng: AstroEngine, z: ZonedDateTime): List<MoonRules.Check> { val L = lonAll(eng, z); val d = sep(L.getValue("Moon"), L.getValue("Jupiter")); val bad = maleficsOn(L, "Moon")
+        return listOf(MoonRules.Check("The Moon in trine to Jupiter", abs(d - 120.0) <= 6.0, "The Moon is %.0f° from Jupiter.".format(d), "53"),
+            MoonRules.Check("No malefic aspecting the Moon", bad.isEmpty(), if (bad.isEmpty()) "Neither Mars nor Saturn aspects the Moon." else "${bad.joinToString(" and ")} in aspect to the Moon.", "53")) }
+    /** The Book of the Treasure of Alexander, p. 32: the placings of Venus and the Moon that make a marriage harmonious, and the two it names as unfortunate. */
+    fun marriage(eng: AstroEngine, z: ZonedDateTime): List<MoonRules.Check> { val L = lonAll(eng, z); val v = L.getValue("Venus"); val m = L.getValue("Moon"); val vs = sign(v); val ms = sign(m); val d = sep(v, m)
+        val placed = (vs == "Pisces" && ((ms == "Taurus" && abs(d - 60.0) <= 6.0) || ms == "Cancer")) || (vs == "Taurus" && (ms == "Pisces" || ms == "Cancer")) || ((vs == "Pisces" || vs == "Taurus") && d <= 6.0)
+        val bad = (maleficsOn(L, "Venus").map { "$it on Venus" } + maleficsOn(L, "Moon").map { "$it on the Moon" })
+        val combust = sep(v, L.getValue("Sun")) <= 8.5 && vs in setOf("Virgo", "Aries", "Scorpio"); val satCon = sep(v, L.getValue("Saturn")) <= 6.0
+        return listOf(MoonRules.Check("Venus and the Moon placed as the book names", placed, "Venus in $vs, the Moon in $ms, %.0f° apart.".format(d), "32"),
+            MoonRules.Check("No malefic aspecting Venus or the Moon", bad.isEmpty(), if (bad.isEmpty()) "Mars and Saturn aspect neither." else bad.joinToString("; ") + ".", "32"),
+            MoonRules.Check("Neither of the book's unfortunate placings", !(combust || satCon), if (combust) "Venus is combust in $vs." else if (satCon) "Saturn is conjunct Venus." else "Venus is not combust in Virgo, Aries or Scorpio, nor conjunct Saturn.", "32")) }
+    data class Ring(val make: PlanetaryHour, val friday: PlanetaryHour)
+    /** Summa Sacre Magice, pp. 108-110: the first ring is made on a Wednesday in the hour of the Moon, by the eighth hour; then the work rests until Friday at the like hour; then three times three days of prayer. */
+    fun firstRing(eng: AstroEngine, from: ZonedDateTime, count: Int = 4): List<Ring> { val out = ArrayList<Ring>(); var d = from.toLocalDate()
+        while (out.size < count) { if (d.dayOfWeek == java.time.DayOfWeek.WEDNESDAY) eng.planetaryHours(d).firstOrNull { it.isDay && it.ruler == "Moon" && it.index <= 8 && it.end.isAfter(from) }?.let { h ->
+                eng.planetaryHours(d.plusDays(2)).firstOrNull { it.index == h.index }?.let { f -> out += Ring(h, f) } }; d = d.plusDays(1) }
+        return out }
     data class Span(val start: ZonedDateTime, val end: ZonedDateTime)
     /** The times in the next [days] when every condition of [test] holds (a test with no verdict does not count against). Stepped by 20 minutes. */
     fun spans(eng: AstroEngine, from: ZonedDateTime, days: Int = 45, most: Int = 5, test: (AstroEngine, ZonedDateTime) -> List<MoonRules.Check>): List<Span> { val out = ArrayList<Span>(); var z = from; var start: ZonedDateTime? = null; val end = from.plusDays(days.toLong())
