@@ -1,0 +1,48 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+2 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 2 of 2."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 9: THE SHRINE OF HOD, IN BOTH SPELLINGS
+
+1. T21 SHRINE OF HOD (USUAL SPELLING). The shrine of Hod, sphere 8 of the Tree of Life: an eight-sided altar in a scribe's hall lined with scroll racks. Its colour throughout is violet purple (the King scale). Set into it: opal, especially fire opal. Growing or laid as an offering: moly, anhalonium lewinii. Burning in the censer: storax. Laid on the altar: the names and versicles and apron. Its creature, carved or living, beside it: hermaphrodite, jackal. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אלהים צבאות  (the letters, in reading order: Aleph, Lamed, Heh, Yod, final Mem; Tzaddi, Beth, Aleph, Vau, Tau). No vowel points. No other writing anywhere.
+
+2. T22 SHRINE OF HOD (AS YOUR COPY PRINTS IT). The shrine of Hod, sphere 8 of the Tree of Life: an eight-sided altar in a scribe's hall lined with scroll racks. Its colour throughout is violet purple (the King scale). Set into it: opal, especially fire opal. Growing or laid as an offering: moly, anhalonium lewinii. Burning in the censer: storax. Laid on the altar: the names and versicles and apron. Its creature, carved or living, beside it: hermaphrodite, jackal. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אלהים בצאות  (the letters, in reading order: Aleph, Lamed, Heh, Yod, final Mem; Beth, Tzaddi, Aleph, Vau, Tau). No vowel points. No other writing anywhere.
+
+End of batch 9. Write: "Batch finished, 2 of 2."

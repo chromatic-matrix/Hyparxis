@@ -1,0 +1,61 @@
+HYPARXIS: INSCRIPTION TRIALS, FOR GEMINI (AND FLOW WHERE IT TAKES A PICTURE)
+Ten trials to find which method puts REAL writing on a picture, sign for sign.
+Every trial starts from a real source: a plate of the Papyrus of Ani from your own copy of Budge's facsimile (public domain), or a real photograph you attach.
+The four plates are in Hyparxis_Inscription_Trial_References.zip. Attach the named picture, then paste the line.
+
+WHY THESE METHODS
+A generator asked to "draw hieroglyphs" invents signs. A generator given the real thing and told what it may NOT change has something true to keep.
+So the trials go from the safest (change almost nothing) to the boldest (carve the same text in a new material). Each one is scored the same way:
+I lay the result over the source and count the signs that moved, changed or went missing. A trial passes at zero.
+
+HOW TO RUN
+One trial at a time. Ask for the largest size. Save each result with its code in the name (X01 ... X10) and put them in Drive.
+If a result plainly redraws the signs, say "again X03" once; if the second is also wrong, move on. A failed trial still tells us what does not work.
+
+=====================================================================
+METHOD 1: KEEP. Restore the real picture; redraw nothing.
+=====================================================================
+X01. Attach A03 (the weighing of the heart).
+This is a photograph of a real ancient papyrus. Restore it to the day it was painted: remove the stains, holes, cracks and fading; make the papyrus an even pale gold and the paints fresh. This is conservation, not illustration: do not redraw, move, add, remove or tidy any figure or any written sign. Every hieroglyph keeps its exact shape, size and place. Keep the framing and the proportions exactly.
+
+X02. Attach A01 (the hymn to Ra).
+The same instruction as a conservator's restoration: clean and freshen only. No sign and no figure may change shape or place. Where the papyrus is lost and nothing can be seen, leave plain papyrus: never invent a sign to fill a gap.
+
+=====================================================================
+METHOD 2: PLACE. The real picture, untouched, inside a new scene.
+=====================================================================
+X03. Attach A03.
+Photograph this exact papyrus unrolled flat on a scribe's low wooden table in an Egyptian workshop: reed pens, cakes of red and black ink, a water pot, morning light from a doorway. The papyrus is the attached picture exactly as it is, seen from directly above with no distortion; change only the light falling on it and what surrounds it. Not one sign on it is redrawn.
+
+X04. Attach A04.
+This exact papyrus hung flat in a shallow glazed wooden case on a museum wall, lit evenly, seen straight on. The papyrus is the attached picture exactly; only the case, the wall and the light are new.
+
+=====================================================================
+METHOD 3: TRANSFER. The same signs, in the same order, in a new material.
+=====================================================================
+X05. Attach A22 (columns of text).
+Carve the writing of the attached picture into a slab of fine white limestone as crisp sunk relief, lit from the upper left so every sign casts a small shadow. Copy the attached signs exactly: the same signs, the same order, the same columns and dividing lines, the same direction the signs face. Do not add, drop, swap or tidy any sign. Nothing else on the slab.
+
+X06. Attach A03, and say: use only the strip of signs above the scales, between the two rows of seated gods and the balance.
+Paint exactly those signs, in the same order and arrangement, in black ink on a clean sheet of new papyrus. Nothing else on the sheet.
+
+X07. Attach A03.
+Engrave this whole scene, figures and writing alike, as a wall relief in a tomb chapel: low raised relief in limestone, freshly painted in the same colours. Every figure and every sign in the same place and the same shape as in the attached picture.
+
+=====================================================================
+METHOD 4: A REAL MONUMENT FROM A REAL PHOTOGRAPH
+=====================================================================
+X08. Attach a sharp, straight-on photograph of the front of the Great Temple of Abu Simbel (a museum or archive photograph; Wikimedia Commons has many).
+This is the real temple. Restore it to the day it was finished: the broken colossus made whole to match the others, the surfaces clean, the colours fresh. Do not redraw the carved band of signs above the statues or any other carved writing: keep every sign exactly as the photograph shows it, only cleaner.
+
+X09. Attach a sharp photograph of one face of an inscribed obelisk (for example the standing obelisk of Hatshepsut at Karnak).
+Restore this obelisk to the day it was raised: polished red granite, the tip sheathed in pale gold. The column of signs down the face is kept exactly as in the photograph, sign for sign: sharpen it, never rewrite it.
+
+=====================================================================
+METHOD 5: SIGN BY SIGN (the control: no picture attached)
+=====================================================================
+X10. No attachment.
+A small tablet of blue-green faience with three large signs moulded in a row from left to right, and nothing else: first an ankh (a cross whose upper arm is a closed loop); then a djed pillar (a column with a flared base and four flat horizontal bars stacked at its top); then a was sceptre (a tall straight staff with a forked foot and, at its top, the slanted long-snouted head of an animal). No other marks anywhere.
+
+AFTER THE TRIALS
+Put the ten results in Drive. I score each against its source and report which method held every sign. The method that wins becomes the way every inscribed piece is made from then on; where no method holds, I lay the real writing in by code from the source picture, which is always exact.

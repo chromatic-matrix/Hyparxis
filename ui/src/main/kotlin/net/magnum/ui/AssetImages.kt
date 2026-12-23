@@ -19,7 +19,7 @@ object AssetImages {
     fun cached(path: String, sample: Int = 1): ImageBitmap? = cache.get("$path@$sample")
     /** Blocking decode (call from a background thread); null if the asset is missing. */
     fun load(ctx: android.content.Context, path: String, sample: Int = 1): ImageBitmap? = cached(path, sample) ?: runCatching {
-        ctx.assets.open(path).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }?.asImageBitmap()
+        Packs.open(ctx, path).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = sample }) }?.asImageBitmap()
     }.getOrNull()?.also { cache.put("$path@$sample", it) }
 }
 

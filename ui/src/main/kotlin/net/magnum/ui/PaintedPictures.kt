@@ -135,7 +135,9 @@ object PaintedPictures {
         if (requested) return; requested = true; val app = ctx.applicationContext
         Thread { val i = runCatching { app.assets.open("art/painted2.json").bufferedReader().use { PaintedIndex.parse(it.readText()) } }.getOrNull()?.let { base ->
                 // pictures brought by expansion packs join the index (data/painted_add.<id>.json)
-                Packs.data(app, "painted_add").fold(base) { acc, f -> runCatching { PaintedIndex.parse(f.readText()).let { add -> PaintedIndex(acc.pictures + add.pictures, acc.sets + add.sets, (acc.streams + add.streams).distinct(), acc.note) } }.getOrDefault(acc) } }
+                Packs.data(app, "painted_add").fold(base) { acc, f -> runCatching { PaintedIndex.parse(f.readText()).let { add -> PaintedIndex(acc.pictures + add.pictures, acc.sets + add.sets, (acc.streams + add.streams).distinct(), acc.note) } }.getOrDefault(acc) }
+                    // most painted pictures come by picture pack: only those on the phone are listed, so a hall without its pack shows what it showed before the pictures existed
+                    .let { all -> PaintedIndex(all.pictures.filterValues { Packs.has(app, it.path) && !Hidden.isHidden(app, it.key) }, all.sets, all.streams, all.note) } }
             if (i != null) android.os.Handler(android.os.Looper.getMainLooper()).post { state.value = i } }.apply { isDaemon = true; name = "art-painted2" }.start()
     }
 }

@@ -33,3 +33,6 @@ magus/src/main/assets/clock.html
 magus/src/main/assets/cosmos.html
 magus/src/main/assets/practice.html
 tooling/omni-architect/scripts/chart_seed.py
+
+# private picture-pack sources (the owner's upgraded tarot pictures)
+packs_src/tarot-upgraded/

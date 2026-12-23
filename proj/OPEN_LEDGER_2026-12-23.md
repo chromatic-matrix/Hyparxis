@@ -18,6 +18,12 @@ Everything the owner has asked for that is not finished, in one place. Checked a
 
 | Make the app smaller; asset packs; use Drive | 1.26.1: Treasury full-size pictures moved to a pack; app 399.7 MiB. The full slimming (tarot and art to packs, target under 200 MB) is the first job next round |
 
+| Real inscriptions on monuments, by experiment | Batch 8: ten trials, five methods, scored against real plates. The Papyrus of Ani itself (35 plates, real writing) is in the Treasury |
+| Make whatever the books say to make | The Making Bench in 1.27 (420 things, 10 books, a picture prompt for each); the reader brief now records "makes" for every book. Software each book calls for is listed in NEXT_SESSION item 4 |
+| Where to put the Claude key | Own page in 1.27: Archive, Claude and API keys |
+| Google Drive link with sign-in | Planned and checked against Google's pages; not built. Needs his OAuth client first |
+| Check everything is shown | Done: all 72 tools and rooms open under test; no orphan screens |
+
 ## Carried from earlier in the project
 - Not yet seen on a phone: everything since 1.19 (PDF files, print to size, the viewer's Alternate button, the calendar button).
 - Audit after 1.24: 525 built, 456 partly, 732 not built, 133 not calculable, of 1,846. Named gaps: #698 Liber Lunae squares; the 5,200 timing rules.
@@ -27,7 +33,12 @@ Everything the owner has asked for that is not finished, in one place. Checked a
 - Mining: about 788 titles and 75,300 pages left; next THE-0001, SOL-0032, SOL-0001.
 
 ## Decisions waiting for him
-1. Hod's God-name: the usual צבאות, or his copy's transposed print.
+1. (Decided: both.)
 2. Which sign list or grammar may authorise hieroglyphic inscriptions (proposal: crops of the real printed text in Budge's Papyrus of Ani from his library).
-3. Whether Knight's book (its copyright page forbids use for AI training) may be sent to Claude in the Ask feature.
+3. (Decided: yes.)
 4. Tyson's solar banner; Abbé Julio's John 1 wording; DuQuette's "Prelates".
+5. The Key of Solomon's Table 2 of hours, rows 5 and 12, is misprinted in his copy (p. 11): use the printed rows, or the corrected ones, or both.
+6. The Chaldean grimoire's hour table has gaps (p. 23).
+7. 13 Goetic Mantras: his file holds only the even pages; a full copy is needed.
+8. Hermes books: use the public-domain German of 1782 word for word? Add a public-domain Corpus Hermeticum (Mead 1906) for the full wording? Plate I needs a better scan.
+9. The "144" book offers a variant worked on a picture of a person (marked coercive): show for study only, as with the other marked workings?

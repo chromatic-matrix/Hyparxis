@@ -119,7 +119,14 @@ object SacredView {
     var items by mutableStateOf<List<SeeItem>>(emptyList()); private set
     var at by mutableIntStateOf(0)
     fun show(item: SeeItem) = show(listOf(item), 0)
-    fun show(list: List<SeeItem>, i: Int) { if (list.isEmpty()) return; at = i.coerceIn(0, list.size - 1); items = list }
+    /** Pictures the owner removed are left out; the place in the list follows the picture asked for. */
+    fun show(list: List<SeeItem>, i: Int) { val ctx = appCtx; val asked = list.getOrNull(i)
+        val shown = if (ctx == null) list else list.filter { !Hidden.isHidden(ctx, it.key) }; if (shown.isEmpty()) return
+        at = shown.indexOf(asked).let { if (it < 0) i.coerceIn(0, shown.size - 1) else it }; items = shown }
+    /** Set by the host so lists can be checked against the removed pictures. */
+    @Volatile var appCtx: Context? = null
+    /** After the picture on show is removed: the next one, or the viewer closes when none is left. */
+    fun dropCurrent() { val l = items.filterIndexed { k, _ -> k != at }; if (l.isEmpty()) close() else { at = at.coerceIn(0, l.size - 1); items = l } }
     fun close() { items = emptyList(); at = 0 }
 
     fun of(p: PaintedPicture): SeeItem = SeeItem(p.key, p.name.ifBlank { p.caption.trimEnd('.') }, path = p.path, hi = p.key,
@@ -140,7 +147,7 @@ object SacredView {
         show(if (w != null) of(w) else SeeItem(a.key, a.credit.title.ifBlank { "Backdrop" }, "Backdrop", a.path, "back_" + a.key, a.credit.licence)) }
     /** A bundled figure (seal, pentacle, printed plate). */
     fun showFile(path: String, title: String, credit: String = "") = show(SeeItem(path, title, path = path, credit = credit, load = { c ->
-        runCatching { c.assets.open(path).use { BitmapFactory.decodeStream(it) } }.getOrNull()?.let { onPaper(it, path.contains("the144/g_")) } }))
+        runCatching { Packs.open(c, path).use { BitmapFactory.decodeStream(it) } }.getOrNull()?.let { onPaper(it, path.contains("the144/g_")) } }))
     /** Line art with a clear ground is laid on paper (or black, as printed), so its ink shows. */
     private fun onPaper(b: Bitmap, dark: Boolean): Bitmap { if (!b.hasAlpha()) return b
         val o = Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888); o.eraseColor(if (dark) android.graphics.Color.BLACK else 0xFFF6F1E4.toInt()); android.graphics.Canvas(o).drawBitmap(b, 0f, 0f, null); return o }
@@ -266,6 +273,7 @@ private class LightBrush(bmp: Bitmap) {
 /** Placed once at the app's root: draws the open picture over everything. */
 @Composable
 fun SacredViewHost() {
+    SacredView.appCtx = androidx.compose.ui.platform.LocalContext.current.applicationContext
     if (SacredView.items.isEmpty()) return
     val dens = LocalDensity.current
     Dialog({ SacredView.close() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
@@ -274,7 +282,7 @@ fun SacredViewHost() {
 
 private fun loadBitmap(ctx: Context, it: SeeItem): Bitmap? = it.load?.invoke(ctx) ?: ArtAbout.hiFile(ctx, it.hi)?.let { f -> runCatching { BitmapFactory.decodeFile(f.path) }.getOrNull() } ?: run {
     val p = ArtAbout.hiPath(ctx, it.hi) ?: it.path
-    runCatching { ctx.assets.open(p).use { s -> BitmapFactory.decodeStream(s, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }) } }.getOrNull() }
+    runCatching { Packs.open(ctx, p).use { s -> BitmapFactory.decodeStream(s, null, BitmapFactory.Options().apply { inPreferredConfig = Bitmap.Config.ARGB_8888 }) } }.getOrNull() }
 
 private fun savePicture(ctx: Context, b: Bitmap, title: String): Boolean = runCatching {
     val v = android.content.ContentValues().apply { put(android.provider.MediaStore.Images.Media.DISPLAY_NAME, title.take(60).replace(Regex("[^\\p{L}\\p{N} ._-]"), "") + ".png")
@@ -289,6 +297,11 @@ private fun SacredViewer() {
     var firstVersion by remember(raw) { mutableStateOf(!Upgrades.on(ctx)) }; val better = remember(raw) { Upgrades.alt(ctx, raw) }; val item = if (firstVersion) raw else better ?: raw
     var bmp by remember(item) { mutableStateOf<Bitmap?>(null) }; var failed by remember(item) { mutableStateOf(false) }
     var about by remember(item) { mutableStateOf<ArtAbout.About?>(null) }
+    var removing by remember(item) { mutableStateOf(false) }
+    if (removing) androidx.compose.material3.AlertDialog(onDismissRequest = { removing = false }, title = { Text("Remove this picture?") },
+        text = { Text("\"${item.title}\" will no longer be shown anywhere in the app." + (if (Packs.file(ctx, item.path) != null || ArtAbout.hiFile(ctx, item.hi) != null) " Its file came by picture pack and will be deleted from this phone." else " It is built into the app, so it is hidden, not deleted.") + " You can bring it back under Archive, Removed pictures.") },
+        confirmButton = { TextButton({ removing = false; Hidden.hide(ctx, item); if (item.key != raw.key) Hidden.hide(ctx, raw); SacredView.dropCurrent() }) { Text("Remove", color = Warn) } },
+        dismissButton = { TextButton({ removing = false }) { Text("Keep") } })
     LaunchedEffect(item) { withContext(Dispatchers.IO) { val b = loadBitmap(ctx, item); val a = ArtAbout.of(ctx, item.key); withContext(Dispatchers.Main) { bmp = b; failed = b == null; about = a } } }
     var view by remember { mutableStateOf(IntSize.Zero) }
     var s by remember(item) { mutableFloatStateOf(0f) }; var o by remember(item) { mutableStateOf(Offset.Zero) }
@@ -365,6 +378,7 @@ private fun SacredViewer() {
                     TextButton({ reading = true }) { Text("Read about it", color = Gold, fontSize = 16.sp) }
                     if (better != null) TextButton({ firstVersion = !firstVersion }) { Text(if (firstVersion) "✦ Alternate" else "First picture", color = Gold, fontSize = 16.sp) }
                     if (list.size > 1) { TextButton({ go(-1) }) { Text("‹ Previous", color = Ink) }; TextButton({ go(1) }) { Text("Next ›", color = Ink) } }
+                    TextButton({ removing = true }) { Text("Remove", color = Warn, fontSize = 16.sp) }
                     TextButton({ val bb = bmp
                         if (bb != null && !busy) { val r = SeeMath.visible(o, s, bb.width, bb.height, view.width, view.height)
                             if (max(r[2], r[3]) > 900) note = "Zoom in closer first: sharpening works on a small part" else { busy = true; note = "Sharpening this part…"

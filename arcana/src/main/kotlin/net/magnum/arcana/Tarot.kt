@@ -64,7 +64,7 @@ fun rememberAsset(path: String, sample: Int): ImageBitmap? {
     val key = "$path@$sample"
     return androidx.compose.runtime.produceState(bmpCache[key], path, sample) {   // decoded off the main thread: the 78-card grid scrolls without stalls
         if (value == null) value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            runCatching { (if (path.startsWith("file:")) java.io.File(path.removePrefix("file:")).inputStream() else ctx.assets.open(path)).use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }) }?.asImageBitmap() }
+            runCatching { (if (path.startsWith("file:")) java.io.File(path.removePrefix("file:")).inputStream() else net.magnum.ui.Packs.open(ctx, path)).use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample }) }?.asImageBitmap() }
             .getOrNull()?.also { if (sample >= 4) bmpCache[key] = it }
         }
     }.value
@@ -86,7 +86,7 @@ fun CardImage(path: String, reversed: Boolean = false, height: Dp = 420.dp, samp
         .clickable { if (onClick != null) onClick() else if (zoomable) full = true }, contentScale = ContentScale.Fit)
     if (full) LaunchedEffect(path) { full = false
         SacredView.show(SeeItem(path, path.substringAfterLast('/').substringBeforeLast('.').replace('_', ' ').replaceFirstChar { it.uppercase() }, "Tarot card", path = path, load = { c ->
-            runCatching { c.assets.open(path).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()?.let { b -> if (!turn) b else
+            runCatching { (if (path.startsWith("file:")) java.io.File(path.removePrefix("file:")).inputStream() else net.magnum.ui.Packs.open(c, path)).use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull()?.let { b -> if (!turn) b else
                 android.graphics.Bitmap.createBitmap(b, 0, 0, b.width, b.height, android.graphics.Matrix().apply { postRotate(180f) }, true) } })) }
 }
 

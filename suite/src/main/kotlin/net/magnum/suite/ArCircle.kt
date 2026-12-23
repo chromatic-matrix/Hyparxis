@@ -122,9 +122,9 @@ internal val LESSER_HEX = listOf("fire", "earth", "air", "water")      // East, 
 private val ELEMENT_INK = mapOf("Fire" to 0xFFFF6A3D, "Water" to 0xFF4C8DFF, "Air" to 0xFFFFE066, "Earth" to 0xFF5BD06A)
 
 internal fun asset(ctx: Context, file: String, maxDim: Int = 2048): Bitmap? = runCatching {
-    val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }; ctx.assets.open(file).use { BitmapFactory.decodeStream(it, null, o) }
+    val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }; net.magnum.ui.Packs.open(ctx, file).use { BitmapFactory.decodeStream(it, null, o) }
     var s = 1; while (maxOf(o.outWidth, o.outHeight) / s > maxDim) s *= 2
-    ctx.assets.open(file).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) } }.getOrNull()
+    net.magnum.ui.Packs.open(ctx, file).use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) } }.getOrNull()
 
 /** The Heptameron circle for this hour as a floor texture (drawn by the same code as its page), on a dark ground so the names read on any floor. */
 internal fun heptameronBitmap(ctx: Context, px: Int = 2048): Bitmap? = runCatching {

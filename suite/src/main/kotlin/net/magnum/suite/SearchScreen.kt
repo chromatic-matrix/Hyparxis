@@ -67,6 +67,8 @@ val ARCHIVE_ROOMS = listOf(
     Tool("journal", "Practice journal", "Sessions, streaks and follow-ups", 9, "☽"),
     Tool("divjournal", "Divination journal", "Readings, and how they turned out", 3, "◈"),
     Tool("import", "Data from the old pages", "Habits, palaces and the results ledger, moved copy-first", 5, "⇪"),
+    Tool("removed", "Removed pictures", "Pictures you removed with the viewer's Remove button; bring any of them back", 12, "⌫"),
+    Tool("claude", "Claude and API keys", "Add your Claude Console key, test it, choose the model, watch the cost", 12, "✦"),
     Tool("settings", "Settings", "Place, birth data, themes, art, notifications", 12, "⚙"),
 )
 
@@ -83,7 +85,7 @@ fun SearchScreen(refresh: () -> Unit = {}) {
         when (r) {
             "tables" -> BookTablesScreen(core, Gold, back); "pd" -> PdLibraryScreen(core, back); "mylib" -> MyLibraryScreen(core, back); "concord" -> ConcordanceScreen(core, back); "glossary" -> GlossaryScreen(Gold, back); "esoterica" -> EsotericaDictionaryScreen(onBack = back); "ledger" -> MiningProgressScreen(Gold, back); "occsci" -> OccultSciencesScreen(onBack = back); "sumerian" -> SumerianLexiconScreen(onBack = back); "goetia" -> GoetiaConcordanceScreen(onBack = back)
             "variants" -> VariantsScreen(Gold, back); "study" -> StudyScreen(core, Gold, back); "journal" -> PracticeLogScreen(Gold, onBack = back)
-            "divjournal" -> DivinationJournalScreen(Gold, back); "settings" -> SettingsScreen(true, back) { refresh() }; "import" -> WebImportScreen(Gold, back)
+            "divjournal" -> DivinationJournalScreen(Gold, back); "settings" -> SettingsScreen(true, back) { refresh() }; "claude" -> ApiKeysScreen(back); "removed" -> RemovedPicturesScreen(back); "import" -> WebImportScreen(Gold, back)
             else -> room = null
         }
         }

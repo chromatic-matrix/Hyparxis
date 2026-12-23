@@ -36,11 +36,12 @@ object Decks {
     const val UPGRADED = "gsu"
     data class Version(val path: String, val note: String)
     @Volatile private var up: Map<String, List<Version>>? = null
+    @Volatile private var upGen = -1
     private fun slug(card: String) = card.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
-    /** The bundled upgraded cards: every version of each card, the best one first. */
-    fun upgraded(ctx: Context): Map<String, List<Version>> = up ?: runCatching {
+    /** The upgraded cards that are on the phone (they come by the picture pack "Golden Serpent, upgraded"): every version of each card, the best one first. Empty without the pack. */
+    fun upgraded(ctx: Context): Map<String, List<Version>> = up?.takeIf { upGen == Packs.generation.intValue } ?: runCatching { val gen = Packs.generation.intValue; upGen = gen
         val j = JSONObject(ctx.assets.open("tarot/gsu/deck.json").bufferedReader().use { it.readText() })
-        j.keys().asSequence().associateWith { k -> val a = j.getJSONArray(k); (0 until a.length()).map { i -> a.getJSONObject(i).let { Version("tarot/gsu/" + it.getString("file"), it.optString("note")) } } }
+        j.keys().asSequence().associateWith { k -> val a = j.getJSONArray(k); (0 until a.length()).map { i -> a.getJSONObject(i).let { Version("tarot/gsu/" + it.getString("file"), it.optString("note")) } }.filter { v -> Packs.has(ctx, v.path) } }.filterValues { it.isNotEmpty() }
     }.getOrDefault(emptyMap()).also { up = it }
     fun versions(ctx: Context, card: String): List<Version> = upgraded(ctx)[slug(card)].orEmpty()
     /** Which picture of a card the owner chose: a version number, or -1 for the first painting. */

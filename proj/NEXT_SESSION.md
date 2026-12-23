@@ -1,19 +1,21 @@
-# NEXT SESSION (written at 1.26.1, 23 Dec 2026 evening)
+# NEXT SESSION (written at 1.27, 23 Dec 2026 night)
 
-## What 1.26 added
-- Shadow work (Workshop, Daily practice): `tools/gen_shadow.py` -> `shadow_work.json`; `core/ShadowWork.kt`; `suite/ShadowWorkScreen.kt` (+ `ShadowJournal`, file `shadow_journal.json` on the phone). The books' safeguards are shown first and must be read once; the app's one own line (crisis) is marked as the app's. 228 prompts, 30-day course (Knight pp. 179-182), 21 spreads, 104 exercises and rites, 63 ideas.
-- The Treasury (Workshop, Galleries): `tools/treasury/intake.py` + `proj/treasury/checked.json` -> `treasury.json` and `treasury/` (git-ignored); `suite/TreasuryScreen.kt`. 38 pieces: T01-T20 and 18 of M01-M20. M05 and M07 held (marks that look like hieroglyphs).
-- Prompt batches 2-6 written by `tools/treasury/gen_treasury_more.py`: 2 pyramids/megaliths/Egypt (M), 3 temples of the world (N), 4 furnishings/tools/apothecary (F), 5 twenty gods of Egypt (E, names and attributions from Clark Table 1), 6 things of the papyri (S; S01-S03 carry inscriptions read from the page images of his Betz, file pp. 161 and 127).
-- Mined: GDQ-0413 Greer, The Earth Mysteries Workbook (68 sites, ley test pp. 70-71, alignment method pp. 76-77); PGM-0016 the papyri collection EPUB (111 spells, 58 objects, 39 with printed inscriptions; OCR spellings must be checked against Betz before use).
+## What 1.27 added
+- App size: the upgraded tarot (tarot/gsu, 230 pictures) and the painted pictures (all sets but tiles and practice headers) moved to `packs_src/` and ship as picture packs built by `tools/make_asset_packs.py`. `Packs.has` + filters: `Decks.upgraded` and the painted index list only what is on the phone. `Packs.NAME` now takes `tarot/` and `~`. `AssetImages`, `Tarot.rememberAsset`, `ArCircle.asset` read through `Packs.open`.
+- The Making Bench (Workshop, Make): `tools/gen_makes.py` -> `makes.json` + pack `book-figures` (the books' own drawings, private); `core/Makes.kt` (with `prompt`), `suite/MakesScreen.kt`. 420 things from 10 books. Reader brief 4d makes every future book feed it.
+- The Papyrus of Ani: 35 facsimile plates from his Budge vol. 3 (`tools/treasury/gen_ani_plates.py`, manifest batch 90, `own_file` entries) in the Treasury; full size in the Treasury pack.
+- Claude and API keys: own page in the Archive (`ApiKeysScreen`, `ApiKeysSection`).
+- New127Test: every tool and room opens; keys page; pack pictures listed only when present; Making Bench.
+- Prompt files: batch 8 inscription trials (X01-X10, five methods, references zip of four Ani plates), batch 9 Hod in both spellings (T21, T22).
+- Mined: THE-0001, THE-0015, THE-0026, THE-0013, THE-0020, SOL-0032, SOL-0033, SOL-0034, SOL-0030, SOL-0001 (876 pages).
 
 ## Next, in order
-0. FIRST: slim the app (owner's instruction, see OWNER_RULINGS "app size, packs, Drive"). 1.26.1 is 399.7 MiB, at the 400 MiB chat limit. Move tarot/gsu, art/painted2, tarot/gs, art/gallery and the rest to packs; all readers through Packs.open with a plain line when a picture is absent; test every hall with no packs. Intake now takes a fourth argument (pack folder) and writes Hyparxis-pack-treasury-1.zip.
-1. Take in what he makes next: batch 2 second versions as alternates (Drive folder Batch_02..., the newer of the two), batches 3-6 as they come. For S01-S03 and F16 read every letter against the manifest before listing in checked.json. For E-pieces confirm there is no writing at all.
-2. Remake lines for M05 and M07 are in the 1.26 report ("fix 5", "fix 7").
-3. Offline Earth module (astrocartography, local space, calendrics), separate and off by default; Greer's ley test and alignment watch belong there. The book gives no formula for solstice or standstill azimuths: use the app's own astronomy and say so.
-4. Shadow work v2: readiness questionnaire with outcomes (Knight pp. 41-43), monthly review at the new Moon (Mistica p. 50), spreads drawn in the app with his decks.
-5. Steles: Stele of Jeu full text is in copyright in Betz (names only in the app); Stele of Revealing needs a facsimile source in his Crowley books; Emerald Tablet needs a sourced text.
-6. Older open items: Goetia from DuQuette; Greater Magickal Angels and Angel Wealth Magic as courses; Hod's God-name decision; hieroglyph source decision.
+0. Google Drive link (see OWNER_RULINGS "keys page, Drive link"): AuthorizationClient, scope drive.file, one folder, fetch on demand with a clearable cache. He must first make the Android OAuth client (package and SHA-1 are in the ruling).
+1. More slimming: art/gallery (18 MB, needs a fall-back to the tile), figures (44 MB), commons, ar, my_talismans, owner_images, meaning, tarot/gs. Target under 200 MB.
+2. Score the inscription trials when X01-X10 come back (overlay on the source plate; count signs changed). The winning method becomes the rule; else lay the real writing in by code.
+3. Take in what he makes: batch 2 second versions as alternates, batches 3-7, 9; T21/T22 letter check.
+4. From this round's books: pentacle typesetter that sets the Hebrew rings from the record (SOL-0033); planetary hour and angel calculator (SOL-0032; Table 2 rows 5 and 12 are misprinted in the source, p. 11: needs his decision); 144 pair lookup and seal gazing (THE-0001: is the existing "144" tool the same book?); angel finder and sigils (THE-0015); alchemy stage and colour tracker and the 32 signs (THE-0013); dawn and dusk hymn reminder (THE-0020).
+5. Offline Earth module; shadow work v2; older open items (see OPEN_LEDGER).
 
 
 ---

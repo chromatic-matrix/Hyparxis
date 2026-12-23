@@ -28,6 +28,7 @@ import java.io.InputStream
  * (filesDir/overlay) and uses them from then on, through app updates, with nothing rebuilt. A pack holds pictures and data, never code:
  *   pack.json                {"id", "title", "version", "about"}
  *   art_hi/<key>.webp        full-size pictures for the viewer
+ *   tarot/...                card pictures for the tarot decks (same paths as assets/tarot)
  *   art/...                  pictures laid over, or added to, the app's own (same paths as assets/art)
  *   data/painted_add.<id>.json   new painted pictures for the galleries: {"pictures": {...}, "sets": {...}} as art/painted2.json
  *   data/art_about.<id>.json     what to know about them, as art_about.json
@@ -35,13 +36,15 @@ import java.io.InputStream
  */
 object Packs {
     class Info(val id: String, val title: String, val version: String, val about: String, val files: Int, val bytes: Long, val date: String)
-    private val NAME = Regex("(art_hi|art|data)/[A-Za-z0-9_][A-Za-z0-9_./-]*\\.(webp|png|jpg|jpeg|json)|film/[A-Za-z0-9_][A-Za-z0-9_-]*\\.(mp4|webm)")
+    private val NAME = Regex("(art_hi|art|data|tarot)/[A-Za-z0-9_][A-Za-z0-9_./~-]*\\.(webp|png|jpg|jpeg|json)|film/[A-Za-z0-9_][A-Za-z0-9_-]*\\.(mp4|webm)")
     /** True for a zip entry the app will take. */
     fun accepts(name: String): Boolean = NAME.matches(name) && !name.contains("..") && !name.contains("//")
     fun root(ctx: Context) = File(ctx.filesDir, "overlay")
     /** The pack's copy of an asset path, when a pack brought one. */
     fun file(ctx: Context, path: String): File? = if (path.contains("..")) null else File(root(ctx), path).takeIf { it.isFile }
     /** A pack's copy first, else the app's own asset. */
+    /** True when [path] is on the phone, brought by a pack or built into the app. Halls list only pictures that are there. */
+    fun has(ctx: Context, path: String): Boolean = file(ctx, path) != null || runCatching { ctx.assets.open(path).close() }.isSuccess
     fun open(ctx: Context, path: String): InputStream = file(ctx, path)?.inputStream() ?: ctx.assets.open(path)
     /** The pack data files named data/<prefix>.<anything>.json. */
     fun data(ctx: Context, prefix: String): List<File> = File(root(ctx), "data").listFiles { f -> f.name.startsWith("$prefix.") && f.name.endsWith(".json") }?.sortedBy { it.name } ?: emptyList()

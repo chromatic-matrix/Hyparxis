@@ -206,3 +206,23 @@ assert len(R7) == 20
 write(7, 'R', 'restored_head.txt', [(t, l) for t, l, a, b in R7], 'As_They_Were_New', 'TWENTY MONUMENTS ON THE DAY THEY WERE FINISHED', '')
 json.dump([{'code': f'R{n:02d}', 'title': t, 'inscription': '', 'source': a + ' ' + b + ' General archaeological reference, not from your books.', 'shows': l, 'facts': {}} for n, (t, l, a, b) in enumerate(R7, 1)], open(f'{out}/treasury_batch_07.json', 'w'), ensure_ascii=False, indent=1)
 print('batch 7 written')
+
+# Batch 9: the shrine of Hod, twice (owner, 23 Dec 2026: "Both"): once with the usual spelling of the second word, as the same column prints it in row 7,
+# and once exactly as the owner's copy prints row 8, with two letters the other way round. Each says which it is.
+HEBN = {'א': 'Aleph', 'ב': 'Beth', 'ה': 'Heh', 'ו': 'Vau', 'י': 'Yod', 'ל': 'Lamed', 'ם': 'final Mem', 'צ': 'Tzaddi', 'ת': 'Tau'}
+_r = {col: (v, pg) for col, v, pg in _k.execute("select col,value,page from t777 where rowkey='8'")}
+def _f(v): return re.sub(r'\s+', ' ', re.sub(r'\[\[.*?\]\]|\[.*?\]', '', v)).strip(' ,.').lower()
+_printed = _r['V'][0].strip(); _usual = 'אלהים צבאות'; assert _printed != _usual and sorted(_printed) == sorted(_usual), _printed
+H9 = []
+for code, heb, which in (('T21', _usual, 'the usual spelling: the second word as the same column prints it in row 7'), ('T22', _printed, 'exactly as your copy prints row 8, with two letters of the second word the other way round')):
+    assert all(ch in HEBN or ch == ' ' for ch in heb), heb
+    H9.append({'code': code, 'title': 'Shrine of Hod (' + ('usual spelling' if code == 'T21' else 'as your copy prints it') + ')', 'inscription': heb, 'script': 'Hebrew', 'direction': 'right to left',
+        'source': f"Crowley, 777, col. V (God-Names in Assiah), p. {_r['V'][1]}: {which}. Both are kept, by the owner's choice.",
+        'line': f"The shrine of Hod, sphere 8 of the Tree of Life: an eight-sided altar in a scribe's hall lined with scroll racks. Its colour throughout is {_f(_r['XV'][0])} (the King scale). Set into it: {_f(_r['XL'][0])}. Growing or laid as an offering: {_f(_r['XXXIX'][0])}. "
+                f"Burning in the censer: {_f(_r['XLII'][0])}. Laid on the altar: {_f(_r['XLI'][0])}. Its creature, carved or living, beside it: {_f(_r['XXXVIII'][0])}. "
+                f"INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: {heb}  (the letters, in reading order: {'; '.join(', '.join(HEBN[ch] for ch in w) for w in heb.split())}). No vowel points. No other writing anywhere.",
+        'facts': {c2: _r[c2][0] + f' (777 p. {_r[c2][1]})' for c2 in ('XV', 'XL', 'XXXIX', 'XLII', 'XLI', 'XXXVIII')}})
+_H = open(__file__.replace('gen_treasury_more.py', 'treasury_head.txt')).read().replace('{N}', '2')
+open(f'{out}/Hyparxis_Treasury_Batch_09_Shrine_of_Hod.txt', 'w').write(_H + '\n\nBATCH 9: THE SHRINE OF HOD, IN BOTH SPELLINGS\n\n' + '\n\n'.join(f"{i}. {h['code']} {h['title'].upper()}. {h['line']}" for i, h in enumerate(H9, 1)) + '\n\nEnd of batch 9. Write: "Batch finished, 2 of 2."\n')
+json.dump([{k: v for k, v in h.items() if k != 'line'} for h in H9], open(f'{out}/treasury_batch_09.json', 'w'), ensure_ascii=False, indent=1)
+print('batch 9 written:', _printed, '|', _usual)
