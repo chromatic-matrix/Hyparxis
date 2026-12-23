@@ -64,7 +64,7 @@ private fun TsNow(b: Testimonial.Book) {
         } }
         val lines = r?.getOrNull()?.second
         if (lines == null) item { BtEmpty(if (r == null) "Reading the sky…" else "The hours cannot be worked out for this place and date.") }
-        else lines.groupBy { it.group }.forEach { (g, l) -> item(key = g) { Section(g) { SelectionContainer { Column {
+        else lines.groupBy { it.group }.forEach { (g, l) -> item(key = g) { Section(g) { SelectionContainer { Column(Modifier.fillMaxWidth()) {
             l.forEach { x -> Column(Modifier.padding(vertical = 4.dp)) { Text(x.name, color = Gold, fontSize = 18.sp); Text("${x.what} · p. ${x.page}", color = Soft, fontSize = 13.sp) } } } } } } }
         item { Text("The unequal hours run from sunrise and sunset at your place. A night keeps the name of the day before it. Planets and mansions are taken in the tropical zodiac, and the Moon's days are counted from the exact New Moon: the book does not say how it reckons them. Spellings are the book's own; it often spells the same name in more than one way.", Modifier.padding(16.dp), color = Dim, fontSize = 13.sp) }
     }
@@ -72,7 +72,7 @@ private fun TsNow(b: Testimonial.Book) {
 
 @Composable
 private fun TsHow(b: Testimonial.Book) = LazyColumn(state = rememberKeptListState()) {
-    item { Section("Why the names change") { b.theory.forEach { t -> Text(t[0], color = Gold, fontSize = 15.sp); Text("${t[1]} (p. ${t[2]})", Modifier.padding(bottom = 10.dp), color = Ink, fontSize = 15.sp) } } }
+    item { Section("Why the names change") { b.theory.groupBy { it[0] }.forEach { (h, ts) -> Text(h, color = Gold, fontSize = 15.sp); ts.forEach { t -> Text("${t[1]} (p. ${t[2]})", Modifier.padding(bottom = 10.dp), color = Ink, fontSize = 15.sp) } } } }
     items(b.rites) { t -> Section(t.name) {
         Text(t.purpose + " (p. ${t.page})", color = Soft, fontSize = 14.sp)
         if (t.why.isNotBlank() && t.why != "not stated") Text("Why: " + t.why, Modifier.padding(top = 6.dp), color = Soft, fontSize = 14.sp)

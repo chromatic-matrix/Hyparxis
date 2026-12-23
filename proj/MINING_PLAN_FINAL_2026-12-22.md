@@ -75,6 +75,19 @@ Left after this round: 223 books to read in full, about 45,400 pages; 201 in par
 
 Add to the missing-books list: Rufus Opus, Books 2 and 3; the Appendix volume of the Summa with the three prayers.
 
+## Fourth round, 23 December: four books, 736 pages (in version 1.17)
+
+| Book | Pages | Suggestion | Best thing | Main weakness |
+|---|---|---|---|---|
+| The Book of Abramelin (Dehn) | 307 | use all | the ordered three-part rule (126-132), the climax with no child seer (141-154), all 255 squares compared with Mathers and Leitch | English oil and incense differ from the German recipe on the same page (136); squares 28/3 and 28/4 uncertain; travel story and editor's theories are background |
+| Adept Magic in the Golden Dawn Tradition | 200 | use parts | tables for planetary evocation (129-149); four Z.2 rubrics for one person (124-191); hall god-forms (80-82) | assumes rites it does not write out; hall theory is one temple's reading |
+| Liber Noctis (Nottingham) | 194 | use parts | complete evocation and licence (152-158); planetary tables (22-24, 82-102) | names spelled variably; baneful rites kept as record only |
+| Liber Divinationum Speculorum | 35 | use parts | graded scrying exercises (16-29) and interpretation (33-35) | repetitive; no sources |
+
+The owner accepted the 27 earlier suggestions on 22 December. These four wait for him (In your books, Reviews).
+
+Left after this round: 219 books to read in full, about 44,700 pages; 201 in parts, about 36,500 pages.
+
 ## Next books
 
-The Book of Abramelin (Dehn, 307 pages) first, because it is the owner's stated aim; then Adept Magic (200), Liber Noctis (194), Liber Divinationum Speculorum (35).
+In progress on 23 December: Magical Images and the Magical Imagination (48), The Middle Pillar (290), Summoning Spirits (256; moved up from Later because it describes how spirits look), Liber Terribilis (203), Ars Speculum (62), Invocating by Magic Crystals and Mirrors (74).

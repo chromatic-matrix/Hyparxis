@@ -1,4 +1,8 @@
 
+## 22 December 2026 (evening): art of the beings and of what is seen in the rites
+
+He wants "way more occult, symbolism, ceremonial and planetary magick, hermetic qabalah" art, "actual depictions of the real archangels, angels, shem angels, goetic daemons, other daemons, other angels, other spirits, other gods, other goddesses", and "all the images ... that I would be visualizing when I actually do rituals, evocations, invocations". This replaces the earlier commission choice of painting the 72 angels and Olympic spirits as empty places without a figure. Done as tools/flow/gen_vision.py (vision commission, 645 pictures and 28 films). Where no old book describes a being, the app says "imagined".
+
 ## 6 Dec 2026 (evening)
 - "Nothing should be withheld - there should be suggestions for substitutions or alternatives": every rite with a dangerous step now names what the source calls for and carries a substitute (record field `substitute`, or the builder's table). Doses of poisons and methods of injuring people or animals are still not written out; the substitute stands in their place. Harmless items that were held back out of over-caution are to be restored in full.
 - "For anything being misread fix it": where a translation misreads its manuscript, the manuscript reading becomes the main text; the printed English is kept as a variant.
@@ -107,3 +111,7 @@ Builder's limit that stays (first set 13 Dec): where a working's method is a phy
 - Figures: every one, as a separate download. Scans only where marked Full. A sample of pages of every Full book is read a second time. Early important records are gone over again for theory.
 - Reports give: books and pages left, best thing in each book, app and pack sizes, reading usage, next books.
 - Google Flow is his picture source; accepted art is never replaced, only added to.
+
+## 22 Dec 2026 (night): book reviews accepted
+Asked "Do you agree with these suggestions, and the 13 from before?", he answered "Yes continue". All 27 suggestions stand: 12 books use all, 15 use parts (list in decisions/book_use.json). Clavis Inferni and the Summa stay marked coercive. Later reviews can be decided inside the app ("In your books", Reviews).
+Also this evening: upgraded tarot cards go into the app; all old art is to be upgraded; the Flow prompts are to be used on Hugging Face too.

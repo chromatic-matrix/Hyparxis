@@ -29,7 +29,7 @@ import net.magnum.core.MinedLibrary
 import net.magnum.core.RiteFlags
 import net.magnum.ui.*
 
-private val ML_TABS = listOf("Books", "By kind", "Disagreements", "Search")
+private val ML_TABS = listOf("Books", "By kind", "Disagreements", "Search", "Reviews")
 private val MlWarn = Color(0xFFC62828)
 private const val ML_PAGE = 200
 
@@ -75,10 +75,11 @@ fun MinedLibraryScreen(back: () -> Unit) {
                     ML_TABS.forEachIndexed { i, t -> Tab(tab == i, { tab = i }, text = { Text(t) }) }
                 }
                 when (tab) {
-                    0 -> MlBooksTab(bs) { book = it }
+                    0 -> { val out = remember(BookReviews.changed.intValue) { BookReviews.leftOut(ctx) }; MlBooksTab(bs.filter { it.archiveId !in out }) { book = it } }
                     1 -> MlKindTab(core, st, showFlagged, flagSwitch)
                     2 -> MlDisagreementsTab(core, st)
-                    else -> MlSearchTab(core, showFlagged, flagSwitch)
+                    3 -> MlSearchTab(core, showFlagged, flagSwitch)
+                    else -> MlReviewsTab()
                 }
             }
         }
@@ -114,6 +115,7 @@ private fun MlBookPage(core: CoreDb, b: MinedLibrary.Book?, aid: String, showFla
             Text(b?.work ?: aid, color = Gold, fontSize = 16.sp, fontFamily = TitleFont)
             Text("$aid · ${"%,d".format(b?.total ?: 0)} items. As the reader recorded them; in-copyright books in the reader's own words, with pages.", color = Dim, fontSize = 12.sp)
         } }
+        item(key = "r") { val c = LocalContext.current; BookReviews.all(c)[aid]?.let { ReviewCard(it, false) } }
         item(key = "k") { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MinedLibrary.KINDS.filter { (b?.counts?.get(it) ?: 0) > 0 }.forEach { k ->
                 FilterChip(kind == k, { kind = k }, { Text("${MinedLibrary.kindLabel(k)} · ${b?.counts?.get(k) ?: 0}") }) } } }
@@ -188,11 +190,12 @@ private fun MlDisagreementCard(d: MinedLibrary.Item) {
 
 @Composable
 private fun MlSearchTab(core: CoreDb, showFlagged: Boolean, flagSwitch: @Composable () -> Unit) {
+    val ctx = LocalContext.current
     var q by rememberSaveable { mutableStateOf("") }
     var kinds by rememberSaveable { mutableStateOf("") }   // chosen kinds, comma-separated ("" = all)
     val chosen = remember(kinds) { kinds.split(',').filter { it.isNotBlank() }.toSet() }
     val hits by produceState<List<MinedLibrary.Item>?>(null, q, kinds, showFlagged) { val t = q.trim(); if (t.length < 2) { value = null; return@produceState }
-        delay(250); value = withContext(Dispatchers.IO) { runCatching { MinedLibrary.search(core, t, chosen, 300, showFlagged) }.getOrDefault(emptyList()) } }
+        delay(250); value = withContext(Dispatchers.IO) { runCatching { MinedLibrary.search(core, t, chosen, 300, showFlagged).let { l -> val out = BookReviews.leftOut(ctx); if (out.isEmpty()) l else l.filter { it.archiveId !in out } } }.getOrDefault(emptyList()) } }
     LazyColumn(Modifier.fillMaxSize(), state = rememberLazyListState()) {
         item(key = "q") { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), singleLine = true, label = { Text("Any word: a planet, a spirit, an herb, a stone") },
             trailingIcon = { ClearButton(q) { q = "" } }) }

@@ -108,6 +108,8 @@ val WORKSHOP_TOOLS = listOf(
     Tool("mined", "In your books", "Every mined name, table and correspondence by book, and where sources disagree", 12, "❦"),
     Tool("mytalismans", "My talismans", "Your own talismans, amulets and sigil plates: gaze, wallpaper, and the statement sigil bench", 7, "✦"),
     Tool("genii", "Genii", "The 72 genii of Janos: the genius of the moment, your three, the wheel and The 144 side by side", 9, "✡"),
+    Tool("godform", "God-forms", "Take on the form of a god step by step, with the picture, a count for the Name, and the way back out", 9, "☥"),
+    Tool("abramelin18", "The eighteen months", "The Abramelin operation in full: your dates, each day's list with sun times, the steps, and two editions side by side", 9, "☉"),
     Tool("namesofhour", "Names of this hour", "Ganell 1346: the name of every thing at this moment, 65 spirits by quarter, and the Hebrew letter wheel", 9, "☿"),
     Tool("heptarchia", "Heptarchia", "Dee's seven Kings and Princes: who rules now, by goal, and the nine-phase working", 8, "✠"),
     Tool("psalmamulet", "Psalm amulets", "Swart Part 2: psalm uses, Names, Atbash, Albam and Achas Beta, counted recitation", 9, "ש"),
@@ -168,6 +170,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "genii" -> GeniiScreen(back)
             "heptarchia" -> HeptarchiaScreen(back)
             "namesofhour" -> TestimonialScreen(back)
+            "godform" -> GodFormScreen(back)
+            "abramelin18" -> Abramelin18Screen(back)
             "psalmamulet" -> PsalmAmuletScreen(back)
             "geomancy" -> GeomancyScreen(back)
             "runebuilder" -> RuneBuilderScreen(back)
