@@ -58,6 +58,9 @@ fun RiteForgeScreen(back: () -> Unit) {
             item { Column(Modifier.padding(horizontal = 12.dp)) {
                 Button({ AskDesk.open.value = AskAbout("${p.planet}: ${p.intent.take(60)}", RiteForge.sheet(p), "Compose this working in full from the design sheet and my books: ${p.methods.joinToString(", ") { it.label.lowercase() }}, for this aim: ${p.intent.trim()}",
                     system = RiteForge.SYSTEM, form = RiteForge.FORM, longest = 9000, search = p.intent + " " + p.planet + " " + p.methods.joinToString(" ") { it.label }, keepAs = "${p.planet}: ${p.intent.trim().take(50)}") }, Modifier.fillMaxWidth()) { Text("✦  Compose the rite in full with Claude", fontSize = 16.sp) }
+                p.windows.firstOrNull()?.let { w -> OutlinedButton({ runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_INSERT, android.provider.CalendarContract.Events.CONTENT_URI)
+                    .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, w.e.hour.start.toInstant().toEpochMilli()).putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, w.e.hour.end.toInstant().toEpochMilli())
+                    .putExtra(android.provider.CalendarContract.Events.TITLE, "Rite of ${p.planet}").putExtra(android.provider.CalendarContract.Events.DESCRIPTION, "Hour of ${p.planet}. The design sheet is in Hyparxis, Rite designer.").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }, Modifier.fillMaxWidth()) { Text("Put the best hour in my calendar") } }
                 Row { TextButton({ clip.setText(AnnotatedString(RiteForge.sheet(p))) }) { Text("Copy the sheet") }; TextButton({ RiteStore.add(ctx, "${p.planet}: ${p.intent.trim().take(50)}", RiteForge.sheet(p), RiteForge.sheet(p)) }) { Text("Keep the sheet") } }
                 Text("The composer is sent this sheet and the passages of your books that bear on it, and must cite them. The sheet alone is already a whole working.", color = Dim, fontSize = 12.sp) } }
             itemsIndexed(p.parts) { _, part -> Section(part.title, Gold) { SelectionContainer { Column { part.lines.forEach { l -> Column(Modifier.padding(vertical = 3.dp)) {
@@ -92,7 +95,9 @@ fun SquareMakerScreen(back: () -> Unit) {
                 val wide = sq.greatest.toString().length; Column { sq.grid.forEach { r -> Row { r.forEach { v -> Text(v.toString().padStart(wide), Modifier.weight(1f).padding(2.dp), color = Ink, fontSize = if (n > 7) 12.sp else if (n > 5) 15.sp else 19.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace) } } } }
                 Text(sq.note + " Least cell ${sq.least}, greatest ${sq.greatest}. All ${2 * n + 2} lines were added up and agree.", color = Soft, fontSize = 13.sp, lineHeight = 18.sp)
                 Text("Occult Encyclopedia of Magic Squares, pp. 10-11, 14, 19-20, 41: the book's own $element pattern of this order, each cell raised alike and the $n largest by the remainder.", color = Dim, fontSize = 12.sp)
-                TextButton({ clip.setText(AnnotatedString(sq.grid.joinToString("\n") { it.joinToString("\t") })) }) { Text("Copy the square") } } }
+                TextButton({ clip.setText(AnnotatedString(sq.grid.joinToString("\n") { it.joinToString("\t") })) }) { Text("Copy the square") }
+                Text("Print at true size (the side of the square, on an A4 page):", color = Gold, fontSize = 13.sp)
+                Row(Modifier.horizontalScroll(rememberScrollState())) { listOf(40, 60, 90, 120, 160).forEach { mm -> TextButton({ runCatching { net.magnum.ui.FigureTools.share(ctx, SquarePrint.pdf(ctx, sq, mm, "$n × $n in $element, every line $number. Occult Encyclopedia of Magic Squares, pp. 10-11, 14, 19-20, 41."), "application/pdf", "Square of $number") } }) { Text("$mm mm") } } } } }
             else item { Text("No order from 3 to 10 can carry $number in $element.", Modifier.padding(16.dp), color = Warn) }
             item { Section("Other rules for the same number", Gold) {
                 Text("First number by Manbaʿ Uṣūl al-Ḥikma (pp. 56-58, 64), rising by one:", color = Gold, fontSize = 13.sp)
@@ -102,5 +107,23 @@ fun SquareMakerScreen(back: () -> Unit) {
                 Text("Made by the rule of the Occult Encyclopedia of Magic Squares, pp. 29-31: take away the ending's value, spell the rest in letters, add the ending (AL for an angel, Takesh for a jinn). These are names the rule makes, not names found in an old book; the book says to supply the vowels freely. Check a name against a source before it is engraved.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
         }
         item { Spacer(Modifier.height(24.dp)) }
+    }
+}
+
+
+/** A square on an A4 page at its true size: the grid ruled, the numbers centred, a line under it saying what it is. Opened or printed from any PDF app. */
+object SquarePrint {
+    fun pdf(ctx: android.content.Context, sq: Wafq.Square, sideMm: Int, caption: String): java.io.File { val doc = android.graphics.pdf.PdfDocument(); val page = doc.startPage(android.graphics.pdf.PdfDocument.PageInfo.Builder(595, 842, 1).create()); draw(page.canvas, sq, sideMm, caption)
+        doc.finishPage(page); val f = java.io.File(java.io.File(ctx.cacheDir, "figure_exports").apply { mkdirs() }, "square_${sq.sum}_${sq.n}_$sideMm.pdf"); f.outputStream().use { doc.writeTo(it) }; doc.close(); return f }
+    /** The page itself, in points (1/72 inch) on A4, so the same drawing serves the PDF and any other canvas. */
+    fun draw(c: android.graphics.Canvas, sq: Wafq.Square, sideMm: Int, caption: String) { val pt = 72f / 25.4f
+        val side = sideMm * pt; val x0 = (595 - side) / 2; val y0 = 120f; val n = sq.n; val cell = side / n
+        val line = android.graphics.Paint().apply { style = android.graphics.Paint.Style.STROKE; strokeWidth = 0.9f; color = android.graphics.Color.BLACK; isAntiAlias = true }
+        for (i in 0..n) { c.drawLine(x0 + i * cell, y0, x0 + i * cell, y0 + side, line); c.drawLine(x0, y0 + i * cell, x0 + side, y0 + i * cell, line) }
+        c.drawRect(x0 - 2, y0 - 2, x0 + side + 2, y0 + side + 2, line)
+        val digits = sq.greatest.toString().length; val text = android.graphics.Paint().apply { color = android.graphics.Color.BLACK; isAntiAlias = true; textAlign = android.graphics.Paint.Align.CENTER; textSize = minOf(cell * 0.5f, cell * 1.5f / digits); typeface = android.graphics.Typeface.SERIF }
+        for (r in 0 until n) for (k in 0 until n) c.drawText(sq.grid[r][k].toString(), x0 + (k + 0.5f) * cell, y0 + (r + 0.5f) * cell + text.textSize * 0.35f, text)
+        val cap = android.graphics.Paint().apply { color = android.graphics.Color.DKGRAY; isAntiAlias = true; textSize = 9f; textAlign = android.graphics.Paint.Align.CENTER }
+        c.drawText(caption, 297.5f, y0 + side + 24, cap); c.drawText("Side $sideMm mm. Print at 100 per cent (no fit to page) and check with a ruler.", 297.5f, y0 + side + 38, cap)
     }
 }

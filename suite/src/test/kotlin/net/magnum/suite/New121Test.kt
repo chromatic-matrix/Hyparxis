@@ -45,13 +45,19 @@ class New121Test {
         assertEquals(listOf("The aim", "The power called: Jupiter", "When", "The matter", "The words", "The seals", "Method: Candle", "Method: Cord and knots", "Method: Spoken prayer", "Jupiter in your own chart", "The order of the rite"), p.parts.map { it.title })
         assertEquals(3, p.windows.size); p.windows.forEach { assertEquals("Jupiter", it.e.hour.ruler) }; assertTrue(p.windows[0].days.size == 12)
         val sheet = RiteForge.sheet(p); File("/home/claude/ship/screens/rite_sheet_example.txt").writeText(sheet); assertTrue(sheet.contains("Agrippa")); assertTrue(sheet.contains("[joined by the app]")); assertTrue(sheet.length > 3000)
-        assertTrue("the books' own knot rules are found", p.parts.first { it.title == "Method: Cord and knots" }.lines.count { it.source.isNotBlank() } >= 2)
+        val cord = p.parts.first { it.title == "Method: Cord and knots" }.lines; assertTrue("the books' own knot rules", cord.count { it.source.contains("Cord Magic") } >= 6); assertTrue(cord.any { it.text.startsWith("A whole working of this kind") }); assertTrue(cord.any { it.text.trimStart().startsWith("1. ") })
+        assertTrue(p.parts.first { it.title == "The order of the rite" }.lines.any { it.text.startsWith("Your books on building a rite") }); assertTrue(p.parts.first { it.title == "The aim" }.lines.any { it.source.contains("Buckland") })
+        assertTrue(p.parts.first { it.title == "When" }.lines.any { it.source == "New Dictionary of Astrology p. 48" })
+        val tp = RiteForge.plan(rule.activity, AstroEngine(), "love and friendship", true, "Venus", listOf(RiteForge.Method.TALISMAN), now); assertTrue(tp.parts.first { it.title == "Method: Talisman" }.lines.any { it.source.contains("Warnock") })
         val r = RiteForge.rank(CoreDb.get(rule.activity), "wealth and honour, safe journeys"); assertTrue(r.first().score > 0)
         val a = AskAbout("Jupiter: steady work", sheet, "Compose this working", system = RiteForge.SYSTEM, form = RiteForge.FORM); val pr = AskAboutPrompt.build(a, a.question, emptyList()); assertTrue(pr.contains("The design sheet")); assertTrue(pr.endsWith(RiteForge.FORM))
         screen { RiteForgeScreen {} }; see("The aim, in your own words"); shot("forge") }
     @Test fun myRites() { RiteStore.add(rule.activity, "Jupiter: test", "sheet", "The rite text"); assertEquals("Jupiter: test", RiteStore.all(rule.activity).first().title); screen { RiteForgeScreen {} }; rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("My rites")); rule.onNodeWithText("Jupiter: test").performClick(); see("The rite text")
         RiteStore.remove(rule.activity, 0); assertTrue(RiteStore.all(rule.activity).none { it.title == "Jupiter: test" }) }
-    @Test fun squareMaker() { screen { SquareMakerScreen {} }; rule.onNode(hasSetTextAction()).performTextInput("713"); see("Least cell 170"); shot("squares"); rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("names the rule makes", substring = true)) }
+    @Test fun squareMaker() { val sq = Wafq.forSum(Wafq.patterns(rule.activity), 713, 4, "Fire")!!; val bmp = android.graphics.Bitmap.createBitmap(595, 842, android.graphics.Bitmap.Config.ARGB_8888)
+        SquarePrint.draw(android.graphics.Canvas(bmp), sq, 60, "test")   // the page drawing; PdfDocument itself has no native side under Robolectric, so the file is only made on a phone
+        runCatching { SquarePrint.pdf(rule.activity, sq, 60, "test") }.onSuccess { assertTrue(it.exists()) }
+        screen { SquareMakerScreen {} }; rule.onNode(hasSetTextAction()).performTextInput("713"); see("Least cell 170"); shot("squares"); rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("names the rule makes", substring = true)) }
     @Test fun workshopFinder() { WorkshopState.reset(); screen { WorkshopScreen(rule.activity) {} }; see("DESIGN AND DIVINE"); shot("workshop"); assertEquals(ALL_TOOLS.size, ALL_TOOLS.map { it.id }.distinct().size)
         WORKSHOP_GROUPS.flatMap { it.second }.let { ids -> assertEquals(ids.size, ids.distinct().size); ids.forEach { id -> assertTrue(id, ALL_TOOLS.any { it.id == id }) } }
         rule.onNode(hasSetTextAction()).performTextInput("cord"); see("FOUND"); see("Rite designer"); shot("workshop_find") }

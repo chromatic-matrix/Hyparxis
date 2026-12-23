@@ -67,4 +67,25 @@ object BookElections {
                 out += Income(start!!, b, listOf("Moon", "Mercury", "Jupiter").flatMap { p -> listOf("Mars", "Saturn").mapNotNull { m -> hard(L.getValue(p), L.getValue(m))?.let { "$p $it $m" } } }); start = null }
             was = now; z = b }
         return out }
+
+    data class Talisman(val start: ZonedDateTime, val end: ZonedDateTime, val angle: String, val dignity: List<String>)
+    /**
+     * Warnock's window for a planet's talisman (The Celestial Way p. 44): the planet strongly dignified (domicile or exaltation, or two of triplicity, bound and
+     * face), within 8° of the Ascendant or the Midheaven, in its own planetary hour, and neither it nor the Moon afflicted (a hard aspect of Mars or Saturn
+     * within 6°, or combust within 8°30': the book gives no orbs). Returns the first [count] windows in [days], or none: such windows may not come for years.
+     */
+    fun talisman(eng: AstroEngine, from: ZonedDateTime, planet: String, days: Int = 240, count: Int = 4): List<Talisman> { val out = ArrayList<Talisman>(); var d = from.toLocalDate()
+        fun dig(l: Double, day: Boolean): List<String>? { val x = Dignities.dignitiesAt(planet, l, day); return if ("domicile" in x || "exaltation" in x || x.count { it in setOf("triplicity", "bound", "face") } >= 2) x else null }
+        for (k in 0 until days) { if (out.size >= count) break; val day = d.plusDays(k.toLong()); val noon = day.atTime(12, 0).atZone(from.zone); val pl0 = eng.longitude(planet, eng.time(noon))
+            if (dig(pl0, true) == null && dig(pl0, false) == null) continue
+            val L = lonAll(eng, noon); if (listOf("Mars", "Saturn").any { it != planet && (hard(pl0, L.getValue(it)) != null || (planet != "Moon" && hard(L.getValue("Moon"), L.getValue(it), 4.0) != null)) }) continue
+            if (planet != "Sun" && sep(pl0, L.getValue("Sun")) <= 8.5) continue
+            for (h in runCatching { eng.planetaryHours(day) }.getOrDefault(emptyList()).filter { it.ruler == planet && it.end.isAfter(from) }) { var start: ZonedDateTime? = null; var angle = ""; var dg: List<String> = emptyList(); var z = h.start
+                while (!z.isAfter(h.end)) { val (ramc, eps) = Houses.frame(eng, z); val asc = Houses.asc(ramc, eps, eng.place.lat); val mc = Houses.mc(ramc, eps); val pl = eng.longitude(planet, eng.time(z)); val sun = eng.longitude("Sun", eng.time(z))
+                    val a = if (sep(pl, asc) <= 8) "rising" else if (sep(pl, mc) <= 8) "culminating" else null; val x = dig(pl, Hellenistic.isDay(asc, sun))
+                    val moonBad = planet != "Moon" && listOf("Mars", "Saturn").any { hard(eng.longitude("Moon", eng.time(z)), eng.longitude(it, eng.time(z))) != null }
+                    if (a != null && x != null && !moonBad) { if (start == null) { start = z; angle = a; dg = x } } else if (start != null) { out += Talisman(start!!, z, angle, dg); start = null }
+                    z = z.plusMinutes(4) }
+                if (start != null) out += Talisman(start!!, h.end, angle, dg) } }
+        return out.take(count) }
 }

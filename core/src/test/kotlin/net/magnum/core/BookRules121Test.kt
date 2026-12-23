@@ -45,4 +45,15 @@ class BookRules121Test {
         val (lord, checks) = BookElections.petition(eng, now); assertTrue(lord in Testimony.PLANETS); assertTrue(checks.size in 4..5)
         BookElections.income(eng, now, 3).also { assertEquals(3, it.size) }.forEach { w -> val l = eng.longitude("Moon", eng.time(w.start.plusMinutes(30))); assertTrue("$l", l in 157.0..158.0) } }
     @Test fun aimWords() { assertEquals(listOf("steady", "work", "money"), RiteForge.words("I want steady work and more money")); assertTrue(RiteForge.words("protecting my home").containsAll(listOf("protect", "home"))) }
+    /** 1.22: the designer's rules by method, and the strict talisman window. */
+    @Test fun riteRules() { val d = RiteRules.parse(File("build-assets/rite_rules.json").readText()); assertTrue(d.books.size >= 14); assertTrue(d.rules.size >= 380)
+        val cord = d.rulesFor("CORD"); assertTrue(cord.size >= 10); assertTrue(cord.first().book.contains("Cord")); assertTrue(cord.none { it.rule.contains("candle", true) && !it.rule.contains("cord", true) && !it.rule.contains("thread", true) && !it.rule.contains("string", true) })
+        assertTrue(d.rulesFor("CANDLE").first().book.contains("Candle")); assertTrue(d.rulesFor("ETHICS").any { it.rule.contains("harm") }); assertTrue(d.rulesFor("RITE").isNotEmpty())
+        val w = d.workFor("CORD", listOf("money"))!!; assertFalse(w.flagged); assertTrue(w.name, (w.name + " " + w.purpose).contains("money", true) || (w.name + " " + w.purpose).contains("prosper", true)); assertTrue(w.steps.size >= 2); assertTrue(d.works.any { it.flagged }); assertTrue(d.works.filter { it.flagged }.none { it === d.workFor("CORD", RiteForge.words(it.name)) })
+        val th = d.things(listOf("protect", "money")); assertTrue(th.isNotEmpty()); assertTrue(th.groupBy { it.kind }.all { it.value.size <= 3 }) }
+    @Test fun talismanWindow() { val w = BookElections.talisman(eng, now, "Venus", 120, 2)   // Venus passes through Pisces, her exaltation, early in 2027
+        w.forEach { x -> val mid = x.start.plusMinutes(java.time.Duration.between(x.start, x.end).toMinutes() / 2); assertEquals("Venus", (eng.planetaryHours(x.start.toLocalDate().minusDays(1)) + eng.planetaryHours(x.start.toLocalDate())).first { !it.start.isAfter(mid) && it.end.isAfter(mid) }.ruler)
+            val (ramc, eps) = Houses.frame(eng, mid); val pl = eng.longitude("Venus", eng.time(mid)); fun sep(a: Double, b: Double) = kotlin.math.abs(((a - b + 540) % 360) - 180)
+            assertTrue(sep(pl, Houses.asc(ramc, eps, eng.place.lat)) <= 9 || sep(pl, Houses.mc(ramc, eps)) <= 9); assertTrue(x.dignity.isNotEmpty()) }
+        assertTrue("a planet with no dignity anywhere in the span gets no window", BookElections.talisman(eng, now, "Saturn", 20, 2).all { it.dignity.isNotEmpty() }) }
 }

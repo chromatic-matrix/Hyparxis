@@ -28,7 +28,7 @@ object RiteForge {
     data class Line(val text: String, val source: String = "", val warn: Boolean = false, val own: Boolean = false)
     data class Part(val title: String, val lines: List<Line>)
     data class Match(val planet: String, val score: Int, val hits: List<Line>)
-    data class Window(val e: Election, val fit: MoonRules.Fitness, val age: Int, val solomon: Boolean, val conjure: Boolean, val mansion: Int, val mansionName: String, val mansionFor: String, val days: List<CriticalDays.Day>)
+    data class Window(val e: Election, val fit: MoonRules.Fitness, val age: Int, val solomon: Boolean, val conjure: Boolean, val mansion: Int, val mansionName: String, val mansionFor: String, val days: List<CriticalDays.Day>, val moonAspect: String = "")
     class Plan(val intent: String, val drawing: Boolean, val planet: String, val methods: List<Method>, val parts: List<Part>, val windows: List<Window>)
     val PLANETS = listOf("Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn")
     private val ROW = mapOf("Saturn" to "32", "Jupiter" to "21", "Mars" to "27", "Sun" to "30", "Venus" to "14", "Mercury" to "12", "Moon" to "13")
@@ -52,16 +52,21 @@ object RiteForge {
         Elections.find(eng, planet, drawing, from, days).take(take).mapIndexed { i, e -> val mid = e.hour.start.plusMinutes(java.time.Duration.between(e.hour.start, e.hour.end).toMinutes() / 2)
             val m = eng.moon(mid); val (age, _) = MoonRules.age(eng, mid); val rows = runCatching { core.mansion(m.mansion) }.getOrDefault(emptyList())
             Window(e, MoonRules.fit(eng, mid, planet.takeIf { it != "Moon" }), age, MoonRules.solomonGood(age), MoonRules.mayConjure(age, m.waxing), m.mansion, rows.firstOrNull { it[1] == "name" }?.get(2) ?: m.mansionName,
-                rows.firstOrNull { it[1].startsWith("workings (beneficial)") }?.get(2).orEmpty(), if (i == 0) runCatching { CriticalDays.from(eng, e.hour.start) }.getOrDefault(emptyList()) else emptyList()) }
+                rows.firstOrNull { it[1].startsWith("workings (beneficial)") }?.get(2).orEmpty(), if (i == 0) runCatching { CriticalDays.from(eng, e.hour.start) }.getOrDefault(emptyList()) else emptyList(),
+                if (planet == "Moon") "" else { val t = eng.time(mid); val sp = kotlin.math.abs(((eng.longitude(planet, t) - eng.longitude("Moon", t) + 540) % 360) - 180)
+                    listOf(60.0 to "sextile (good)", 120.0 to "trine (good)", 90.0 to "square (hold back)", 180.0 to "opposition (hold back)", 0.0 to "conjunction").firstOrNull { kotlin.math.abs(sp - it.first) <= 6.0 }?.second ?: "no aspect within 6°" }) }
 
     fun plan(ctx: android.content.Context, eng: AstroEngine, intent: String, drawing: Boolean, planet: String, methods: List<Method>, now: ZonedDateTime): Plan { val core = CoreDb.get(ctx)
+        val rr = runCatching { RiteRules.load(ctx) }.getOrNull(); val wds = words(intent)
         val a = core.planetAttrs(planet); val row = core.t777Row(ROW.getValue(planet)).associate { it[0] to (latin(it[2]) to it[3]) }; val parts = ArrayList<Part>()
         fun r(col: String, label: String) = row[col]?.takeIf { it.first.isNotBlank() }?.let { Line("$label: ${it.first}", "777 col. $col, p. ${it.second}") }
         fun at(key: String, label: String = key) = a[key]?.takeIf { it.isNotBlank() }?.let { Line("$label: $it", "the planet page of the app") }
         val num = a["Planetary number"]?.trim()?.toIntOrNull() ?: a["agrippa_table_square"]?.toIntOrNull() ?: 7
         // 1. the aim
         parts += Part("The aim", listOf(Line(intent.trim().ifBlank { "(no aim written yet)" }), Line(if (drawing) "This draws toward you: the growing Moon is sought." else "This sends away: the waning Moon is sought.", core.electBasis("PHASE").firstOrNull()?.let { "${it.first}, p. ${it.second}" } ?: "the election rules of your books"),
-            Line("Write the aim as one plain sentence in the present tense. If a statement sigil is part of the working, the binding \"so mote it be and no harm done\" closes the statement there and nowhere else.", own = true)))
+            Line("Write the aim as one plain sentence in the present tense. If a statement sigil is part of the working, the binding \"so mote it be and no harm done\" closes the statement there and nowhere else.", own = true)) +
+            (rr?.rulesFor("ETHICS", 4)?.map { Line("${it.topic.replaceFirstChar { c -> c.uppercase() }}: ${it.rule}", it.source) } ?: emptyList()) +
+            (rr?.rules?.filter { (it.topic.contains("wording") || it.topic.contains("state the desire") || it.topic.contains("affirmation")) && !it.book.contains("Miraculous") }?.take(4)?.map { Line("${it.topic.replaceFirstChar { c -> c.uppercase() }}: ${it.rule}", it.source) } ?: emptyList()))
         // 2. the power
         val why = rank(core, intent).firstOrNull { it.planet == planet }?.hits.orEmpty()
         val hd = core.heptDay(planet); val olym = runCatching { core.olympic().firstOrNull { it.getOrNull(1) == planet }?.get(0) }.getOrNull()
@@ -75,14 +80,18 @@ object RiteForge {
                 Line(if (w.e.cautions.isEmpty()) "No caution against this hour." else "Against it: " + w.e.cautions.joinToString("; ") + ".", "", warn = w.e.cautions.isNotEmpty()),
                 Line(if (w.fit.fit) "The Moon is fit for a work." else "The Moon fails ${bad.size} test${if (bad.size == 1) "" else "s"}: " + bad.joinToString("; ") { it.label.lowercase() } + ".", "Barrett, The Magus, pp. 132-133", warn = !w.fit.fit),
                 Line("Day ${w.age} of the Moon: ${if (w.solomon) "a good day" else "not a good day"} by Solomon's list" + (if (w.conjure) "; a day on which conjuration is allowed" else "") + ".", "Summa Sacre Magice p. 155; Liber Terribilis p. 16", warn = !w.solomon),
-                Line("Mansion ${w.mansion}, ${w.mansionName}" + (if (w.mansionFor.isNotBlank()) ": good for ${w.mansionFor}" else "") + ".", "Picatrix 1.4")) } +
-            (ws.firstOrNull()?.days?.takeIf { it.isNotEmpty() }?.let { d -> listOf(Line("After the best hour, the days to watch: " + d.filter { it.critical }.joinToString(", ") { it.at.format(DM) } + ". Favourable turns: " + d.filter { it.favourable }.joinToString(", ") { it.at.format(DM) } + ".", "New Dictionary of Astrology p. 9")) } ?: emptyList()))
+                Line("Mansion ${w.mansion}, ${w.mansionName}" + (if (w.mansionFor.isNotBlank()) ": good for ${w.mansionFor}" else "") + ".", "Picatrix 1.4")) +
+                (if (w.moonAspect.isNotBlank()) listOf(Line("$planet to the Moon in that hour: ${w.moonAspect}. Act in the hours of a planet in good aspect to the Moon; hold back when it is in bad aspect.", "New Dictionary of Astrology p. 48", warn = w.moonAspect.contains("hold back"))) else emptyList()) } +
+            (ws.firstOrNull()?.days?.takeIf { it.isNotEmpty() }?.let { d -> listOf(Line("After the best hour, the days to watch: " + d.filter { it.critical }.joinToString(", ") { it.at.format(DM) } + ". Favourable turns: " + d.filter { it.favourable }.joinToString(", ") { it.at.format(DM) } + ".", "New Dictionary of Astrology p. 9")) } ?: emptyList()) +
+            (rr?.rulesFor("TIMING", 5)?.filter { !it.topic.contains("sabbat", true) && !it.topic.contains("handfast", true) }?.map { Line("Your books on timing: ${it.rule}", it.source) } ?: emptyList()))
         // 4. the matter
         parts += Part("The matter", listOfNotNull(at("Colours: King scale / Queen scale / common", "Colours (King scale / Queen scale / common)"), at("Metal"), at("Stones"), r("XL", "Stones"), r("XXXIX", "Plants"), at("Incense"), r("XLII", "Perfumes"), hd?.get("perfume")?.takeIf { it.isNotBlank() }?.let { Line("Perfume of the day: $it", "Heptameron") },
             at("Essential oil / anointing", "Oil"), at("Candle"), r("XLI", "Magical weapons"), r("XXXVIII", "Animals"), Line("Number: $num", "Agrippa II.22"),
             r("XLII", "")?.takeIf { it.text.contains("lood", true) || it.text.contains("vil", true) }?.let { Line("Some perfumes 777 lists for this planet are foul or unsafe to burn; choose from the rest.", warn = true, own = true) }))
         runCatching { val wd = words(intent); val st = Oracle.load(ctx).of("stones").map { c -> c to (wd.count { c.field("Powers").lowercase().contains(it) || c.field("Listed under the intention").lowercase().contains(it) } * 2 + if (c.field("Planet").contains(planet)) 1 else 0) }.filter { it.second > 0 }.sortedByDescending { it.second }.take(5)
             if (st.isNotEmpty()) parts[parts.lastIndex] = Part("The matter", parts.last().lines + st.map { (c, _) -> Line("Stone: ${c.title} (${c.field("Energy").lowercase()}; ${c.field("Planet")}; ${c.field("Element")}): ${c.field("Powers").ifBlank { c.field("Powers and uses") }}", c.fields.firstOrNull { it.name == "Powers" }?.source ?: "Cunningham, Encyclopedia of Crystal, Gem and Metal Magic") }) }
+        rr?.things(wds)?.takeIf { it.isNotEmpty() }?.let { th -> val mi = parts.indexOfFirst { it.title == "The matter" }
+            parts[mi] = Part("The matter", parts[mi].lines + th.map { Line("${it.kind}: ${it.name}: ${it.use}", it.source) }) }
         // 5. the words
         val hymn = core.hymnForPlanet(planet); val ps = runCatching { core.psalmUses() }.getOrDefault(emptyList()); val w = words(intent)
         val hitPs = ps.filter { !it.flagged }.map { u -> u to w.count { u.need.lowercase().contains(it) } }.filter { it.second > 0 }.sortedByDescending { it.second }.distinctBy { it.first.psalm }.take(5)
@@ -101,14 +110,20 @@ object RiteForge {
             for (t in terms) { for (x in with.ifEmpty { listOf("") }) { if (out.size >= most) break; runCatching { MinedLibrary.match(core, if (x.isBlank()) "$t*" else "$t* $x*", kinds, most) }.getOrDefault(emptyList()).forEach { if (out.size < most) out.putIfAbsent(it.id, it) } } }
             return out.values.toList() }
         methods.forEach { m -> val terms = m.find.split(' ')
-            val found = (find(terms, emptyList(), listOf("rule"), 7) + find(terms, listOf(planet.lowercase()) + w.take(4), listOf("timing", "theory", "correspondence", "materia", "rule"), 5)).distinctBy { it.id }.ifEmpty { find(terms, emptyList(), listOf("timing", "theory"), 6) }
+            val found = find(terms, listOf(planet.lowercase()) + w.take(4), listOf("timing", "theory", "correspondence", "materia", "rule"), 6).ifEmpty { if (rr?.rulesFor(m.name).isNullOrEmpty()) find(terms, emptyList(), listOf("rule", "timing", "theory"), 6) else emptyList() }
+            val rules = rr?.rulesFor(m.name).orEmpty(); val work = rr?.workFor(m.name, wds)
             parts += Part("Method: ${m.label}", listOf(Line(m.own, own = true)) + when (m) {
                 Method.CANDLE -> listOfNotNull(at("Candle", "Candle of $planet"), Line("Count: $num, the planet's number, for candles, days or repetitions where your books give no count of their own.", own = true), Line("Never leave a flame unwatched; keep cloth, oil and paper clear of it.", warn = true, own = true))
-                Method.CORD -> listOf(Line("Knots: $num, the planet's number, where your books give no count of their own. Cord in the planet's colour.", own = true))
+                Method.CORD -> listOf(Line("Knots: your books give nine as the usual count (below); $num is the planet's own number if you would rather tie by the planet. Cord in the planet's colour.", own = true))
+                Method.TALISMAN -> runCatching { BookElections.talisman(eng, now, planet) }.getOrDefault(emptyList()).let { tw -> if (tw.isEmpty()) listOf(Line("No window in the next eight months has $planet dignified, on an angle, in its own hour and unafflicted. The book says such windows may not come for years; the hours under When are the lesser election.", "Warnock, The Celestial Way, p. 44", warn = true))
+                    else tw.map { Line("Talisman window: ${it.start.format(F)} to ${it.end.format(HM)}, $planet ${it.angle}, in its ${it.dignity.joinToString(", ")}.", "Warnock, The Celestial Way, p. 44") } }
                 Method.SIGIL -> listOf(Line("The Statement sigil bench reduces the sentence by the method already in the app; the binding closes the statement.", own = true))
                 Method.SQUARE -> listOf(Line("Number of your aim by English letters (A=1 to Z=26): ${Lang.englishOrdinal(intent)}. The Square maker shows which orders can carry it.", own = true))
                 else -> emptyList() } +
-                (if (found.isEmpty()) listOf(Line("Your mined books, as searched, say nothing that joins this method to this planet or aim.", own = true)) else found.take(10).map { Line((if (it.name.isNotBlank()) it.name + ": " else "") + it.text.replace(Regex("\\s+"), " ").take(300), "${it.work.take(60)}${if (it.page.isNotBlank()) ", p. ${it.page}" else ""}", warn = it.flagged) })) }
+                rules.map { Line("${it.topic.replaceFirstChar { c -> c.uppercase() }}: ${it.rule}" + (if (it.why.isNotBlank()) " (${it.why})" else ""), it.source) } +
+                (work?.let { w -> listOf(Line("A whole working of this kind in your books: ${w.name}" + (if (w.purpose.isNotBlank()) ", for ${w.purpose.lowercase()}" else "") + (if (w.timing.isNotBlank()) ". Timing: ${w.timing}" else "") + (if (w.materials.isNotBlank()) ". Have: ${w.materials}" else "") + ".", w.source)) +
+                    w.steps.mapIndexed { i, st -> Line("   ${i + 1}. $st") } + (if (w.hazard.isNotBlank()) listOf(Line("The record names these hazards: ${w.hazard}.", warn = true)) else emptyList()) } ?: emptyList()) +
+                (if (found.isEmpty() && rules.isEmpty()) listOf(Line("Your mined books, as searched, say nothing of this method yet.", own = true)) else found.filter { f -> rules.none { f.text.contains(it.rule.take(40)) } }.take(if (rules.size >= 6) 3 else 8).map { Line((if (it.name.isNotBlank()) it.name + ": " else "") + it.text.replace(Regex("\\s+"), " ").take(300), "${it.work.take(60)}${if (it.page.isNotBlank()) ", p. ${it.page}" else ""}", warn = it.flagged) })) }
         // 8. your chart
         if (Natal.isSet) runCatching { val n = Natal; val ne = AstroEngine(Place(n.placeName, n.lat, n.lon, n.BIRTH.zone)); val t = ne.time(n.BIRTH); val lon = Testimony.PLANETS.associateWith { ne.longitude(it, t) }
             val mo = Testimony.PLANETS.associateWith { ((ne.longitude(it, ne.time(n.BIRTH.plusHours(12))) - ne.longitude(it, ne.time(n.BIRTH.minusHours(12))) + 540) % 360) - 180 }
@@ -121,7 +136,8 @@ object RiteForge {
         parts += Part("The order of the rite", (listOf("Make ready: the place clean, everything on the list at hand, the aim written.", "Wash, and clear the place (the working temple holds the banishing rites).", "Open: light the lamp and the incense of $planet in its hour.",
             "State the aim aloud, once, plainly.", "Call the power by the names and the hymn above.") + methods.map { "The act: ${it.label.lowercase()}." } + listOf("Seal: state that it is done, and charge what was made.",
             "Give thanks. If any spirit was named, give the licence to depart, binding it from all harm.", "Close: put out the lamp, clear the place again, eat and drink something.", "Deal with the remains as your books direct for each method.", "Write it in the journal: the hour, what was done, what was felt.")).map { Line(it, own = true) } +
-            find(listOf("ritual", "spell"), listOf("construct", "stages", "compos"), listOf("rule"), 4).map { Line("Your books on building a rite: " + (if (it.name.isNotBlank()) it.name + ": " else "") + it.text.replace(Regex("\\s+"), " ").take(320), "${it.work.take(60)}${if (it.page.isNotBlank()) ", p. ${it.page}" else ""}") })
+            (rr?.rulesFor("RITE", 12)?.map { Line("Your books on building a rite: ${it.topic}: ${it.rule}", it.source) } ?: emptyList()) +
+            (rr?.rules?.filter { r -> "REMAINS" in r.methods }?.let { all -> all.filter { r -> methods.any { it.name in r.methods } } + all.filter { r -> methods.none { it.name in r.methods } } }?.take(6)?.map { Line("The remains: ${it.rule}", it.source) } ?: emptyList()))
         return Plan(intent, drawing, planet, methods, parts, ws) }
 
     /** The whole plan as plain text, for copying and for the composer. */

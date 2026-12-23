@@ -167,6 +167,13 @@ fun BookElectionsSection(now: ZonedDateTime, planet: String, accent: Color) {
         x.raph.first.forEach { d -> Text("${d.sunrise.format(DMH)} to ${d.until.format(HMM)}: " + (if (d.open) "open" else d.checks.filter { it.pass == false }.joinToString("; ") { it.detail }), color = if (d.open) GOOD else Soft, fontSize = 14.sp, lineHeight = 19.sp) }
         x.raph.second?.let { Text("$planet next enters a listed sign about ${it.format(DMY)}.", color = Ink, fontSize = 14.sp) }
         Text("Raphael's Ancient Manuscript of Talismanic Magic, pp. 102-107: stop an hour after sunrise and take the work up again on the same weekday.", color = Dim, fontSize = 12.sp)
+        Spacer(Modifier.height(10.dp)); Text("The talisman of $planet: dignified, on an angle, in its hour", color = accent, fontSize = 14.sp)
+        var tal by rememberSaveable(planet) { mutableStateOf(false) }
+        if (!tal) Text("Search the next eight months (a few seconds)", Modifier.clickable { tal = true }.padding(vertical = 6.dp), color = accent, fontSize = 15.sp)
+        else { val tw by produceState<List<BookElections.Talisman>?>(null, planet) { value = withContext(Dispatchers.Default) { runCatching { BookElections.talisman(AstroEngine(), now, planet) }.getOrDefault(emptyList()) } }
+            val l = tw; if (l == null) Text("Searching…", color = Dim) else if (l.isEmpty()) Text("No such window in eight months. The book says they may not come for years.", color = Soft, fontSize = 14.sp)
+            else l.forEach { Text("${it.start.format(DMH)} to ${it.end.format(HMM)}: $planet ${it.angle}, in its ${it.dignity.joinToString(", ")}", color = GOOD, fontSize = 14.sp) } }
+        Text("Warnock, The Celestial Way, p. 44. Unlike the general list above, this refuses a planet without dignity. Orbs are the app's: 8° to the angle as the book says, 6° for Mars and Saturn.", color = Dim, fontSize = 12.sp)
         Spacer(Modifier.height(10.dp)); Text("A petition now: ${x.pet.first}, lord of the Ascendant", color = accent, fontSize = 14.sp); x.pet.second.forEach { Mark(it.pass, it.label, it.detail) }; Text("Barrett, The Magus, p. 156.", color = Dim, fontSize = 12.sp)
         Spacer(Modifier.height(10.dp)); Text("The income talisman: Moon in the eighth degree of Virgo", color = accent, fontSize = 14.sp)
         x.inc.forEach { w -> Text("${w.start.format(DMH)} to ${w.end.format(HMM)}" + (if (w.against.isEmpty()) ": nothing against it" else ": " + w.against.joinToString("; ")), color = if (w.against.isEmpty()) GOOD else Soft, fontSize = 14.sp) }

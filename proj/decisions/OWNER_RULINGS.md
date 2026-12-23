@@ -1,4 +1,9 @@
 
+## 23 December 2026 (late): "Continue research and development"
+
+- No answer was given to the two questions of 1.21, so the recommendations were taken: the designer's methods became ordered rules and whole workings from the books (1.22), not the engraving bench first.
+- Cunningham's stone-water drinks: by the standing completeness rule (16 Dec: shown in full with a plain warning; 6 Dec: where a step is dangerous give a substitute) they are shown as written with the caution and the indirect method as the substitute. Not a new ruling; the owner may still say otherwise.
+
 ## 23 December 2026 (night): oracle, one combined deck, the rite designer
 
 - "Keep closing the audit, yes make rhe oracle screen, I dont know what decks yet for now assume all of them, but i really want to make a super ultimate deck that combines everything into a single deck where possible". Built as the Deck of All Keys (94 cards: 72 Gates of five degrees, 7 Planets, 5 Elements, 10 Spheres); it is the app's own arrangement of sourced lines and says so.

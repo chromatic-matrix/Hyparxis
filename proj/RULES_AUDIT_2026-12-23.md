@@ -72,6 +72,10 @@ Built 519, partly 458, not built 736, cannot be calculated 133. Closed in 1.21:
 
 The six books read on 23 December evening (Cord Magic, the two candle handbooks, Buckland, Cunningham's stones, Blum's runes) add 244 design rules; they are not yet in this count. The rite designer reads them from the search index.
 
+## After 1.22
+
+Built 521, partly 456, not built 736, cannot be calculated 133. Closed: Warnock's strict talisman window (The Celestial Way p. 44: dignified, on an angle, in its hour, unafflicted; refuses a planet without dignity); the hour ruler's aspect to the Moon (New Dictionary of Astrology p. 48), in the rite designer's windows. Design rules from mined books now number 396 in 14 books (core/build-assets/rite_rules.json); they are not part of this count.
+
 ## Built in 1.20
 
 - The Book of the Treasure of Alexander: Ancient Hermetic Alch, p. 93: Seal of the Sun election
