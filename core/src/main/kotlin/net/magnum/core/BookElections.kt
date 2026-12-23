@@ -88,4 +88,14 @@ object BookElections {
                     z = z.plusMinutes(4) }
                 if (start != null) out += Talisman(start!!, h.end, angle, dg) } }
         return out.take(count) }
+
+    /** Trithemius, Steganographia III (p. 28): the principal angel of each planet and his three subordinates, in the spellings of the owner's copy. */
+    val QUARTERS = mapOf("Saturn" to listOf("Oriffiel (Orifiel)", "Sadael", "Poniel (Pomiel)", "Morisiel"), "Jupiter" to listOf("Zachariel", "Floriel", "Ariel", "Raphael"), "Mars" to listOf("Samael", "Amael", "Asmael", "Nebiel"),
+        "Sun" to listOf("Michael", "Laniel", "Pasael", "Vanriel"), "Venus" to listOf("Anael", "Zabdiel", "Sacmiel", "Adoniel"), "Mercury" to listOf("Raphael", "Carmiel", "Nabeyel", "Pathiel"), "Moon" to listOf("Gabriel", "Remafiel", "Tespiel", "Theoriel"))
+    data class Quarter(val dayPlanet: String, val night: Boolean, val hour: Int, val quarter: Int, val holder: String, val from: ZonedDateTime, val until: ZonedDateTime, val next: String?)
+    /** The planet's day and its night are each cut into four quarters of three unequal hours; the principal angel holds the first, from sunrise (by night from sunset), then his first, second and third subordinate (pp. 30, 38, 40-41). */
+    fun quarter(eng: AstroEngine, z: ZonedDateTime): Quarter? { val today = eng.planetaryHours(z.toLocalDate()); val hs = if (z.isBefore(today.first().start)) eng.planetaryHours(z.toLocalDate().minusDays(1)) else today
+        val i = hs.indexOfFirst { !it.start.isAfter(z) && it.end.isAfter(z) }; if (i < 0) return null; val planet = hs.first().ruler; val names = QUARTERS[planet] ?: return null
+        val h = i % 12 + 1; val q = (h - 1) / 3; val base = i - i % 12
+        return Quarter(planet, i >= 12, h, q + 1, names[q], hs[base + q * 3].start, hs[base + q * 3 + 2].end, names.getOrNull(q + 1)) }
 }

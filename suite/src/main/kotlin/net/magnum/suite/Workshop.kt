@@ -98,6 +98,7 @@ object WorkshopState { val tool = mutableStateOf<String?>(null); val planet = mu
 val WORKSHOP_TOOLS = listOf(
     Tool("forge", "Rite designer", "One working from all your books: candle, cord, prayer, talisman and more, timed to the sky and your chart, then written in full", 9, "✦"),
     Tool("oracle", "Oracle", "Eight decks from the tables of your books, the Deck of All Keys first; draw, see the cards of the sky and of your birth", 9, "✧"),
+    Tool("angelic", "Angelic word finder", "Dee's Angelic (Enochian) words in your two dictionaries, either way round, each with its book and page", 5, "⌖"),
     Tool("squares", "Square maker", "A magic square for any name or number in four elemental forms, and the angel and jinn of a number", 7, "▦"),
     Tool("talisman", "Talisman designer", "Planetary talismans: square, seal, character and the time to make it", 6, "☉"),
     Tool("circle", "Heptameron circle", "The circle for today: day, season, angels, winds and hour", 7, "✠"),
@@ -159,7 +160,7 @@ val WORKSHOP_GROUPS = listOf(
     "Design and divine" to listOf("forge", "oracle", "geomancy", "runebuilder", "scrying", "findhour", "timeline"),
     "Rites" to listOf("temple", "circle", "godform", "visions", "florilegium", "recite", "praesidium", "portae", "abramelin18", "heptarchia", "kemet"),
     "Make" to listOf("talisman", "squares", "amulets", "psalmamulet", "plate", "mytalismans", "readysigils", "hypersigils", "telesmatic", "spellbook", "herbal"),
-    "Powers and names" to listOf("regna", "seven", "angels", "genii", "namesofhour", "astrotools", "armillary", "cube"),
+    "Powers and names" to listOf("angelic", "regna", "seven", "angels", "genii", "namesofhour", "astrotools", "armillary", "cube"),
     "Daily practice" to listOf("habits", "counter", "audio", "living", "palace", "visualpalaces"),
     "Study the books" to listOf("mined", "arssacra", "geolab", "sacarch", "graph"),
     "Galleries" to listOf("longgallery", "gallery"))
@@ -197,6 +198,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "forge" -> RiteForgeScreen(back)
             "oracle" -> OracleScreen(back)
             "squares" -> SquareMakerScreen(back)
+            "angelic" -> AngelicWordsScreen(back)
             "abramelin18" -> Abramelin18Screen(back)
             "psalmamulet" -> PsalmAmuletScreen(back)
             "geomancy" -> GeomancyScreen(back)

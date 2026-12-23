@@ -296,7 +296,7 @@ private fun SacredViewer() {
     var light by remember { mutableStateOf(if (gpu && net.magnum.core.Settings.effects == "full") SeeLight.CANDLE else SeeLight.PLAIN) }
     var lamp by remember { mutableStateOf(Offset(400f, 700f)) }
     var chrome by remember { mutableStateOf(true) }; var reading by remember(item) { mutableStateOf(false) }; var note by remember(item) { mutableStateOf("") }
-    var patch by remember(item) { mutableStateOf<Pair<Bitmap, IntArray>?>(null) }; var busy by remember(item) { mutableStateOf(false) }
+    var patch by remember(item) { mutableStateOf<Pair<Bitmap, IntArray>?>(null) }; var busy by remember(item) { mutableStateOf(false) }; var sizing by remember(item) { mutableStateOf(false) }
     val tilt by rememberTilt(light == SeeLight.CANDLE || light == SeeLight.WINDOW)
     var clock by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(light) { if (light == SeeLight.BREATH) { val t0 = System.nanoTime(); while (true) { withFrameNanos { clock = (System.nanoTime() - t0) / 1e9f } } } }
@@ -370,7 +370,12 @@ private fun SacredViewer() {
                                 scope.launch { val up = withContext(Dispatchers.Default) { runCatching { OnDeviceSR.upscale(ctx, Bitmap.createBitmap(bb, r[0], r[1], r[2], r[3])) }.getOrNull() }
                                     if (up != null) { patch = up to r; light = SeeLight.PLAIN; note = "Sharpened on your phone by AI: the finest detail here is its estimate" } else note = "Sharpening is not available here"; busy = false } } } }) { Text("Sharpen", color = Ink) }
                     TextButton({ bmp?.let { bb -> scope.launch { note = if (withContext(Dispatchers.IO) { savePicture(ctx, bb, title) }) "Saved to Photos, album Hyparxis" else "It could not be saved" } } }) { Text("Save", color = Ink) }
+                    TextButton({ sizing = !sizing }) { Text("Print to size", color = Ink) }
                 }
+                if (sizing) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically) { Text("Longer side:", color = Dim, fontSize = 13.sp)
+                    listOf(25, 30, 40, 50, 60, 75, 90, 100, 120, 150, 180).forEach { mm -> TextButton({ bmp?.let { bb -> sizing = false; note = "Making the page…"
+                        scope.launch { val f = withContext(Dispatchers.IO) { runCatching { FigureTools.pdfTrue(ctx, bb, title.take(40), mm, title, item.credit) }.getOrNull() }
+                            if (f != null) { FigureTools.share(ctx, f, "application/pdf", title); note = "A4 page at $mm mm. Print at 100 per cent and check the 50 mm rule." } else note = "The page could not be made" } } }) { Text("$mm mm", color = Gold) } } }
             }
         }
         AnimatedVisibility(reading, Modifier.align(Alignment.BottomCenter), enter = slideInVertically { it }, exit = slideOutVertically { it }) {

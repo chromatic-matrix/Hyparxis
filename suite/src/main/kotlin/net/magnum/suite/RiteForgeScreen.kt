@@ -32,10 +32,12 @@ fun RiteForgeScreen(back: () -> Unit) {
     val methods = chosen.mapNotNull { n -> RiteForge.Method.entries.firstOrNull { it.name == n } }
     val plan by produceState<RiteForge.Plan?>(null, go) { value = null; if (go > 0 && planet.isNotBlank()) value = withContext(Dispatchers.Default) { runCatching { RiteForge.plan(ctx, AstroEngine(), intent, drawing, planet, methods, java.time.ZonedDateTime.now(Settings.current.zone)) }.getOrNull() } }
     RiteStore.changed.intValue; val kept = remember(RiteStore.changed.intValue) { RiteStore.all(ctx) }
+    var perform by remember { mutableStateOf<Pair<String, List<String>>?>(null) }   // a rite open in the step-by-step player
+    perform?.let { (name, steps) -> RitualPlayer(name, "forge:$name", steps, Gold) { perform = null } }
     androidx.activity.compose.BackHandler(enabled = openRite != null) { openRite = null }
     openRite?.let { i -> kept.getOrNull(i)?.let { r -> var sheet by rememberSaveable { mutableStateOf(false) }
         LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) { item { TopBar(r.title, "Kept on ${r.on}", Gold) { openRite = null } }
-            item { Section("The rite", Gold) { SelectionContainer { Text(r.text, color = Ink, fontSize = 16.sp, lineHeight = 24.sp) }; Row { TextButton({ clip.setText(AnnotatedString(r.text)) }) { Text("Copy") }; TextButton({ sheet = !sheet }) { Text(if (sheet) "Hide the design sheet" else "The design sheet") }; TextButton({ RiteStore.remove(ctx, i); openRite = null }) { Text("Remove", color = Warn) } } } }
+            item { Section("The rite", Gold) { SelectionContainer { Text(r.text, color = Ink, fontSize = 16.sp, lineHeight = 24.sp) }; Button({ perform = r.title to RiteSteps.of(r.text) }, Modifier.fillMaxWidth()) { Text("Perform it step by step", fontSize = 16.sp) }; Row { TextButton({ clip.setText(AnnotatedString(r.text)) }) { Text("Copy") }; TextButton({ sheet = !sheet }) { Text(if (sheet) "Hide the design sheet" else "The design sheet") }; TextButton({ RiteStore.remove(ctx, i); openRite = null }) { Text("Remove", color = Warn) } } } }
             if (sheet) item { Section("The design sheet", Gold) { SelectionContainer { Text(r.sheet, color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
             item { Spacer(Modifier.height(24.dp)) } }; return } }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = rememberKeptListState()) {
@@ -61,7 +63,8 @@ fun RiteForgeScreen(back: () -> Unit) {
                 p.windows.firstOrNull()?.let { w -> OutlinedButton({ runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_INSERT, android.provider.CalendarContract.Events.CONTENT_URI)
                     .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, w.e.hour.start.toInstant().toEpochMilli()).putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, w.e.hour.end.toInstant().toEpochMilli())
                     .putExtra(android.provider.CalendarContract.Events.TITLE, "Rite of ${p.planet}").putExtra(android.provider.CalendarContract.Events.DESCRIPTION, "Hour of ${p.planet}. The design sheet is in Hyparxis, Rite designer.").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }, Modifier.fillMaxWidth()) { Text("Put the best hour in my calendar") } }
-                Row { TextButton({ clip.setText(AnnotatedString(RiteForge.sheet(p))) }) { Text("Copy the sheet") }; TextButton({ RiteStore.add(ctx, "${p.planet}: ${p.intent.trim().take(50)}", RiteForge.sheet(p), RiteForge.sheet(p)) }) { Text("Keep the sheet") } }
+                OutlinedButton({ perform = "${p.planet}: ${p.intent.trim().take(50)}" to RiteSteps.fromSheet(RiteForge.sheet(p)) }, Modifier.fillMaxWidth()) { Text("Perform it step by step") }
+                Row { TextButton({ clip.setText(AnnotatedString(RiteForge.sheet(p))) }) { Text("Copy the sheet") }; TextButton({ RiteStore.add(ctx, "${p.planet}: ${p.intent.trim().take(50)}", RiteForge.sheet(p), RiteForge.sheet(p)); RiteStore.changed.intValue++ }) { Text("Keep the sheet") } }
                 Text("The composer is sent this sheet and the passages of your books that bear on it, and must cite them. The sheet alone is already a whole working.", color = Dim, fontSize = 12.sp) } }
             itemsIndexed(p.parts) { _, part -> Section(part.title, Gold) { SelectionContainer { Column { part.lines.forEach { l -> Column(Modifier.padding(vertical = 3.dp)) {
                 Text(l.text, color = if (l.warn) Warn else Ink, fontSize = 15.sp, lineHeight = 21.sp); if (l.source.isNotBlank()) Text(l.source, color = Dim, fontSize = 12.sp) else if (l.own) Text("joined by the app", color = Color(0xFF8E86A6), fontSize = 12.sp) } } } } } }

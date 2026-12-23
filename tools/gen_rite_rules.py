@@ -51,6 +51,7 @@ for f in sorted(glob.glob(os.path.join(rec, '*.json'))):
     for x in d.get('correspondences') or []:
         if not isinstance(x, dict): continue
         k = str(x.get('key', '')); e = str(x.get('entity', '')); v = re.sub(r'\s+', ' ', str(x.get('value', ''))).strip()
+        if re.search(r'^angel by purpose$|^need -> angel', k) and e and v: purpose.append({'kind': 'Angel', 'name': e if k.startswith('angel') else v, 'use': v if k.startswith('angel') else e, 'book': bk, 'page': page(x)}); continue   # a table of angels by need
         if not re.search(r'purpose|magical use|^use|candle formula|colour; purpose|correspondences|^magic$|properties|^meaning$', k) or ':' not in e or not v: continue
         kind, name = [s.strip() for s in e.split(':', 1)]
         if kind in ('Tarot', 'Chakra', 'Sephirah', 'Hour chart', 'Sign', 'Planet', 'Element'): continue

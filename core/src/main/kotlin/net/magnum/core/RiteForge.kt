@@ -91,13 +91,16 @@ object RiteForge {
         runCatching { val wd = words(intent); val st = Oracle.load(ctx).of("stones").map { c -> c to (wd.count { c.field("Powers").lowercase().contains(it) || c.field("Listed under the intention").lowercase().contains(it) } * 2 + if (c.field("Planet").contains(planet)) 1 else 0) }.filter { it.second > 0 }.sortedByDescending { it.second }.take(5)
             if (st.isNotEmpty()) parts[parts.lastIndex] = Part("The matter", parts.last().lines + st.map { (c, _) -> Line("Stone: ${c.title} (${c.field("Energy").lowercase()}; ${c.field("Planet")}; ${c.field("Element")}): ${c.field("Powers").ifBlank { c.field("Powers and uses") }}", c.fields.firstOrNull { it.name == "Powers" }?.source ?: "Cunningham, Encyclopedia of Crystal, Gem and Metal Magic") }) }
         rr?.things(wds)?.takeIf { it.isNotEmpty() }?.let { th -> val mi = parts.indexOfFirst { it.title == "The matter" }
-            parts[mi] = Part("The matter", parts[mi].lines + th.map { Line("${it.kind}: ${it.name}: ${it.use}", it.source) }) }
+            parts[mi] = Part("The matter", parts[mi].lines + th.filter { it.kind != "Angel" }.map { Line("${it.kind}: ${it.name}: ${it.use}", it.source) })
+            th.filter { it.kind == "Angel" }.takeIf { it.isNotEmpty() }?.let { an -> val pi = parts.indexOfFirst { it.title.startsWith("The power called") }
+                if (pi >= 0) parts[pi] = Part(parts[pi].title, parts[pi].lines + an.map { Line("An angel your books name for this need: ${it.name}: ${it.use}", it.source) } + Line("These angels are listed by need, not by $planet; each book has its own way of calling them, and a rite keeps to one way.", own = true)) } }
         // 5. the words
         val hymn = core.hymnForPlanet(planet); val ps = runCatching { core.psalmUses() }.getOrDefault(emptyList()); val w = words(intent)
         val hitPs = ps.filter { !it.flagged }.map { u -> u to w.count { u.need.lowercase().contains(it) } }.filter { it.second > 0 }.sortedByDescending { it.second }.distinctBy { it.first.psalm }.take(5)
         parts += Part("The words", listOfNotNull(hymn?.let { Line("Orphic hymn ${it[0]}, ${it[1]}" + (if (it.getOrNull(3).orEmpty().isNotBlank() && it[3] != "none stated") ", with ${it[3]}" else "") + ". The full text is under Recitation.", "Dunn, The Orphic Hymns, pp. ${it.getOrNull(8).orEmpty()}") },
             at("Psalm", "Psalm of the planet"), at("Greek vowel to tone", "Vowel"), hd?.let { Line("The conjuration of ${it["day"]} begins: " + it["english"].orEmpty().take(140).trimEnd() + "… (whole in the Heptameron circle tool)", it["source"].orEmpty().take(80)) }) +
             hitPs.map { (u, _) -> Line("Psalm ${u.psalm}${if (u.verses.isNotBlank()) " (${u.verses})" else ""}: ${u.need}", "${u.book}${if (u.page.isNotBlank()) ", p. ${u.page}" else ""}") } +
+            (rr?.worksFor("PRAYER", wds, 3)?.map { Line("A prayer for this need in your books: ${it.name}" + (if (it.purpose.isNotBlank()) ", for ${it.purpose.lowercase().trimEnd('.')}" else "") + (if (it.timing.isNotBlank() && it.timing != "not stated") ". ${it.timing}" else "") + ". The book has the words.", it.source) } ?: emptyList()) +
             listOf(Line("Your own words: a statement of the aim, a call to the power by the names above, and a charge for each act of the working. The composer writes these in full when you ask.", own = true)))
         // 6. the seals
         val pent = runCatching { core.pentacles() }.getOrDefault(emptyList()).filter { it.planet == planet }

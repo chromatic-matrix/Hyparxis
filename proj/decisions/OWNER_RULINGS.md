@@ -1,4 +1,9 @@
 
+## 23 December 2026 (night): "Continue research and development" (second time)
+
+- No new ruling. Carried on by the standing plan: readers on the next books of the queue, building beside them.
+- Defaults taken, open to him: Hessle's essay on the Holy Guardian Angel is recorded as one view, labelled as his. Brand's sigils are not drawn or described (publisher's notice, p. 3 of his book); the app points to the owner's copy. No Angelic pronunciation is built; one is shown only where a book prints it.
+
 ## 23 December 2026 (late): "Continue research and development"
 
 - No answer was given to the two questions of 1.21, so the recommendations were taken: the designer's methods became ordered rules and whole workings from the books (1.22), not the engraving bench first.

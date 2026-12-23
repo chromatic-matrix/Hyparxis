@@ -195,6 +195,23 @@ object FigureTools {
         val f = outFile(ctx, "$name.pdf"); FileOutputStream(f).use { doc.writeTo(it) }; doc.close(); return f
     }
 
+    /** The largest side, in millimetres, a figure can have on the page and still leave room for its caption. */
+    const val TRUE_MOST_MM = 180
+    /** Where a figure of [sideMm] on its longer side falls on an A4 page, in points: left, top, width, height. Pure, so it can be checked without a phone. */
+    fun trueBox(w: Int, h: Int, sideMm: Int): FloatArray { val pt = 72f / 25.4f; val long = sideMm.coerceIn(5, TRUE_MOST_MM) * pt; val dw = if (w >= h) long else long * w / h; val dh = if (h >= w) long else long * h / w
+        return floatArrayOf((595 - dw) / 2, 110f, dw, dh) }
+    /** The engraving bench: any figure on an A4 page at a true measure (its longer side [sideMm] millimetres), with a 50 mm rule printed under it to check the printer. */
+    fun pdfTrue(ctx: Context, bmp: Bitmap, name: String, sideMm: Int, caption: String, source: String): File {
+        val doc = PdfDocument(); val page = doc.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create()); drawTrue(page.canvas, bmp, sideMm, caption, source); doc.finishPage(page)
+        val f = outFile(ctx, "${name}_${sideMm}mm.pdf"); FileOutputStream(f).use { doc.writeTo(it) }; doc.close(); return f }
+    fun drawTrue(c: Canvas, bmp: Bitmap, sideMm: Int, caption: String, source: String) { val b = trueBox(bmp.width, bmp.height, sideMm); val pt = 72f / 25.4f
+        c.drawBitmap(bmp, null, android.graphics.RectF(b[0], b[1], b[0] + b[2], b[1] + b[3]), Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        val tp = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 11f; color = android.graphics.Color.BLACK }; val sp = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 8.5f; color = android.graphics.Color.DKGRAY }
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 0.7f; color = android.graphics.Color.BLACK }
+        var y = b[1] + b[3] + 24f; c.drawText(caption.take(110), 42.5f, y, tp); y += 15f; if (source.isNotBlank()) { c.drawText(source.take(140), 42.5f, y, sp); y += 13f }
+        c.drawText("Longer side ${sideMm.coerceIn(5, TRUE_MOST_MM)} mm. Print at 100 per cent (no fit to page). The rule below is 50 mm: measure it before you cut or engrave.", 42.5f, y, sp); y += 16f
+        c.drawLine(42.5f, y, 42.5f + 50 * pt, y, line); for (i in 0..5) c.drawLine(42.5f + i * 10 * pt, y - 4f, 42.5f + i * 10 * pt, y + 4f, line) }
+
     fun svgFile(ctx: Context, bmp: Bitmap, name: String, title: String, source: String): File =
         outFile(ctx, "$name.svg").also { it.writeText(svg(trace(bmp), title, source)) }
 
