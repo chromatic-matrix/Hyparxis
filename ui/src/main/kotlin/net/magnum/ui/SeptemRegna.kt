@@ -99,7 +99,8 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
         item { Box(Modifier.fillMaxWidth().height(372.dp).background(Brush.radialGradient(listOf(pc.copy(alpha = 0.35f), Lapis, Obsidian))).damask(metal, 0.09f)
             .semantics { contentDescription = "The realm of $planet: its medallion in ${planetMetalName(planet)} within a serpent ring" }, contentAlignment = Alignment.Center) {
             val cal = rememberCalligraphy(); val th = remember(planet) { cal.theban(Color.White) }
-            Canvas(Modifier.size(364.dp)) { dracoOuroboros(center, size.minDimension * 0.4f, size.minDimension * 0.08f, planet, th) }
+            val ring = rememberRingDragon(planet)
+            Canvas(Modifier.size(364.dp)) { if (!paintedDragon(ring, center, size.minDimension * 0.4f)) dracoOuroboros(center, size.minDimension * 0.4f, size.minDimension * 0.08f, planet, th) }
             // Micrographia Geometrica: the realm's star of its number, drawn in its divine name (SacredCalligraphy.kt)
             MicrographiaStar(planet, 228.dp)
         } }
@@ -107,9 +108,10 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
             Text(planet, color = Ink, fontSize = 28.sp, fontFamily = TitleFont)
             Text("${HEBREW_PLANET[planet] ?: ""} · ${planetMetalName(planet)} · day of ${dayOf(planet)} · square of ${Instrument.ORDER[planet] ?: ""}", color = Soft, fontSize = 13.sp, textAlign = TextAlign.Center)
             InscriptionBand(planet, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
-            Text("The dragon round it bears $planet's glyph and its Latin name, ${Draco.LATIN[planet]}, in Theban letters along its back. " +
+            Text((if (rememberRingDragon(planet) != null) "The dragon round it wears the metal, stones and creatures of $planet. " else "The dragon round it bears $planet's glyph and its Latin name, ${Draco.LATIN[planet]}, in Theban letters along its back. ") +
                 "The medallion's star and sides are written in ${SacredNames.HEBREW[planet]}, ${SacredNames.LATIN[planet]}: “${SacredNames.ENGLISH[planet]}”; its outer ring is the same name in Theban letters. ${SacredNames.SOURCE}", color = Dim, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.padding(horizontal = 20.dp))
         } }
+        item(key = "dragon:$planet") { FlowPicture("dragon__realm-${planet.lowercase()}", height = 420.dp) }
         item(key = "paintings:$planet") { PlanetPaintings(planet, Modifier.padding(top = 4.dp)) }   // Agrippa's images of the planet, painted (art skin)
         val d = data
         if (d == null) { item { Text("Opening the realm…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }

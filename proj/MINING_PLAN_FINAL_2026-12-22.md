@@ -50,6 +50,31 @@ Left after this round: 236 books to read in full, about 46,283 pages; the parts 
 
 Add to the missing-books list: Rufus Opus, Books 2 and 3.
 
+## Third round, 22 and 23 December: 14 books and papers, 965 pages (in version 1.16)
+
+| Book | Pages | Suggestion | Best thing | Main weakness |
+|---|---|---|---|---|
+| Summa Sacre Magice (Ganell, ed. Skinner), Books 1 and 2 | 237 | use all, coercive parts flagged | the four-season name tables; register of 65 spirits; Table of Practice; letter revolutions | three prayers it relies on were not found; literal English; five printed name rotations break the book's own rule |
+| The Holy Guardian Angel (Cecchetelli, ed.) | 216 | use parts | Leitch on life after Abramelin and weekly devotion (69-86); signs of contact (205-208); ten definitions side by side | authors contradict each other; wilderness fasting is risky; several rites only named |
+| The Magic Door (Pantano) | 225 | use parts | all Porta Magica inscriptions (121-131); ecstasy procedure (108-111) | Myriam and UR rites named but not given; loose sourcing |
+| Liber Lunae / Sepher ha-Levanah (Karr) | 197 | use parts | two witnesses to mansions and hours; 24 hour operations; nine orisons (163-170) | one line per mansion; three squares faulty as drawn; many destructive rites |
+| Ars Nova (Sloane MS 2731, Rowe) | 8 | use all | complete prayers for circle and tools | no figures; the last prayer breaks off; Hebrew partly illegible |
+| The Magic of Music and Angels (Brand) | 29 | use parts | music as a trained trigger for ritual | needs his other book and album |
+| Angelic Words of Power and Mantras | 2 | use parts, forum source | simple phonetic mantras with warnings | unsourced |
+| The God-forms of High Magick (Frater S.L.L.) | 6 | use all | twelve-step god-form with cautions | short |
+| Assumption and Divestment of God-forms | 2 | use all | how to open and close a god-form | anonymous web page |
+| Assuming a Personal God-form | 7 | use parts | the deified-self variant | no posture, colours or words |
+| The Essential Skills of Magick (Rowe) | 12 | use all | how visualising and vibrating are actually done | departs from Golden Dawn usage |
+| Meditation of the Four Magickal Weapons | 7 | use all | gentle six-step daily practice | unsupported health claims |
+| Supreme Banishing Ritual of the Pentagram | 4 | use all after a check | names and order complete | two diagrams mislabelled; arrow direction for Spirit needs checking against another source |
+| Ancient Invocations of Power | 13 | use parts | purposes and short procedure | the Heptameron again, with corrupt Latin |
+
+Reading usage: about 2.28 million tokens (the Summa alone 905,000, because its names were checked against page images; 1,355 of 1,368 names in its second half also match the recognised text of their own page).
+
+Left after this round: 223 books to read in full, about 45,400 pages; 201 in parts, about 36,500 pages. (Ars Nova was on the parts list; The Magic Door has 225 pages, not the 150 in the plan.)
+
+Add to the missing-books list: Rufus Opus, Books 2 and 3; the Appendix volume of the Summa with the three prayers.
+
 ## Next books
 
-Summa Sacre Magice (237 pages, a scan that must be read from page images) first, then the next titles in the "Solomonic and spirits" list up to about 800 pages.
+The Book of Abramelin (Dehn, 307 pages) first, because it is the owner's stated aim; then Adept Magic (200), Liber Noctis (194), Liber Divinationum Speculorum (35).

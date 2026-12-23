@@ -354,8 +354,11 @@ object ArtSkin {
     // Evicted bitmaps are dropped, not recycle()d: a screen may still be drawing one, and on API 26+ their pixels are freed with the object.
     private fun cacheKey(path: String, sample: Int) = "$path@$sample"
     fun cached(path: String, reqW: Int, reqH: Int): ImageBitmap? { for (s in intArrayOf(1, 2, 4, 8)) cache.get(cacheKey(path, s))?.let { if (it.width >= reqW / 2) return it.asImageBitmap() }; return null }
+    /** After packs or the upgrade switch change: every picture is read again. */
+    fun forget() = cache.evictAll()
     /** Blocking decode (background threads only); null if the asset is missing. */
-    fun decode(ctx: Context, path: String, reqW: Int, reqH: Int): ImageBitmap? = runCatching {
+    fun decode(ctx: Context, asked: String, reqW: Int, reqH: Int): ImageBitmap? = runCatching {
+        val path = Upgrades.path(ctx, asked)
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         Packs.open(ctx, path).use { BitmapFactory.decodeStream(it, null, bounds) }
         val s = ArtMath.sampleSize(bounds.outWidth, bounds.outHeight, reqW, reqH)
@@ -369,8 +372,10 @@ object ArtSkin {
 fun rememberArtImage(path: String?, reqW: Int, reqH: Int): State<ImageBitmap?> {
     val ctx = LocalContext.current
     val bucketW = if (reqW <= 0) 0 else Integer.highestOneBit(reqW); val bucketH = if (reqH <= 0) 0 else Integer.highestOneBit(reqH)
-    return produceState(path?.let { ArtSkin.cached(it, bucketW, bucketH) }, path, bucketW, bucketH) {
-        if (path != null && value == null) value = withContext(Dispatchers.IO) { ArtSkin.decode(ctx.applicationContext, path, bucketW, bucketH) }
+    val gen = Packs.generation.intValue
+    val first = remember(path, gen) { path?.let { ArtSkin.cached(Upgrades.path(ctx, it), bucketW, bucketH) } }
+    return produceState(first, path, bucketW, bucketH, gen) {
+        if (path != null) value = withContext(Dispatchers.IO) { ArtSkin.decode(ctx.applicationContext, path, bucketW, bucketH) }
     }
 }
 
@@ -549,11 +554,6 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
     }
 }
 
-/** The credit line under a work: "Title, maker, date. Museum. Public domain" (or the painted note). */
-@Composable
-fun ArtCredit(credit: ArtCreditInfo, modifier: Modifier = Modifier) {
-    Text(credit.line, modifier, color = Dim, fontSize = 11.sp, lineHeight = 14.sp)
-}
 
 /** Settings rows for the skin (Archive -> Settings -> Look and feel). */
 @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)

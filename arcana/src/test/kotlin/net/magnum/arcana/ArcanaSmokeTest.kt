@@ -28,10 +28,13 @@ private fun ComposeTestRule.texts(): Set<String> = onAllNodes(hasText("", substr
     .mapNotNull { it.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString(" ") { t -> t.text } }.toSet()
 private fun ComposeTestRule.scrollAll(max: Int = 300): Int {
     val lists = onAllNodes(hasScrollToIndexAction()); if (lists.fetchSemanticsNodes().isEmpty()) return 0
-    val list = lists.onFirst(); var n = 0
+    var list = lists.onFirst(); var n = 0; var again = 0
     while (n < max) {
         val r = runCatching { list.performScrollToIndex(n) }
-        if (r.isFailure) { val e = r.exceptionOrNull()!!; if (e is IllegalArgumentException) break else throw e }
+        if (r.isFailure) { val e = r.exceptionOrNull()!!; if (e is IllegalArgumentException) break
+            // the first list can be a row of chips that a finished load replaces: take the list that is there now, and only fail when that happens again and again
+            if (e is AssertionError && "no longer in the tree" in e.message.orEmpty() && again++ < 3) { pump(3); if (onAllNodes(hasScrollToIndexAction()).fetchSemanticsNodes().isEmpty()) return n; list = onAllNodes(hasScrollToIndexAction()).onFirst(); n = 0; continue }
+            throw e }
         pump(2); n++
     }
     return n

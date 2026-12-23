@@ -243,26 +243,3 @@ fun CoronaHymnorum(core: net.magnum.core.CoreDb, planet: String, accent: Color) 
     }
 }
 
-/**
- * Calligraphic arch (UI audit option 1): a gateway arch whose two curves are written, not drawn. The outer curve is the day ruler's
- * divine name in Hebrew, the inner one its Latin transliteration in Theban; the planet's glyph is the keystone. Decoration only:
- * the screen's English title sits plainly below it.
- */
-@Composable
-fun CalligraphicArch(planet: String, modifier: Modifier = Modifier, height: Dp = 64.dp) {
-    val cal = rememberCalligraphy()
-    val heb = SacredNames.HEBREW[planet] ?: return; val lat = SacredNames.LATIN[planet] ?: ""
-    val metal = PLANET_METAL[planet] ?: Gold; val pc = PLANET_COLOR[planet] ?: Gold
-    Canvas(modifier.fillMaxWidth().height(height).semantics { contentDescription = "Arch written in the divine name $lat (${SacredNames.ENGLISH[planet]})" }) {
-        val w = size.width; val h = size.height; val cx = w / 2
-        fun arc(rx: Float, ry: Float, base: Float, steps: Int): List<Offset> = (0..steps).map { k -> val t = Math.PI * k / steps
-            Offset(cx - rx * cos(t).toFloat(), base - ry * sin(t).toFloat()) }
-        val outer = arc(w * 0.46f, h * 0.86f, h * 0.98f, 14); val inner = arc(w * 0.38f, h * 0.62f, h * 0.98f, 12)
-        val hp = cal.hebrew(Color(0xFFEAD9A8).copy(alpha = 0.85f)); val tp = cal.theban(metal.copy(alpha = 0.8f))
-        outer.zipWithNext().forEach { (a, b) -> microLine(a, b, heb, hp, h * 0.13f) }
-        inner.zipWithNext().forEach { (a, b) -> microLine(a, b, lat, tp, h * 0.10f) }
-        drawLine(metal.copy(alpha = 0.5f), Offset(cx - w * 0.47f, h * 0.985f), Offset(cx + w * 0.47f, h * 0.985f), h * 0.02f)
-        val ks = Offset(cx, h * 0.98f - h * 0.86f); drawCircle(Obsidian, h * 0.12f, ks); drawCircle(pc, h * 0.12f, ks, style = Stroke(h * 0.02f))
-        glyph(GLYPH[planet] ?: "", ks, h * 0.15f, Color(0xFFF4E7C0), bold = true)
-    }
-}

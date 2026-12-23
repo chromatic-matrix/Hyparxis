@@ -493,9 +493,10 @@ fun KindList(core: CoreDb, kind: String, onBack: () -> Unit, onOpen: (String) ->
             // Rosarium Planetarum: the seven names as the sides of a heptagon, their Theban forms as the heptagram within
             Box(Modifier.size(380.dp), contentAlignment = Alignment.Center) {
                 val cal = rememberCalligraphy(); val th = remember { cal.theban(Color.White) }
-                androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) { dracoOuroboros(center, size.minDimension * 0.455f, size.minDimension * 0.075f, null, th) }
+                val ring = net.magnum.ui.rememberRingDragon(null)
+                androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) { if (!paintedDragon(ring, center, size.minDimension * 0.455f)) dracoOuroboros(center, size.minDimension * 0.455f, size.minDimension * 0.075f, null, th) }
                 RosariumPlanetarum(300.dp) { p -> list.firstOrNull { e -> faces[e.id]?.second == p }?.let { onOpen(it.id) } } }
-            Text(Draco.CAPTION, color = Soft, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 18.dp))
+            if (net.magnum.ui.rememberRingDragon(null) == null) Text(Draco.CAPTION, color = Soft, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 18.dp))
             Text("What it says: the sides, in Hebrew, are the seven divine names (Saturn " + listOf("Saturn", "Jupiter", "Mars", "Sun", "Venus", "Mercury", "Moon").joinToString("; ") { p -> (if (p == "Saturn") "" else "$p ") + "“${SacredNames.ENGLISH[p]}”" } +
                 "); the star inside repeats them in Theban letters; the centre is יהוה, the Name; the outer ring, in Theban, reads Astra inclinant, non necessitant: the stars incline, they do not compel.",
                 color = Soft, fontSize = 12.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 18.dp))

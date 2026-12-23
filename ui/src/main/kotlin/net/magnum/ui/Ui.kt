@@ -174,7 +174,8 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
     Box(Modifier.fillMaxWidth()) {
     if (bandOn) { val bandArea = LocalArtArea.current; ArtHeaderBand(bandArea, Modifier.matchParentSize().tapToSee("See the painting behind this hall") { SacredView.showBackdrop(bandArea) }) }
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = if (bandOn) .12f else .25f), if (LocalCosmos.current.on || bandOn || LocalArtBackdrop.current) Color.Transparent else Night)))) {
-        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        val scene = SceneHeader()
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (scene) 4.dp else 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
             Column(Modifier.weight(1f)) {
                 // the title in the painted illuminated capitals when it is all letters (the plain title stays, hidden, for search, tests and TalkBack)
@@ -184,7 +185,7 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
             // an open Workshop or Archive tool: its painted tile as the header picture (art skin), in place of the moment emblem
-            if (!ToolHeaderPicture(64.dp, Modifier.padding(start = 8.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
+            if (!scene && !ToolHeaderPicture(64.dp, Modifier.padding(start = 8.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
         }
         // at Rich and Maximal with the skin: the area's painted divider bar in place of the drawn flourish
         val paintedRule = decorOn() && ornamentDensity() >= OrnamentDensity.RICH && PaintedDivider(LocalArtArea.current, Modifier.padding(horizontal = 28.dp), 20.dp)

@@ -32,6 +32,7 @@ python3 -I tools/gen_practice_images.py core/build-assets >> $LOG/owner_images.l
 python3 -I tools/gen_psalms.py /home/claude/archive/mining/sources/psalms core/build-assets magus/src/main/assets >> $LOG/owner_images.log 2>&1 || exit 1
 python3 -I tools/gen_genii.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-THE-0022.json --psalms /home/claude/archive/mining/sources/psalms core/build-assets/genii.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_heptarchia_book.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-ENO-0008.json core/build-assets/heptarchia_book.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_testimonial.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-UNC-0035.json core/build-assets/testimonial.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_rune_builder.py /home/claude/archive/mining/records/agent core/build-assets/rune_builder.json >> $LOG/gen_dossier.log 2>&1 || exit 1

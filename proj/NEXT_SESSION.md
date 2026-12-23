@@ -1,3 +1,13 @@
+# STATE, 23 December 2026: Hyparxis 1.16.0-beta shipped (tag v1.16)
+- New: the deck "Golden Serpent, upgraded" (assets/tarot/gsu, git-ignored, made by tools/gen_upgraded_deck.py), shown first once, versions and the check under each card; "Names of this hour" (core/Testimonial.kt, suite/TestimonialScreen.kt, tools/gen_testimonial.py); ui/Upgrades.kt (better pictures take the old ones' place), painted ring dragons, a wide scene at the head of each tool; 14 more books and papers.
+- Health check: database sound (no broken links, no blank names, no duplicate rites); 66 repeated entries and stray "None" cells removed in gen_mined_items.py; three unused functions removed; no tool without a screen; no duplicate tools; one 0.6 MB pair of identical pictures in assets/commons left alone. Tests: 643 in the full run, 642 passed; ritualsSpread failed because the test held on to a list that had been replaced (scroll helper fixed, passes); everyEntityPage failed once in the rerun inside the test tool's own layout call and passed alone. Not checked: the phone.
+- Small thing to fix next: on "Names of this hour" the cards are as wide as their text; give the inner Column fillMaxWidth. One theory heading appears twice.
+- Check before drawing the Supreme pentagram ritual: arrow direction of the Spirit pentagrams (record GDQ-0426).
+- Pictures: OpenRouter used up. Hugging Face free allowance used up after eight pictures; the owner wants the Flow prompts used there too, so continue with FLUX 3 Klein (gr23) when it allows, from ship/flow_upgrade.json, dragons first.
+- Waiting for him: 27 book reviews (6 + 7 + 14), whether the cloth photos are his.
+- Next: Flow folder when he says it is ready; the Book of Abramelin (Dehn).
+- Work only on his message; no automatic continuation.
+
 # STATE, 22 December 2026, night: Hyparxis 1.15.0-beta shipped (tag v1.15)
 - New: FlowArt.kt (pictures and films from packs, Living Pictures, 21 Visual Palaces), packs accept `film/*.mp4|webm`, seven more books (374 in all).
 - Checks: FlowArtTest and BookPackTest passed, release build, dex, 16 KB and signature checks passed. Not run: the full test suite; nothing checked on the phone.

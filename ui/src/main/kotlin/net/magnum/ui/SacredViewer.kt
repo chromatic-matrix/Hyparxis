@@ -87,8 +87,9 @@ import kotlin.math.roundToInt
 
 data class SeeFact(val label: String, val value: String, val source: String)
 data class SeeSection(val title: String, val facts: List<SeeFact>)
-class SeeItem(val key: String, val title: String, val kind: String = "", val path: String = "", val hi: String = "", val credit: String = "", val link: String = "",
-              val sections: List<SeeSection> = emptyList(), val load: ((Context) -> Bitmap?)? = null, val extra: (@Composable () -> Unit)? = null)
+data class SeeItem(val key: String, val title: String, val kind: String = "", val path: String = "", val hi: String = "", val credit: String = "", val link: String = "",
+              val sections: List<SeeSection> = emptyList(), val load: ((Context) -> Bitmap?)? = null, 
+              /** set on an upgraded picture: the version it stands in for */ val first: SeeItem? = null, val extra: (@Composable () -> Unit)? = null)
 
 /** The summaries and the list of full-size pictures, read once off the main thread. */
 object ArtAbout {
@@ -284,7 +285,8 @@ private fun savePicture(ctx: Context, b: Bitmap, title: String): Boolean = runCa
 @Composable
 private fun SacredViewer() {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope()
-    val list = SacredView.items; val item = list.getOrNull(SacredView.at) ?: return
+    val list = SacredView.items; val raw = list.getOrNull(SacredView.at) ?: return
+    var firstVersion by remember(raw) { mutableStateOf(false) }; val better = remember(raw) { Upgrades.item(ctx, raw) }; val item = if (firstVersion) raw else better ?: raw
     var bmp by remember(item) { mutableStateOf<Bitmap?>(null) }; var failed by remember(item) { mutableStateOf(false) }
     var about by remember(item) { mutableStateOf<ArtAbout.About?>(null) }
     LaunchedEffect(item) { withContext(Dispatchers.IO) { val b = loadBitmap(ctx, item); val a = ArtAbout.of(ctx, item.key); withContext(Dispatchers.Main) { bmp = b; failed = b == null; about = a } } }
@@ -396,6 +398,7 @@ private fun SacredViewer() {
                     if (item.credit.isNotBlank()) { Text("Where the picture comes from", Modifier.padding(top = 16.dp, bottom = 4.dp), color = Gold, fontFamily = TitleFont, fontSize = 18.sp); Text(item.credit, color = Ink, fontSize = 15.sp, lineHeight = 21.sp) }
                     if (item.link.isNotBlank()) TextButton({ runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(item.link)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } }) { Text("Open the museum's page", color = Gold) }
                     bmp?.let { Text("${it.width} × ${it.height} pixels" + if (item.load == null && ArtAbout.hiFile(ctx, item.hi) == null && item.hi.isNotBlank()) ". The full-size original comes with the full-size art pack (Workshop → Sacred art gallery → Expansion packs)." else "", Modifier.padding(top = 8.dp), color = Dim, fontSize = 13.sp, lineHeight = 17.sp) }
+                    if (better != null) androidx.compose.material3.TextButton({ firstVersion = !firstVersion }) { Text(if (firstVersion) "See the new version" else "See the first version") }
                     item.extra?.invoke(); Spacer(Modifier.height(24.dp))
                 } }
             }

@@ -166,7 +166,7 @@ fun TarotHome(core: CoreDb, onBack: () -> Unit, onGallery: () -> Unit, onKey: ()
                     packTick.let { TarotPack.dailyTally(ctx).let { (u, r) -> if (u + r > 0) " Daily cards kept on this phone so far: $u upright, $r reversed." else "" } }, fontSize = 12.sp, color = Dim)
                 daily?.let { d -> val (n, r) = d.split("|"); val tt = remember { core.gdTrumpTitles() }
                     TarotPromptPanel(core, "Card of the day: what does it ask of me today?", listOf(promptCard(core, "Card of the day", n, r.toBoolean(), alts, tt)),
-                        Decks.active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)", appVersion(LocalContext.current)) }
+                        Decks.label(ctx), appVersion(LocalContext.current)) }
             }
         }
         decanCard?.let { (d, n) -> item {
@@ -238,7 +238,7 @@ fun TarotHome(core: CoreDb, onBack: () -> Unit, onGallery: () -> Unit, onKey: ()
         spread?.let { sp -> item {
             val tt = remember { core.gdTrumpTitles() }
             TarotPromptPanel(core, question, sp.mapIndexed { i, c -> promptCard(core, positions.getOrNull(i)?.first ?: "Position ${i + 1}", c.card, c.reversed, alts, tt) },
-                Decks.active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)", appVersion(LocalContext.current)) } }
+                Decks.label(ctx), appVersion(LocalContext.current)) } }
         spread?.let { sp -> items(sp.size) { i ->
             val c = sp[i]; val pos = positions.getOrNull(i)
             Column(Modifier.fillMaxWidth().clickable { peek = i }.padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -323,9 +323,11 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
     val udb = remember { UserDb(ctx) }
     var note by remember(name) { mutableStateOf("") }
     var noted by remember(name) { mutableStateOf(false) }
+    var picture by remember(name) { mutableStateOf(0) }
     LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar(c[0] + if (reversed) " · reversed" else "", listOfNotNull(c[1], alt?.thoth?.let { "Thoth: $it" }).joinToString(" · "), onBack = onBack) }
-        item { Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) { (Decks.image(ctx, name) ?: gs?.image)?.let { CardImage(it, reversed, 440.dp) } } }
+        item { Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) { key(picture) { (Decks.image(ctx, name) ?: gs?.image)?.let { CardImage(it, reversed, 440.dp) } } } }
+        item { CardVersions(name, gs?.image) { picture++ } }
         gs?.let { g -> item { Text("Tarot of the Golden Serpent: ${g.gsName}${if (gsSub.isNotBlank()) " — “$gsSub”" else ""}", Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             color = Gold, fontSize = 13.sp, fontStyle = FontStyle.Italic) } }
         if (mcc.isNotEmpty()) item { Section("Josephine McCarthy (Tarot Skills)") {

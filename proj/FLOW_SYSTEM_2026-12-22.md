@@ -1,5 +1,11 @@
 # Google Flow system, 22 December 2026
 
+**Upgrade commission, 23 December: `Hyparxis_Flow_UPGRADE_PROMPT.txt`** (`tools/flow/gen_upgrade.py`, `scenes.json`, `pieces.json`, `plates.json`, `upgrade_head.txt`): 556 pictures in 28 batches: 39 dragons, one wide scene for each of 58 tools, and a new version of every painted picture, gilded part, medallion and great frame. STEP ONE is a message for the project that is already running: tests showed the first wording gives plain storybook pictures; naming a place, four colours and a point of view gives far stronger ones.
+File names: `up__<old name>` takes the old picture's place (`ui/Upgrades.kt`, a switch in Settings and "See the first version" in the viewer), `dragon__ring-<planet>` replaces the code-drawn dragon, `dragon__realm-<planet>` shows in Septem Regna, `scene__<tool>` heads the tool's screen. `tools/flow_pack.py` fits each new picture to the old one's shape, clears flat grounds and matches frame openings; pass both registries, comma-separated.
+Museum works, printed figures, seals, squares and scripts have no upgrade name on purpose.
+Not covered yet: code-drawn screens other than the dragons (armillary, astrolabe, portals, candle, circles).
+Costs: OpenRouter is used up (the last requests were refused). Hugging Face ran out of its free daily allowance after eight pictures; FLUX 3 Klein there gives the look the owner wants.
+
 **Main route since the evening of 22 December: one text file, `Hyparxis_Flow_MASTER_PROMPT.txt`** (the owner finds the page too complicated). 2,666 pictures in 134 batches of 20, 108 films in 7 batches, 33 music pieces. Waves one and two of the films cost 650 credits; 200 more are kept for retakes. Built by `tools/flow/gen_master.py` from `more.py`, `films.py` and the texts beside them. Untested inside Flow itself.
 
 Accepted files become an app pack with `tools/flow_pack.py`. In 1.15 these appear in place: tab backgrounds and loops, palaces, spirits, genii, runes, hexagrams, psalms, tool tiles. Films need 1.15.

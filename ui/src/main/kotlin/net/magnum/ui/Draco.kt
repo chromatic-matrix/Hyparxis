@@ -209,8 +209,9 @@ fun OuroborosLoader(text: String, modifier: androidx.compose.ui.Modifier = andro
     val turn by androidx.compose.animation.core.rememberInfiniteTransition(label = "ouro").animateFloat(0f, 360f,
         androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(9000, easing = androidx.compose.animation.core.LinearEasing)), label = "turn")
     androidx.compose.foundation.layout.Column(modifier.fillMaxWidth().padding(vertical = 18.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        val ring = rememberRingDragon(planet)
         androidx.compose.foundation.Canvas(androidx.compose.ui.Modifier.size(120.dp).semantics { contentDescription = text }) {
-            rotate(turn) { dracoOuroboros(center, size.minDimension * 0.38f, size.minDimension * 0.07f, planet) } }
+            rotate(turn) { if (!paintedDragon(ring, center, size.minDimension * 0.38f)) dracoOuroboros(center, size.minDimension * 0.38f, size.minDimension * 0.07f, planet) } }
         androidx.compose.material3.Text(text, androidx.compose.ui.Modifier.padding(top = 8.dp), color = Dim, fontSize = 14.sp)
     }
 }

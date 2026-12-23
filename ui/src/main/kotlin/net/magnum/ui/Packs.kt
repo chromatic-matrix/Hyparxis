@@ -87,7 +87,7 @@ object PackInstall { val pending = mutableStateOf<Uri?>(null); private val queue
 
 /** Books in packs go into the content database (off the main thread). */
 private fun syncBooks(ctx: Context) { runCatching { net.magnum.core.CoreDb.get(ctx); net.magnum.core.BookPacks.sync(File(ctx.filesDir, "core.sqlite"), net.magnum.core.BookPacks.files(ctx)) } }
-private fun reloadAfterPack() { Packs.generation.intValue++; PaintedPictures.reload(); ArtAbout.reload() }
+private fun reloadAfterPack() { ArtSkin.forget(); Packs.generation.intValue++; PaintedPictures.reload(); ArtAbout.reload() }
 
 @Composable
 fun PackInstallHost() {
@@ -121,6 +121,9 @@ fun PacksPanel(modifier: Modifier = Modifier) {
         Text(if (list.isEmpty()) "None added yet. A pack brings pictures and data into the app without a new version: download it, open it and choose Hyparxis, or add it here. The button opens your files; choose Drive in its side menu to take packs straight from Google Drive, several at once if you like." else "On this phone:", color = Soft, fontSize = 14.sp, lineHeight = 19.sp)
         list.forEach { p -> Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(p.title, color = Ink, fontSize = 16.sp); Text("Version ${p.version} · ${p.files} files · ${Packs.size(p.bytes)} · added ${p.date}", color = Dim, fontSize = 13.sp) }
             TextButton({ Packs.remove(ctx, p.id); reloadAfterPack(); scope.launch(Dispatchers.IO) { syncBooks(ctx.applicationContext) } }) { Text("Remove") } } }
+        val better = remember(gen) { Upgrades.count(ctx) }
+        if (better > 0) { var on by remember(gen) { mutableStateOf(Upgrades.on(ctx)) }
+            Row(verticalAlignment = Alignment.CenterVertically) { Text("Show the $better upgraded pictures in place of the first ones", Modifier.weight(1f), color = Ink, fontSize = 15.sp); androidx.compose.material3.Switch(on, { on = it; Upgrades.set(ctx, it) }) } }
         OutlinedButton({ pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")) }) { Text("Add packs from my phone or Google Drive") }
     }
 }

@@ -28,14 +28,32 @@ object Decks {
     fun list(ctx: Context): List<Deck> = root(ctx).listFiles()?.mapNotNull { d -> runCatching {
         val j = JSONObject(File(d, "deck.json").readText()); val c = j.getJSONObject("cards")
         Deck(d.name, j.getString("name"), j.optString("courts"), c.keys().asSequence().associateWith { c.getString(it) }, d) }.getOrNull() }.orEmpty().sortedBy { it.name }
-    fun activeId(ctx: Context) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).getString("deck", "gs") ?: "gs"
+    /** The upgraded Golden Serpent is shown first (owner, 22 Dec 2026); a phone that still had the plain one is moved over once, and can move back. */
+    fun activeId(ctx: Context): String { val p = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE); val id = p.getString("deck", null) ?: "gs"
+        if (id != "gs" || p.getBoolean("gsu_shown", false) || upgraded(ctx).isEmpty()) return id
+        p.edit().putBoolean("gsu_shown", true).putString("deck", UPGRADED).apply(); return UPGRADED }
+    const val UPGRADED = "gsu"
+    data class Version(val path: String, val note: String)
+    @Volatile private var up: Map<String, List<Version>>? = null
+    private fun slug(card: String) = card.lowercase().replace(Regex("[^a-z0-9]+"), "_").trim('_')
+    /** The bundled upgraded cards: every version of each card, the best one first. */
+    fun upgraded(ctx: Context): Map<String, List<Version>> = up ?: runCatching {
+        val j = JSONObject(ctx.assets.open("tarot/gsu/deck.json").bufferedReader().use { it.readText() })
+        j.keys().asSequence().associateWith { k -> val a = j.getJSONArray(k); (0 until a.length()).map { i -> a.getJSONObject(i).let { Version("tarot/gsu/" + it.getString("file"), it.optString("note")) } } }
+    }.getOrDefault(emptyMap()).also { up = it }
+    fun versions(ctx: Context, card: String): List<Version> = upgraded(ctx)[slug(card)].orEmpty()
+    /** Which picture of a card the owner chose: a version number, or -1 for the first painting. */
+    fun choice(ctx: Context, card: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).getInt("ver_" + slug(card), 0)
+    fun choose(ctx: Context, card: String, n: Int) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putInt("ver_" + slug(card), n).apply()
+    fun label(ctx: Context) = if (activeId(ctx) == UPGRADED) "Golden Serpent, upgraded" else active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)"
     fun setActive(ctx: Context, id: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putString("deck", id).apply()
     @Volatile private var cache: Pair<String, Deck?>? = null
-    fun active(ctx: Context): Deck? { val id = activeId(ctx); if (id == "gs") return null
+    fun active(ctx: Context): Deck? { val id = activeId(ctx); if (id == "gs" || id == UPGRADED) return null
         cache?.let { if (it.first == id) return it.second }
         return list(ctx).firstOrNull { it.id == id }.also { cache = id to it } }
     /** Image for a card in the active private deck ("file:" path), or null to use the bundled Golden Serpent. */
-    fun image(ctx: Context, card: String): String? = active(ctx)?.let { d -> d.cards[card]?.let { "file:" + File(d.dir, it).absolutePath } }
+    fun image(ctx: Context, card: String): String? = if (activeId(ctx) == UPGRADED) versions(ctx, card).let { v -> val n = choice(ctx, card); if (n < 0) null else (v.getOrNull(n) ?: v.firstOrNull())?.path }
+        else active(ctx)?.let { d -> d.cards[card]?.let { "file:" + File(d.dir, it).absolutePath } }
 
     /** Lists image entries from a folder tree or a zip the user picked. Returns display names and an opener for each. */
     fun scanFolder(ctx: Context, tree: Uri): List<Pair<String, () -> java.io.InputStream>> {
@@ -113,7 +131,8 @@ fun DeckManagerSection(onChanged: () -> Unit) {
             scanned(names.map { n -> val (orig, f) = n.split('\u0000'); orig to { File(tmp, f).inputStream() } }) }.onFailure { msg = "Could not read the zip: ${it.message}" } }
     Section("Your decks") {
         Text("Show the cards from a deck you own instead of the Golden Serpent. Images are copied into this app's private storage only; they are never uploaded or shared.", fontSize = 12.sp)
-        LazyRow { item { FilterChip(active == "gs", { Decks.setActive(ctx, "gs"); active = "gs"; onChanged() }, { Text("Golden Serpent") }, Modifier.padding(2.dp)) }
+        LazyRow { if (Decks.upgraded(ctx).isNotEmpty()) item { FilterChip(active == Decks.UPGRADED, { Decks.setActive(ctx, Decks.UPGRADED); active = Decks.UPGRADED; onChanged() }, { Text("Golden Serpent, upgraded") }, Modifier.padding(2.dp)) }
+            item { FilterChip(active == "gs", { Decks.setActive(ctx, "gs"); active = "gs"; onChanged() }, { Text("Golden Serpent") }, Modifier.padding(2.dp)) }
             items(decks) { d -> FilterChip(active == d.id, { Decks.setActive(ctx, d.id); active = d.id; onChanged() }, { Text("${d.name} (${d.cards.size})") }, Modifier.padding(2.dp)) } }
         Text("File names say which card is which. Courts in the files are named (suggested automatically after you pick files; change it if wrong):", fontSize = 12.sp)
         LazyRow { items(DeckMapper.Courts.values().toList()) { c -> FilterChip(courts == c, { courts = c; if (lastEntries.isNotEmpty()) pending = DeckMapper.map(lastEntries.map { it.first }, c, strength8) to lastEntries.toMap() }, { Text(when (c) {
@@ -132,7 +151,27 @@ fun DeckManagerSection(onChanged: () -> Unit) {
                     .onFailure { msg = "Import failed: ${it.message}" } }) { Text("Import ${r.mapped.size} cards") }
                 Spacer(Modifier.width(8.dp)); TextButton(onClick = { pending = null }) { Text("Cancel") } }
         }
-        if (active != "gs") TextButton(onClick = { Decks.delete(ctx, active); active = "gs"; decks = Decks.list(ctx); onChanged() }) { Text("Remove the selected deck from this phone") }
+        if (active != "gs" && active != Decks.UPGRADED) TextButton(onClick = { Decks.delete(ctx, active); active = "gs"; decks = Decks.list(ctx); onChanged() }) { Text("Remove the selected deck from this phone") }
         if (msg.isNotEmpty()) Text(msg, color = Gold, fontSize = 13.sp)
+    }
+}
+
+/** On a card's page: the pictures of this card side by side, the first painting last. A tap puts one in the deck. */
+@Composable
+fun CardVersions(card: String, first: String?, onChanged: () -> Unit) {
+    val ctx = LocalContext.current
+    if (Decks.activeId(ctx) != Decks.UPGRADED) return
+    val v = remember(card) { Decks.versions(ctx, card) }; if (v.isEmpty()) return
+    var n by remember(card) { mutableStateOf(Decks.choice(ctx, card).let { if (it >= v.size) 0 else it }) }
+    var notes by rememberSaveable(card) { mutableStateOf(false) }
+    val all = v.mapIndexed { i, x -> Triple(i, x.path, if (v.size == 1) "Upgraded" else "Upgraded ${i + 1}") } + listOfNotNull(first?.let { Triple(-1, it, "Original") })
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { all.forEach { (i, path, t) ->
+            Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                CardImage(path, false, 104.dp, 4, onClick = { n = i; Decks.choose(ctx, card, i); onChanged() })
+                Text(if (i == n) "$t, shown" else t, color = if (i == n) Gold else Dim, fontSize = 12.sp) } } }
+        val note = v.getOrNull(n)?.note.orEmpty()
+        if (note.isNotBlank()) { TextButton(onClick = { notes = !notes }) { Text(if (notes) "Hide the check" else "What changed from the original") }
+            if (notes) Text(note, fontSize = 13.sp) }
     }
 }

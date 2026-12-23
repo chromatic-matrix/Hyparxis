@@ -392,20 +392,6 @@ fun Modifier.plateFrame(accent: Color, radius: Dp = 18.dp, level: OrnamentDensit
     }
 }
 
-/** Cardinal shrine device: four small arched niches at the middle of the frame's four sides (N, E, S, W), opening outward, each with a sill and a bead. */
-fun Modifier.cardinalShrines(accent: Color, inset: Dp = 4.dp, depth: Dp = 8.dp, colourway: Colourway = Colourway.forTheme()): Modifier = drawWithCache {
-    val u = 1.dp.toPx(); val i = inset.toPx(); val H = depth.toPx(); val a = H * 0.38f
-    val w = size.width; val h = size.height
-    val out = Path(); val ground = Path(); val beads = Path()
-    shrine(out, ground, beads, w / 2, i + H, 0f, -1f, a, H, u); shrine(out, ground, beads, w - i - H, h / 2, 1f, 0f, a, H, u)
-    shrine(out, ground, beads, w / 2, h - i - H, 0f, 1f, a, H, u); shrine(out, ground, beads, i + H, h / 2, -1f, 0f, a, H, u)
-    val pen = GoldPen(GoldRamp.of(accent, colourway), 0.85f * u, LINE_A); val enamel = colourway.enamel.copy(alpha = 0.9f)
-    onDrawWithContent {
-        drawContent()
-        if (w < 4 * H || h < 4 * H) return@onDrawWithContent
-        drawPath(ground, enamel); pen.stroke(this, out); pen.fill(this, beads)
-    }
-}
 
 /** The padding to give content inside [aediculeFrame], so the columns, entablature and plinth stay clear of the text. */
 val AediculePadding = PaddingValues(start = 22.dp, top = 40.dp, end = 22.dp, bottom = 26.dp)

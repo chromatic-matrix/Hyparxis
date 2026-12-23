@@ -19,3 +19,7 @@ Checked by hand: Eight of Swords has nine swords; Three of Swords has five; Six 
 Small changes only: ace of pentacles, nine of cups, nine of swords, page of cups, the empress, the star.
 
 The plates: 16 number squares have correct sums; four psalm lines match the app's psalms; the hymn lines match scanned pages, except the two Muses lines, for which no match was found.
+
+## Owner's decision on the cards, 22 December (evening)
+
+He wants the upgraded cards in the app and does not mind the lost signature: "pick the absolute best most upgraded most accurate". Done in 1.16: the deck "Golden Serpent, upgraded" is bundled and shown first (once; he can go back). 78 cards, 92 pictures: 14 cards have two upgrades, the more accurate one shown first. The second pictures replaced the faulty first ones where they were better, among them Eight of Swords (eight swords again) and Six of Pentacles. 21 cards that had been squeezed sideways got their true width back. Under each card: the versions side by side, the original, and "What changed from the original". These pictures stay in the app and out of Git.

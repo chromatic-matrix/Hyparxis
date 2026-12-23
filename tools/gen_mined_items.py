@@ -135,7 +135,12 @@ def collect(rdir, excluded):
             for i, it in enumerate(items):
                 r = row_of(kind, it, rec_pd)
                 if r: rows.append((aid, work, kind) + r + (i,))
-    return rows
+    seen, out = set(), []                                   # the same row twice in one book is shown once; an empty cell is a dash, never the word None
+    for x in rows:
+        x = x[:4] + (re.sub(r'(?m)^[^\n:|]{1,40}: None\n?', '', re.sub(r'(?m)(^|\| )None(?= \||$)', r'\1—', x[4] or '')).strip(),) + x[5:]
+        if x[:6] in seen or not (x[3] or x[4]): continue
+        seen.add(x[:6]); out.append(x)
+    return out
 
 
 def trimmed(rows):
