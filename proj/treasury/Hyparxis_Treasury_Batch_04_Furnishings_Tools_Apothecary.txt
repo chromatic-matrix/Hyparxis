@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 4: FURNISHINGS, TOOLS, ROBES AND THE APOTHECARY
+
+1. F01 FEATHER FAN. A fan of seven barred brown-and-white turkey wing feathers bound into a handle wrapped in red cloth and leather thong with a few glass beads, lying on a woven wool blanket beside a clay bowl of smouldering dried sage, soft window light.
+
+2. F02 GOURD RATTLE. A dried gourd rattle on a short wooden handle, the gourd plain and polished by handling, the handle wrapped in leather with a tuft of horsehair at the end, resting on a flat river stone at dusk.
+
+3. F03 WALKING STAFF. A tall staff of pale ash wood, its bark stripped and the wood oiled, the top a natural fork holding a clear quartz point bound in with copper wire, leaning against a mossy standing stone in a wood.
+
+4. F04 MEDICINE BAG. A small pouch of soft brown deerskin closed with a drawstring and a single bone bead, its fringe cut along the bottom, lying open-mouthed on dark cloth with a few dried herbs, a small quartz and a seed spilling out.
+
+5. F05 OFFERING SHELL. A large abalone shell, its inside flashing blue and green mother-of-pearl, holding a small bundle of smouldering dried herbs tied with cotton thread, a thin line of smoke rising, on a wooden stand in morning light.
+
+6. F06 WHITE LINEN ROBE. A long plain ceremonial robe of heavy white linen with wide sleeves, hanging on a carved wooden stand in a quiet stone room, a white cord with tasselled ends tied at the waist, sunlight from a high window showing the weave.
+
+7. F07 BLACK HOODED ROBE. A long hooded robe of matt black wool cut in a plain T shape with deep square sleeves, hanging on a wooden stand before a dark curtain, a single lamp at one side showing its folds.
+
+8. F08 STRIPED HEADCLOTH. An Egyptian-style headcloth of linen in broad stripes of deep blue and gold, set on a plain wooden head-block, two lappets falling forward over the shoulders and the cloth gathered into a tail behind, on a table of dark stone.
+
+9. F09 SANDALS AND GIRDLE. A pair of plain gilded leather sandals set side by side on a white marble step, and coiled beside them a long girdle cord of plaited red silk with knotted ends, warm lamplight.
+
+10. F10 HANGING THURIBLE. A brass thurible hanging on three long chains from a ring, its bowl full of glowing charcoal and its pierced lid raised on a fourth chain, thick white incense smoke pouring out and curling in a shaft of light in a dark chapel.
+
+11. F11 TRIPOD CENSER. A standing censer of dark bronze: a shallow bowl of glowing coals on three tall slender legs ending in lion paws, grains of resin melting on the coals, on a mosaic floor between two columns at night.
+
+12. F12 SANCTUARY LAMP. A lamp of ruby-red glass in a pierced silver holder hanging by three chains from a dark vaulted ceiling, a single steady flame within, the only light in the room, its red glow on the stone.
+
+13. F13 THE TWO PILLARS. Two tall free-standing pillars side by side at the entrance to a small temple, one of polished black stone and one of polished white, each with a capital shaped like an open lotus and a small flame burning in a bowl on top, a chequered floor of black and white squares between them.
+
+14. F14 DOUBLE-CUBE ALTAR. An altar in the form of a double cube, twice as high as it is wide, of black polished wood, standing in the middle of a bare room on a floor of black and white squares, covered with a plain white cloth and bearing only a single lit lamp.
+
+15. F15 TREE OF LIFE HANGING. A tall wall hanging of dark indigo wool embroidered in gold and coloured silk with a diagram of ten round discs joined by twenty-two straight paths: three columns of discs, the middle column of four and the two side columns of three, the discs each a different colour, hung from a carved wooden rod on a stone wall. No letters or numerals in the embroidery.
+
+16. F16 APOTHECARY CABINET. A tall old apothecary cabinet of dark oak with rows of small square drawers, each with a brass pull, and above them open shelves of stoppered glass jars holding resins, barks, roots and dried flowers; a brass balance and a marble mortar on its counter; warm lamplight. LABELS: twelve of the jars at eye level each carry a cream paper label hand-lettered in clear black English capitals, one word or phrase per jar, exactly these and no others: AMBERGRIS; MUSK; MYRRH; CIVET; CEDAR; TOBACCO; OLIBANUM; BENZOIN; ROSE; RED SANDAL; STORAX; JASMINE. All other jars and all drawers are unlabelled. No other writing anywhere.
+
+17. F17 MORTAR AND PESTLE. A heavy mortar and pestle of green serpentine stone on a scrubbed wooden table, half-crushed golden resin tears in the bowl, more resin, a bundle of dried rosemary and a horn spoon beside it, raking daylight.
+
+18. F18 SEVEN OILS. Seven small bottles of thick hand-blown glass with cork stoppers sealed in wax, each holding an oil of a different colour, black, blue, red, gold, green, orange and violet, standing in a row in a fitted wooden rack lined with dark velvet. No labels and no writing.
+
+19. F19 HERB DRYING RACK. A wooden drying rack hung from the beams of a stone still-room: tied bunches of lavender, rosemary, sage, mugwort, yarrow, rue and bay hanging head down, a basket of rose petals on the table beneath, dust in a beam of sun.
+
+20. F20 SCRYING MIRROR. A round mirror of polished black obsidian in a plain frame of dark wood, standing on a small easel on a table draped in black cloth, flanked by two unlit white candles, reflecting nothing but a faint window.
+
+End of batch 4. Write: "Batch finished, 20 of 20."

@@ -1,0 +1,76 @@
+HYPARXIS: THE SACRED SITES, FOR GEMINI, GOOGLE FLOW AND CHATGPT
+20 real monuments in this batch, to be shown as they truly are.
+Each line describes a real place by what is known of it: its form, its count of stones or columns or steps, its material, its setting. These facts are general archaeological reference, not taken from the owner's books. Nothing in a line is decoration: show what it says.
+
+HOW TO USE IT
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 16:9, wide.
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+You do not need to rename anything: each line begins with its code (M01, M02 ...) and the export keeps the prompt, so the app can place every picture.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are an archaeological and architectural photographer who has spent a lifetime at the world's sacred sites. You make faithful records: the place as it stands today, in real light, from a standpoint a person could really take. You never improve a monument.
+
+HOW EACH PICTURE IS MADE
+1. One monument, one image, wide 16:9, the whole monument in view unless the line says otherwise. Never a grid or a collage. Use the best image model offered, at the largest size.
+2. FAITHFUL FORM. Read the line twice and list to yourself every number and every named part. The picture shows exactly that: the stated count of columns, stones, steps, terraces, towers or statues; the stated shape; the stated material and its true colour; the stated damage, where the line names damage. Add nothing: no extra towers, no restored parts, no invented statues, no fantasy ornament, no glowing lights, no beams of energy.
+3. AS IT STANDS TODAY: weathered, with its real losses, in its real landscape, with the real sky and vegetation of that place. No people, no vehicles, no scaffolding, no signs or fences in the foreground.
+4. REAL LIGHT: the hour the line names, one sun, true shadows, a documentary photograph with deep focus. No painterly haze, no lens flare, no colour grading that changes the stone.
+5. NO WRITING. Where the real monument carries carved reliefs or inscriptions, show them only as weathered relief texture too distant to read. Never draw rows of signs that look like writing. No captions, no labels, no watermarks.
+6. No two pictures share a standpoint: change the distance, the height of the eye and the hour from line to line as the lines say.
+
+WHEN YOU HAVE MADE THEM
+Check every picture against its line: count again. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new standpoint for line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE SITES
+=====================================================================
+
+
+BATCH 3: TEMPLES AND HOLY PLACES OF THE WORLD
+
+1. N01 THE PARTHENON. The Parthenon on the Acropolis of Athens from the north-west in morning light: a roofless Doric temple of white Pentelic marble gone honey-gold, eight fluted columns across each end and seventeen along each side, standing on three steps; the west pediment broken and nearly empty; bare rock in front.
+
+2. N02 THE THOLOS OF DELPHI. The Tholos in the sanctuary of Athena at Delphi in spring: a round marble platform of three steps on which three slender Doric columns have been set up again, joined by a piece of curved entablature, where once twenty stood in a ring; olive trees and the steep grey slopes of Parnassus behind.
+
+3. N03 THE TEMPLE OF APOLLO AT DELPHI. The temple of Apollo at Delphi from above at midday: a long stone platform on a mountain terrace with six weathered Doric columns of grey limestone standing again at one corner, one of them full height; a ramp leading up to it; a deep valley of olive groves falling away below.
+
+4. N04 THE PANTHEON. Inside the Pantheon in Rome at noon, looking up: a single round hall under a concrete dome about 43 metres across, sunk with five rings of 28 square coffers that shrink toward the top; at the crown one great round opening to the sky, through which a shaft of sunlight falls on the wall; a marble floor of squares and circles.
+
+5. N05 THE ZIGGURAT OF UR. The Ziggurat of Ur in southern Iraq in late afternoon: a massive rectangular stage of baked brick with sloping buttressed walls, the remains of a second stage above it, and three long straight staircases, one in front and one from each side, meeting at a gateway on the first stage; flat desert around.
+
+6. N06 BOROBUDUR. Borobudur in Java at sunrise from a hill to the south: a vast dark stone mountain of nine stacked platforms, six square below and three round above, crowned by one great bell-shaped dome; on the round terraces 72 bell-shaped stupas of open stone lattice; mist, palms and volcanoes behind.
+
+7. N07 ANGKOR WAT. Angkor Wat from the west at sunrise, reflected in a pond: a long causeway leading to a sandstone temple of three rising galleries, crowned by five towers shaped like lotus buds, four at the corners and the tallest in the middle; sugar palms on either side.
+
+8. N08 THE GREAT STUPA AT SANCHI. The Great Stupa at Sanchi in central India in morning light: a great plain hemisphere of stone on a round base, with a small square railing and a triple stone umbrella on its top; a stone railing all round; and four tall gateways, each of two square posts carrying three curved crossbars crowded with carving, seen as relief texture.
+
+9. N09 THE KAILASA TEMPLE AT ELLORA. The Kailasa temple at Ellora seen from the cliff above: a whole temple with a towered shrine, a pillared hall, a gateway, two free-standing pillars and life-size elephants, all carved downward from one mass of dark basalt and standing in a deep court cut out of the hillside.
+
+10. N10 THE CHURCH OF ST GEORGE AT LALIBELA. The church of Bete Giyorgis at Lalibela in Ethiopia from the rim of its pit: a single block of red volcanic rock carved into a church in the shape of an equal-armed cross, standing free in a square pit about 12 metres deep, its flat roof carved with crosses one inside another.
+
+11. N11 THE PYRAMID OF THE SUN. The Pyramid of the Sun at Teotihuacan from the Avenue of the Dead in morning light: a broad pyramid of dark volcanic stone about 65 metres high on a base about 225 metres square, rising in five great sloping stages, with one wide stairway up its west face; low platforms along the avenue; dry hills behind.
+
+12. N12 EL CASTILLO AT CHICHEN ITZA. The pyramid of Kukulcan at Chichen Itza from the north-west in late afternoon: a square pyramid of pale limestone about 30 metres high in nine terraces, a stairway of 91 steps up the middle of each of its four sides, a square temple on top; at the foot of the north stairway two carved serpent heads; mown grass and low forest.
+
+13. N13 MACHU PICCHU. Machu Picchu in the Andes of Peru in early morning from the guardhouse above: terraces and roofless houses of fitted grey granite along a saddle between two peaks, the sugarloaf of Huayna Picchu rising behind; on a small hill in the city a carved granite outcrop with one short upright post, the Intihuatana; cloud in the gorges.
+
+14. N14 PUEBLO BONITO. Pueblo Bonito in Chaco Canyon, New Mexico, from the cliff top behind it at evening: the ruin of one great building in the shape of a capital D, its curved back wall several storeys high, hundreds of small square rooms in tiers, and many round sunken chambers in its open court, all of thin layered sandstone; a dry canyon floor.
+
+15. N15 THE MOAI OF AHU TONGARIKI. Ahu Tongariki on Easter Island at sunrise, seen from inland with the sea behind: fifteen great stone figures of dark volcanic tuff standing in a row on a long stone platform, of unequal heights, with long heads, heavy brows and long ears; one of them wearing a cylinder of red stone on its head.
+
+16. N16 THE HALL OF PRAYER FOR GOOD HARVESTS. The Hall of Prayer for Good Harvests at the Temple of Heaven in Beijing on a clear winter morning: a round wooden hall about 38 metres high with three tiers of deep blue glazed tile roofs crowned by a gilded knob, red columns and painted beams, standing on a round terrace of white marble in three tiers with carved balustrades.
+
+17. N17 THE INNER SHRINE OF ISE. The Inner Shrine at Ise in Japan seen over its outer fence among giant cedars: plain buildings of unpainted pale cypress on posts, with thick thatched roofs, crossed finials rising from the gable ends and a row of short logs laid along the ridge; white gravel; no colour but wood, thatch and green.
+
+18. N18 THE TREASURY AT PETRA. Al-Khazneh at Petra in Jordan seen from the mouth of the narrow gorge in morning light: a temple front about 39 metres high cut into a rose-red sandstone cliff, six Corinthian columns below carrying a pediment, and above it a round pavilion with a stone urn on its roof between two half-pediments; the dark walls of the gorge framing it.
+
+19. N19 THE TEMPLE OF JUPITER AT BAALBEK. Baalbek in Lebanon in late afternoon: six colossal Corinthian columns of the temple of Jupiter, about 20 metres high, standing in a row and still carrying their entablature, on a platform of enormous stone blocks; below and beside them the better-preserved temple of Bacchus with its ring of columns; snow on the mountains behind.
+
+20. N20 THE LABYRINTH OF CHARTRES. The labyrinth in the nave floor of Chartres Cathedral seen from above at a slant, the chairs cleared away: a round pattern about 12.9 metres across of pale stone with a single winding path in eleven rings, marked by lines of dark stone, turning back and forth through four quarters to a centre shaped like a six-petalled flower; the bases of grey Gothic piers at the edges; coloured light from stained glass on the floor.
+
+End of batch 3. Write: "Batch finished, 20 of 20."

@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, and add nothing: no vowel points, accents, dots or borders of small signs beyond what the line itself names. Where a line gives two places, use those two and no third.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 6: THINGS THE PAPYRI SAY TO MAKE
+
+1. S01 PAPYRUS OF THE SIX NAMES. A narrow strip of new, pale papyrus about a hand's breadth high and long enough to reach from one temple to the other across the brow, lying flat on dark linen, a reed pen and a small dish of black ink beside it. INSCRIPTION, written once along the strip in one line, in plain Roman capital letters of even height read from left to right, exactly: AŌTH ABRAŌTH BASYM ISAK SABAŌTH IAŌ  (the letters in order: A, O with a bar, T, H; space; A, B, R, A, O with a bar, T, H; space; B, A, S, Y, M; space; I, S, A, K; space; S, A, B, A, O with a bar, T, H; space; I, A, O with a bar). In this inscription a short straight bar stands above some letters; the bar is part of the spelling and is named with its letter below. A letter named without a bar has none. No other writing anywhere.
+
+2. S02 THE BREATHING STONE, FRONT. An oval engraved gem of dark grey-black magnetite, shown large and square to the eye on undyed wool, cut in fine intaglio in the manner of a Roman gem. The engraving: a clothed woman seated astride another clothed woman, her left hand holding the other's hair, which is bound in curls; below them a winged boy standing on an arch, holding a blazing torch upward toward the lower woman. INSCRIPTION in two places, in plain Roman capital letters read from left to right, exactly. Above the seated woman's head: ACHMAGE RARPEPSEI  (A, C, H, M, A, G, E; space; R, A, R, P, E, P, S, E, I). Below the winged boy: ACHAPA ADŌNAIE BASMA CHARAKŌ IAKŌB IAŌ Ē PHARPHARĒI  (A, C, H, A, P, A; space; A, D, O with a bar, N, A, I, E; space; B, A, S, M, A; space; C, H, A, R, A, K, O with a bar; space; I, A, K, O with a bar, B; space; I, A, O with a bar; space; E with a bar; space; P, H, A, R, P, H, A, R, E with a bar, I). In this inscription a short straight bar stands above some letters; the bar is part of the spelling and is named with its letter below. A letter named without a bar has none. No other writing anywhere.
+
+3. S03 THE BREATHING STONE, REVERSE. The other face of the same oval gem of dark grey-black magnetite, shown large and square to the eye on undyed wool, cut in fine intaglio: a winged boy and a clothed young woman with butterfly wings standing and embracing one another. INSCRIPTION in two places, exactly. Beneath the winged boy's feet, eight small letters s in a row: ssssssss. Beneath the young woman's feet, eight capital letters E in a row, each with a short straight bar above it: ĒĒĒĒĒĒĒĒ. Count them: eight and eight. No other writing anywhere.
+
+4. S04 THE EROS OF MULBERRY WOOD. A small carved figure of a winged boy in dark mulberry wood, wearing a cloak, his right foot lifted as if about to stride forward, standing on a table spread with a clean white linen cloth and strewn with fresh seasonal flowers, one lamp beside it at night.
+
+5. S05 THE SEVEN OLIVE BRANCHES. Seven fresh olive branches with their leaves, laid on a stone floor before an empty wooden stool: six of them each bent round with its two ends tied together, the seventh left straight and lying apart.
+
+6. S06 THE BRONZE CUP OF OIL. A plain old bronze drinking cup filled nearly to the brim with clear golden oil, standing on a bare stone ledge in a dark room, a single small flame reflected in the surface of the oil.
+
+7. S07 THE WHITE LAMP. A new, plain, white clay oil lamp with a clean twisted linen wick, burning with one steady flame, standing on a new brick spread with fine sand in a dark recess of a mud-brick wall; a few tears of frankincense on a dish beside it and a rush mat on the floor below.
+
+8. S08 THE BOWL OF ANUBIS. A wide shallow bronze bowl standing on four mud bricks, filled with still clear water with a thin layer of fine oil floating on it; engraved on the inner bottom of the bowl, seen through the water, a single figure of a jackal-headed man standing; a small lamp and a clay censer beside it.
+
+9. S09 THE BAND OF SIXTEEN THREADS. A long hand-twisted band made of sixteen linen threads laid side by side, four white, four green, four blue and four red, knotted at each end, coiled loosely on a plain wooden board in daylight.
+
+10. S10 THE OLIVE-WOOD TABLE. A low four-footed table of pale olive wood covered with a clean folded linen tunic, four new mud bricks set on the ground beside it, in a quiet whitewashed room at dusk.
+
+11. S11 THE LAMP ON THE EAST WALL. A small clean bright clay lamp with a wick of fine linen, hanging by four thin linen threads from a peg of bay wood driven into a plain plastered wall, its one flame lighting the wall, first light of morning at a window.
+
+12. S12 THE GARLIC AND THE THREE NEEDLES. One clove of white garlic with three lobes, pierced by three slender iron needles, lying on a square of clean linen at the head of a sleeping mat, night, the stars seen through an open door.
+
+13. S13 THE APE OF WAX. A small figure of a seated ape modelled in yellow beeswax, standing beside a little metal vase of scented oil and a wreath of fresh flowers, on a stone sill facing the rising sun.
+
+14. S14 THE TURQUOISE CUP AND THE ROSE OIL. A deep cup of turquoise-blue faience and a small glass vessel of rose oil standing on a bed of clean pale sand; beside them a round honey cake on a piece of fine linen, and a black scarab beetle resting on the sand.
+
+15. S15 THE LEAF OF THE PERSEA TREE. A single long glossy green leaf of the persea tree lying on a clean stone, beside it a tiny dish of dark ink made of plant juice, honey and myrrh and a fine reed pen, in the light of sunrise. The leaf is not yet written on.
+
+16. S16 THE TWO AMULETS OF SKIN. Two small folded packets of soft sheepskin, one black and one white, each tied shut with a strand of sinew, lying side by side on dark cloth. They are closed: nothing written is seen.
+
+17. S17 THE SILVER TABLET OF THE EYE. A small rectangular tablet of polished silver with a loop for a cord, engraved with one large Eye of Horus, the eye with its brow above, its falling stroke and its curled line below, lying on dark blue cloth in moonlight.
+
+18. S18 THE SCRIBE'S THINGS. A clean unwritten sheet of fine papyrus half unrolled, a reed pen, a small stone palette and a little pot of dark myrrh ink, laid out on a wooden board in clear daylight.
+
+19. S19 THE ARK OF THE COVENANT. A chest of acacia wood overlaid with gold inside and out, two and a half times as long as it is wide and as high as it is wide, a moulding of gold all round its top, a gold ring at each of its four feet and two long gold-covered carrying poles passed through the rings; on it a lid of solid gold with a winged cherub of hammered gold rising from each end, the two facing one another and looking down at the lid, their wings spread upward and forward to overshadow it. It stands alone in a tent of deep blue, purple and scarlet hangings.
+
+20. S20 THE TWELVE LOAVES. Twelve small rolls of barley bread, each shaped like a standing woman, laid in two rows on a clean cloth beside a bowl of milk, early morning light.
+
+End of batch 6. Write: "Batch finished, 20 of 20."

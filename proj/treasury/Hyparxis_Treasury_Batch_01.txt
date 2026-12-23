@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 1 OF 1
+
+1. T01 SHRINE OF KETHER. The shrine of Kether (Crown), sphere 1 of the Tree of Life: a tall niche-shrine of white marble with a single lamp. Its colour throughout is brilliance (the King scale). Set into it: diamond. Growing or laid as an offering: almond in flower. Burning in the censer: ambergris. Laid on the altar: crown. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אהיה  (the letters, in reading order: Aleph, Heh, Yod, Heh). No vowel points. No other writing anywhere.
+
+2. T02 SHRINE OF CHOKMAH. The shrine of Chokmah (Wisdom), sphere 2 of the Tree of Life: a low cube altar draped in cloth under a canopy of stars. Its colour throughout is pure soft blue (the King scale). Set into it: star ruby, turquoise. Growing or laid as an offering: amaranth. Burning in the censer: musk. Laid on the altar: lingam, the inner robe of glory. Its creature, carved or living, beside it: man. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: יה  (the letters, in reading order: Yod, Heh). No vowel points. No other writing anywhere.
+
+3. T03 SHRINE OF BINAH. The shrine of Binah (Understanding), sphere 3 of the Tree of Life: a dark grotto shrine cut in living rock beside still water. Its colour throughout is crimson (the King scale). Set into it: star sapphire, pearl. Growing or laid as an offering: cypress, opium poppy. Burning in the censer: myrrh, civet. Laid on the altar: yoni, the outer robe of concealment. Its creature, carved or living, beside it: woman. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: יהוה אלהים  (the letters, in reading order: Yod, Heh, Vau, Heh; Aleph, Lamed, Heh, Yod, final Mem). No vowel points. No other writing anywhere.
+
+4. T04 SHRINE OF CHESED. The shrine of Chesed (Mercy), sphere 4 of the Tree of Life: a four-pillared open pavilion altar on a mountain terrace. Its colour throughout is deep violet (the King scale). Set into it: amethyst, sapphire. Growing or laid as an offering: olive, shamrock. Burning in the censer: cedar. Laid on the altar: the wand, sceptre, or crook. Its creature, carved or living, beside it: unicorn. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אל  (the letters, in reading order: Aleph, Lamed). No vowel points. No other writing anywhere.
+
+5. T05 SHRINE OF GEBURAH. The shrine of Geburah (Strength), sphere 5 of the Tree of Life: a five-sided iron-bound war altar in a walled court. Its colour throughout is orange (the King scale). Set into it: ruby. Growing or laid as an offering: oak, nux vomica, nettle. Burning in the censer: tobacco. Laid on the altar: the sword, spear, scourge, or chain. Its creature, carved or living, beside it: basilisk. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אלהים גבור  (the letters, in reading order: Aleph, Lamed, Heh, Yod, final Mem; Gimel, Beth, Vau, Resh). No vowel points. No other writing anywhere.
+
+6. T06 SHRINE OF TIPHARETH. The shrine of Tiphareth (Beauty), sphere 6 of the Tree of Life: a six-pillared sun temple altar at dawn. Its colour throughout is clear pink rose (the King scale). Set into it: topaz, yellow diamond. Growing or laid as an offering: acacia, bay, laurel, vine. Burning in the censer: olibanum. Laid on the altar: the lamen or rosy cross. Its creature, carved or living, beside it: phœnix, lion, child. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: יהוה אלוה ודעת  (the letters, in reading order: Yod, Heh, Vau, Heh; Aleph, Lamed, Vau, Heh; Vau, Daleth, Ayin, Tau). No vowel points. No other writing anywhere.
+
+7. T07 SHRINE OF NETZACH. The shrine of Netzach (Victory), sphere 7 of the Tree of Life: a garden bower altar under a rose arbour. Its colour throughout is amber (the King scale). Set into it: emerald. Growing or laid as an offering: rose. Burning in the censer: benzoin, rose, red sandal. Laid on the altar: the lamp and girdle. Its creature, carved or living, beside it: iynx. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: יהוה צבאות  (the letters, in reading order: Yod, Heh, Vau, Heh; Tzaddi, Beth, Aleph, Vau, Tau). No vowel points. No other writing anywhere.
+
+8. T08 SHRINE OF YESOD. The shrine of Yesod (Foundation), sphere 9 of the Tree of Life: a crescent-shaped silver altar in a moonlit courtyard. Its colour throughout is indigo (the King scale). Set into it: quartz. Growing or laid as an offering: mandrake, damiana. Burning in the censer: jasmine, jinseng, all odoriferous roots. Laid on the altar: the perfumes and sandals. Its creature, carved or living, beside it: elephant. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: שדי אל חי  (the letters, in reading order: Shin, Daleth, Yod; Aleph, Lamed; Cheth, Yod). No vowel points. No other writing anywhere.
+
+9. T09 SHRINE OF MALKUTH. The shrine of Malkuth (Kingdom), sphere 10 of the Tree of Life: a square altar of four coloured stones in a field of ripe grain. Its colour throughout is yellow (the King scale). Set into it: rock crystal. Growing or laid as an offering: willow, lily, ivy. Burning in the censer: dittany of crete. Laid on the altar: the magical circle and triangle. Its creature, carved or living, beside it: sphinx. INSCRIPTION, carved and gilded once on the front face of the altar, in square Hebrew letters read from right to left, exactly: אדני מלך  (the letters, in reading order: Aleph, Daleth, Nun, Yod; Mem, Lamed, final Kaph). No vowel points. No other writing anywhere.
+
+10. T10 GOLD LAMELLA OF THE PALINDROME. A thin rectangular sheet of hammered pure gold foil with softly worn edges, lying flat and square to the eye on deep indigo linen, a small bronze stylus and a rolled papyrus tied with red thread beside it, raking lamplight. INSCRIPTION, cut once into the smooth face of the gold, in plain Greek capital letters of even height read from left to right, exactly: ΑΒΛΑΝΑΘΑΝΑΛΒΑ  (the letters in order: Alpha, Beta, Lambda, Alpha, Nu, Alpha, Theta, Alpha, Nu, Alpha, Lambda, Beta, Alpha). No other writing anywhere.
+
+11. T11 AMULET STONE OF ABRASAX. A large oval amulet stone of dark green jasper flecked with red, highly polished, in a heavy worn bezel of old gold with granulated beading, on a braided leather cord, resting on rough black basalt, an oil lamp glowing out of focus behind. INSCRIPTION, cut once into the smooth face of the stone, in plain Greek capital letters of even height read from left to right, exactly: ΑΒΡΑϹΑΞ  (the letters in order: Alpha, Beta, Rho, Alpha, lunate Sigma (shaped like a C), Alpha, Xi). No other writing anywhere.
+
+12. T12 EGG SHRINE OF CHNOUB. A small household shrine: an egg of pale alabaster standing upright in a low bronze cup on a square block of honey-coloured limestone, between two lit clay lamps, grains of myrrh and a sprig of laurel before it, a dark plastered wall behind. INSCRIPTION, cut once into the smooth face of the stone, in plain Greek capital letters of even height read from left to right, exactly: ΧΝΟΥΒ  (the letters in order: Chi, Nu, Omicron, Upsilon, Beta). No other writing anywhere.
+
+13. T13 ANKH OF BLUE FAIENCE. An ankh, the Egyptian sign of life, a hand tall, of deep blue-green glazed faience with a worn gold rim, standing upright in a slot cut in a block of black granite, lotus flowers laid before it, a shaft of sunlight falling on it in a dim temple chamber. No writing, letters, signs or painted figures anywhere on it.
+
+14. T14 TIBETAN SINGING BOWL. A hand-hammered bronze singing bowl of seven metals, wide and deep, dark with age and bright where the hand has rubbed it, on a red silk ring cushion, a leather-wrapped wooden striker laid across the rim, butter lamps behind, on a low carved wooden table. No writing, letters, signs or painted figures anywhere on it.
+
+15. T15 CRYSTAL SINGING BOWL. A large frosted quartz crystal singing bowl standing on a white rubber ring on a pale wooden floor in morning light, a suede-tipped wand resting inside it, faint rings of light thrown on the floor through the crystal. No writing, letters, signs or painted figures anywhere on it.
+
+16. T16 TEMPLE GONG. A great hammered bronze gong, a full arm-span wide, hanging by two cords from a carved dark wooden frame, its centre boss bright and its face rippled with hammer marks, a padded mallet hanging at the side, in a stone hall with a single high window. No writing, letters, signs or painted figures anywhere on it.
+
+17. T17 FRAME DRUM OF THE JOURNEY. A round frame drum of rawhide stretched and laced with sinew over a bent wooden hoop, the skin unpainted and marked only by its own grain, a padded beater bound with red cloth resting on it, on a woven wool blanket beside a small fire at dusk. No writing, letters, signs or painted figures anywhere on it.
+
+18. T18 TUNING FORKS. A set of nine polished steel tuning forks of graded length laid in order in a fitted case lined with dark blue velvet, a small rubber striking block beside them, soft daylight, very sharp and clean. No writing, letters, signs or painted figures anywhere on it.
+
+19. T19 DIDGERIDOO. A long eucalyptus didgeridoo, its bark stripped and the pale wood oiled, the mouth end rimmed with dark beeswax, bare and unpainted, lying across two stones on red earth at sunrise. No writing, letters, signs or painted figures anywhere on it.
+
+20. T20 CEDAR FLUTE. A cedar flute with six finger holes and a carved block tied on with a leather thong, the wood red-brown and oiled, lying on a folded wool blanket beside a clay bowl of dried sage, warm evening light. No writing, letters, signs or painted figures anywhere on it.
+
+End of batch 1. Write: "Batch finished, 20 of 20."

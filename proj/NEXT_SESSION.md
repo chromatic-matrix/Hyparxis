@@ -1,3 +1,23 @@
+# NEXT SESSION (written at 1.26, 23 Dec 2026 evening)
+
+## What 1.26 added
+- Shadow work (Workshop, Daily practice): `tools/gen_shadow.py` -> `shadow_work.json`; `core/ShadowWork.kt`; `suite/ShadowWorkScreen.kt` (+ `ShadowJournal`, file `shadow_journal.json` on the phone). The books' safeguards are shown first and must be read once; the app's one own line (crisis) is marked as the app's. 228 prompts, 30-day course (Knight pp. 179-182), 21 spreads, 104 exercises and rites, 63 ideas.
+- The Treasury (Workshop, Galleries): `tools/treasury/intake.py` + `proj/treasury/checked.json` -> `treasury.json` and `treasury/` (git-ignored); `suite/TreasuryScreen.kt`. 38 pieces: T01-T20 and 18 of M01-M20. M05 and M07 held (marks that look like hieroglyphs).
+- Prompt batches 2-6 written by `tools/treasury/gen_treasury_more.py`: 2 pyramids/megaliths/Egypt (M), 3 temples of the world (N), 4 furnishings/tools/apothecary (F), 5 twenty gods of Egypt (E, names and attributions from Clark Table 1), 6 things of the papyri (S; S01-S03 carry inscriptions read from the page images of his Betz, file pp. 161 and 127).
+- Mined: GDQ-0413 Greer, The Earth Mysteries Workbook (68 sites, ley test pp. 70-71, alignment method pp. 76-77); PGM-0016 the papyri collection EPUB (111 spells, 58 objects, 39 with printed inscriptions; OCR spellings must be checked against Betz before use).
+
+## Next, in order
+1. Take in what he makes next: batch 2 second versions as alternates (Drive folder Batch_02..., the newer of the two), batches 3-6 as they come. For S01-S03 and F16 read every letter against the manifest before listing in checked.json. For E-pieces confirm there is no writing at all.
+2. Remake lines for M05 and M07 are in the 1.26 report ("fix 5", "fix 7").
+3. Offline Earth module (astrocartography, local space, calendrics), separate and off by default; Greer's ley test and alignment watch belong there. The book gives no formula for solstice or standstill azimuths: use the app's own astronomy and say so.
+4. Shadow work v2: readiness questionnaire with outcomes (Knight pp. 41-43), monthly review at the new Moon (Mistica p. 50), spreads drawn in the app with his decks.
+5. Steles: Stele of Jeu full text is in copyright in Betz (names only in the app); Stele of Revealing needs a facsimile source in his Crowley books; Emerald Tablet needs a sourced text.
+6. Older open items: Goetia from DuQuette; Greater Magickal Angels and Angel Wealth Magic as courses; Hod's God-name decision; hieroglyph source decision.
+
+
+---
+(earlier notes follow)
+
 # Next session (written 23 December 2026, night)
 
 State: 1.25.0-beta (versionCode 125).

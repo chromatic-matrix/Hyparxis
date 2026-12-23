@@ -190,3 +190,9 @@ Builder's limit that stays (first set 13 Dec): where a working's method is a phy
 ## 22 Dec 2026 (night): book reviews accepted
 Asked "Do you agree with these suggestions, and the 13 from before?", he answered "Yes continue". All 27 suggestions stand: 12 books use all, 15 use parts (list in decisions/book_use.json). Clavis Inferni and the Summa stay marked coercive. Later reviews can be decided inside the app ("In your books", Reviews).
 Also this evening: upgraded tarot cards go into the app; all old art is to be upgraded; the Flow prompts are to be used on Hugging Face too.
+
+## 23 Dec 2026 (evening): Treasury intake
+- The owner made batch 1 (T01-T20) and batch 2 (M01-M20, two versions of each) in Gemini and put them in Drive folder "Hyparxis_Backup_2026-12-23" and its batch folders. Pictures come back named by code.
+- Intake rule in force (tools/treasury/intake.py, proj/treasury/checked.json): a piece with an inscription enters the app only when the inscription has been read by eye, letter by letter, and matches its manifest line. A picture of a real place whose carved surfaces came back with marks that look like writing is held back (M05 Karnak, M07 Abu Simbel) until remade; the file is kept.
+- Pictures of real places are labelled in the app as made pictures, not photographs, and their facts as general reference not from his books.
+- Open, for him: the second version of each of the twenty batch 2 pictures is in Drive and not yet taken in (to go in as alternates).

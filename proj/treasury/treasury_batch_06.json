@@ -1,0 +1,202 @@
+[
+ {
+  "code": "S01",
+  "title": "Papyrus of the six names",
+  "inscription": "AŌTH ABRAŌTH BASYM ISAK SABAŌTH IAŌ",
+  "script": "Roman capitals",
+  "direction": "left to right",
+  "source": "Betz (ed.), The Greek Magical Papyri in Translation, PGM V.96-172, the Stele of Jeu the hieroglyphist (p. 161 of your file): the six names, which the rubric says to write on a new sheet of papyrus stretched from temple to temple. Read from the page image 23 Dec 2026.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S02",
+  "title": "The breathing stone, front",
+  "inscription": "ACHMAGE RARPEPSEI | ACHAPA ADŌNAIE BASMA CHARAKŌ IAKŌB IAŌ Ē PHARPHARĒI",
+  "script": "Roman capitals",
+  "direction": "left to right",
+  "source": "Betz (ed.), The Greek Magical Papyri in Translation, PGM IV.1716-1870, the Sword of Dardanos (p. 127 of your file). Read from the page image 23 Dec 2026. The figures are named in the text as Aphrodite, Psyche and Eros.",
+  "flag": "A rite to bend a named person's will: kept for study, never built into a rite.",
+  "facts": {}
+ },
+ {
+  "code": "S03",
+  "title": "The breathing stone, reverse",
+  "inscription": "ssssssss | ĒĒĒĒĒĒĒĒ",
+  "script": "Roman capitals",
+  "direction": "left to right",
+  "source": "Betz (ed.), The Greek Magical Papyri in Translation, PGM IV.1716-1870 (p. 127 of your file). Read from the page image 23 Dec 2026. The butterfly wings are the usual mark of Psyche in ancient art, which is general reference and not from the text.",
+  "flag": "A rite to bend a named person's will: kept for study, never built into a rite.",
+  "facts": {}
+ },
+ {
+  "code": "S04",
+  "title": "The Eros of mulberry wood",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "Betz (ed.), The Greek Magical Papyri in Translation, PGM IV.1716-1870 (pp. 128-129 of your file); the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 20. The text has a gold leaf with writing hidden in the figure's hollow back; it is not seen in the picture.",
+  "flag": "Part of the same rite: kept for study.",
+  "facts": {}
+ },
+ {
+  "code": "S05",
+  "title": "The seven olive branches",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "Betz (ed.), The Greek Magical Papyri in Translation, PGM IV.1227-64 (p. 120 of your file); the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 16-17.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S06",
+  "title": "The bronze cup of oil",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 29: PGM V.54-69, a spell for direct vision.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S07",
+  "title": "The white lamp",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 117-122: the Demotic papyrus of London and Leiden, cols. V-VI (Griffith 1904): a lamp with no red earth and no gum-water.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S08",
+  "title": "The bowl of Anubis",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 140-141: the Demotic papyrus, col. XIV, a vessel inquiry.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S09",
+  "title": "The band of sixteen threads",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 115: the Demotic papyrus, col. III. The text binds a scarab into the band; it is left out of the picture.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S10",
+  "title": "The olive-wood table",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 115-117: the Demotic papyrus, col. IV.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S11",
+  "title": "The lamp on the east wall",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 167-169: the Demotic papyrus, col. XXVII.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S12",
+  "title": "The garlic and the three needles",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 126: the Demotic papyrus, col. VIII.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S13",
+  "title": "The ape of wax",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 134: the Demotic papyrus, col. XI. The text steeps a fish in the oil; it is left out of the picture.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S14",
+  "title": "The turquoise cup and the rose oil",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 86: PGM IV.475-834. The text drowns the scarab; the picture shows the things before the rite.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S15",
+  "title": "The leaf of the persea tree",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 87: PGM IV.475-834. The text writes eight letters on the leaf; they are left off until they have been read against the page.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S16",
+  "title": "The two amulets of skin",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 83 and 88: PGM IV.475-834, the amulets for the right and the left arm.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S17",
+  "title": "The silver tablet of the Eye",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 32-33: PGM III.410-23, a spell for memory. The Eye is a sign, not writing; its form is the usual one in Egyptian art.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S18",
+  "title": "The scribe's things",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), pp. 31-32: PGM I.232-47 and other spells that are written in myrrh ink on clean papyrus.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S19",
+  "title": "The Ark of the Covenant",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "Exodus 25:10-22, from which every part named here is taken. The cherubim's faces and bodies are not described there; the picture may show them only as winged figures.",
+  "flag": "",
+  "facts": {}
+ },
+ {
+  "code": "S20",
+  "title": "The twelve loaves",
+  "inscription": "",
+  "script": "",
+  "direction": "",
+  "source": "the papyri collection in your library (ARCHIVE-BOOK-PGM-0016), p. 32: PGM III.410-23, a spell for memory.",
+  "flag": "",
+  "facts": {}
+ }
+]

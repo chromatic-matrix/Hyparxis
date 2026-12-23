@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Treasury intake: places returned pictures by their code (T01_..., M07_...), and lets a piece with an inscription in only when proj/treasury/checked.json
+records that the inscription was read by eye and matches its manifest line exactly. Writes app-size pictures and thumbnails (kept out of Git with the rest
+of core/build-assets) and treasury.json with each piece's sources. A retouch listed in checked.json is applied to the app's copy only.
+Usage: intake.py <dir of returned pictures> <proj/treasury> <core/build-assets>"""
+import json, sys, os, re, glob
+from PIL import Image, ImageFilter
+src, man, out = sys.argv[1:4]
+COLS = {'XV': 'Colour (King scale)', 'XL': 'Precious stone', 'XXXIX': 'Plant', 'XLII': 'Perfume', 'XLI': 'Magical weapon', 'XXXVIII': 'Animal'}
+checked = json.load(open(f'{man}/checked.json')); pieces = {}
+for f in sorted(glob.glob(f'{man}/treasury_batch_*.json')):
+    for p in json.load(open(f)): pieces[p['code']] = dict(p, batch=int(re.search(r'_(\d+)\.json', f).group(1)))
+os.makedirs(f'{out}/treasury/t', exist_ok=True); rows, held = [], []
+for f in sorted(glob.glob(f'{src}/*.jpg') + glob.glob(f'{src}/*.png') + glob.glob(f'{src}/*.webp')):
+    m = re.match(r'([A-Z]\d\d)[_ .-]', os.path.basename(f))
+    if not m or m.group(1) not in pieces: held.append((os.path.basename(f), 'no piece with this code')); continue
+    code = m.group(1); p = pieces[code]; c = checked.get(code, {})
+    if c.get('hold'): held.append((code, c['hold'])); continue
+    if p.get('inscription') and not (c.get('ok') and c.get('read') == p['inscription']): held.append((code, 'inscription not yet checked, or it does not match')); continue
+    im = Image.open(f).convert('RGB'); W, H = im.size
+    for x0, y0, x1, y1 in c.get('retouch', []):
+        box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)); patch = im.crop(box).filter(ImageFilter.GaussianBlur(26))
+        mask = Image.new('L', patch.size, 0); mask.paste(255, (40, 40, patch.width - 40, patch.height)); im.paste(patch, box, mask.filter(ImageFilter.GaussianBlur(22)))
+    big = im.copy(); big.thumbnail((1600, 1600), Image.LANCZOS); big.save(f'{out}/treasury/{code}.webp', 'WEBP', quality=84, method=4)
+    th = im.copy(); th.thumbnail((720, 560), Image.LANCZOS); th.save(f'{out}/treasury/t/{code}.webp', 'WEBP', quality=78)
+    group = 'Shrines of the Tree' if p.get('script') == 'Hebrew' else 'From the Greek formularies' if p.get('script', '').startswith('Greek') and code[0] == 'T' else {'R': 'As they were new', 'S': 'Things of the papyri', 'E': 'Gods of Egypt', 'M': 'Pyramids, megaliths and Egypt', 'N': 'Temples of the world', 'F': 'Furnishings, tools and the apothecary'}.get(code[0], 'Sacred things')
+    facts = [[(COLS[k] + f', col. {k}') if k in COLS else k, v] for k, v in (p.get('facts') or {}).items()]
+    rows.append({'code': code, 'title': p['title'], 'group': group, 'file': f'treasury/{code}.webp', 'thumb': f'treasury/t/{code}.webp', 'inscription': p.get('inscription', ''), 'script': p.get('script', ''),
+                 'direction': p.get('direction', ''), 'source': p.get('source', ''), 'facts': facts, 'facts_source': p.get('facts_source', 'Crowley, 777' if facts else ''), 'checked': ('Read letter by letter against the source line on ' + c['on']) if p.get('inscription') else '', 'note': c.get('retouch_note', ''), 'flag': p.get('flag', ''), 'shows': p.get('shows', ''), 'batch': p['batch']})
+rows.sort(key=lambda r: (r['batch'], r['code']))
+json.dump({'pieces': rows}, open(f'{out}/treasury.json', 'w'), ensure_ascii=False)
+print(len(rows), 'pieces placed;', sum(os.path.getsize(f'{out}/{r["file"]}') for r in rows) // 1024, 'KB;', 'held back:', held)

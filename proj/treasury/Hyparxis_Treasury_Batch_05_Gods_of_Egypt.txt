@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 5: TWENTY GODS OF EGYPT AS SHRINE STATUES
+
+1. E01 DJEHUTI. A seated statue of an ibis-headed man in a pleated kilt and broad collar, holding a scribe's palette in one hand and a reed pen in the other, carved in pale grey-green stone, in a plain stone niche lit by one oil lamp. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+2. E02 MAAT. A slender statue of a seated woman in a close-fitting dress, a single tall ostrich feather standing upright in a band round her head, an ankh on her knee, of gilded wood with inlaid eyes, in a small plain shrine of dark wood with its doors open. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+3. E03 RA. A striding statue of a falcon-headed man crowned with a large red-gold sun disk encircled by a rearing cobra, holding a tall sceptre and an ankh, of polished red granite, on a temple terrace at sunrise. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+4. E04 KHEPRI. A great scarab beetle carved from a single block of polished black-green stone on a tall round pedestal, its wing-cases and legs cut in fine low relief, beside a still sacred lake at dawn. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+5. E05 PTAH. A standing statue of a man wrapped close like a mummy, wearing a smooth blue skullcap and a straight beard, his two hands coming out of the wrappings to hold one tall staff, of gilded wood on a plain plinth in a dim workshop-shrine. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+6. E06 SEKHMET-BAST. A seated statue of a lioness-headed woman crowned with a sun disk and cobra, holding an ankh, of dark polished granodiorite, and at the foot of her throne a small bronze statue of a seated cat with a gold earring, in a pillared hall with a shaft of light. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+7. E07 NEFERTUM. A statue of a young man striding, on his head a great open blue water-lily flower with two tall plumes rising from it, of bronze inlaid with blue, among real blue water lilies in shallow stone basins. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+8. E08 KHNUM. A statue of a ram-headed man with long wavy horizontal horns, seated at a potter's wheel and shaping a small human figure on it with his hands, of warm sandstone, in a shrine on a rocky island in a river. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+9. E09 NEIT. A standing statue of a woman wearing the flat-topped Red Crown with its tall back and curled wire, holding a bow and two arrows, of dark green stone, in a plain niche hung with a woven cloth. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+10. E10 ATUM. A seated statue of a man wearing the tall Double Crown, the white crown set inside the red, with a long curved beard, holding an ankh and a sceptre, of pale quartzite, on a mound-shaped plinth in evening light. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+11. E11 SHU. A statue of a kneeling man with a single ostrich feather on his head, both arms raised above him as if holding up the sky, of pale blue faience, on a stone ledge open to the wind and sky. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+12. E12 TEFNUT. A seated statue of a lioness-headed woman with a sun disk and cobra on her head and a long tripartite wig, holding a papyrus sceptre, of red sandstone beaded with morning dew, at the mouth of a rock shrine. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+13. E13 NUT. A long low sculpture of a woman arched over like a vault, her feet at one side and her fingertips touching the ground at the other, her whole body deep blue and sown with five-pointed gold stars, set against the ceiling of a dark stone chamber. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+14. E14 ASAR. A standing statue of a man wrapped close like a mummy, his face and hands green, wearing a tall white crown flanked by two curling plumes, his crossed hands holding a crook and a flail, of painted and gilded wood, in a shrine with sprouting grain in trays at his feet. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+15. E15 AUSET. A seated statue of a woman with the emblem of a tall stepped throne upon her head, nursing a small child on her lap, of dark bronze with gold inlay, in a lamplit shrine with fresh flowers. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+16. E16 SET. A striding statue of a man with the head of a strange beast, a long down-curved snout and tall upright ears squared off at the tips, holding a tall sceptre, of red-brown quartzite, in a desert shrine of rough red stone under a storm sky. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+17. E17 NEBT-HET. A statue of a kneeling woman with one hand raised to her brow in mourning, on her head an emblem of a wide bowl set upon a tall narrow enclosure, of gilded wood, at the head of an empty stone bier at dusk. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+18. E18 HET-HER. A standing statue of a woman crowned with a pair of long cow's horns holding a red sun disk between them, a beaded menat necklace in her hand and a sistrum rattle in the other, of gilded bronze inlaid with turquoise, in a columned kiosk. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+19. E19 HERU UR. A great statue of a falcon standing upright, wearing the tall Double Crown, of polished black granite, alone at the gate of a sandstone temple court in clear morning light. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+20. E20 ANPU. A statue of a black jackal lying alert on the lid of a shrine-shaped chest, ears upright, a red ribbon tied round its neck, of black-painted wood with gilded ears and eyes of stone, in a rock-cut chamber lit by one lamp. No writing anywhere: every surface plain, with no hieroglyphs, no cartouches and no signs.
+
+End of batch 5. Write: "Batch finished, 20 of 20."

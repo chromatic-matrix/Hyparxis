@@ -98,6 +98,8 @@ object WorkshopState { val tool = mutableStateOf<String?>(null); val planet = mu
 val WORKSHOP_TOOLS = listOf(
     Tool("forge", "Rite designer", "One working from all your books: candle, cord, prayer, talisman and more, timed to the sky and your chart, then written in full", 9, "✦"),
     Tool("oracle", "Oracle", "Eight decks from the tables of your books, the Deck of All Keys first; draw, see the cards of the sky and of your birth", 9, "✧"),
+    Tool("shadow", "Shadow work", "Journal, a thirty-day course, spreads and exercises from your shadow-work books, with the books' own safeguards first", 7, "◐"),
+    Tool("treasury", "The Treasury", "Shrines of the spheres, sacred things and holy places made for this app, each with its sources and its checked inscription", 7, "❖"),
     Tool("brand49", "The forty-nine rites", "Brand's Enochian course rite by rite, each with its sigil from your own copy, paced as his book says", 7, "⊞"),
     Tool("angelic", "Angelic word finder", "Dee's Angelic (Enochian) words in your two dictionaries, either way round, each with its book and page", 5, "⌖"),
     Tool("squares", "Square maker", "A magic square for any name or number in four elemental forms, and the angel and jinn of a number", 7, "▦"),
@@ -162,9 +164,9 @@ val WORKSHOP_GROUPS = listOf(
     "Rites" to listOf("brand49", "temple", "circle", "godform", "visions", "florilegium", "recite", "praesidium", "portae", "abramelin18", "heptarchia", "kemet"),
     "Make" to listOf("talisman", "squares", "amulets", "psalmamulet", "plate", "mytalismans", "readysigils", "hypersigils", "telesmatic", "spellbook", "herbal"),
     "Powers and names" to listOf("angelic", "regna", "seven", "angels", "genii", "namesofhour", "astrotools", "armillary", "cube"),
-    "Daily practice" to listOf("habits", "counter", "audio", "living", "palace", "visualpalaces"),
+    "Daily practice" to listOf("shadow", "habits", "counter", "audio", "living", "palace", "visualpalaces"),
     "Study the books" to listOf("mined", "arssacra", "geolab", "sacarch", "graph"),
-    "Galleries" to listOf("longgallery", "gallery"))
+    "Galleries" to listOf("treasury", "longgallery", "gallery"))
 
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
@@ -201,6 +203,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "squares" -> SquareMakerScreen(back)
             "angelic" -> AngelicWordsScreen(back)
             "brand49" -> BrandRitesScreen(back)
+            "treasury" -> TreasuryScreen(back)
+            "shadow" -> ShadowWorkScreen(back)
             "abramelin18" -> Abramelin18Screen(back)
             "psalmamulet" -> PsalmAmuletScreen(back)
             "geomancy" -> GeomancyScreen(back)

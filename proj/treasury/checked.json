@@ -1,0 +1,80 @@
+{
+ "_": "Each returned picture's inscription read by eye, letter by letter, against its manifest line. A piece with an inscription goes into the app only when it is listed here as matching.",
+ "T01": {
+  "read": "אהיה",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T02": {
+  "read": "יה",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T03": {
+  "read": "יהוה אלהים",
+  "ok": true,
+  "on": "2026-12-23",
+  "retouch": [
+   [
+    0.36,
+    0.865,
+    0.8,
+    1.0
+   ]
+  ],
+  "retouch_note": "The water below the altar showed a blurred reflection made of letter-like marks that are not writing. That patch of water is smoothed in the app's copy; the inscription and everything else is untouched, and the file as it came is kept."
+ },
+ "T04": {
+  "read": "אל",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T05": {
+  "read": "אלהים גבור",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T06": {
+  "read": "יהוה אלוה ודעת",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T07": {
+  "read": "יהוה צבאות",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T08": {
+  "read": "שדי אל חי",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T09": {
+  "read": "אדני מלך",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T10": {
+  "read": "ΑΒΛΑΝΑΘΑΝΑΛΒΑ",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T11": {
+  "read": "ΑΒΡΑϹΑΞ",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "T12": {
+  "read": "ΧΝΟΥΒ",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "M05": {
+  "hold": "The near columns show rows of small marks that look like hieroglyphs and are not real signs.",
+  "on": "2026-12-23"
+ },
+ "M07": {
+  "hold": "The band above the colossi shows two clear rows of signs that look like hieroglyphs and cartouches and are not real writing.",
+  "on": "2026-12-23"
+ }
+}
