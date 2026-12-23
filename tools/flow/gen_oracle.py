@@ -10,7 +10,7 @@ SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpi
 ELEMENT = ['Fire', 'Earth', 'Air', 'Water']; SUIT = {'Fire': 'Wands', 'Water': 'Cups', 'Air': 'Swords', 'Earth': 'Pentacles'}; NUM = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
 def minor(d):   # Golden Dawn Book T: the 36 decans from 0 Aries hold the Twos to Tens; cardinal signs 2-4, fixed 5-7, mutable 8-10
     s = d // 3; return f"{NUM[(s % 3) * 3 + d % 3]} of {SUIT[ELEMENT[s % 4]]}"
-def clean(v): return re.sub(r'\s+', ' ', re.sub(r'\[\[.*?\]\]', '', v or '')).strip(' ,;')
+def clean(v): return re.sub(r'^Luna (?=Almond)', '', re.sub(r'(\w)- (\w)', r'\1\2', re.sub(r'\s+', ' ', re.sub(r'\[\[.*?\]\]', '', v or '')))).replace(' *', '').strip(' ,;')
 def sk(tbl):
     d = collections.defaultdict(dict)
     for row, ent, col, val, bp in c.execute("select row,entity,col,value,book_page from skinner where tbl=? order by rowid", (tbl,)): d[ent][col] = (val, bp)
@@ -94,28 +94,108 @@ for i, (name, rows, attrs) in enumerate(c.execute("select name,rows,attrs from g
     card('figures', i, name, g('translation'), f, f"a tray of raked earth seen from above at a slight angle, in it the figure marked with exactly {sum(dots)} round river stones in four rows from top to bottom ({pattern}); round the tray, the figure's image: {g('image').lower()}", '',
          [f"{METAL.get(g('planet'), 'bronze')} worked small", f"a sign of {g('outer element').lower() or 'earth'}: {dict(Fire='a flame', Water='a cup of water', Air='a feather', Earth='a clod with a seed').get(g('outer element'), 'a stone')}", 'a staff for marking the earth', 'a small heap of the same river stones'],
          f"{g('colour').lower() or 'earth brown'}, with bronze and ochre", ['figure name', 'planet', 'sign', 'element'])
-json.dump({'decks': {'names': 'The Seventy-two Names', 'faces': 'The Thirty-six Faces', 'mansions': 'The Twenty-eight Mansions', 'tree': 'The Tree of Life', 'figures': 'The Sixteen Figures'}, 'cards': cards}, open(out_json, 'w'), ensure_ascii=False)
+
+# ---- VI. THE DECK OF ALL KEYS: one deck that stacks every system on its shared ground. A new arrangement, the app's own; every line on a card is from a source.
+# 72 Gates (each five degrees of the zodiac), 7 Planets, 5 Elements, 10 Spheres = 94 cards.
+SIGNROW = dict(zip(SIGNS, ['15', '16', '17', '18', '19', '20', '22', '24', '25', '26', '28', '29'])); PLANETROW = {'Saturn': '32', 'Jupiter': '21', 'Mars': '27', 'Sun': '30', 'Venus': '14', 'Mercury': '12', 'Moon': '13'}
+ELROW = {'Fire': '31', 'Water': '23', 'Air': '11', 'Earth': '32 bis', 'Spirit': '31 bis'}
+hs = collections.defaultdict(dict); [hs[sg].__setitem__(k, v) for sg, k, v in c.execute("select sign,key,value from hell_sign")]
+geo_by_sign = collections.defaultdict(list); [geo_by_sign[dict((k, v) for k, v, pg in json.loads(a)).get('sign', '')].append(nm) for nm, a in c.execute("select name,attrs from geo_figure order by seq")]
+latin = lambda v: clean(re.sub(r'[\u0590-\u05ff]+', '', re.sub(r'\(\s*\d+\s*\)', '', v or '')))   # 777's Hebrew was decoded from a font and is unchecked: the Latin form only
+def row777(key, cols):
+    r = T[key]; return [[title, clean(r[col][0]) if col not in HEB else latin(r[col][0]), f"777 col. {col}, p. {r[col][1]}"] for col, title in cols if col in r and clean(r[col][0]) and 'Triplicity' not in r[col][0]]
+HEB = {'II', 'V', 'VI', 'LVI', 'LVII', 'LIX', 'LX', 'LXI', 'LXIII', 'LXIV', 'LXVI', 'LXVII', 'LXXVIII', 'LXXIX', 'LIV', 'LXXXIV', 'LXXXV', 'LXXXVI'}
+COMMON = [('XIV', 'Tarot'), ('XV', 'King scale'), ('XVI', 'Queen scale'), ('XVII', 'Emperor scale'), ('XVIII', 'Empress scale'), ('XIX', 'Egyptian gods'), ('XXXIV', 'Greek gods'), ('XXXV', 'Roman gods'), ('XXII', 'Hindu deities'), ('XXXVIII', 'Animals'), ('XXXIX', 'Plants'), ('XL', 'Stones'),
+          ('XLI', 'Magical weapons'), ('XLII', 'Perfumes'), ('XLV', 'Magical power'), ('XLIX', 'Lineal figure'), ('L', 'Virtue or vice')]
+first = lambda key, col: next((x.split('(')[0].strip(' []') for x in clean(T[key].get(col, ('', ''))[0]).split(',') if 'enstrual' not in x and x.strip(' []')), '')
+for q in range(72):
+    s = SIGNS[q // 6]; d = q // 2; k = d % 3 + 1; lo = (q % 6) * 5; fc = faces[(s, str(k))] if (s, str(k)) in faces else faces[(s, k)]; st = streams[(s, k)]; ruler = fc['ruler (Chaldean order, Picatrix 2.11)'][0]; pic = clean(fc['decan image (Picatrix 2.11)'][0]); agr = clean(st.get('Agrippa', ('', '', ''))[2])
+    gdn = (q - 24) % 72 + 1; skn = q + 1; g = goe[skn]; gname = re.sub(r'\s+or$', '', g['name (Wierus spelling, variants in brackets)'][0].split('[')[0].strip()); look = clean(g.get('evocatory appearance', ('', ''))[0])
+    ms = sorted({int((q * 5 + x) // (360 / 28)) + 1 for x in (0.01, 4.99)}); key = SIGNROW[s]; letter = tree[('path', int(key))][0]
+    f = [['Gate', f"{lo}° to {lo + 5}° {s}: the {'first' if q % 2 == 0 else 'second'} half of its {['first', 'second', 'third'][k - 1]} face", ''], ['Sign', f"{s}: {hs[s].get('triplicity element', '')}, {hs[s].get('quadruplicity', '').split(' (')[0]}; house of {hs[s].get('domicile lord', '')}" + (f"; exaltation of {hs[s]['exaltation'].split(' (')[0]}" if hs[s].get('exaltation') else ''), 'Brennan, Hellenistic Astrology, as the sign table holds it'],
+         ['Lord of the face', f"{ruler} (Chaldean order); {fc.get('adorugen ruler (triplicity order, Picatrix 2.12)', ('', ''))[0]} (triplicity order)", 'Picatrix 2.11-12'], ['Image of the face (Picatrix)', pic, f"Picatrix 2.11, p. {fc['decan image (Picatrix 2.11)'][1]}"], ['Image of the face (Agrippa)', agr, 'Agrippa II.37, as the decan table holds it'],
+         ['Meaning of the face', clean(fc.get('decan meaning (Picatrix 2.11)', ('', ''))[0]), 'Picatrix 2.11'], ['Small card', minor(d), 'Golden Dawn, Book T'], ['Letter of the sign', f"{letter} (key {key})", '777 col. II'],
+         ['Angel of these five degrees (Golden Dawn, from 0° Leo)', f"{ang[gdn]['angel name'][0]} (Name {gdn} of the 72): {clean(ang[gdn].get('characteristics', ('', ''))[0]).split(';')[0].lower()}; Psalm {psa.get(gdn, {}).get('Psalm verse reference (KJV numbering)', ('', ''))[0]}", 'Book T order; names and natures of Skinner A24, A25'],
+         ['Angel of these five degrees (Skinner\'s table, from 0° Aries)', f"{ang[skn]['angel name'][0]} (Name {skn} of the 72): {clean(ang[skn].get('characteristics', ('', ''))[0]).split(';')[0].lower()}; Psalm {psa.get(skn, {}).get('Psalm verse reference (KJV numbering)', ('', ''))[0]}", 'Skinner A24, A25'],
+         ['Spirit under that Name (Rudd)', f"{gname}, {g.get('rank', ('', ''))[0]} of {g.get('planet', ('', ''))[0]}: {look.rstrip('.').lower()}; {clean(g.get('powers & attributes', ('', ''))[0]).rstrip('.').lower()}", 'Skinner M15'],
+         ['Mansion of the Moon', '; '.join(f"{m}. {clean(man[m].get(('Picatrix', 'name'), ('', ''))[0])}: {clean(man[m].get(('Picatrix', 'workings (beneficial) - Picatrix 1.4'), ('', ''))[0])}" for m in ms), 'Picatrix 1.4'], ['Figure of geomancy', ' and '.join(geo_by_sign.get(s, [])), 'Greer, Earth Divination, Earth Magic']] + row777(key, COMMON)
+    scene = (f"a tall gate of carved stone in {clean(T[key].get('XV', ('gold', ''))[0]).lower()} light, with the {first(key, 'XXXVIII').lower() or 'beast of the sign'} carved large on its lintel; in the open gate stands the figure of this face as the Picatrix gives it: {pic}; above the gate hovers a calm robed angel with two wings, "
+             f"one hand raised; {first(key, 'XXXIX').lower() or 'a green plant'} grows at the foot of the gate; a {'waxing' if q % 2 == 0 else 'full'} Moon low in the sky")
+    card('keys', q + 1, f"{s} {lo}°", f"{ang[gdn]['angel name'][0]} · {minor(d)}", f, scene, f"held within a ring of {METAL.get(g.get('planet', ('', ''))[0], 'brass')} on dark water, still: {look[:200].rstrip('.') if len(look) >= 25 else 'a veiled crowned figure of ' + METAL.get(g.get('planet', ('', ''))[0], 'brass')}",
+         [f"{first(key, 'XL') or 'a clear stone'}, cut and set", f"{first(key, 'XLI').lower() or 'a wand'}", f"a censer of {first(key, 'XLII').lower() or 'incense'}", f"{METAL[ruler]} worked as the tool of {ruler}"],
+         f"King scale {clean(T[key].get('XV', ('', ''))[0]).lower()} for the field, Queen scale {clean(T[key].get('XVI', ('', ''))[0]).lower()} for the frame enamel, {METAL[ruler]} for the fittings", ['gate and degrees', 'angel', 'small card', 'spirit'])
+kam = {pl: (rows, pg) for pl, rows, pg in c.execute("select planet,rows,page from kamea")}; ent = collections.defaultdict(dict)
+for nm, k2, v in c.execute("select e.name,a.key,a.value from attr a join entity e on e.id=a.entity_id"): ent[nm][k2] = v
+olym = {pl: nm for nm, pl in c.execute("select name,planet from olympic")}
+for i, pl in enumerate(['Saturn', 'Jupiter', 'Mars', 'Sun', 'Venus', 'Mercury', 'Moon']):
+    key = PLANETROW[pl]; e = ent.get(pl, {}); order = len(kam[pl][0].split(' / ')) if pl in kam else 0
+    f = [['Planet', f"{pl}: metal {METAL[pl]}; day {['Saturday', 'Thursday', 'Tuesday', 'Sunday', 'Friday', 'Wednesday', 'Monday'][i]}", ''], ['Letter', f"{tree[('path', int(key))][0]} (key {key})", '777 col. II'],
+         ['Square', f"{order} by {order}; each line adds to {e.get('agrippa_table_line', '')}; the whole to {e.get('agrippa_table_total', '')}" if order else '', f"Agrippa II.22, p. {e.get('agrippa_table_pages', '')}"], ['When fortunate, its table gives', e.get('agrippa_table_fortunate', ''), f"Agrippa II.22, p. {e.get('agrippa_table_pages', '')}"],
+         ['Intelligence', latin(T[key].get('CXCIV', ('', ''))[0]), '777 col. CXCIV'], ['Spirit', latin(T[key].get('CXCIII', ('', ''))[0]), '777 col. CXCIII'], ['Olympic spirit', olym.get(pl, ''), 'Arbatel'], ['Orphic hymn', e.get('Orphic hymn', ''), 'Dunn, The Orphic Hymns'], ['Incense', e.get('Incense', ''), 'the planet page of the app'],
+         ['Vowel', e.get('Greek vowel to tone', ''), 'the planet page of the app']] + row777(key, COMMON)
+    card('keys', 73 + i, pl, f"{METAL[pl]} · {tree[('path', int(key))][0]}", f, f"the realm of {pl}: the god-form {first(key, 'XXXV') or first(key, 'XXXIV')} enthroned under a canopy of {METAL[pl]}, with the {first(key, 'XXXVIII').lower() or 'beast'} at the feet and {first(key, 'XXXIX').lower() or 'the plant of the planet'} growing round the throne; behind, a floor of exactly {order} by {order} plain square tiles with no marks on them", '',
+         [f"{first(key, 'XL') or 'a stone'}, cut and set", f"{first(key, 'XLI').lower() or 'a wand'}", f"a censer of {first(key, 'XLII').lower() or 'incense'}", f"a bar of {METAL[pl]}"], f"King scale {clean(T[key].get('XV', ('', ''))[0]).lower()}, Queen scale {clean(T[key].get('XVI', ('', ''))[0]).lower()}, {METAL[pl]}", ['planet', 'letter', 'square', 'intelligence'])
+ELCOLS = [('LV', 'Sense'), ('LVII', 'Quarter'), ('LIX', 'Archangel'), ('LX', 'Ruler'), ('LXI', 'Angel'), ('LXII', 'King of the elemental spirits'), ('LVIII', 'Supreme elemental king'), ('LXIII', 'World'), ('LXVII', 'Part of the soul'), ('LXVIII', 'Demon king'), ('LXX', 'Point of the pentagram'), ('LXXV', 'Tattwa'), ('LVI', 'River')]
+for i, el in enumerate(['Fire', 'Water', 'Air', 'Earth', 'Spirit']):
+    key = ELROW[el]; f = [['Element', el, ''], ['Letter', f"{latin(T[key].get('II', ('', ''))[0])} (key {key})", '777 col. II']] + row777(key, ELCOLS + COMMON)
+    card('keys', 80 + i, el, clean(T[key].get('LXXV', ('', ''))[0]).split('—')[0], f, f"the kingdom of {el.lower()}: " + dict(Fire='a desert of red rock under a noon sun, a salamander in a standing flame', Water='a deep sea-cave at dusk, an undine rising from a still pool', Air='a mountain summit in a morning wind, a sylph in the moving clouds', Earth='a cavern of roots and ore at midnight, a gnome beside a seam of gold', Spirit='a round temple open to the stars, an egg of light above an empty altar')[el] + f"; the {first(key, 'XXXVIII').lower() or 'beast'} keeps the place", '',
+         [f"{first(key, 'XL') or 'a stone'}", f"{first(key, 'XLI').lower() or 'a weapon'}", f"a censer of {first(key, 'XLII').lower() if 'No attribution' not in first(key, 'XLII') else 'clear smoke'}", f"{first(key, 'XXXIX').lower() or 'a plant'}"], f"King scale {clean(T[key].get('XV', ('', ''))[0]).lower()}, Queen scale {clean(T[key].get('XVI', ('', ''))[0]).lower()}", ['element', 'quarter', 'archangel', 'tattwa'])
+SPH = [('LXXXV', 'Angels of Briah'), ('LXXXVI', 'Choir of angels'), ('VII', 'Heaven'), ('XXI', 'The Perfected Man')]
+for n in range(1, 11):
+    old = next(x for x in cards if x['deck'] == 'tree' and x['n'] == n); extra = row777(str(n), SPH)
+    card('keys', 84 + n, old['title'], old['sub'], old['fields'] + extra, old['scene'], '', old['corners'], old['colours'], old['plaques'])
+
+
+# ---- VII. the Stones (Cunningham) and VIII. the Runes as Blum gives them: decks from books mined on 23 December 2026
+REC = '/home/claude/archive/mining/records/agent/'; import os
+if os.path.exists(REC + 'ARCHIVE-BOOK-HRB-0003.json'):
+    E = collections.OrderedDict()
+    for x in json.load(open(REC + 'ARCHIVE-BOOK-HRB-0003.json'))['correspondences']: E.setdefault(x['entity'], {})[x['key']] = (clean(str(x['value'])), str(x['page']))
+    CU = "Cunningham, Encyclopedia of Crystal, Gem and Metal Magic"; TOK = dict(Fire='a small flame in a bronze bowl', Water='a shell cup of clear water', Air='a single white feather', Earth='a clod of dark earth with a seed', Akasha='a small clear sphere')
+    stones = [(e, v) for e, v in E.items() if ('powers' in v or 'powers and uses' in v) and not e.endswith(' stones')]
+    for i, (e, v) in enumerate(stones, 1):
+        g = lambda k: v.get(k, ('', ''))[0]; pg = lambda k: f"{CU}, p. {v[k][1]}" if k in v else ''
+        f = [[lab, g(k), pg(k)] for k, lab in [('energy', 'Energy'), ('planet', 'Planet'), ('element', 'Element'), ('deity', 'Deity'), ('powers', 'Powers'), ('powers and uses', 'Powers and uses'), ('magical uses (author order)', 'How it is used'), ('magical/ritual lore', 'Lore'), ('folk names', 'Folk names'),
+             ('associated metal/stone/herb', 'Goes with'), ('table: magical intention', 'Listed under the intention'), ('table: magical substitute', 'May stand in for'), ('table: birthstone', 'Birthstone of'), ('table: candle colour', 'Candle colour'), ('divinatory meaning', 'In divination')]]
+        pw = [x.strip().lower() for x in (g('powers') or g('powers and uses')).split(',')][:3]; el = g('element').split(',')[0].strip()
+        card('stones', i, e, (g('planet').split(',')[0].strip() + ' · ' + el).strip(' ·'), f, f"one piece of {e.lower()} rough as it comes from the earth and one piece cut and polished, side by side on a slab of pale stone under clear morning light, every colour and band of the mineral true to nature; behind them, small and quiet, three tokens of what the stone is used for: {'; '.join(pw) or 'its powers'}", '',
+             [TOK.get(el, 'a small clear sphere'), 'a plain ring setting with no stone in it', 'a folded cloth of undyed linen', f"a small bar of {METAL.get(g('planet').split(',')[0].strip(), 'bronze')}"], f"the stone's own colours, set against pale limestone and {('warm gold' if g('energy').startswith('Proj') else 'cool silver')}", ['stone', 'planet', 'element', 'energy'])
+if os.path.exists(REC + 'ARCHIVE-BOOK-NOR-0025.json'):
+    BL = "Blum, The New Book of Runes"
+    for x in json.load(open(REC + 'ARCHIVE-BOOK-NOR-0025.json'))['runes']:
+        f = [['Rune', f"{x['name_as_printed']}" + (f" ({x.get('pronunciation')})" if x.get('pronunciation') else ''), f"{BL}, p. {x['page']}"], ['Stave', x.get('glyph_builder_mapping') or '', 'the Unicode rune of that name'], ['Blum\'s title', x.get('keyword_title', ''), f"{BL}, p. {x['page']}"], ['Upright', x.get('upright', ''), f"{BL}, p. {x['page']} (restated)"],
+             ['Reversed', x.get('reversed', ''), f"{BL}, p. {x['page']} (restated)"], ['Can be reversed', 'yes' if x.get('reversible') else 'no: it reads the same both ways', ''], ['Family', x.get('aett', ''), BL], ['Older meaning of the name', x.get('traditional_meaning_table', ''), BL],
+             ['Place', f"{x['blum_order']} of 25 in Blum's own order, which is not the order of the Elder Futhark" + ('. The blank rune is his addition; no old rune row has one' if 'lank' in x['name_as_printed'] else ''), f"{BL}, pp. 7, 20-22"]]
+        card('runes', x['blum_order'], x['name_as_printed'], x.get('keyword_title', ''), f, f"one smooth oval river stone, palm-sized, lying on moss beside running water in northern light; its upper face is perfectly plain, flat and empty (the app cuts the stave there); around it the land speaks of the rune's title, {x.get('keyword_title', '').lower()}", '',
+             ['a small leather bag, closed', 'a knife with a plain horn handle', 'a sprig of birch', 'a white cloth, folded'], 'grey stone, moss green, cold water and one line of red ochre', ['rune name', 'title', 'family', 'place'])
+
+json.dump({'decks': {'names': 'The Seventy-two Names', 'faces': 'The Thirty-six Faces', 'mansions': 'The Twenty-eight Mansions', 'tree': 'The Tree of Life', 'figures': 'The Sixteen Figures', 'keys': 'The Deck of All Keys', 'stones': 'The Stones', 'runes': 'The Runes'}, 'cards': cards}, open(out_json, 'w'), ensure_ascii=False)
 
 # ---------------- the prompt packs
 DECK = {'names': ('THE SEVENTY-TWO NAMES', 'lapis and gold with white enamel', 'N'), 'faces': ('THE THIRTY-SIX FACES', 'gold with enamel of the sign\'s colour', 'F'), 'mansions': ('THE TWENTY-EIGHT MANSIONS', 'silver and moonstone on midnight blue', 'M'),
-        'tree': ('THE TREE OF LIFE', 'gold with enamel of the Queen scale colour named in the line', 'T'), 'figures': ('THE SIXTEEN FIGURES', 'bronze and ochre', 'G')}
+        'tree': ('THE TREE OF LIFE', 'gold with enamel of the Queen scale colour named in the line', 'T'), 'figures': ('THE SIXTEEN FIGURES', 'bronze and ochre', 'G'), 'stones': ('THE STONES', 'pale gold with enamel of the stone\'s own colour', 'S'), 'runes': ('THE RUNES', 'grey iron and silver knotwork', 'R'), 'keys': ('THE DECK OF ALL KEYS', 'gold with enamel of the Queen scale colour named in the line, set with the stone named in the first corner', 'K')}
 def line(cd, i):
     t = f"{i:02d}. {DECK[cd['deck']][2]}{cd['n']:02d} {cd['title']} [9:16] MAIN WINDOW: {cd['scene']}."
     if cd['below']: t += f" LOWER PANEL: {cd['below']}."
     t += f" CORNERS, one thing in each: {'; '.join(cd['corners'])}. COLOURS: {cd['colours']}."; return re.sub(r'\s+', ' ', t)
-HEAD = open(__file__.replace('gen_oracle.py', 'oracle_head.txt')).read()
-order = [x for d in ('names', 'faces', 'mansions', 'tree', 'figures') for x in cards if x['deck'] == d]; B = [order[i:i + 20] for i in range(0, len(order), 20)]
-body = []
-for bi, b in enumerate(B, 1):
-    decks = sorted({DECK[x['deck']][0] for x in b}, key=lambda s: [v[0] for v in DECK.values()].index(s))
-    body.append(f"\nBATCH O{bi:02d}  ({len(b)})  {' and '.join(decks)}\n" + '\n'.join(f"FRAME for {DECK[d][0]}: {DECK[d][1]}." for d in DECK if DECK[d][0] in decks) + '\n' + '\n'.join(line(x, i) for i, x in enumerate(b, 1)))
-open(f"{ship}/Hyparxis_Oracle_FLOW_GEMINI.txt", 'w').write(HEAD.replace('{N}', str(len(order))).replace('{B}', str(len(B))) + '\n'.join(body) + '\n')
-STYLE = "Tall ornate oracle card, 9:16, painted as one sacred visionary masterwork in oil and real gold leaf, maximal ornament, hyperreal detail, deep jewel colours. Engraved {frame} frame. One plain flat empty plaque across the top and three plain flat empty round medallions in a band at the bottom. Absolutely no text, letters, numbers or symbols anywhere."
-short = []
-for bi, b in enumerate(B, 1):
-    short.append(f"\nBATCH S{bi:02d}  ({len(b)})")
-    for i, x in enumerate(b, 1):
-        s = f"{i:02d}. {DECK[x['deck']][2]}{x['n']:02d} {x['title']} :: " + STYLE.format(frame=DECK[x['deck']][1].split(' named')[0]) + f" Scene: {(SHORT.get(x['id']) or x['scene'][:330]).rstrip(' ,;')}." + (f" Small lower panel: {x['below'][:120].rstrip(' ,;')}." if x['below'] else '') + f" Corners: {'; '.join(k[:48] for k in x['corners'])}. Colours: {x['colours'][:110]}."
-        short.append(re.sub(r'\s+', ' ', s))
-open(f"{ship}/Hyparxis_Oracle_FREE_SITES.txt", 'w').write(open(__file__.replace('gen_oracle.py', 'oracle_free_head.txt')).read().replace('{N}', str(len(order))).replace('{B}', str(len(B))) + '\n'.join(short) + '\n')
-print(len(cards), 'cards', collections.Counter(x['deck'] for x in cards), len(B), 'batches', 'longest line', max(len(line(x, 1)) for x in cards), 'longest short', max(len(s) for s in short))
+def packs(ORDER, flow_name, free_name, what):
+    HEAD = open(__file__.replace('gen_oracle.py', 'oracle_head.txt')).read()
+    order = [x for d in (ORDER or ('names', 'faces', 'mansions', 'tree', 'figures')) for x in cards if x['deck'] == d]; B = [order[i:i + 20] for i in range(0, len(order), 20)]
+    body = []
+    for bi, b in enumerate(B, 1):
+        decks = sorted({DECK[x['deck']][0] for x in b}, key=lambda s: [v[0] for v in DECK.values()].index(s))
+        body.append(f"\nBATCH O{bi:02d}  ({len(b)})  {' and '.join(decks)}\n" + '\n'.join(f"FRAME for {DECK[d][0]}: {DECK[d][1]}." for d in DECK if DECK[d][0] in decks) + '\n' + '\n'.join(line(x, i) for i, x in enumerate(b, 1)))
+    open(f"{ship}/{flow_name}", 'w').write(HEAD.replace('{N}', str(len(order))).replace('{B}', str(len(B))).replace('{WHAT}', what) + '\n'.join(body) + '\n')
+    STYLE = "Tall ornate oracle card, 9:16, painted as one sacred visionary masterwork in oil and real gold leaf, maximal ornament, hyperreal detail, deep jewel colours. Engraved {frame} frame. One plain flat empty plaque across the top and three plain flat empty round medallions in a band at the bottom. Absolutely no text, letters, numbers or symbols anywhere."
+    short = []
+    for bi, b in enumerate(B, 1):
+        short.append(f"\nBATCH S{bi:02d}  ({len(b)})")
+        for i, x in enumerate(b, 1):
+            s = f"{i:02d}. {DECK[x['deck']][2]}{x['n']:02d} {x['title']} :: " + STYLE.format(frame=DECK[x['deck']][1].split(' named')[0]) + f" Scene: {(SHORT.get(x['id']) or x['scene'][:330]).rstrip(' ,;')}." + (f" Small lower panel: {x['below'][:120].rstrip(' ,;')}." if x['below'] else '') + f" Corners: {'; '.join(k[:48] for k in x['corners'])}. Colours: {x['colours'][:110]}."
+            short.append(re.sub(r'\s+', ' ', s))
+    open(f"{ship}/{free_name}", 'w').write(open(__file__.replace('gen_oracle.py', 'oracle_free_head.txt')).read().replace('{N}', str(len(order))).replace('{B}', str(len(B))).replace('{WHAT}', what) + '\n'.join(short) + '\n')
+    print(len(cards), 'cards', collections.Counter(x['deck'] for x in cards), len(B), 'batches', 'longest line', max(len(line(x, 1)) for x in cards), 'longest short', max(len(s) for s in short))
+
+packs(('names', 'faces', 'mansions', 'tree', 'figures'), 'Hyparxis_Oracle_FLOW_GEMINI.txt', 'Hyparxis_Oracle_FREE_SITES.txt', 'Five decks: the Seventy-two Names, the Thirty-six Faces, the Twenty-eight Mansions, the Tree of Life, the Sixteen Figures.')
+packs(('keys',), 'Hyparxis_Oracle_ALL_KEYS_FLOW_GEMINI.txt', 'Hyparxis_Oracle_ALL_KEYS_FREE_SITES.txt', 'One deck, the Deck of All Keys: 72 Gates of five degrees each, the 7 Planets, the 5 Elements and the 10 Spheres. Each card stacks every system that shares its ground.')
+packs(('stones', 'runes'), 'Hyparxis_Oracle_STONES_RUNES_FLOW_GEMINI.txt', 'Hyparxis_Oracle_STONES_RUNES_FREE_SITES.txt', 'Two decks from books read on 23 December: the Stones (Cunningham) and the Runes as Blum gives them.')

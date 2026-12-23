@@ -44,5 +44,9 @@ class New120Test {
         val p = AskAboutPrompt.build(a, a.question, listOf(Assistant.Passage(1, "The Magus, p. 132", "The Moon is fit when…", ""))); assertTrue(p.contains("[1] The Magus, p. 132")); assertTrue(p.contains("Moon at 3° Taurus")); assertTrue(p.contains("He asks: What does this mean for me?"))
         screen { AskAboutScreen(a) {} }; see("What you ask"); rule.onNodeWithText("See what the app worked out", substring = true).performClick(); see("Moon at 3° Taurus"); shot("ask")
         assertEquals(3, Assistant.CLAUDE_MODELS.size); val u = Assistant.usage(rule.activity); assertEquals(0, u.third) }
-    @Test fun kemetSky() { screen { KemetScreen {} }; rule.waitForIdle(); rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Worked out for your place", substring = true)); see("Dekan of this ten-day week", 90000); shot("kemet") }
+    @Test fun kemetSky() { screen { KemetScreen {} }; runCatching { rule.waitUntil(40000) { rule.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().isNotEmpty() } }; shot("kemet0")
+        File("/home/claude/ship/screens/z_kemet_texts.txt").writeText(rule.onAllNodes(hasText("", substring = true), useUnmergedTree = true).fetchSemanticsNodes().joinToString("\n") { it.config.toString().take(160) })
+        rule.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToKey("sky"); Thread.sleep(3000); shot("kemet")
+        File("/home/claude/ship/screens/z_kemet_texts.txt").writeText(rule.onAllNodes(hasText("", substring = true), useUnmergedTree = true).fetchSemanticsNodes().joinToString("\n") { it.config.toString().substringAfter("Text : ").take(160) })
+        see("Dekan of this ten-day week", 30000) }
 }

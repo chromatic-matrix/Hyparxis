@@ -485,6 +485,7 @@ fun ElectionScreen(c: Codex, accent: Color) {
             }
         }
         }
+        item { BookElectionsSection(c.now, planet, accent) }
         item { SealWindowsSection(c.now, accent) }
     }
 }

@@ -59,6 +59,10 @@ object MinedLibrary {
             kindsSql(kinds) + flagSql(showFlagged) + " LIMIT $limit", listOf(like, like) + kinds)
     }
 
+    /** Items matching a full-text expression given as it stands (plain words and prefixes such as "knot* jupiter*": every word must be present). Empty where the phone has no full-text index. */
+    fun match(core: CoreDb, expr: String, kinds: Collection<String> = emptyList(), limit: Int = 20, showFlagged: Boolean = false): List<Item> = if (!ftsWorks(core) || expr.isBlank()) emptyList() else
+        rows(core, "SELECT $COLS FROM mined_item_fts f JOIN mined_item i ON i.id = f.docid JOIN mined_book b ON b.book = i.book WHERE mined_item_fts MATCH ?" + kindsSql(kinds) + flagSql(showFlagged) + " LIMIT $limit", listOf(expr) + kinds)
+
     /** What every book records under [name] itself (a planet, a spirit, an angel, an herb): exact names first, then names that contain it. */
     fun byEntity(core: CoreDb, name: String, limit: Int = 200, showFlagged: Boolean = false): List<Item> {
         val p = namePhrase(name); if (p.isEmpty()) return emptyList()

@@ -72,6 +72,7 @@ python3 -I tools/test_gen_psalm_uses.py >> $LOG/gen_dossier.log 2>&1 || { echo "
 python3 -I tools/gen_psalm_uses.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/sources/swart_psalm_uses.json core/build-assets/core.sqlite /home/claude/archive/mining/excluded.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_source_pairs.py /home/claude/archive/mining/records/agent core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_squares.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-PLM-0024.json core/build-assets/core.sqlite magus/src/main/assets/planet_squares.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_square_patterns.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-PLM-0024.json core/build-assets/square_patterns.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 # ARS SACRA lab data (owner's research lab, 20 Dec 2026): curated motifs, edges, rival conflicts, decan streams, tree, 72 triads, style tokens (tables as_*): read by core/ArsSacra.kt
 python3 -I tools/test_gen_ars_sacra.py >> $LOG/gen_dossier.log 2>&1 || { echo "ARS SACRA TESTS FAILED"; exit 1; }
 ASD=/home/claude/archive/owner_media/ars_sacra/handoff/ARS_SACRA_HANDOFF_2026-12-20/data; [ -d "$ASD" ] && { python3 -I tools/gen_ars_sacra.py "$ASD" core/build-assets/core.sqlite >> $LOG/gen_dossier.log 2>&1 || { tail -3 $LOG/gen_dossier.log; exit 1; }; }  # absent package: the screen says the tables are not in this build
@@ -102,6 +103,7 @@ P144="/home/claude/lib/uploads/Moone - The 144 of the Left and Right Hand of God
 python3 -I tools/gen_program_days.py magus/src/main/assets/practice.html core/build-assets/program_days.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_suite_assets.py >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_lib_manifests.py >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/flow/gen_oracle.py core/build-assets/core.sqlite core/build-assets/oracle.json /home/claude/ship >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I -c "import gzip,shutil;shutil.copyfileobj(open('core/build-assets/core.sqlite','rb'),gzip.open('core/build-assets/core.sqlite.gzdb','wb',9))" || exit 1
 python3 -I tools/gen_abramelin.py magus/src/main/assets/abramelin.json > $LOG/gen_abramelin.log 2>&1
 python3 -I tools/gen_cicero.py magus/src/main/assets/cicero.json >> $LOG/gen_abramelin.log 2>&1

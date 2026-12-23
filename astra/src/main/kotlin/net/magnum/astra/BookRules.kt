@@ -152,3 +152,24 @@ fun TestimonySection(accent: Color) {
             l.joinToString("\n") { r -> "${r.planet} in ${SIGNS[r.sign]}, house ${r.house}${if (r.joy) ", in its joy" else ""}${if (r.chariot) ", in its chariot" else ""}; benefic testimony ${r.plus.size}, malefic ${r.minus.size}; " + r.findings.filter { it.cancelled == null }.joinToString("; ") { (if (it.good) "bonified" else "maltreated") + " by ${it.by} (${it.how})" }.ifBlank { "no special condition" } } }
     }
 }
+
+
+/** Four more elections, each one book's own test: gathering a herb, Raphael's planet day, the lord of the Ascendant for a petition, and the income talisman. */
+@Composable
+fun BookElectionsSection(now: ZonedDateTime, planet: String, accent: Color) {
+    data class B(val herb: List<MoonRules.Check>, val raph: Pair<List<BookElections.RaphaelDay>, ZonedDateTime?>, val pet: Pair<String, List<MoonRules.Check>>, val inc: List<BookElections.Income>)
+    val b by produceState<B?>(null, planet, now.toLocalDate(), now.hour) { value = withContext(Dispatchers.Default) { runCatching { val eng = AstroEngine(); B(BookElections.harvest(eng, now, planet), BookElections.raphael(eng, now, planet), BookElections.petition(eng, now), BookElections.income(eng, now)) }.getOrNull() } }
+    Section("More elections, book by book ($planet)", accent) {
+        val x = b; if (x == null) { Text("Testing the hour…", color = Dim); return@Section }
+        Text("Gathering a herb of $planet now", color = accent, fontSize = 14.sp); Text(if (x.herb.all { it.pass != false }) "Every test passes." else "${x.herb.count { it.pass == false }} of ${x.herb.size} tests fail.", color = if (x.herb.all { it.pass != false }) GOOD else Warn, fontSize = 15.sp)
+        x.herb.forEach { Mark(it.pass, it.label, it.detail) }; Text("Liber Noctis, pp. 73-75.", color = Dim, fontSize = 12.sp)
+        Spacer(Modifier.height(10.dp)); Text("Raphael's day of $planet: from sunrise, one hour", color = accent, fontSize = 14.sp)
+        x.raph.first.forEach { d -> Text("${d.sunrise.format(DMH)} to ${d.until.format(HMM)}: " + (if (d.open) "open" else d.checks.filter { it.pass == false }.joinToString("; ") { it.detail }), color = if (d.open) GOOD else Soft, fontSize = 14.sp, lineHeight = 19.sp) }
+        x.raph.second?.let { Text("$planet next enters a listed sign about ${it.format(DMY)}.", color = Ink, fontSize = 14.sp) }
+        Text("Raphael's Ancient Manuscript of Talismanic Magic, pp. 102-107: stop an hour after sunrise and take the work up again on the same weekday.", color = Dim, fontSize = 12.sp)
+        Spacer(Modifier.height(10.dp)); Text("A petition now: ${x.pet.first}, lord of the Ascendant", color = accent, fontSize = 14.sp); x.pet.second.forEach { Mark(it.pass, it.label, it.detail) }; Text("Barrett, The Magus, p. 156.", color = Dim, fontSize = 12.sp)
+        Spacer(Modifier.height(10.dp)); Text("The income talisman: Moon in the eighth degree of Virgo", color = accent, fontSize = 14.sp)
+        x.inc.forEach { w -> Text("${w.start.format(DMH)} to ${w.end.format(HMM)}" + (if (w.against.isEmpty()) ": nothing against it" else ": " + w.against.joinToString("; ")), color = if (w.against.isEmpty()) GOOD else Soft, fontSize = 14.sp) }
+        Text("Occult Encyclopedia of Magic Squares, pp. 38, 40. The book names no zodiac or orb: the tropical zodiac and 6° are used.", color = Dim, fontSize = 12.sp)
+    }
+}

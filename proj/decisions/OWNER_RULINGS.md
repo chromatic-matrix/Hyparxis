@@ -1,4 +1,11 @@
 
+## 23 December 2026 (night): oracle, one combined deck, the rite designer
+
+- "Keep closing the audit, yes make rhe oracle screen, I dont know what decks yet for now assume all of them, but i really want to make a super ultimate deck that combines everything into a single deck where possible". Built as the Deck of All Keys (94 cards: 72 Gates of five degrees, 7 Planets, 5 Elements, 10 Spheres); it is the app's own arrangement of sourced lines and says so.
+- Rite designer: "we can engineer a system that can design perfected candle magick, knot thread magick, spell crafting, spoken prayers, hymns, talismans, amulets, manifestation, custom rituals that combine multiple method, techniques, and maximum stacking of correspondences and utilizes all of the apps collective knowledge and database, the books, ai integration - claude console credits, all of the engines, timing, astrology, elections, lunar phase, and it takes into account every single factor, including the source material from the books ... these are part of my spirituality and it doesnt matter if they actually work or are scientifically proven". So: no hedging about efficacy in the designer; tradition labels and sources stay; lines the app joins itself are marked.
+- "In addition to everything else the books tell you how to make [build them]": the makers are to be built one by one (square maker done; engraving bench, lamen and name-square with border, floor circles, recipe scaler, book of hours next).
+- "organize the app, upgrade the entire full stack development": Workshop put into named groups with a finder (1.21); the other halls next.
+
 ## 23 December 2026 (evening): pictures left out, Claude credits, what the books calculate
 
 - **All the Flow pictures.** "You removed alot of images i wanted in the app, the coins, picatrix and agrippa, just add all of the images I guess, remove duplications where there are images that are the exact same twice or more, if it is same image but different variation/alternative then keep it, I dont want to overload the app with images though I need to make sure the app runs fast, smooth". Done as a second pack (flow-rest-1): every picture the audit left out, exact repeats removed, each with the reviewer's note and "lettering not checked". The five pictures made from his likeness stay out until he asks.

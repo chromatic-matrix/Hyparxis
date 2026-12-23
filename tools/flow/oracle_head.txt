@@ -1,11 +1,11 @@
 HYPARXIS: THE ORACLE DECKS, FOR GOOGLE FLOW AND FOR GEMINI
-{N} cards in {B} batches of 20. Five decks: the Seventy-two Names, the Thirty-six Faces, the Twenty-eight Mansions, the Tree of Life, the Sixteen Figures.
+{N} cards in {B} batches of 20. {WHAT}
 Every figure, beast, plant, stone, metal, colour and number in these lines was taken from the tables mined from the owner's own books (Skinner's Complete Magician's Tables, the Picatrix, Agrippa, Liber Hermetis, Jackson, Crowley's 777, Greer). Nothing in a line is decoration: paint what it says.
 
 HOW TO USE IT
 In Flow: open a new project, paste everything from START HERE to the end, send it, and say next after each batch. If it is too long, paste START HERE and one batch at a time.
 In Gemini: paste START HERE, then one batch. Gemini makes a few pictures per reply, so after each reply say "go on" until it writes that the batch is finished. Ask for 9:16.
-You do not need to rename anything: each line begins with its card code (N01, F12, M07, T19, G03) and the Takeout export keeps the prompt, so the app can place every card.
+You do not need to rename anything: each line begins with its card code (N01, F12, M07, T19, G03, K45) and the Takeout export keeps the prompt, so the app can place every card.
 
 =====================================================================
 START HERE (always active)

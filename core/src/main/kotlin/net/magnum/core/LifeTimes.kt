@@ -92,3 +92,16 @@ object LifeTimes {
         return EclipseBirth(kind, toNode(sun), toNode(moon), near)
     }
 }
+
+/** Critical and favourable days of an undertaking or illness, counted from its start (New Dictionary of Astrology p. 9): the Moon at each 45° from her place then is a crisis, at each 60° a favourable turn. */
+object CriticalDays {
+    data class Day(val at: ZonedDateTime, val angle: Int, val critical: Boolean, val favourable: Boolean)
+    fun from(eng: AstroEngine, start: ZonedDateTime): List<Day> { val m0 = eng.longitude("Moon", eng.time(start)); val angles = ((1..8).map { it * 45 } + (1..6).map { it * 60 }).distinct().sorted()
+        fun gone(z: ZonedDateTime, prev: Double): Double { val d = ((eng.longitude("Moon", eng.time(z)) - m0) % 360 + 360) % 360; return if (d + 1e-6 < prev - 180) d + 360 else d }
+        val out = ArrayList<Day>(); var z = start; var prev = 0.0
+        for (a in angles) { var lo = z; var cur = prev; var hi = lo
+            while (cur < a && java.time.Duration.between(start, hi).toDays() < 32) { lo = hi; hi = hi.plusHours(3); prev = cur; cur = gone(hi, cur) }
+            repeat(12) { val mid = lo.plus(java.time.Duration.between(lo, hi).dividedBy(2)); if (gone(mid, prev) < a) lo = mid else hi = mid }
+            out += Day(hi, a, a % 45 == 0, a % 60 == 0); z = lo; prev = gone(lo, prev - 1.0).coerceAtMost(a.toDouble()) }
+        return out }
+}

@@ -36,7 +36,7 @@ class SuiteSmokeTest {
         waitFor("Rising degree at the left")
         rule.onNodeWithContentDescription("Cosmos").performClick(); rule.waitForIdle()
         rule.onNodeWithContentDescription("Grimoire").performClick(); rule.waitForIdle()
-        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Counter")
+        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Rite designer")
         rule.onNodeWithContentDescription("Archive").performClick(); waitFor("Search everything"); assertTrue(seen("Rooms of the Archive"))
         rule.onNodeWithContentDescription("Today").performClick(); waitFor("Rising degree at the left")
     }
@@ -60,7 +60,7 @@ class SuiteSmokeTest {
         rule.runOnUiThread { SuiteNav.reset() }
         rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Workshop"); rule.onNode(vScroll).performScrollToNode(hasText("Memory palace", substring = true, ignoreCase = true)); rule.onNode(vScroll).performScrollToIndex(0)
         rule.runOnUiThread { WorkshopState.tool.value = "cube" }; rule.waitForIdle()
-        rule.runOnUiThread { WorkshopState.tool.value = null }; waitFor("Counter")
+        rule.runOnUiThread { WorkshopState.tool.value = null }; waitFor("Rite designer")
         rule.onNodeWithContentDescription("Archive").performClick(); waitFor("Rooms of the Archive")
         rule.runOnUiThread { ArchiveState.room.value = "variants" }; rule.waitForIdle()
         rule.runOnUiThread { ArchiveState.room.value = null }; waitFor("Rooms of the Archive")
@@ -122,7 +122,7 @@ class SuiteSmokeTest {
         val filled = net.magnum.ui.Florilegium.DIVISIONS.count { core.ritualsMatching(it.words, 5).isNotEmpty() }
         assertTrue("divisions with rites: $filled", filled >= 15)
         rule.runOnUiThread { WorkshopState.tool.value = "herbal" }; waitFor("Agrimony")
-        rule.runOnUiThread { WorkshopState.tool.value = null }; waitFor("Counter")
+        rule.runOnUiThread { WorkshopState.tool.value = null }; waitFor("Rite designer")
     }
 
     /** The 144 (Moone): 72 pairs in the book's order, the enn names its spirit, and the pair shows on a Goetia spirit's page in the Grimoire. */

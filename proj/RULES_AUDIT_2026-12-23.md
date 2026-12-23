@@ -54,6 +54,24 @@ Still open and stated in your books (267 rules touch the birth chart). The large
 
 None of this claims an outcome. Each line reports what a named book's rule finds; what it means is that tradition's teaching.
 
+## After 1.21 (same day, evening)
+
+Built 519, partly 458, not built 736, cannot be calculated 133. Closed in 1.21:
+
+- Manbaʿ Uṣūl al-Ḥikma: The Source of the Foundations of Wisdo, p. 56-58, 64: Smallest cell of a wafq for a target sum
+- Shams al-Ma'arif al-Kubra: The Complete Sun of Divine Knowle, p. 725: 4x4 from a constant N (method shown by the sleep-speech square)
+- Occult Encyclopedia of Magic Squares: Planetary Angels and S, p. 10-11, 14, 19-20, 41 and every entry: Specific (name-valued) magic square construction - elemental versions
+- Occult Encyclopedia of Magic Squares: Planetary Angels and S, p. 29-31, every entry table: Angel and jinn residual values (column values of the entry tables)
+- Occult Encyclopedia of Magic Squares: Planetary Angels and S, p. 29-31: Number to Hebrew letters (for angel and jinn names)
+- New Dictionary of Astrology, p. 9: Critical days
+- Liber Noctis: A Handbook of the Sorcerous Arte (Foundations , p. 73-75: Herb harvest election
+- Raphael's Ancient Manuscript of Talismanic Magic, p. 102-107: Raphael's planet election
+- The Magus, or Celestial Intelligencer; being a Complete Syst, p. 156: Lord of the ascendant fit for a petition
+- Occult Encyclopedia of Magic Squares: Planetary Angels and S, p. 38, 40: Income talisman election
+- The Celestial Way: The Spiritual Path of the Stars and Plane, p. 45-46: Talisman choice by goal (Warnock's order of work)
+
+The six books read on 23 December evening (Cord Magic, the two candle handbooks, Buckland, Cunningham's stones, Blum's runes) add 244 design rules; they are not yet in this count. The rite designer reads them from the search index.
+
 ## Built in 1.20
 
 - The Book of the Treasure of Alexander: Ancient Hermetic Alch, p. 93: Seal of the Sun election

@@ -12,6 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -95,6 +96,9 @@ object WorkshopState { val tool = mutableStateOf<String?>(null); val planet = mu
 
 /** The Workshop: the making tools gathered from the three old apps, each opening in place with Back to the hall. */
 val WORKSHOP_TOOLS = listOf(
+    Tool("forge", "Rite designer", "One working from all your books: candle, cord, prayer, talisman and more, timed to the sky and your chart, then written in full", 9, "✦"),
+    Tool("oracle", "Oracle", "Eight decks from the tables of your books, the Deck of All Keys first; draw, see the cards of the sky and of your birth", 9, "✧"),
+    Tool("squares", "Square maker", "A magic square for any name or number in four elemental forms, and the angel and jinn of a number", 7, "▦"),
     Tool("talisman", "Talisman designer", "Planetary talismans: square, seal, character and the time to make it", 6, "☉"),
     Tool("circle", "Heptameron circle", "The circle for today: day, season, angels, winds and hour", 7, "✠"),
     Tool("telesmatic", "Telesmatic images", "Angelic figures built letter by letter from a Hebrew name", 5, "א"),
@@ -149,6 +153,17 @@ val PRACTICE_TOOLS = listOf(
     Tool("seven", "The seven planets", "Theme, intent, prayer, mantra, mudra and practices for each day", 7, "☉"),
 )
 
+/** Every tool of the hall, and the order they are shown in: by what they are for. A tool in no group falls under "More". */
+val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
+val WORKSHOP_GROUPS = listOf(
+    "Design and divine" to listOf("forge", "oracle", "geomancy", "runebuilder", "scrying", "findhour", "timeline"),
+    "Rites" to listOf("temple", "circle", "godform", "visions", "florilegium", "recite", "praesidium", "portae", "abramelin18", "heptarchia", "kemet"),
+    "Make" to listOf("talisman", "squares", "amulets", "psalmamulet", "plate", "mytalismans", "readysigils", "hypersigils", "telesmatic", "spellbook", "herbal"),
+    "Powers and names" to listOf("regna", "seven", "angels", "genii", "namesofhour", "astrotools", "armillary", "cube"),
+    "Daily practice" to listOf("habits", "counter", "audio", "living", "palace", "visualpalaces"),
+    "Study the books" to listOf("mined", "arssacra", "geolab", "sacarch", "graph"),
+    "Galleries" to listOf("longgallery", "gallery"))
+
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
     var tool by WorkshopState.tool
@@ -179,6 +194,9 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "temple" -> TempleScreen(back)
             "readysigils" -> ReadySigilsScreen(back)
             "hypersigils" -> HypersigilsScreen(back)
+            "forge" -> RiteForgeScreen(back)
+            "oracle" -> OracleScreen(back)
+            "squares" -> SquareMakerScreen(back)
             "abramelin18" -> Abramelin18Screen(back)
             "psalmamulet" -> PsalmAmuletScreen(back)
             "geomancy" -> GeomancyScreen(back)
@@ -214,22 +232,22 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
         }
         return
     }
+    var find by rememberSaveable { mutableStateOf("") }
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { HallHero("Workshop", "Make, trace, sound and consecrate. Every tool keeps its sources.", 7) }
-        item { Text("PRACTICE", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 6.dp)) }
-        PRACTICE_TOOLS.chunked(2).forEach { row ->
-            item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            } }
+        item { androidx.compose.material3.OutlinedTextField(find, { find = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a tool") }, singleLine = true) }
+        val f = find.trim().lowercase()
+        (if (f.isEmpty()) WORKSHOP_GROUPS.map { (name, ids) -> name to ids.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.id == id } } } + listOf("More" to ALL_TOOLS.filter { t -> WORKSHOP_GROUPS.none { t.id in it.second } })
+         else listOf("Found" to ALL_TOOLS.filter { it.title.lowercase().contains(f) || it.line.lowercase().contains(f) })).filter { it.second.isNotEmpty() }.forEach { (name, tools) ->
+            item(key = "g:$name") { Text(name.uppercase(), color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
+            tools.chunked(2).forEach { row ->
+                item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
+                    row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
+                    if (row.size == 1) Spacer(Modifier.weight(1f))
+                } }
+            }
         }
-        item { Text("MAKING", color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
-        WORKSHOP_TOOLS.chunked(2).forEach { row ->
-            item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
-                if (row.size == 1) Spacer(Modifier.weight(1f))
-            } }
-        }
+        if (f.isNotEmpty() && ALL_TOOLS.none { it.title.lowercase().contains(f) || it.line.lowercase().contains(f) }) item { Text("No tool has those words.", Modifier.padding(16.dp), color = Dim) }
         item { EngravedDivider(Gold, Modifier.padding(horizontal = 40.dp, vertical = 10.dp)) }
         item { Text("In the Grimoire", color = Gold, fontSize = 13.sp, fontFamily = TitleFont, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth()) }
         item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {

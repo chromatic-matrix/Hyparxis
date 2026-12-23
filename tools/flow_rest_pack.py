@@ -32,13 +32,17 @@ for g in gen:
 def dh(im):
     a = np.asarray(im.convert('L').resize((17, 16), Image.LANCZOS)).astype(int); return ((a[:, 1:] > a[:, :-1]).flatten()).tobytes()
 T = tempfile.mkdtemp(); [os.makedirs(f'{T}/{d}') for d in ('art_hi', 'art/flow', 'data')]; pics, sets, about, n = {}, {}, {}, collections.Counter(); seen_sha, seen_dh = set(), {}
+PART = tuple(int(x) for x in os.environ['PART'].split('/')) if os.environ.get('PART') else None; IDX = {}
+ONLY = os.environ.get('ONLY', '')   # 'tarot' or 'rest': the whole is over the 400 MiB a file may have when it is sent, so it goes as two packs
 for k, g, cap, note, f, subj in items:
+    if (ONLY == 'tarot' and not g.startswith('Tarot')) or (ONLY == 'rest' and g.startswith('Tarot')): continue
     if not os.path.exists(f): n['missing'] += 1; continue
     sha = hashlib.sha256(open(f, 'rb').read()).hexdigest()
     if sha in seen_sha: n['exact repeats removed'] += 1; continue
     seen_sha.add(sha); im = Image.open(f); im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB'); d = (dh(im), im.size)
     if d in seen_dh: n['exact repeats removed'] += 1; continue
     seen_dh[d] = k
+    if PART and (IDX.setdefault(k, len(IDX)) % PART[1]) != PART[0] - 1: continue   # counted after repeats are removed, so no repeat slips into another part; PART=2/3: every third picture, second share, so each part is a small download
     h = im.copy(); h.thumbnail((1800, 1800)); h.save(f'{T}/art_hi/{k}.webp', quality=86, method=4); s = im.copy(); s.thumbnail((720, 720)); s.save(f'{T}/art/flow/{k}.webp', quality=82, method=4)
     sid = 'flowrest_' + re.sub(r'[^a-z]+', '_', g.lower()).strip('_'); sets[sid] = 'More: ' + g if not g.startswith(('Tarot', 'Your')) else g
     pics[k] = dict(path=f'flow/{k}.webp', set=sid, caption=cap, source_work='New picture for Hyparxis', source_page='', stream='', source_line='Made in Google Flow. A new picture, not a historical one.', w=s.width, h=s.height)
