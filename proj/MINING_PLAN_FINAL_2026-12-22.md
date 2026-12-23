@@ -88,6 +88,19 @@ The owner accepted the 27 earlier suggestions on 22 December. These four wait fo
 
 Left after this round: 219 books to read in full, about 44,700 pages; 201 in parts, about 36,500 pages.
 
+## Fifth round, 23 December: six books, 733 pages (in version 1.18)
+
+| Book | Pages | Suggestion | Best thing | Main weakness |
+|---|---|---|---|---|
+| Magical Images and the Magical Imagination (Knight) | 48 | use all | Temple of the Elements (30-34); colours of the Tree in the aura (15-18) | no timing or materials; the Masters list has no source |
+| The Middle Pillar (Regardie, Cicero edition) | 290 | use all | exact imagery stage by stage (79-115); vibratory formula (116-121) | shoulder order of the Cross differs inside the book (74 against 91 and 199); modern pantheon versions mix nations |
+| Summoning Spirits (Konstantinos) | 256 | use all, slips flagged | 50 beings with their appearance (194-227); full rites with licence (165-169, 185-188) | divine names of Netzach, Hod and Yesod look shifted (181); Air step names the Water pentagram (78) |
+| Liber Terribilis (Nottingham) | 203 | use parts | all 72 spirits with hour, incense and binding angel (17-161) | quarter kings and legion counts differ from the 1904 Goetia; keep both |
+| Ars Speculum | 62 | use parts | the rite of seeing (24-25); mirror rite (29-32) | pentagram chart on p. 56 has swapped headings: do not use |
+| Invocating by Magic Crystals and Mirrors (Hockley) | 74 | use all of Hockley's own instructions | exact call, exorcism and discharge (26-28) | small; the 1859 sitting is background |
+
+Left after this round: 214 books to read in full and 201 in parts (Summoning Spirits came from the Later list), about 80,600 pages in all.
+
 ## Next books
 
-In progress on 23 December: Magical Images and the Magical Imagination (48), The Middle Pillar (290), Summoning Spirits (256; moved up from Later because it describes how spirits look), Liber Terribilis (203), Ars Speculum (62), Invocating by Magic Crystals and Mirrors (74).
+Techniques of High Magic (260), The Tree of Life (282), Otz Chim (148), The Invocation of Thoth (3), The Secrets of Helios (18), Magical Scripts and Cipher Alphabets (6).

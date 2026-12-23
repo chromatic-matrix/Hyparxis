@@ -38,4 +38,14 @@ class New116ShotTest {
     @Test fun abramelin() { val c = rule.activity; Abramelin18Book.sp(c).edit().clear().commit(); screen { Abramelin18Screen {} }; shot("abr_road"); rule.onNodeWithText("The day").performClick(); shot("abr_before")
         rule.onNodeWithText("See the first day").performClick(); shot("abr_day"); rule.onNodeWithText("The steps").performClick(); shot("abr_steps"); rule.onNodeWithText("Two editions").performScrollTo().performClick(); shot("abr_two")
         rule.onNodeWithText("Squares").performScrollTo().performClick(); shot("abr_sq") }
+    @Test fun visions() { screen { VisionsScreen {} }; shot("vis_list"); rule.onNodeWithText("Lesser pentagram, step by step").performClick(); shot("vis_group"); rule.onNodeWithText("Begin with the first").performClick(); shot("vis_one")
+        repeat(7) { rule.onNodeWithText("Next").performClick() }; shot("vis_raphael") }
+    @Test fun temple() { screen { TempleScreen {} }; shot("temple_choose"); rule.onAllNodesWithText("Begin").onFirst().performClick(); shot("temple_1")
+        rule.onAllNodesWithContentDescription("candle").onFirst().performClick(); rule.onNodeWithContentDescription("censer").performClick(); rule.onNodeWithContentDescription("bell").performClick(); shot("temple_cross")
+        repeat(5) { rule.onNodeWithContentDescription("Figure for the cross").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick) }; rule.waitUntil(20000) { rule.onAllNodesWithContentDescription("Star to trace").fetchSemanticsNodes().isNotEmpty() }; shot("temple_trace")
+        rule.onNodeWithContentDescription("Star to trace").performTouchInput { val side = minOf(width, height) * .82f; val ox = (width - side) / 2; val oy = (height - side) / 2; val t = net.magnum.core.WorkingTemple.Tracer(net.magnum.core.Pentagram.path("Earth", false)); fun p(i: Int) = t.at(i).let { androidx.compose.ui.geometry.Offset(ox + it.first * side, oy + it.second * side) }
+            down(p(0)); for (i in 1..3) moveTo(p(i)) }; shot("temple_half")
+        rule.onNodeWithContentDescription("Star to trace").performTouchInput { val side = minOf(width, height) * .82f; val ox = (width - side) / 2; val oy = (height - side) / 2; val t = net.magnum.core.WorkingTemple.Tracer(net.magnum.core.Pentagram.path("Earth", false)); fun p(i: Int) = t.at(i).let { androidx.compose.ui.geometry.Offset(ox + it.first * side, oy + it.second * side) }
+            moveTo(p(4)); moveTo(p(5)); up() }; shot("temple_vibrate"); rule.onNodeWithText("Hold for the whole breath").assertExists() }
+    @Test fun readySigils() { screen { ReadySigilsScreen {} }; shot("ready") }
 }

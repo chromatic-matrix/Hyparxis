@@ -1,3 +1,23 @@
+# Next session (23 December 2026)
+
+**Shipped:** 1.17 (tag v1.17): Abramelin 18-month planner with a list for every day, 255 word squares beside Mathers and Leitch, god-form practice, Reviews tab with the owner's decisions, four books.
+
+**Shipped 23 December: 1.18.** The working temple (`core/WorkingTemple.kt`, `suite/TempleScreen.kt`): five rites performed by hand. Ready sigils (`suite/ReadySigils.kt`, `tools/flow/statements.py`). Three commissions by `tools/flow/gen_works.py`: talismans and sigil plates (442), tools and temples (321), hypersigils (144); registry `/home/claude/ship/flow_works.json` (add it to the flow_pack list).
+
+**Owed when the pictures come:** engrave the true pentacle, seal, square or sigil into every "plain face" (`pentacle__`, `talisman__`, `seal__`, `amulet__` and `hyper__`; `sigil__` plates are already done in the app, face 52 percent). `room__<temple>-<side>` and `tool__play-*` are picked up by the temple by name.
+
+"What you see" (tool `visions`, `suite/Visions.kt`): 645 described visions, each with its source, played one by one with voice, own pace and "Close your eyes". List made by `tools/flow/gen_vision.py`; the same script writes the Flow file `Hyparxis_Flow_VISION_PROMPT.txt` and the registry `/home/claude/ship/flow_vision.json`. Pictures join by file name (`vis__...`, `light__...`) on the angel, Goetia, god-form and Abramelin pages.
+
+**When Flow pictures arrive:** `tools/intake_art.py`, look at every picture, then `tools/flow_pack.py <accepted> /home/claude/ship/flow_master.json,/home/claude/ship/flow_upgrade.json,/home/claude/ship/flow_vision.json <id> "<title>" <version> <out.zip>`.
+- `light__*` pictures are on pure black: lay them over the camera (AR) and over other pictures by adding light, never as a rectangle.
+- Two hall forms still have no commission line: Osiris (Hierophant) and Aroueris (Past Hierophant); colours are in Regardie, scan pp. 854-855.
+
+**Waiting for the owner:** use of Dehn's Abramelin, Adept Magic, Liber Noctis, Liber Divinationum Speculorum and the six books in progress; the oil recipe (English or German text, scan p. 136); squares 28/3 and 28/4; Dehn or Leitch grid first.
+
+**Repairs noted by a reader:** HGA-0007 squares 24/5, 27/6, 27/14 each hold two squares run together, 30/3 has a stray row; HGA-0002 carries 18 misquotes by Leitch (listed in HGA-0004).
+
+---
+
 # STATE, 23 December 2026: Hyparxis 1.16.0-beta shipped (tag v1.16)
 - New: the deck "Golden Serpent, upgraded" (assets/tarot/gsu, git-ignored, made by tools/gen_upgraded_deck.py), shown first once, versions and the check under each card; "Names of this hour" (core/Testimonial.kt, suite/TestimonialScreen.kt, tools/gen_testimonial.py); ui/Upgrades.kt (better pictures take the old ones' place), painted ring dragons, a wide scene at the head of each tool; 14 more books and papers.
 - Health check: database sound (no broken links, no blank names, no duplicate rites); 66 repeated entries and stray "None" cells removed in gen_mined_items.py; three unused functions removed; no tool without a screen; no duplicate tools; one 0.6 MB pair of identical pictures in assets/commons left alone. Tests: 643 in the full run, 642 passed; ritualsSpread failed because the test held on to a list that had been replaced (scroll helper fixed, passes); everyEntityPage failed once in the rerun inside the test tool's own layout call and passed alone. Not checked: the phone.

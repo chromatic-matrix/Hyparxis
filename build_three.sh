@@ -34,6 +34,8 @@ python3 -I tools/gen_genii.py /home/claude/archive/mining/records/agent/ARCHIVE-
 python3 -I tools/gen_heptarchia_book.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-ENO-0008.json core/build-assets/heptarchia_book.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_testimonial.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-UNC-0035.json core/build-assets/testimonial.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_abramelin18.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-HGA-0004.json core/build-assets/abramelin18.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/flow/gen_vision.py $LOG/vision.txt $LOG/vision.json core/build-assets/visions.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/flow/gen_works.py $LOG core/build-assets/statements.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_book_reviews.py /home/claude/archive/mining/records/agent proj/decisions/book_use.json core/build-assets/book_reviews.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1

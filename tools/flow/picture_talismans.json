@@ -1,0 +1,863 @@
+[
+{
+"k": "gdq-0422-silver-plate-for-harvests",
+"form": "an engraved talisman",
+"s": "silver plate with a seated man amid harvests and trees. Its use: growth and protection of crops",
+"src": "Picatrix (Greer and Warnock), scan p. 40",
+"t": "Silver plate for harvests"
+},
+{
+"k": "gdq-0422-ring-of-saturn",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "turquoise engraved with an upright man seated on a dragon, sword in right hand, egg-like stone in left; set in lead. Its use: service of spirits of shadow, revelation of deep secrets",
+"src": "Picatrix (Greer and Warnock), scan p. 81",
+"t": "Ring of Saturn"
+},
+{
+"k": "gdq-0422-ring-of-jupiter",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "chalcedony engraved with a festively robed man on an eagle, javelin in right hand; set in tin. Its use: service of men and the works of Jupiter",
+"src": "Picatrix (Greer and Warnock), scan p. 82",
+"t": "Ring of Jupiter"
+},
+{
+"k": "gdq-0422-ring-of-mars",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "iron engraved with an armoured man, one sword sheathed, one bare in right hand, a a bronze mask of a head in the left hand. Its use: victory over warriors, works of Mars",
+"src": "Picatrix (Greer and Warnock), scan p. 82",
+"t": "Ring of Mars"
+},
+{
+"k": "gdq-0422-ring-of-venus",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "whetstone carved with a standing woman holding a comb in her right hand; set in red bronze. Its use: service of women and kings, works of Venus",
+"src": "Picatrix (Greer and Warnock), scan p. 83",
+"t": "Ring of Venus"
+},
+{
+"k": "gdq-0422-ring-of-mercury",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "lodestone engraved with an enthroned man with a book before him and students at his feet. Its use: understanding deep things, works of Mercury",
+"src": "Picatrix (Greer and Warnock), scan p. 83",
+"t": "Ring of Mercury"
+},
+{
+"k": "gdq-0422-planetary-stone-image-jupiter-crowned-m",
+"form": "an engraved talisman",
+"s": "clear white stone; man raising his hands in prayer. Its use: riches, honour, good life, many sons, safety from enemies",
+"src": "Picatrix (Greer and Warnock), scan p. 84",
+"t": "Planetary stone image - Jupiter: crowned man on a four-footed throne borne by fo"
+},
+{
+"k": "gdq-0422-planetary-stone-image-mars-man-riding-a",
+"form": "an engraved talisman",
+"s": "diamond; bare sword in right hand, a bronze mask of a head in the left hand. Its use: power for good and evil",
+"src": "Picatrix (Greer and Warnock), scan p. 84",
+"t": "Planetary stone image - Mars: man riding a lion"
+},
+{
+"k": "gdq-0422-planetary-stone-image-mars-lion-with-ch",
+"form": "an engraved talisman",
+"s": "onyx; lion. Its use: stopping a flow of blood",
+"src": "Picatrix (Greer and Warnock), scan p. 85",
+"t": "Planetary stone image - Mars: lion with characters"
+},
+{
+"k": "gdq-0422-planetary-stone-image-mercury-rooster-h",
+"form": "an engraved talisman",
+"s": "emerald; eagle feet, fire in left hand. Its use: liberating prisoners",
+"src": "Picatrix (Greer and Warnock), scan p. 86",
+"t": "Planetary stone image - Mercury: rooster-headed baron"
+},
+{
+"k": "gdq-0422-gold-lion-seal-for-the-kidneys-hermes-o",
+"form": "an engraved talisman",
+"s": "pure gold seal with a lion. Its use: kidney pain",
+"src": "Picatrix (Greer and Warnock), scan p. 94",
+"t": "Gold lion seal for the kidneys (Hermes, On Images)"
+},
+{
+"k": "plm-0040-image-of-saturn",
+"form": "an engraved talisman",
+"s": "lodestone; engraved with man with a deer's face and camel's feet on a chair or dragon, sickle in right hand, arrow in left. Its use: long life",
+"src": "Agrippa, Three Books, scan p. 406",
+"t": "Image of Saturn"
+},
+{
+"k": "plm-0040-image-of-saturn-2",
+"form": "an engraved talisman",
+"s": "sapphire; engraved with old man on a high chair, hands raised holding a fish or sickle, grapes under his feet, head veiled black, all garments black. Its use: long life",
+"src": "Agrippa, Three Books, scan p. 406",
+"t": "Image of Saturn"
+},
+{
+"k": "plm-0040-image-of-saturn-3",
+"form": "an engraved talisman",
+"s": "engraved with old man leaning on a staff, holding a crooked sickle, in black. Its use: increasing power",
+"src": "Agrippa, Three Books, scan p. 406",
+"t": "Image of Saturn"
+},
+{
+"k": "plm-0040-image-of-saturn-and-mercury",
+"form": "an engraved talisman",
+"s": "melted metal; engraved with beautiful man. Its use: said to speak and predict the future",
+"src": "Agrippa, Three Books, scan p. 407",
+"t": "Image of Saturn and Mercury"
+},
+{
+"k": "plm-0040-image-of-jupiter",
+"form": "an engraved talisman",
+"s": "clear white stone; engraved with crowned man in yellow riding an eagle or dragon, arrow in right hand aimed at its head. Its use: long life",
+"src": "Agrippa, Three Books, scan p. 408",
+"t": "Image of Jupiter"
+},
+{
+"k": "plm-0040-image-of-jupiter-2",
+"form": "an engraved talisman",
+"s": "crystal; engraved with robed crowned man, hands joined as begging, on a four-legged chair carried by four winged boys. Its use: happiness, wealth, honour, benevolence, freedom from enemies",
+"src": "Agrippa, Three Books, scan p. 408",
+"t": "Image of Jupiter"
+},
+{
+"k": "plm-0040-image-of-jupiter-3",
+"form": "an engraved talisman",
+"s": "engraved with man with lion's or ram's head and eagle's feet in yellow. Its use: religious and glorious life, good fortune",
+"src": "Agrippa, Three Books, scan p. 408",
+"t": "Image of Jupiter"
+},
+{
+"k": "plm-0040-image-of-mars",
+"form": "an engraved talisman",
+"s": "diamond (Martial stone); engraved with armed man on a lion, raised sword in right hand, a bronze mask of a head in the left hand. Its use: to be feared by all",
+"src": "Agrippa, Three Books, scan p. 409",
+"t": "Image of Mars"
+},
+{
+"k": "plm-0040-image-of-mars-2",
+"form": "an engraved talisman",
+"s": "engraved with armed crowned soldier girded with a sword, long lance in right hand. Its use: boldness, fortune in war and quarrels",
+"src": "Agrippa, Three Books, scan p. 409",
+"t": "Image of Mars"
+},
+{
+"k": "plm-0040-image-of-sun",
+"form": "an engraved talisman",
+"s": "engraved with crowned king on a chair holding a raven to his breast, globe under his feet, in yellow. Its use: invincibility, honour, completing what is begun, drives off vain dreams",
+"src": "Agrippa, Three Books, scan p. 410",
+"t": "Image of Sun"
+},
+{
+"k": "plm-0040-image-of-sun-2",
+"form": "an engraved talisman",
+"s": "diamond; carnelian; engraved with crowned woman dancing and laughing in a four-horse chariot, mirror or shield in right hand, sceptre in left, flame on her head. Its use: fortune, wealth and esteem",
+"src": "Agrippa, Three Books, scan p. 410",
+"t": "Image of Sun"
+},
+{
+"k": "plm-0040-image-of-venus",
+"form": "an engraved talisman",
+"s": "engraved with woman with a bird's head and eagle's feet holding an arrow. Its use: grace and benevolence",
+"src": "Agrippa, Three Books, scan p. 411",
+"t": "Image of Venus"
+},
+{
+"k": "plm-0040-image-of-venus-2",
+"form": "an engraved talisman",
+"s": "engraved with girl with spread hair in long white garments, laurel or fruit or flowers in right hand, comb in left. Its use: gentleness, pleasantness, beauty",
+"src": "Agrippa, Three Books, scan p. 411",
+"t": "Image of Venus"
+},
+{
+"k": "plm-0040-image-of-mercury",
+"form": "an engraved talisman",
+"s": "engraved with bearded beautiful youth with caduceus in left hand, arrow in right, winged feet. Its use: knowledge, skill in trade and gain, peace, cures fevers",
+"src": "Agrippa, Three Books, scan p. 412",
+"t": "Image of Mercury"
+},
+{
+"k": "plm-0040-image-of-mercury-2",
+"form": "an engraved talisman",
+"s": "engraved with man on a chair or riding a peacock, eagle's feet, crest on his head, rooster or fire in left hand. Its use: benevolence, cleverness, memory",
+"src": "Agrippa, Three Books, scan p. 412",
+"t": "Image of Mercury"
+},
+{
+"k": "plm-0040-image-of-moon",
+"form": "an engraved talisman",
+"s": "engraved with man leaning on a staff with a bird's head, flowering tree before him. Its use: against weariness of travellers",
+"src": "Agrippa, Three Books, scan p. 413",
+"t": "Image of Moon"
+},
+{
+"k": "plm-0040-image-of-moon-2",
+"form": "an engraved talisman",
+"s": "engraved with horned woman riding a bull, seven-headed dragon or crab, arrow in right hand, mirror in left, white or green garments, crown of two serpents, serpents on arms and feet. Its use: increase of plants",
+"src": "Agrippa, Three Books, scan p. 413",
+"t": "Image of Moon"
+},
+{
+"k": "plm-0040-image-of-head-of-the-dragon",
+"form": "an engraved talisman",
+"s": "engraved with serpent with a hawk's head within an airy and fiery circle like the letter theta. Its use: success in petitions",
+"src": "Agrippa, Three Books, scan p. 414",
+"t": "Image of Head of the Dragon"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-2",
+"form": "an engraved talisman",
+"s": "white wax and mastic; crowned king. Its use: against the anger of princes",
+"src": "Agrippa, Three Books, scan p. 416",
+"t": "Image of Lunar Mansion 2"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-5",
+"form": "an engraved talisman",
+"s": "silver; head of a man. Its use: grace and good reception from rulers",
+"src": "Agrippa, Three Books, scan p. 416",
+"t": "Image of Lunar Mansion 5"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-7",
+"form": "an engraved talisman",
+"s": "silver; well-dressed man praying with hands to the sky. Its use: acquiring all good things",
+"src": "Agrippa, Three Books, scan p. 416",
+"t": "Image of Lunar Mansion 7"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-8",
+"form": "an engraved talisman",
+"s": "tin; eagle with a man's face. Its use: victory in war",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 8"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-10",
+"form": "an engraved talisman",
+"s": "gold; lion's head. Its use: helping birth and curing illness",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 10"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-11",
+"form": "an engraved talisman",
+"s": "gold plate; man riding a lion holding its ear, lance in right hand. Its use: fear, reverence and veneration",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 11"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-13",
+"form": "an engraved talisman",
+"s": "man in red wax and woman in white joined in embrace. Its use: concord of marriage",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 13"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-16",
+"form": "an engraved talisman",
+"s": "silver; man on a chair holding a scale. Its use: profit and merchandise",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 16"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-18",
+"form": "an engraved talisman",
+"s": "copper; serpent holding its tail over its head. Its use: against fevers and stomach pain",
+"src": "Agrippa, Three Books, scan p. 417",
+"t": "Image of Lunar Mansion 18"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-19",
+"form": "an engraved talisman",
+"s": "copper; woman with hands over her face. Its use: easing birth",
+"src": "Agrippa, Three Books, scan p. 418",
+"t": "Image of Lunar Mansion 19"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-22",
+"form": "an engraved talisman",
+"s": "iron; man with winged feet and helmet. Its use: safety of fugitives",
+"src": "Agrippa, Three Books, scan p. 418",
+"t": "Image of Lunar Mansion 22"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-24",
+"form": "an engraved talisman",
+"s": "horn of the herd animal branded with a woman holding her small son. Its use: multiplying herds",
+"src": "Agrippa, Three Books, scan p. 418",
+"t": "Image of Lunar Mansion 24"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-25",
+"form": "an engraved talisman",
+"s": "fig wood; man planting, hung in a tree. Its use: health of trees and harvests",
+"src": "Agrippa, Three Books, scan p. 418",
+"t": "Image of Lunar Mansion 25"
+},
+{
+"k": "plm-0040-image-of-lunar-mansion-26",
+"form": "an engraved talisman",
+"s": "white wax and mastic; woman washing and combing her hair. Its use: love and grace",
+"src": "Agrippa, Three Books, scan p. 418",
+"t": "Image of Lunar Mansion 26"
+},
+{
+"k": "plm-0040-image-for-true-dreams",
+"form": "an engraved talisman",
+"s": "figure of a sleeping man in the bosom of an angel; desired effect inscribed on the man's breast, the name of the intelligence of the Sun on the angel's head. Its use: placed under the head to cause true dreams about what one has pondered",
+"src": "Agrippa, Three Books, scan p. 431-432",
+"t": "Image for true dreams"
+},
+{
+"k": "sol-0024-ouroboros-ring-of-helios-abraxas",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "Engraved stone: tail-biting snake around crescent Moon with two stars and Sun; ABRAXAS beside the Sun and on the reverse; IAO SABAOTH round the edge. Its use: General magical ring",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 160-161",
+"t": "Ouroboros ring of Helios-Abraxas"
+},
+{
+"k": "sol-0024-ringstone-of-sun-no-1",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "pure red ruby; a crowned king on a throne, a raven before him  under his feet. Its use: to prevail over all kings",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 275",
+"t": "Ringstone of Sun, no. 1"
+},
+{
+"k": "sol-0024-ringstone-of-sun-no-2",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "jacinth; a lion. Its use: makes the wearer unconquerable and successful",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 275",
+"t": "Ringstone of Sun, no. 2"
+},
+{
+"k": "sol-0024-ringstone-of-sun-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "diamond; a woman in a four-horse carriage, mirror in the right hand, whip in the left, seven candles on her head. Its use: all whom the wearer meets or opposes show reverence",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 275-276",
+"t": "Ringstone of Sun, no. 3"
+},
+{
+"k": "sol-0024-ringstone-of-sun-no-6",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "ringstone set in a gold seal ring; a serpent. Its use: keeps the wearer's place free of reptiles and serpents",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 276",
+"t": "Ringstone of Sun, no. 6"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-1",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "ruby; a woman with apple in right hand and comb in left (a bird-faced, eagle-footed human figure drawn on the comb). Its use: gains the love",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 277",
+"t": "Ringstone of Venus, no. 1"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-2",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "white jacinth; a woman with apple in right hand, comb in left. Its use: wearer is always glad and laughing",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 277",
+"t": "Ringstone of Venus, no. 2"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-4",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "lapis lazuli; a standing woman with an apple in the right hand; a ewe on the inner side. Its use: sheep thrive under the wearer's care",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 277",
+"t": "Ringstone of Venus, no. 4"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-5",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "pearl; a snake with a scorpion beneath. Its use: no snake bites",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 277-278",
+"t": "Ringstone of Venus, no. 5"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-7",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "pearl; a seated woman with two plaits behind and two winged boys in her bosom. Its use: journeys made easy and free of accident",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 278",
+"t": "Ringstone of Venus, no. 7"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-11",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "pearl; a standing fat-bodied woman. Its use: 'serves for love and is well known'",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 278",
+"t": "Ringstone of Venus, no. 11"
+},
+{
+"k": "sol-0024-ringstone-of-venus-no-12",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "cornelian; a woman with a coiled cloth in one hand, scaly skin, and something like an apple in the other. Its use: children's illnesses 'and all that you will'",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 278-279",
+"t": "Ringstone of Venus, no. 12"
+},
+{
+"k": "sol-0024-ringstone-of-mercury-no-1",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "green topaz; a man with a rooster on his head, seated, eagle's feet, a falcon on his left hand. Its use: liberation of captives",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 279",
+"t": "Ringstone of Mercury, no. 1"
+},
+{
+"k": "sol-0024-ringstone-of-mercury-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "'manatas' stone; a man on a canopied chair, quill in right hand, writing on a scroll. Its use: employment and trust in a ruler's service for one skilled in writing",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 279-280",
+"t": "Ringstone of Mercury, no. 3"
+},
+{
+"k": "sol-0024-ringstone-of-mercury-no-5",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "emerald; a lion and a lion's head, with the letter Alif written under and Dal over. Its use: beloved and respected",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 280",
+"t": "Ringstone of Mercury, no. 5"
+},
+{
+"k": "sol-0024-ringstone-of-mercury-no-7",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "glass; a man's hand holding a balance. Its use: against all fevers",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 280",
+"t": "Ringstone of Mercury, no. 7"
+},
+{
+"k": "sol-0024-ringstone-of-moon-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "pearl; a bird-headed man with a cut staff, something like a camomile before him. Its use: the traveller does not tire on a long journey",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 281",
+"t": "Ringstone of Moon, no. 3"
+},
+{
+"k": "sol-0024-ringstone-of-moon-no-4",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "crystal; a woman with a forelock standing on two bulls, each with feet on the other's head; inside, a standing crowned woman with a whip. Its use: doves increase without number",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 281",
+"t": "Ringstone of Moon, no. 4"
+},
+{
+"k": "sol-0024-ringstone-of-moon-no-6",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "'lasur' stone; a lion with a man's face and a Moon on its back. Its use: protects children from attack",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 282",
+"t": "Ringstone of Moon, no. 6"
+},
+{
+"k": "sol-0024-ringstone-of-moon-no-9",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "bezoar or green malachite; a serpent s head. Its use: banishes vipers and snakes",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 282-283",
+"t": "Ringstone of Moon, no. 9"
+},
+{
+"k": "sol-0024-ringstone-of-saturn-no-1",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "bezoar; a man with broad brow, long face and knitted eyebrows driving a plough with two oxen; at his neck a collar with his head and a fox's. Its use: preserves fields, cattle, seeds, plants, springs, buildings",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 283",
+"t": "Ringstone of Saturn, no. 1"
+},
+{
+"k": "sol-0024-ringstone-of-saturn-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "turquoise; a man seated at a lecture desk, with a coiled turban-like headdress, bearing a sickle. Its use: longevity and safety",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 284",
+"t": "Ringstone of Saturn, no. 3"
+},
+{
+"k": "sol-0024-ringstone-of-jupiter-no-1",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "white corundum ('korund', jacinth); a crowned man on a four-legged throne, each leg on the neck of a standing winged man; he prays with raised arms. Its use: esteem, prosperity, many children, affairs settled",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 285",
+"t": "Ringstone of Jupiter, no. 1"
+},
+{
+"k": "sol-0024-ringstone-of-jupiter-no-2",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "green corundum; a lion-faced, bird-footed man with a dragon under his feet, thrusting a lance into its head. Its use: foes and fear vanish",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 285",
+"t": "Ringstone of Jupiter, no. 2"
+},
+{
+"k": "sol-0024-ringstone-of-jupiter-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "crystal; a handsome man in a round cap riding an eagle. Its use: power in the religious sphere",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 285",
+"t": "Ringstone of Jupiter, no. 3"
+},
+{
+"k": "sol-0024-ringstone-of-mars-no-2",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "'stone of Mars' (seen on carnelian); an armoured man girt with two swords, one drawn in the right hand, a bronze mask of a head in the left hand. Its use: respect and majesty",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 286",
+"t": "Ringstone of Mars, no. 2"
+},
+{
+"k": "sol-0024-ringstone-of-mars-no-3",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "onyx; a lion. Its use: staunches bleeding when applied",
+"src": "Picatrix, by way of Stratton-Kent, Geosophia II, scan p. 286",
+"t": "Ringstone of Mars, no. 3"
+},
+{
+"k": "plm-0027-harvest-lamella",
+"form": "an engraved talisman",
+"s": "silver lamella: a man seated among crops, trees and plants. Its use: multiply harvests and protect crops from beasts, birds, storms and pests",
+"src": "Picatrix (Attrell and Porreca), p. 59 [pdf 72]",
+"t": "Harvest lamella"
+},
+{
+"k": "plm-0027-lion-lamella-for-kidney-stones",
+"form": "an engraved talisman",
+"s": "purest gold lamella: a lion holding a stone in its paws as if dancing. Its use: historical remedy for kidney stones",
+"src": "Picatrix (Attrell and Porreca), p. 59 [pdf 72]",
+"t": "Lion lamella for kidney stones"
+},
+{
+"k": "plm-0027-ring-of-saturn",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "turquoise set in a lead ring; a man riding upright on a dragon, sickle in right hand, egg-like stone in the middle of his hand. Its use: dark-dwelling spirits and bulls favourable",
+"src": "Picatrix (Attrell and Porreca), p. 104-105 [pdf 117-118]",
+"t": "Ring of Saturn"
+},
+{
+"k": "plm-0027-ring-of-jupiter",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "chalcedony set in tin; man seated on an eagle in noble clothes, right hand at his mouth. Its use: people, eagles, vultures, lions and all Jupiter's works favourable",
+"src": "Picatrix (Attrell and Porreca), p. 105 [pdf 118]",
+"t": "Ring of Jupiter"
+},
+{
+"k": "plm-0027-ring-of-mars",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "iron; armoured man with drawn sword in right hand and a a bronze mask of a head in the left hand. Its use: victory over enemies in battle",
+"src": "Picatrix (Attrell and Porreca), p. 105-106 [pdf 118-119]",
+"t": "Ring of Mars"
+},
+{
+"k": "plm-0027-ring-of-the-sun",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "adamant (diamond) set in gold; the Sun on a four-horse chariot, mirror in right hand, knotted stick in left. Its use: favour of people and magnates, obedience to one's words",
+"src": "Picatrix (Attrell and Porreca), p. 106 [pdf 119]",
+"t": "Ring of the Sun"
+},
+{
+"k": "plm-0027-ring-of-venus",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "stone set in red bronze; standing woman with a comb in her right hand. Its use: favour of women, kings, birds, forest creatures",
+"src": "Picatrix (Attrell and Porreca), p. 107 [pdf 120]",
+"t": "Ring of Venus"
+},
+{
+"k": "plm-0027-ring-of-mercury",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "magnetite; man seated on a throne with a round tray of books before him and students seated listening. Its use: deeper understanding and loftier thought",
+"src": "Picatrix (Attrell and Porreca), p. 107 [pdf 120]",
+"t": "Ring of Mercury"
+},
+{
+"k": "plm-0027-saturn-drinking-image",
+"form": "an engraved talisman",
+"s": "turquoise; man on a tall throne with muddy linen on his head, scythe in hand. Its use: carrier can drink heavily and live to old age",
+"src": "Picatrix (Attrell and Porreca), p. 108 [pdf 121]",
+"t": "Saturn: drinking image"
+},
+{
+"k": "plm-0027-jupiter-riches-and-honour",
+"form": "an engraved talisman",
+"s": "clear white stone; crowned man on a four-legged throne each foot on the neck of a winged man, hand raised as if speaking. Its use: riches, honour, long good life, many sons, success, protection from enemies",
+"src": "Picatrix (Attrell and Porreca), p. 108 [pdf 121]",
+"t": "Jupiter: riches and honour"
+},
+{
+"k": "plm-0027-jupiter-favour-of-officials-and-judges",
+"form": "an engraved talisman",
+"s": "crystal; handsome man in ample clothes riding an eagle. Its use: esteem of officials and judges",
+"src": "Picatrix (Attrell and Porreca), p. 108 [pdf 121]",
+"t": "Jupiter: favour of officials and judges"
+},
+{
+"k": "plm-0027-jupiter-vulture-stone-for-bird-catching",
+"form": "an engraved talisman",
+"s": "an unnamed reddish rattle-stone (eagle-stone); vulture. Its use: birds gather for the fowler",
+"src": "Picatrix (Attrell and Porreca), p. 109 [pdf 122]",
+"t": "Jupiter: vulture stone for bird-catching"
+},
+{
+"k": "plm-0027-mars-lion-rider-diamond",
+"form": "an engraved talisman",
+"s": "diamond; man riding a lion with drawn sword and a man's head. Its use: potency in good or evil",
+"src": "Picatrix (Attrell and Porreca), p. 109 [pdf 122]",
+"t": "Mars: lion-rider diamond"
+},
+{
+"k": "plm-0027-mars-terrifying-appearance",
+"form": "an engraved talisman",
+"s": "Mars stone; mailed man with two swords and a man's head. Its use: bearer feared, none approach",
+"src": "Picatrix (Attrell and Porreca), p. 109 [pdf 122]",
+"t": "Mars: terrifying appearance"
+},
+{
+"k": "plm-0027-mars-onyx-lion-to-staunch-blood",
+"form": "an engraved talisman",
+"s": "onyx; lion. Its use: staunch bleeding",
+"src": "Picatrix (Attrell and Porreca), p. 109 [pdf 122]",
+"t": "Mars: onyx lion to staunch blood"
+},
+{
+"k": "plm-0027-sun-king-over-kings",
+"form": "an engraved talisman",
+"s": "ruby or balas ruby; king on a sun-shaped throne, crowned, crow before him. Its use: a king overcomes opposing kings",
+"src": "Picatrix (Attrell and Porreca), p. 110 [pdf 123]",
+"t": "Sun: king over kings"
+},
+{
+"k": "plm-0027-sun-lion-ruby-for-success",
+"form": "an engraved talisman",
+"s": "ruby; lion with the four Sun figures above. Its use: not to be overcome",
+"src": "Picatrix (Attrell and Porreca), p. 110 [pdf 123]",
+"t": "Sun: lion ruby for success"
+},
+{
+"k": "plm-0027-sun-chariot-woman-on-adamant",
+"form": "an engraved talisman",
+"s": "adamant; woman on four-horse chariot with mirror, rod and seven candelabra over her head. Its use: bearer feared by all",
+"src": "Picatrix (Attrell and Porreca), p. 110 [pdf 123]",
+"t": "Sun: chariot woman on adamant"
+},
+{
+"k": "plm-0027-venus-bird-headed-woman",
+"form": "an engraved talisman",
+"s": "woman with bird's head and eagle's feet, apple in right, wooden comb-tablet with OLOIOL in left. Its use: well received and esteemed by all",
+"src": "Picatrix (Attrell and Porreca), p. 110 [pdf 123]",
+"t": "Venus: bird-headed woman"
+},
+{
+"k": "plm-0027-venus-laughter-image",
+"form": "an engraved talisman",
+"s": "white stone; woman with apple and comb. Its use: always cheerful",
+"src": "Picatrix (Attrell and Porreca), p. 110 [pdf 123]",
+"t": "Venus: laughter image"
+},
+{
+"k": "plm-0027-venus-snake-and-tarantula",
+"form": "an engraved talisman",
+"s": "crystal or beryl; snake with a tarantula above and rising water before it. Its use: protection from snakebite",
+"src": "Picatrix (Attrell and Porreca), p. 111 [pdf 124]",
+"t": "Venus: snake and tarantula"
+},
+{
+"k": "plm-0027-venus-winged-woman-for-travel",
+"form": "an engraved talisman",
+"s": "beryl; seated winged woman, hair in two tresses, two children in left hand. Its use: easy safe travel",
+"src": "Picatrix (Attrell and Porreca), p. 111 [pdf 124]",
+"t": "Venus: winged woman for travel"
+},
+{
+"k": "plm-0027-venus-woman-before-an-idol",
+"form": "an engraved talisman",
+"s": "crystal; standing woman with an idol before her. Its use: loved by women",
+"src": "Picatrix (Attrell and Porreca), p. 111 [pdf 124]",
+"t": "Venus: woman before an idol"
+},
+{
+"k": "plm-0027-mercury-prisoner-s-emerald",
+"form": "an engraved talisman",
+"s": "emerald; noble seated on a stool, cock above head, eagle's feet, fire in left hand. Its use: a prisoner carrying it is freed",
+"src": "Picatrix (Attrell and Porreca), p. 112 [pdf 125]",
+"t": "Mercury: prisoner's emerald"
+},
+{
+"k": "plm-0027-mercury-lion-emerald",
+"form": "an engraved talisman",
+"s": "emerald; a lion and a lion's head with 'A' above and 'D' below. Its use: avoid sickness, be feared and well spoken of",
+"src": "Picatrix (Attrell and Porreca), p. 112 [pdf 125]",
+"t": "Mercury: lion emerald"
+},
+{
+"k": "plm-0027-mercury-hand-with-scales",
+"form": "an engraved talisman",
+"s": "marble; a man's hand holding scales. Its use: historical fever remedy via wax impression",
+"src": "Picatrix (Attrell and Porreca), p. 113 [pdf 126]",
+"t": "Mercury: hand with scales"
+},
+{
+"k": "plm-0027-moon-tireless-traveller",
+"form": "an engraved talisman",
+"s": "bird-headed man leaning on a cane holding a flowering plant. Its use: never tire on a journey",
+"src": "Picatrix (Attrell and Porreca), p. 113 [pdf 126]",
+"t": "Moon: tireless traveller"
+},
+{
+"k": "plm-0027-moon-doves-to-a-dovecote",
+"form": "an engraved talisman",
+"s": "crystal; woman on two bulls, and a crowned woman with a cane surrounded by characters. Its use: gathers doves",
+"src": "Picatrix (Attrell and Porreca), p. 113 [pdf 126]",
+"t": "Moon: doves to a dovecote"
+},
+{
+"k": "plm-0027-moon-man-headed-lion-on-lapis",
+"form": "an engraved talisman",
+"s": "lapis lazuli; lion with a man's head, a sign on its back. Its use: children's illnesses",
+"src": "Picatrix (Attrell and Porreca), p. 113 [pdf 126]",
+"t": "Moon: man-headed lion on lapis"
+},
+{
+"k": "plm-0027-gold-lion-seal-for-kidney-pain-hermes-o",
+"form": "an engraved talisman",
+"s": "pure gold, a lion. Its use: historical remedy",
+"src": "Picatrix (Attrell and Porreca), p. 123 [pdf 136]",
+"t": "Gold lion seal for kidney pain (Hermes, On Images for Renal Stones)"
+},
+{
+"k": "alc-0006-talisman-to-remove-scorpions-from-a-cit",
+"form": "an engraved talisman",
+"s": "figure of a man (upper half) and scorpion (lower half); iron column; stones; wall and cover; Make the figure; nail it firmly to an iron column when Scorpio rises; set the column upright in the middle of the city among stones; build a wall around; cover it. Its use: Rid a city of scorpions",
+"src": "Book of the Treasure of Alexander, scan p. 103",
+"t": "Talisman to remove scorpions from a city (Balinas, Homs)"
+},
+{
+"k": "alc-0006-talisman-kiklaius-the-useful-food",
+"form": "an engraved talisman",
+"s": "49 mithqals of wheat flour passed through four filters each finer than the last; woman's breast milk; Knead flour with milk forcefully until dough is firm; shape a statue of a woman with a big belly; inscribe the figure on its breast and shoulders with great care; bake on a hot athanor until half baked; paint the shoulder design. Its use: Women submit, love and obey the eater",
+"src": "Book of the Treasure of Alexander, scan p. 114",
+"t": "Talisman Kiklaius ('the useful food')"
+},
+{
+"k": "alc-0006-ring-of-the-sun-appendix-b",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "2 ounces of pure gold; mould a ring with a signet of 1 ounce; Engrave a seated crowned man with a long spear. Its use: Exaltation and honour from kings, awe",
+"src": "Book of the Treasure of Alexander, scan p. 151",
+"t": "Ring of the Sun (Appendix B)"
+},
+{
+"k": "alc-0006-ring-of-the-moon-appendix-b",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "1 ounce of pure silver; circular signet; Engrave a crowned man in a chariot of four horses holding a spear in the right hand and in the left a string knotted thirty times. Its use: Pacify riots",
+"src": "Book of the Treasure of Alexander, scan p. 154",
+"t": "Ring of the Moon (Appendix B)"
+},
+{
+"k": "sol-0063-ring-of-saturn-item-131",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "Saturn rules turquoise and lead; engraving: a man standing on a dragon, scythe in right hand, a rock-like object with egg signs in the middle of the left hand; setting: lead. Its use: great secrets revealed",
+"src": "Rankine, Book of Grimoires, scan p. 125",
+"t": "Ring of Saturn (item 131)"
+},
+{
+"k": "sol-0063-ring-of-jupiter-item-132",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "Jupiter rules tin and chalcedony; engraving: a man seated on an eagle, garment panels stretched or raised in his right hand; setting: lead. Its use: men agree with the wearer",
+"src": "Rankine, Book of Grimoires, scan p. 126",
+"t": "Ring of Jupiter (item 132)"
+},
+{
+"k": "sol-0063-ring-of-venus-item-135",
+"form": "a finger ring with an engraved stone, seen close from the front",
+"s": "Venus rules bronze and copper; engraving: on a woman standing upright holding a comb in her right hand; setting: brass. Its use: pleasing to women and kings",
+"src": "Rankine, Book of Grimoires, scan p. 127",
+"t": "Ring of Venus (item 135)"
+},
+{
+"k": "sol-0063-image-of-mars-item-200a",
+"form": "an engraved talisman",
+"s": "magnet stone; engraved with Mars as a man riding a lion, a bare sword in the right hand, a bronze mask of a head in the left hand. Its use: powerful in good as in evil, but more in evil",
+"src": "Rankine, Book of Grimoires, scan p. 158",
+"t": "Image of Mars (item 200a)"
+},
+{
+"k": "sol-0063-image-of-mars-item-200b",
+"form": "an engraved talisman",
+"s": "one of the martial stones; engraved with Mars as a standing man in a breastplate with two swords, one resting on his throat, the other bare in his right hand. Its use: feared by all who see him",
+"src": "Rankine, Book of Grimoires, scan p. 158-159",
+"t": "Image of Mars (item 200b)"
+},
+{
+"k": "sol-0063-image-of-mars-item-200c",
+"form": "an engraved talisman",
+"s": "aliaza stone (onyx); engraved with Mars as a lion. Its use: stanches blood at the place of the body it flows from",
+"src": "Rankine, Book of Grimoires, scan p. 159",
+"t": "Image of Mars (item 200c)"
+},
+{
+"k": "sol-0063-image-of-sun-item-201-1",
+"form": "an engraved talisman",
+"s": "ruby or balas stone; engraved with the Sun as a king seated on a cathedra with a crown, a crow before him. Its use: the king who bears it vanquishes all opposing kings",
+"src": "Rankine, Book of Grimoires, scan p. 159",
+"t": "Image of Sun (item 201.1)"
+},
+{
+"k": "sol-0063-image-of-sun-item-201-2",
+"form": "an engraved talisman",
+"s": "ruby; engraved with the Sun as a lion. Its use: never vanquished",
+"src": "Rankine, Book of Grimoires, scan p. 159",
+"t": "Image of Sun (item 201.2)"
+},
+{
+"k": "sol-0063-image-of-sun-item-201-3",
+"form": "an engraved talisman",
+"s": "diamond; engraved with the Sun as a woman seated in a quadriga with a mirror in the right hand and a staff in the left, seven candleholders above. Its use: feared by all who see and oppose him",
+"src": "Rankine, Book of Grimoires, scan p. 159",
+"t": "Image of Sun (item 201.3)"
+},
+{
+"k": "sol-0063-image-of-venus-item-202-2",
+"form": "an engraved talisman",
+"s": "white stone; engraved with a woman holding an apple in the right hand and a comb in the left. Its use: always gay and lighthearted",
+"src": "Rankine, Book of Grimoires, scan p. 160",
+"t": "Image of Venus (item 202.2)"
+},
+{
+"k": "sol-0063-image-of-venus-item-202-3",
+"form": "an engraved talisman",
+"s": "lapis lazuli; engraved with a robed maiden with a chain on her neck, a man at her side, behind her a small child raising a sword. Its use: pleasing to women, can do with it whatever he wishes",
+"src": "Rankine, Book of Grimoires, scan p. 160",
+"t": "Image of Venus (item 202.3)"
+},
+{
+"k": "sol-0063-image-of-venus-item-202-4",
+"form": "an engraved talisman",
+"s": "crystal or beryl; engraved with a serpent with a tarantula image above it and gushing water in front. Its use: not bitten by snakes",
+"src": "Rankine, Book of Grimoires, scan p. 160",
+"t": "Image of Venus (item 202.4)"
+},
+{
+"k": "sol-0063-image-of-venus-item-202-6",
+"form": "an engraved talisman",
+"s": "almehe stone; engraved with a seated woman with wings and braided hair tossed behind her head, two children in her lap. Its use: moves easily without pitfalls",
+"src": "Rankine, Book of Grimoires, scan p. 160",
+"t": "Image of Venus (item 202.6)"
+},
+{
+"k": "sol-0063-image-of-venus-item-202-11",
+"form": "an engraved talisman",
+"s": "crystal; engraved with a standing woman with an idol standing before her. Its use: pleasing to women",
+"src": "Rankine, Book of Grimoires, scan p. 161",
+"t": "Image of Venus (item 202.11)"
+},
+{
+"k": "sol-0063-image-of-mercury-item-203-1",
+"form": "an engraved talisman",
+"s": "emerald; engraved with a baron seated in a chair with a rooster's head above him and eagle's feet, fire at his left, signs at his feet. Its use: a prisoner who carries it is freed from bonds",
+"src": "Rankine, Book of Grimoires, scan p. 161-162",
+"t": "Image of Mercury (item 203.1)"
+},
+{
+"k": "sol-0063-image-of-mercury-item-203-4",
+"form": "an engraved talisman",
+"s": "emerald; engraved with a lion and a lion's head, with 'a' above its head and 'b' below. Its use: delivered of illnesses, feared, spoken well of",
+"src": "Rankine, Book of Grimoires, scan p. 162",
+"t": "Image of Mercury (item 203.4)"
+},
+{
+"k": "sol-0063-image-of-mercury-item-203-5",
+"form": "an engraved talisman",
+"s": "emerald; engraved with a scorpion. Its use: a pregnant woman carrying it gives birth easily and safely",
+"src": "Rankine, Book of Grimoires, scan p. 162",
+"t": "Image of Mercury (item 203.5)"
+},
+{
+"k": "sol-0063-image-of-mercury-item-203-6",
+"form": "an engraved talisman",
+"s": "marble stone; engraved with the hand of a man holding a set of scales; sealed in dirt or another substance and given to the sick. Its use: a sick person is healed immediately, whatever the disease",
+"src": "Rankine, Book of Grimoires, scan p. 162",
+"t": "Image of Mercury (item 203.6)"
+}
+]

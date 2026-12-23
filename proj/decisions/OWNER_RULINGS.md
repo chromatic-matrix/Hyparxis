@@ -1,4 +1,8 @@
 
+## 22 December 2026 (late evening): objects, temple, performing rites, hypersigils
+
+He asks for source-based prompts for "planetary pentacles, sigils, reduction statement sigils for absolutely everything", "seals, psalm amulets, talismans, amulets, magick objects, magick images", all "ceremonial magick tools, implements, materials", "building my sacred ceremonial temple a temple space and everything inside", "perform rituals and ceremonial magick visually in the app with all of the actual tools", and "the most advanced most extensive most detailed hypersigils ever created". Method kept: Flow paints the object with an empty face; the exact seal is engraved by rule.
+
 ## 22 December 2026 (evening): art of the beings and of what is seen in the rites
 
 He wants "way more occult, symbolism, ceremonial and planetary magick, hermetic qabalah" art, "actual depictions of the real archangels, angels, shem angels, goetic daemons, other daemons, other angels, other spirits, other gods, other goddesses", and "all the images ... that I would be visualizing when I actually do rituals, evocations, invocations". This replaces the earlier commission choice of painting the 72 angels and Olympic spirits as empty places without a figure. Done as tools/flow/gen_vision.py (vision commission, 645 pictures and 28 films). Where no old book describes a being, the app says "imagined".

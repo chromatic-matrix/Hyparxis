@@ -66,7 +66,9 @@ object GodForm {
         HallForm("Aramouth", "North, Stolistes", "Aura-Mo-Ooth"), HallForm("Anubis of the East", "Inner door, Kerux", "Ano-Oobist Empe-Eeb-Te", "Anpu"), HallForm("Anubis of the West", "Outside the temple, Sentinel", "Ano-Oobi Em-Pemen-Te", "Anpu"),
         HallForm("Harpocrates", "Between the Hegemon and the Evil Triad", "Hoor-Po-Krattist"))
     /** The picture for a chosen name: a painted god of that name, or the Neter behind a Coptic name of the hall. */
-    fun picture(gods: List<PaintedPicture>, name: String): PaintedPicture? = gods.firstOrNull { it.name == name } ?: HALL.firstOrNull { it.coptic == name && it.neter.isNotEmpty() }?.let { h -> gods.firstOrNull { it.name == h.neter } }
+    fun picture(gods: List<PaintedPicture>, name: String, ix: PaintedIndex? = null): PaintedPicture? = gods.firstOrNull { it.name == name } ?: HALL_FILE[name]?.let { FlowArt.find(ix, "vis__hall-$it") } ?: HALL.firstOrNull { it.coptic == name && it.neter.isNotEmpty() }?.let { h -> gods.firstOrNull { it.name == h.neter } }
+    /** The vision commission's picture of each hall form, exactly in Regardie's colours, by Coptic name. */
+    val HALL_FILE = mapOf("Ahathoor" to "hathor", "Thmaa-ett" to "hegemon", "Hoor" to "hierus", "Eeisest" to "praemonstrator", "Neuphthusest" to "imperator", "Tho-oth" to "cancellarius", "Thaum-Aesch-Nia-eet" to "dadouchos", "Aura-Mo-Ooth" to "stolistes", "Ano-Oobist Empe-Eeb-Te" to "kerux", "Ano-Oobi Em-Pemen-Te" to "sentinel", "Hoor-Po-Krattist" to "harparkrat")
 
     /** Pictures the app holds for the form, by index key and name; the first group Egyptian, the second Greek. */
     fun gods(ix: PaintedIndex?): List<PaintedPicture> = ix?.pictures?.values?.filter { it.set in setOf("neteru", "orphic") && it.name.isNotBlank() && it.name !in setOf("Fates", "Muses") && !it.key.startsWith("up__") }?.sortedWith(compareBy({ it.set }, { it.name })) ?: emptyList()
@@ -96,7 +98,7 @@ fun GodFormScreen(back: () -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
     DisposableEffect(at >= 0) { val win = (view.context as? android.app.Activity)?.window; if (at >= 0) win?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); onDispose { win?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } }
     if (at < 0) { GfChoose(gods, way, { way = it }, name, { name = it }, back) { at = 0 }; return }
-    val pic = GodForm.picture(gods, name); val st = w.stages[at]
+    val pic = GodForm.picture(gods, name, paintedIndex()); val st = w.stages[at]
     androidx.activity.compose.BackHandler { if (GodForm.mayGoBack(w, at, entered)) at-- else if (entered) at = w.stages.indexOfFirst { it.id == "leave" } else at = -1 }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TopBar(st.title, "$name · step ${at + 1} of ${w.stages.size}", Gold) { if (entered) at = w.stages.indexOfFirst { it.id == "leave" } else back() }
