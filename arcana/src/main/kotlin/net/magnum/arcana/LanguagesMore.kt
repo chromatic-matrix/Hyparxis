@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable

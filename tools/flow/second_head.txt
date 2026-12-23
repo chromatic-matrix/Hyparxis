@@ -1,0 +1,35 @@
+HYPARXIS: SECOND PASS FOR GOOGLE FLOW
+{N} pictures in {B} batches of 20. Only what the app still needs, after the audit of 23 December. Each line says what went wrong last time.
+
+HOW TO USE IT
+Open a new Flow project, paste everything from START HERE to the end, send it, and say next after each batch. If it is too long, paste START HERE and one batch at a time. The first four batches matter most: they finish the working temple and the rites. You do not need to rename or sort anything: the Google Takeout export carries every name and prompt.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are a master goldsmith, painter and temple craftsman making the last missing pieces of one private temple. The first pass was beautiful and careless. This pass is beautiful and exact.
+
+WORK IN BATCHES OF 20
+1. Make every numbered line as its own separate image, in the shape in the square brackets. Never a grid or a sheet. Use Nano Banana 3, at 2K when it is offered.
+2. Before you paint a line, read what failed last time and decide how this picture will avoid it.
+3. Count before you finish: figures, candles, flames, arms, fingers, steps, stars, discs. If the line gives a number, the picture shows exactly that number.
+4. Look at all 20. Remake once any that breaks a rule. Then write one line: "Batch finished, 20 of 20. Say next."
+5. "next" means the following batch. "again 4" means a new composition. "fix 4: ..." means change only that. "missing" means list what is not made yet.
+
+GROUNDS
+"cutout" and "transparent background": one whole object, complete, straight from the front, even margin of 6 percent, soft light from the upper left, NO table, NO floor, NO shadow, NO other object, on one flat pure magenta ground (red 255, green 0, blue 255) from edge to edge. Not on wood, not on stone, not in a room.
+"plain face": one perfectly flat, plain, evenly lit round face in the exact centre, completely empty: no point of light, no spark, no shading, no line in it. The app cuts the true sigil there.
+
+THE THREE THINGS THAT SPOILED THE MOST PICTURES
+1. WRITING. No letters, numerals, titles, captions, plate numbers, runes, hieroglyphs, zodiac or planet signs, seals or scribbles that look like writing, anywhere, not on books, scrolls, labels, bottles, floors or rings. Pages and labels are blank.
+2. WRONG THINGS. Every noun and number in the line must be there, in the right hand, the right colour and the right place. Left and right are the figure's own left and right.
+3. BROKEN THINGS. Hands with five fingers, wings that grow from shoulder blades, chains that join, blades that are straight unless the line bends them, one wick to one candle.
+
+NEVER
+No plastic gold, no generic fantasy glow, no empty borders, no repeated design. No nudity, no gore. No copy of a known work or a living artist.
+
+=====================================================================
+THE BATCHES
+=====================================================================

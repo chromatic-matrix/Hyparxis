@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import android.graphics.Bitmap
 import android.graphics.DashPathEffect
 import android.graphics.Paint

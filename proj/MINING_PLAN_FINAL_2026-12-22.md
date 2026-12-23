@@ -88,7 +88,7 @@ The owner accepted the 27 earlier suggestions on 22 December. These four wait fo
 
 Left after this round: 219 books to read in full, about 44,700 pages; 201 in parts, about 36,500 pages.
 
-## Fifth round, 23 December: six books, 733 pages (in version 1.18)
+## Fifth round, 23 December: six books, 933 pages (in version 1.18)
 
 | Book | Pages | Suggestion | Best thing | Main weakness |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Left after this round: 219 books to read in full, about 44,700 pages; 201 in par
 | Ars Speculum | 62 | use parts | the rite of seeing (24-25); mirror rite (29-32) | pentagram chart on p. 56 has swapped headings: do not use |
 | Invocating by Magic Crystals and Mirrors (Hockley) | 74 | use all of Hockley's own instructions | exact call, exorcism and discharge (26-28) | small; the 1859 sitting is background |
 
-Left after this round: 214 books to read in full and 201 in parts (Summoning Spirits came from the Later list), about 80,600 pages in all.
+Left after this round: 214 books to read in full and 201 in parts (Summoning Spirits came from the Later list), about 80,500 pages in all.
 
 ## Next books
 

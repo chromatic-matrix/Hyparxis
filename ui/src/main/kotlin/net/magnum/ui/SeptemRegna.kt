@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
+import net.magnum.ui.FilterChip
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -96,7 +96,7 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Septem Regna", "The seven planetary realms, from your sources", accent, onBack) }
         item { LazyRow(contentPadding = PaddingValues(horizontal = 12.dp)) { items(CHALDEAN) { p -> FilterChip(p == planet, { planet = p }, { Text((GLYPH[p] ?: "") + " " + p) }, Modifier.padding(end = 4.dp)) } } }
-        item { Box(Modifier.fillMaxWidth().height(372.dp).background(Brush.radialGradient(listOf(pc.copy(alpha = 0.35f), Lapis, Obsidian))).damask(metal, 0.09f)
+        item { Box(Modifier.fillMaxWidth().padding(horizontal = 6.dp).height(412.dp).leatherPlate(pc, planet.hashCode())
             .semantics { contentDescription = "The realm of $planet: its medallion in ${planetMetalName(planet)} within a serpent ring" }, contentAlignment = Alignment.Center) {
             val cal = rememberCalligraphy(); val th = remember(planet) { cal.theban(Color.White) }
             val ring = rememberRingDragon(planet)
@@ -105,7 +105,7 @@ fun SeptemRegnaScreen(core: CoreDb, accent: Color, start: String = "Sun", onBack
             MicrographiaStar(planet, 228.dp)
         } }
         item { Column(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(planet, color = Ink, fontSize = 28.sp, fontFamily = TitleFont)
+            PlateTitle(planet, pc)
             Text("${HEBREW_PLANET[planet] ?: ""} · ${planetMetalName(planet)} · day of ${dayOf(planet)} · square of ${Instrument.ORDER[planet] ?: ""}", color = Soft, fontSize = 13.sp, textAlign = TextAlign.Center)
             InscriptionBand(planet, Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
             Text((if (rememberRingDragon(planet) != null) "The dragon round it wears the metal, stones and creatures of $planet. " else "The dragon round it bears $planet's glyph and its Latin name, ${Draco.LATIN[planet]}, in Theban letters along its back. ") +

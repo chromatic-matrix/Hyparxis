@@ -572,25 +572,25 @@ fun ArtSkinSettings(onChanged: () -> Unit) {
     if (ArtSkin.readerPlates().isNotEmpty()) {
         Text("Reader frame", Modifier.padding(top = 6.dp), fontSize = 13.sp)
         androidx.compose.foundation.layout.FlowRow {
-            androidx.compose.material3.FilterChip(ArtSkin.readerPlate == "auto", { ArtSkin.setReaderPlate(ctx, "auto"); onChanged() }, { Text("Auto") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
-            ArtSkin.readerPlates().forEach { p -> androidx.compose.material3.FilterChip(ArtSkin.readerPlate == p.key, { ArtSkin.setReaderPlate(ctx, p.key); onChanged() },
+            net.magnum.ui.FilterChip(ArtSkin.readerPlate == "auto", { ArtSkin.setReaderPlate(ctx, "auto"); onChanged() }, { Text("Auto") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
+            ArtSkin.readerPlates().forEach { p -> net.magnum.ui.FilterChip(ArtSkin.readerPlate == p.key, { ArtSkin.setReaderPlate(ctx, p.key); onChanged() },
                 { Text(p.credit.title.removeSuffix(" plate")) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) } }
         Text("The painted plate psalms and hymns are laid in at Rich and Maximal; Auto uses each reader's own.", fontSize = 12.sp, color = Dim)
     }
     Text("Frames", Modifier.padding(top = 6.dp), fontSize = 13.sp)
     androidx.compose.foundation.layout.FlowRow { ArtSkin.FRAME_MODES.forEach { (k, l) ->
-        androidx.compose.material3.FilterChip(ArtSkin.frames == k, { ArtSkin.setFrames(ctx, k); onChanged() }, { Text(l) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) } }
+        net.magnum.ui.FilterChip(ArtSkin.frames == k, { ArtSkin.setFrames(ctx, k); onChanged() }, { Text(l) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) } }
     Text("Auto: gilded frames at Rich and Maximal density; the drawn corners stay at Minimal and Classic.", fontSize = 12.sp, color = Dim)
     Text("Backdrop", Modifier.padding(top = 6.dp), fontSize = 13.sp)
     ArtSkin.AREAS.forEach { (area, label) -> val cur = ArtSkin.backdropSetting(area)
         androidx.compose.foundation.layout.FlowRow(verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center) {
             Text(label, Modifier.padding(top = 12.dp, end = 6.dp), fontSize = 12.sp, color = Soft)
-            androidx.compose.material3.FilterChip(cur == "auto", { ArtSkin.setBackdrop(ctx, area, "auto"); onChanged() }, { Text("Auto") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
-            androidx.compose.material3.FilterChip(cur == "stars", { ArtSkin.setBackdrop(ctx, area, "stars"); onChanged() }, { Text("Stars") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
+            net.magnum.ui.FilterChip(cur == "auto", { ArtSkin.setBackdrop(ctx, area, "auto"); onChanged() }, { Text("Auto") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
+            net.magnum.ui.FilterChip(cur == "stars", { ArtSkin.setBackdrop(ctx, area, "stars"); onChanged() }, { Text("Stars") }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn)
             // the museum backdrops cut for this tab (Auto prefers the painted one where there is one)
             listOf(area to "Museum", area + "2" to "Museum II").filter { ArtSkin.manifest?.backdrops?.containsKey(it.first) == true }.forEach { (k, l) ->
-                androidx.compose.material3.FilterChip(cur == k, { ArtSkin.setBackdrop(ctx, area, k); onChanged() }, { Text(l) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) }
-            if (cur != "auto" && cur != "stars" && ArtSkin.manifest?.backdrops?.containsKey(cur) != true) androidx.compose.material3.FilterChip(true, { }, { Text(ArtSkin.manifest?.works?.get(cur)?.credit?.title?.take(28) ?: cur) }, Modifier.padding(2.dp))
+                net.magnum.ui.FilterChip(cur == k, { ArtSkin.setBackdrop(ctx, area, k); onChanged() }, { Text(l) }, Modifier.padding(2.dp), enabled = ArtSkin.switchedOn) }
+            if (cur != "auto" && cur != "stars" && ArtSkin.manifest?.backdrops?.containsKey(cur) != true) net.magnum.ui.FilterChip(true, { }, { Text(ArtSkin.manifest?.works?.get(cur)?.credit?.title?.take(28) ?: cur) }, Modifier.padding(2.dp))
         } }
     Text("To use any work as a tab's backdrop, open it in Workshop → Sacred art gallery and choose \"Use as backdrop for…\".", fontSize = 12.sp, color = Dim)
 }

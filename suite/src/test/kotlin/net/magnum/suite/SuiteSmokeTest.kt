@@ -58,7 +58,7 @@ class SuiteSmokeTest {
         run { var k = 0; while (k < 14 && rule.onAllNodes(hasText("Day of", substring = true)).fetchSemanticsNodes().isEmpty()) { k++; runCatching { rule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToIndex(k) }; rule.waitForIdle() } }   // newer cards on Today can push the "now" row below the fold
         rule.onAllNodes(hasText("Day of", substring = true)).onFirst().performClick(); waitFor("Search the books")
         rule.runOnUiThread { SuiteNav.reset() }
-        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Memory palace")
+        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Workshop"); rule.onNode(vScroll).performScrollToNode(hasText("Memory palace", substring = true, ignoreCase = true)); rule.onNode(vScroll).performScrollToIndex(0)
         rule.runOnUiThread { WorkshopState.tool.value = "cube" }; rule.waitForIdle()
         rule.runOnUiThread { WorkshopState.tool.value = null }; waitFor("Counter")
         rule.onNodeWithContentDescription("Archive").performClick(); waitFor("Rooms of the Archive")
@@ -100,7 +100,7 @@ class SuiteSmokeTest {
         assertTrue(j.outcome.contains("rating 4/5") && j.notes.contains("Synthetic intent"))
         assertTrue(net.magnum.core.WebImport.apply(ctx, raw).ledger == 0)                                 // idempotent
         assertTrue(java.io.File(ctx.filesDir, "web_storage_backup.json").exists())
-        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Memory palace")
+        rule.onNodeWithContentDescription("Workshop").performClick(); waitFor("Workshop")
         listOf("habits", "counter", "palace", "findhour", "timeline", "seven", "graph", "herbal", "florilegium", "regna", "portae").forEach { t ->
             rule.runOnUiThread { WorkshopState.tool.value = t }; rule.waitForIdle() }
         rule.runOnUiThread { WorkshopState.tool.value = "habits" }; waitFor("Dawn adoration")

@@ -1,7 +1,7 @@
 package net.magnum.ui
 
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.material3.FilterChip
+import net.magnum.ui.FilterChip
 import androidx.compose.material3.Switch
 import androidx.compose.foundation.horizontalScroll
 import kotlinx.coroutines.launch

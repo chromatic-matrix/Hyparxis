@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import android.view.WindowManager
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -144,12 +145,13 @@ private fun Altar(modifier: Modifier, lit: Boolean, smoke: Boolean, beat: Float,
         drawPath(t, Brush.verticalGradient(listOf(Color(0xFF2A1A10), Color(0xFF120B07)), h * .4f, h * .72f)); drawPath(t, Gold.copy(alpha = .6f), style = Stroke(3f)); drawRect(Color(0xFF0B0705), Offset(0f, h * .72f), Size(w, h * .28f)); if (lit) drawRect(Brush.radialGradient(listOf(Color(0x66FFC46B), Color.Transparent), Offset(w / 2, h * .4f), w * .55f)) }
     Row(Modifier.fillMaxWidth().fillMaxHeight(.72f).padding(horizontal = 16.dp).align(Alignment.TopCenter), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.Bottom) {
         Thing("candle", if (lit) "candle-lit" else "candle-unlit", "candle", 84.dp, wanted == "candle", beat, flame = lit, onUse = use); Thing("censer", if (smoke) "censer-lit" else "censer-cold", "censer", 78.dp, wanted == "censer", beat, smoke = smoke, onUse = use)
+        if (wanted?.startsWith("weapon-") == true) Thing(wanted, when (wanted.substringAfter('-')) { "Fire" -> "wand-fire"; "Air" -> "wand-almond"; "Water" -> "cup-empty"; else -> "pentacle-earth" }, "chalice", 88.dp, true, beat, onUse = use)
         if (wanted == "sigil") Thing("sigil", "black-silk", "talisman_disc", 84.dp, true, beat, onUse = use)
         Thing("bell", "bell", "bell", 70.dp, wanted == "bell", beat, onUse = use); Thing("candle", if (lit) "candle-lit" else "candle-unlit", "candle", 84.dp, wanted == "candle", beat, flame = lit, onUse = use) } } }
 
 @Composable
 private fun Thing(thing: String, flow: String, piece: String, size: Dp, wanted: Boolean, beat: Float, flame: Boolean = false, smoke: Boolean = false, onUse: (String) -> Unit) {
-    val p = FlowArt.find(paintedIndex(), "tool__play-$flow"); val img by rememberArtImage(p?.path ?: "pieces/$piece.webp", 256, 256)
+    val p = FlowArt.find(paintedIndex(), "tool__play-$flow") ?: when (flow) { "candle-lit" -> FlowArt.find(paintedIndex(), "tool__play-candle-unlit"); "censer-lit" -> FlowArt.find(paintedIndex(), "tool__play-censer-cold"); else -> null }; val img by rememberArtImage(p?.path ?: "pieces/$piece.webp", 256, 256)
     Box(Modifier.size(size).clip(RoundedCornerShape(12.dp)).clickable { onUse(thing) }.semantics { contentDescription = thing }, contentAlignment = Alignment.Center) {
         if (wanted) Canvas(Modifier.fillMaxSize()) { drawCircle(Brush.radialGradient(listOf(Gold.copy(alpha = .55f), Color.Transparent)), this.size.minDimension * (.46f + .06f * sin(beat * 6.283f))) }
         img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit, colorFilter = if ((thing == "candle" && !flame && p == null)) ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(.25f) }) else null) } ?: Text(thing, color = Gold, fontSize = 13.sp)

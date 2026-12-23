@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -148,6 +149,7 @@ private fun ReadingTable(s: Spreads.Spread, names: List<String>, store: Spreads.
                     Text("${i + 1}. ${p.label}: ${c.card}${if (c.reversed) " (reversed)" else ""}", fontSize = 14.sp)
                     if (p.meaning.isNotBlank()) Text(p.meaning, fontSize = 12.sp, color = Dim) } }
             item { GlanceSection(cards) }
+            if (deck == null) item { ReadFromBooks { ReaderRequest(question, notes, label, s.name, method!!.label + if (receipt.isNotBlank()) " · $receipt" else "", cards.mapIndexed { i, c -> ReaderCard(toWaite(c.card), c.reversed, s.positions[i].label, s.positions[i].meaning, c.card) }) } }
             item { Column(Modifier.padding(16.dp)) {
                 Text(method!!.label + if (receipt.isNotBlank()) " · $receipt" else "", fontSize = 12.sp, color = Dim)
                 OutlinedTextField(notes, { notes = it }, Modifier.fillMaxWidth().padding(top = 8.dp), label = { Text("Your notes") }, minLines = 3)

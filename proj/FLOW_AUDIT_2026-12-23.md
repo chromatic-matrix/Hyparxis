@@ -1,0 +1,668 @@
+# Audit of the full Flow export, 23 December 2026
+
+Source: Google Takeout of Flow, 2.63 GB: 2,601 media files with 2,601 records (the "5,000 files"). Every record carries the prompt and title, so each picture was matched to its job exactly.
+
+| Group | Files | Result |
+|---|---|---|
+| Pictures made from the prompt lists | 1,232 | judged one by one at full size against the job text: 636 taken, the rest refused or held (below) |
+| Upgrades of the 78 tarot cards | 471 | the best of about six for each card: 72 cards have a new first picture, 6 keep the installed one; 230 pictures in the deck, old ones kept as versions |
+| Upgrades of other paintings, charts and app screens | 286 | 5 old emblems taken; repaints of a living painter's work and text sheets with altered script not used; the remade app screens became the design of 1.19 |
+| Pictures of the owner | 5 | not opened by the judges, not used, private |
+| Films | 45 | 43 taken, 2 refused (Auriel changes size, the chariot wheel carries false letters); 9 loops made seamless |
+| Uploads (sources) | 563 | not used |
+
+Rules for taking a picture: right count, right attributes, right colours, no invented writing, sound anatomy, clean ground, no repeats, score 8 or 9 of 10. A 7 was taken only where the app needs a working part (altar tools, letters, rings, frames, complete hypersigil sets).
+
+Second look by eye on 7 of 18 sheets of the pictures that passed: five more removed. 12 seeds and mirror pictures were repaired (point of light painted out, picture mirrored so that hands and sleeves agree with the text).
+
+Complete hypersigils (five plates): courage, health, land, love, release, sight, wealth, will.
+
+## Refused or held, with the reason
+
+- a blue robe of mercy.: 4, rows of false runes along every hem and sleeve; loose white hands float on the chest
+- a gold and lapis ankh.: 6, false hieroglyphs engraved all over the gold loop and sides; otherwise beautiful gold and lapis work
+- door__archive: 7, Whole carved door, different style from 7; the silk hangs unclearly between two drawers and the ground is bare earth
+- door__cosmos: 9, Whole free-standing door on white, coffered dome, stars in the slot, winding stair; easy to cut out
+- door__grimoire: 7, Good, but nearly the same picture as 12, which has the better arch and depth
+- door__today: 7, Different, Indian-style stone version, whole and cut-out ready; sun and pool are flatter than in 13
+- door__workshop: 7, Good, but weaker twin of 16: window is dull and the bench legs are unclear
+- dragon__alchemy-wingless: 5, The dragons do not bite each other's tails, they touch tongues; the gold dragon's tail ends in a clawed hand
+- dragon__azure: 6, The Azure Dragon is black-violet, not blue-green, and the colour is the meaning
+- dragon__colchis: 6, The golden fleece is a fringed knitted shawl, not a ram's fleece; tapestry hangs at a slant and is cut at the right
+- dragon__fafnir: 6, Otherwise near 9: the ring beside the fallen cup (about x150-200, y865-895) carries clear letter-like signs; a small retouch would save it
+- dragon__guardian: 7, Green dragon round a tower of closed books, one eye open, roots below; spines are blank but for one tiny curl on the red one. Paper margin
+- dragon__jormungandr: 7, World serpent biting its tail round sea and tiny land, seen through the doorway; ring partly hidden by the frame, dark lower half free for text
+- dragon__ladon: 6, The serpent has two tail ends (upper left and bottom), and the apples are orange and ivory stone, not gold
+- dragon__michael: 6, Fake letters in the gold border (clear at x685-715, y980-1080) and letter-like signs in the halo at the left; the painting itself is excellent
+- dragon__mushussu: 5, Fake letters in the yellow tile bands at the left and right wall foot
+- dragon__naga: 7, Fan of cobra hoods over a dawn sea, garnet with endless corridor; the coil at the left ends like a stump
+- dragon__nidhogg: 7, Nidhogg biting the ash root in cold mist, strong diagonal, body reads correctly; glowing mushrooms are a little stock fantasy
+- dragon__quetzalcoatl: 6, Otherwise near 9: 18 moon pearls counted, the job says twelve
+- dragon__realm-mars: 7, Half-molten war dragon, thistles, wolf and hawk; right wing cut by the edge and the cranes look modern. Pale gorge at the left could hold little text
+- dragon__realm-moon: 6, Otherwise near 9: 15 moon pearls instead of twelve, and a line of letter-like scribble in the water (about x545-605, y955-965)
+- dragon__realm-saturn: 7, Mourning dragon on the leaning black tower, ravens, ash and ember glow, limbs and wings right; a little generic, and the ringed planet is too literal. Quiet sky at the to
+- dragon__realm-sun: 5, Wrong limbs: at least six clawed feet round the ring body (left, lower left, two lower right, right, top)
+- dragon__tiamat: 7, Tiamat rising out of the sea as waves, strong frontal mosaic; the small repeated picture at the bottom looks pasted in
+- genius__02-jeliel: 7, Quiet vaulted hall with two braziers and blank books; sound but the gift is only hinted at
+- genius__03-sitael: 7, World still being built among cliffs with great armillary; the big ring has tiny sign-like ornament, not readable
+- genius__04-elemiah: 6, Generic computer-made heaven gate in clouds, plastic gold, an orange light smear that comes from nowhere
+- genius__08-kahetel: 7, Gilded harvest table under an arch, clear blessing; heavy gold all over
+- genius__13-jezalel: 5, Writing-like ring on the banner at right and a painter's signature scribble at the lower right corner
+- genius__14-mebahel: 7, High open portico with streamers and wide sky: liberty; a little like game art, but clean
+- hall__archive-day: 7, Beautiful side view with inlaid floor; text area very dark, but bright arch stone reaches down to 35 percent of the height
+- hall__archive-day: 6, White light shaft and pale floor fill the text area
+- hall__archive-day: 6, Night picture with a candle, not daylight; repeat of 90 with the light changed
+- hall__cosmos-day: 6, The dome slot is broken by a second ring and a flat panel that make no sense; coffers are bright behind text; 95 is better
+- hall__cosmos-day: 5, No stars, a bright white wall fills the text area, stairs hang inside the slot
+- hall__cosmos-day: 6, Night picture for a day job, and the slot shows a stairwell wall instead of open sky
+- hall__grimoire-day: 7, Calmer middle, but the lectern stands right in the centre of the text area and hides half the book
+- hall__grimoire-day: 6, White wall and bright windows fill the text area
+- hall__grimoire-day: 6, Night relight of 102 for a day job, lectern and candle in the middle of the text area
+- hall__grimoire-night: 7, Darker variant, whole carpet and lectern clear; close to 104 in idea
+- hall__today-day: 6, Flat grey veil over the court looks like a fault, Chinese roof does not fit, sun sits in the text area
+- hall__today-day: 6, White sky and bright court fill the text area, top fifth is empty black
+- hall__today-day: 6, Night picture for a day job; the lamp sits in the text area
+- hall__today-night: 6, Bright low sun stands inside the text area, the little flame on the floor is a shapeless lump
+- hall__workshop-day: 6, Bright window and pale wall fill the text area
+- hall__workshop-day: 6, Night relight of 114 for a day job; pale wall and candle in the text area
+- hall__workshop-night: 6, The window melts into the wall without a sill, a visible fault at y 330-420
+- hekate__agriope: 5, A bearded man; the epithet belongs to Hekate, a goddess, so the being is wrong
+- hekate__aurobore: 7, Quiet graveyard, one lamp, waiting veiled figure; the second stone has faint weathered letter-like marks, not readable
+- hekate__kratais: 5, Letter-like writing round every door panel; she pushes a falling door slab with two hands, not one
+- hekate__nictopolis-chthonie: 6, The walker is a short-haired man in a toga, not the goddess Nightwalker
+- hekate__phosphoros: 7, Two torches raised before dawn, hands right; face and finish close to book-cover fantasy
+- hekate__skylakitin: 7, Pack of black dogs well drawn ahead of torchlight; the torches are carried by men, she herself is not seen
+- hekate__soteira: 6, The torch-bearer is a young modern-looking man, not the goddess Soteira
+- hekate__thea-deinos: 7, Gate with something immense behind it, truly frightening; the giant reads as a male statue
+- hekate__zootrophos: 6, Otherwise near 9: the spotted beast at the lower left (x80-290, y855-1040) is broken, a fawn body with a bird-like head stuck on
+- hour__jupiter-day: 6, Modern wooden deck with garden chairs and steel cables, no oaks; white glare in the text band
+- hour__jupiter-day: 5, Night picture for a day job, same modern deck and chairs
+- hour__mars-day: 6, Sundial carries false, broken numerals; dusk instead of furnace light, fire bowl fills the text band
+- hour__mars-day: 6, Night picture for a day job; fire bowl and lamp stand in the way of text
+- hour__mercury-day: 7, Market bridge with many flags at noon, brass dial, plain dark parapet for text; tiny marks on the brass rings are blurred, not readable
+- hour__mercury-day: 6, No market, no flags, sunset instead of windy noon
+- hour__mercury-day: 6, No market, no flags, and a night picture for a day job
+- hour__moon-day: 6, No causeway and no white island, only a dark cove
+- hour__moon-day: 6, Night picture for a day job, no causeway, no island
+- hour__saturn-day: 6, Good mood, but tree, bright sky and gate fill the text band; weaker than 154
+- hour__saturn-day: 6, Night relight of 155 for a day job
+- hour__sun-day: 6, Rough path, no court; lens flare spots and bright sun in the text band
+- hour__sun-day: 6, Night relight of 159 for a day job
+- hour__venus-day: 6, Walled rose garden, no sea and no orchard; busy and bright in the text band
+- hour__venus-day: 6, Night relight of 163 for a day job, no sea
+- house__house-11: 7, Friends with lanterns at the long table, faces and hands right; retouch a tiny signature-like squiggle at about x430-465, y700-710
+- house__house-4: 6, The hearth fire burns inside the open doorway, so the house looks on fire; no hearth or chimney place is seen. Roots and house are otherwise good
+- hymn__orphic-17-poseidon: 7, Poseidon with trident and sea-horses, hands right; close to fantasy-poster style
+- hymn__orphic-18-plouton: 7, Plouton enthroned underground with the keys, real light and hands; the crown looks a little like thorns, which may confuse
+- hymn__orphic-20-zeus: 6, Nearly the same picture as 183 (same pose, same bolt), and smoother, more generic fantasy finish
+- hymn__orphic-24-nereids: 6, Letter-like scribbles in the waves at about x445-545, y835-895, and the middle nymph's face is broken
+- hymn__orphic-6-protogonos: 7, Golden-winged Protogonos rising from the egg with the serpent, all nouns there; fantasy-poster gloss, spirals on the shell are ornament
+- hyper__alchemy-1-seed: 1, six rings of fake handwriting and signs
+- hyper__alchemy-2-root: 2, ring full of fake writing and signs
+- hyper__alchemy-5-whole: 1, text blocks, signs and labels everywhere
+- hyper__ancestors-1-seed: 4, titles and columns of fake signs in the frame, stained disc
+- hyper__ancestors-3-field: 7, roots become hands and lift the child through the labyrinth; one tiny mark like two letters in the rim at x 513 y 983 must be painted out; disc flat
+- hyper__ancestors-4-crown: 7, roots become hands, child of light, city of arches, ravens and tortoises; centred square crop takes away the two title plates and part of the corner animals; ravens are o
+- hyper__angel-1-seed: 5, no lamp and no room, lion faces melted, cocks grown into flames
+- hyper__angel-1-seed: 2, ring of fake writing and signs
+- hyper__angel-2-root: 5, lion with two heads in the upper left medal, half lions cut off at both sides
+- hyper__angel-2-root: 3, written scrolls and fake signs in the corners
+- hyper__angel-3-field: 5, tiny figures turn to scribble at 100 percent, a bird is only a line; 213 is better
+- hyper__angel-4-crown: 5, wrong creatures: lions with cock heads, a lion-horse at lower left; two giant faces instead of one
+- hyper__angel-5-whole: 3, large title beside the ring, fake signs inside
+- hyper__art-1-seed: 5, bird with two heads at upper left of the disc, another without a head; star on the disc rim
+- hyper__art-1-seed: 5, point of light in the centre of the disc; ground around the cloth is white
+- hyper__art-2-root: 5, swan with two necks and two heads at lower right
+- hyper__art-2-root: 5, wing that grows out of a beetle at lower left; captions
+- hyper__art-3-field: 7, good, but second to 222, with captions
+- hyper__art-4-crown: 6, captions, some birds dissolve at the lower left; 224 is better
+- hyper__art-5-whole: 6, captions on the level of the ring top; birds joined at the wings; 226 is better
+- hyper__business-1-seed: 3, written ribbons in the corners and signs in a ring
+- hyper__business-2-root: 5, ibis neck on a fox body at upper right, fox with a second snout at lower left
+- hyper__business-2-root: 3, title inside the picture, columns of roman numerals
+- hyper__business-3-field: 6, caption stands in the upper left corner beside the ring, a straight crop cannot remove it; as a round cutout it would be an 8
+- hyper__business-3-field: 4, title ribbons lie across the ring
+- hyper__business-4-crown: 7, market city of lamps and domes, crowds, foxes and ibises; no writing; some small birds are confused; disc plain with a soft sheen
+- hyper__business-4-crown: 4, title ribbons, shields and coins with fake signs
+- hyper__business-5-whole: 7, cathedral, stall, roots and the ring of lamps and buyers; no writing; small animals in the narrow ring are soft; disc small and flat
+- hyper__business-5-whole: 1, writing everywhere
+- hyper__completion-1-seed: 3, point of light in the disc, signs in the rings and corners
+- hyper__completion-3-field: 4, title ribbons on the picture, fake signs in the corners
+- hyper__completion-4-crown: 3, ring of fake signs
+- hyper__completion-5-whole: 4, labels written inside: the seed, root below
+- hyper__courage-1-seed: 1, rings of fake writing
+- hyper__courage-2-root: 5, captions break the outer ring top and bottom
+- hyper__courage-3-field: 4, captions, numbers and signs on a scale round the ring
+- hyper__courage-4-crown: 3, rune ring in the lower half, titles curved round the ring
+- hyper__courage-5-whole: 5, titles written into the pale ring band; otherwise strong
+- hyper__dream-1-seed: 5, only a crescent on black, no plate and no disc for the sigil
+- hyper__dream-2-root: 5, mist spiral fills the whole face, no empty centre
+- hyper__dream-3-field: 4, smoke over a stock star chart, off balance, no empty centre
+- hyper__dream-4-crown: 5, filigree plate, not a crown, centre is full of ornament
+- hyper__dream-5-whole: 5, gem in the centre, no empty disc; common mandala look
+- hyper__dreams-1-seed: 5, title written into the ring
+- hyper__dreams-2-root: 7, the sleeper sits up out of the sleeper, among roots, heron, hares, poppies, pearls; box removes the captions; disc empty but with a strong diagonal shine, not evenly lit
+- hyper__dreams-3-field: 4, writing inside the labyrinth and on the margins, streaked disc
+- hyper__dreams-4-crown: 7, dream city with sleepers rising out of sleepers, herons, hares; tight box drops both captions and the dark outer band; disc plain with a soft sheen
+- hyper__dreams-5-whole: 2, two rings of fake signs, titles
+- hyper__earth-1-seed: 6, three-line titles in both upper corners beside the ring, a straight crop cannot remove them; disc streaked copper; as a round cutout it would be an 8
+- hyper__earth-2-root: 5, the glowing footprint has about nine toes; captions
+- hyper__earth-4-crown: 4, title ribbons on the ring and small fake signs in a ring
+- hyper__earth-5-whole: 1, rings full of fake writing and signs
+- hyper__health-1-seed: 3, handwriting and signs in the margin, light in the disc
+- hyper__health-2-root: 5, deformed animals in the right half of the rings; captions
+- hyper__health-3-field: 3, title ribbons plus lines of fake handwriting and glyphs in all four corners
+- hyper__health-4-crown: 5, title top and bottom and a four-line text block in the upper left corner beside the ring, a straight crop cannot remove it
+- hyper__health-5-whole: 1, writing even inside the disc
+- hyper__home-1-seed: 3, photo of an ember in a square tray; no dark house, no rings, no disc
+- hyper__home-2-root: 3, photo of a square root frame on wood, no rings, no disc
+- hyper__home-2-root: 5, titles, and broken animals: swans that turn into weed, a limbless creature with a fish tail at left; disc is streaked metal
+- hyper__home-3-field: 3, tilted plate of glowing rings, no labyrinth, no house, no empty disc
+- hyper__home-3-field: 4, four written scrolls inside the corners of the picture
+- hyper__home-4-crown: 4, a gold crown object only, no plate, no disc
+- hyper__home-5-whole: 4, common mandala, centre full of rings, no story of the house
+- hyper__home-5-whole: 3, labels written inside the rings (The Crown, The Story, The Seed, The Root)
+- hyper__justice-1-seed: 4, only a line of light and two needles, no plate, no disc
+- hyper__justice-2-root: 6, well made scales, but they stand in the middle, so there is no empty disc
+- hyper__justice-3-field: 4, neon beams cross in the middle, no empty disc, cheap light look
+- hyper__justice-4-crown: 4, plastic game crown, no plate, no disc
+- hyper__justice-5-whole: 5, fine metal mandala, but the centre is full of lines, no empty disc
+- hyper__land-1-seed: 4, title and fake planet signs in all four corners inside the frame
+- hyper__land-2-root: 7, good, but the same picture idea as 295 and weaker, with captions top and bottom
+- hyper__land-3-field: 4, titles, corner wheels full of fake signs, temple shown twice
+- hyper__land-4-crown: 3, large writing and fake zodiac signs in the rings
+- hyper__land-5-whole: 3, title and fake planet signs in the rings and corners
+- hyper__love-1-seed: 4, title above and below curved on the ring; point of light in the disc
+- hyper__love-2-root: 4, title ribbon lies across the ring
+- hyper__love-3-field: 5, title ribbon over the top of the ring, and green dragons nobody asked for
+- hyper__love-4-crown: 5, disc is a shaded ball, not a flat face; glassy fairy castle look
+- hyper__love-5-whole: 8, rose tree and roots round the disc, two rivers meet in the lake with the garden island; no writing; disc has a faint pearl sheen
+- hyper__luck-1-seed: 3, neon green clover, wrong colours, no wheel, centre filled
+- hyper__luck-1-seed: 4, point of light in the disc, captions, stags melted in the pale ring
+- hyper__luck-2-root: 3, green root lattice, wrong colours for the job, no disc
+- hyper__luck-2-root: 4, title ribbons lie over the ring top and bottom
+- hyper__luck-3-field: 3, tilted black dish with streaks, no story, no disc
+- hyper__luck-3-field: 4, titles set slantwise in the corners close to the ring
+- hyper__luck-4-crown: 4, green game star, wrong colours, small stained brass boss as centre
+- hyper__luck-4-crown: 4, large titles in the upper corners beside the ring; stag heads without bodies melt into the sky
+- hyper__luck-5-whole: 3, green and orange neon mandala, wrong colours, centre filled
+- hyper__luck-5-whole: 2, fake writing and signs in several rings and all over the paper
+- hyper__magick-1-seed: 4, spark and a hair-thin octagon on black, almost nothing to see, spark in the centre
+- hyper__magick-2-root: 5, tilted plate, roots run through the centre
+- hyper__magick-3-field: 4, tilted dish of waves, no centre
+- hyper__magick-4-crown: 4, burning game crown, no plate, no disc
+- hyper__magick-5-whole: 5, even mandala, centre full of lines
+- hyper__mastery-1-seed: 2, fake writing round the disc, title ribbons
+- hyper__mastery-2-root: 5, foxes broken: one has no head, others are bent double and grow into roots
+- hyper__mastery-2-root: 4, title ribbons on the ring and four fake signs in the corners
+- hyper__mastery-3-field: 7, rooms, stairs, open door of light in a garden labyrinth; no writing; disc has a pearl sheen
+- hyper__mastery-3-field: 5, writing on all four sides, birds are blobs; 332 is better
+- hyper__mastery-4-crown: 4, wrong creatures: a fox with an ibis head, a fox with wings
+- hyper__mastery-4-crown: 6, title is curved inside the outer dark ring, a straight crop cannot remove it; otherwise the best crown of mastery
+- hyper__mastery-5-whole: 2, numerals, fake writing and signs in the rings
+- hyper__memory-1-seed: 1, whole margins full of fake handwriting and signs
+- hyper__memory-2-root: 7, good, but second to 340; captions on the level of the ring top; a house upside down
+- hyper__memory-3-field: 4, title and fake signs in the four corner medals
+- hyper__memory-4-crown: 5, endless small niches turn to mush at 100 percent, no crown and no centre of interest; pattern runs out of the frame
+- hyper__memory-4-crown: 2, roman numerals all over the rings, wrong and repeated
+- hyper__memory-5-whole: 4, fox with an ibis head at left, ghost lump in the shelves
+- hyper__memory-5-whole: 3, title on the ring, fake handwriting on both sides
+- hyper__peace-1-seed: 5, orange point in the centre of the disc; dark relief on a white ground
+- hyper__peace-1-seed: 5, point of light in the disc, disc shaded
+- hyper__peace-2-root: 4, title and plate number in the outer ring
+- hyper__peace-3-field: 5, captions in the corners on the level of the ring, crop would cut the ring
+- hyper__peace-4-crown: 5, herons broken in the lower half: one has no head, others are bent wrongly
+- hyper__peace-4-crown: 4, writing in the outer rings
+- hyper__peace-5-whole: 7, storm turns to still rings of water, roots, hares, poppies; no writing; disc empty but brushed metal with a cone of shine, not evenly lit
+- hyper__peace-5-whole: 2, runes and titles in the outer ring
+- hyper__protection-1-seed: 5, point of light in the disc; guardian birds with two heads
+- hyper__protection-1-seed: 3, writing in the rings, light in the disc
+- hyper__protection-2-root: 4, captions in the corners and rune signs in the ring
+- hyper__protection-3-field: 7, four armoured guardians, wings round the circle, old engraving on paper; needs the crop box to remove the captions; different from 362
+- hyper__protection-4-crown: 4, cheap render, bodies with stump legs, shining disc
+- hyper__protection-4-crown: 3, writing in the outer ring
+- hyper__protection-5-whole: 7, wolf and hawk guardians, steel wings close to a dome, fire crown, roots; close to fantasy render; disc plain and dark
+- hyper__protection-5-whole: 3, glowing runes and titles
+- hyper__release-1-seed: 2, fake handwriting and signs in the rings
+- hyper__release-2-root: 7, nearly the same picture as 370, with captions
+- hyper__release-3-field: 6, captions; stained disc; pale tangled bodies; 372 fits better
+- hyper__release-4-crown: 7, good, but the same idea as 374, with writing in the frame
+- hyper__release-5-whole: 2, fake writing in several rings and titles
+- hyper__sight-2-root: 6, caption curved in the outer ring, a straight crop cannot remove it; otherwise 9
+- hyper__sight-3-field: 4, writing in the ring top and bottom
+- hyper__sight-4-crown: 6, captions; lashes of the eye grow from the wrong lid
+- hyper__sight-5-whole: 6, captions on the level of the ring top; 386 is better
+- hyper__time-1-seed: 5, rings with marks that look like letters left and right, ravens tangled, uneven disc
+- hyper__time-1-seed: 4, point of light in the disc, small fake signs in a ring, caption
+- hyper__time-2-root: 9, hourglasses made of roots, four seasons, ravens, tortoises; no writing; disc empty
+- hyper__time-3-field: 2, writing in rings and corners
+- hyper__time-4-crown: 7, gardens of every season round a hall of arches; two tiny white scribbles near x 370 and 650, y 895 must be painted out; disc flat
+- hyper__time-4-crown: 3, THE CROWN written four times in the ring
+- hyper__time-5-whole: 3, writing and signs in the rings
+- hyper__travel-1-seed: 5, needle stands in the centre, no empty disc
+- hyper__travel-2-root: 5, wind lines and horizon cross the face, no empty disc
+- hyper__travel-3-field: 4, tilted wheel, tiny hub, no empty disc
+- hyper__travel-4-crown: 4, winged game tiara, no plate, no disc
+- hyper__travel-5-whole: 5, arrow mandala, bright star in the centre
+- hyper__trust-1-seed: 5, flame drop in the centre of the disc
+- hyper__trust-2-root: 6, a tall tablet, not a round plate; no disc
+- hyper__trust-3-field: 5, wave rosette, centre filled, glassy look
+- hyper__trust-4-crown: 4, floating crown, no plate, no disc
+- hyper__trust-5-whole: 6, the best of this group; the one empty centre is small and shaded like a lens, the lines round it are common mandala
+- hyper__voice-1-seed: 2, melted tuning fork on a dish, no story
+- hyper__voice-1-seed: 2, ring full of fake signs
+- hyper__voice-2-root: 3, wavy metal on a dish, no story, no disc
+- hyper__voice-2-root: 4, wrong creatures: birds with fox bodies; titles
+- hyper__voice-3-field: 3, copper rings only, no story, centre filled
+- hyper__voice-3-field: 7, breath becomes birds, bridges, buildings, the story exactly; crop removes the two corner captions but trims the outer rim; disc flat
+- hyper__voice-4-crown: 3, tilted wire ring, no story, no disc
+- hyper__voice-4-crown: 1, four rings of fake writing
+- hyper__voice-5-whole: 3, copper rosette, no story, centre filled
+- hyper__voice-5-whole: 1, rings of fake writing and signs
+- hyper__wealth-1-seed: 3, writing in the rim, signs in the ring, light in the disc
+- hyper__wealth-2-root: 6, a line of tiny fake letters under the tables at the bottom of the ring; otherwise 8
+- hyper__wealth-3-field: 6, captions, and houses stand over the lower rim of the disc
+- hyper__wealth-4-crown: 5, captions, and a dial with fake signs at lower left
+- hyper__wealth-5-whole: 2, ring full of fake runes
+- hyper__will-1-seed: 1, margins full of fake handwriting, light in the disc
+- hyper__will-2-root: 7, good, but captions beside the top of the ring and second to 430
+- hyper__will-3-field: 7, gold labyrinth on violet, fits the other plates of this subject in colour; small figures turn to mush at 100 percent; disc flat
+- hyper__will-4-crown: 5, plastic gold and jelly stones, no architecture, lower animals melted
+- hyper__will-5-whole: 2, writing in two rings
+- identity__emblem: 7, Good, but a near repeat of 438 and the serpent's head is turned away and hard to read
+- identity__emblem: 5, Serpent is broken: loose tail ends at the top left and at the bottom; base cut by the lower edge, turned from straight on
+- identity__launcher-back: 5, Gouged plaster look with visible block edges and brown stains, not an even field
+- identity__launcher-back: 5, Crumpled relief and visible block edges, not an even field
+- identity__launcher-front: 6, Solid medallion, scarab does not stand out as a silhouette; 74 percent wide, weaker repeat of 444
+- identity__launcher-front: 7, No outer ring and already about 61 percent wide, so it meets the size rule; but body and disc are half gold, half lapis in a patchy way
+- identity__splash: 7, Good, but a far-eastern temple gate with a gap line broken by the door edge; weaker than 448
+- implement__fire-wand: 6, No cone tip, only a long rounded taper; reads as a film wizard's wand, not the fire wand
+- implement__lamp: 6, A loose electric cable runs from the chain into the top of the oil lamp, and the chain is cut by the top edge
+- implement__white-robe: 6, A modern bathrobe with a hanger loop and a flat cloth belt, not a ritual robe with a cord
+- light__amber: 5, Blotchy cloud of light and dark, brightest at the right edge, not one even field with a bright middle
+- light__green-gold: 5, Several green and yellow blobs with near-black corners, not one even field
+- own__studio-15: 1, Not the job at all: a finished tarot card by another artist with his signature and the card name at the foot; job was one tilted orbit round a planet in one ink
+- palace__akashic-library-hall: 7, All five landmarks in right order, superb blue crystal shaft; the white book lies open, the text says closed
+- palace__angelic-archives-hall: 7, Gold mosaic nave, wings, ladder, handbell, candles, round window in order; the jars stand open, not sealed
+- palace__chamber-of-quintessence-hall: 6, Seven metal rods stand in the ring, the job says five
+- palace__egyptian-mysteries-hall: 6, Only three flag masts, not four, and the near columns and gate are full of readable-looking hieroglyphs
+- palace__halls-of-amenti-hall: 6, The bronze lamps are lit (job: a row of twelve unlit) and only about six can be counted
+- palace__infinite-library-hall: 6, The clock has hands and numerals (job: a clock without hands); one single room, no endless hexagons
+- phase__first-quarter: 7, Right-lit half moon over a stepped tower; the dark half is lit a little strongly but the half reads
+- phase__new: 7, Night sea with stars and no moon; the sea glitters a little too brightly
+- phase__waning-gibbous: 5, The moon is a plain full moon, no worn edge at all; wrong phase
+- phase__waxing-gibbous: 6, The moon is full round (the edge is lit all the way), not waxing gibbous; beautiful embroidery but wrong phase
+- planet__jupiter-instrument: 6, Sceptre head has flat white scroll blobs where the metal should be, the amethyst prongs run over the stone, ragged halo on the mottled grey ground
+- planet__mars-garden: 7, Red gorge with watch-fire, thistle clear, broom and nettle quieter; good calm ground for text
+- planet__mars-instrument: 5, Hilt is gold, not iron (wrong metal for Mars); sword floats over the trough and coals glow under water
+- planet__saturn-instrument: 7, Hourglass in leaden frame beside a sickle, jet and bone; whole; mottled grey ground with a thin halo, needs a careful cut
+- planet__sun-beasts: 7, Lion, hawk and bee in real-looking gold embroidery, open eastern court; linen margin can stay or be cut
+- planet__sun-instrument: 7, Burnished gold disc mirror on a stand with topaz and citrine, empty face, whole; mottled grey ground
+- planet__sun-throne: 7, Gold throne with topaz in a marble court at sunrise; right, a little smooth
+- planet__venus-instrument: 7, Woven copper girdle with emerald, rose quartz and turquoise on a shell, whole; mottled grey ground
+- practice__rite-banishing: 7, Clean swept stone floor, exactly four corner lamps, large quiet area for text
+- practice__rite-cleansing: 7, Bath with herbs and jug seen from above, calm dark water for text; faint dark reflection at the lower edge
+- practice__rite-consecration: 7, New blade, water drops, salt and smoke on white cloth, calm above; no censer for the smoke
+- practice__rite-full-moon: 7, Silver table in moonlit garden under a full moon; one small muddled piece of silver in the middle
+- practice__rite-initiation: 6, The rope is still tied in a knot and the blindfold too (asked: lying undone); photo with blurred edges pasted inside a frame looks cheap
+- red ritual slippers.: 7, red velvet slippers with gold thread, whole pair; moons, stars and triangles only, no letters
+- scene__armillary: 6, Saturn stands in the sky twice (left), so the planets are wrong
+- scene__astrotools: 6, Dials were to be without marks: the sundials and quadrants at the right carry scales with garbled tick writing; the table is stone, not brass
+- scene__circle: 6, A hard straight seam runs down the middle of the floor with two different brightnesses; no dome, braziers do not ring a circle
+- scene__counter: 7, Bead string winding through an eye of engraving lines, one bead lit; the string leaves the picture so 108 cannot be counted
+- scene__cube: 7, Crystal cube with burning edges and white point at the heart; only three of six colours differ clearly
+- scene__esoterica: 7, Stair and walls of books in embroidery, blue depth; two spines right have tiny gold squiggles
+- scene__findhour: 7, Sundial whose shadow becomes a river with one small boat, embroidered aurora
+- scene__florilegium: 5, Both open books are covered with clear fake printed text
+- scene__gallery: 7, Lacquer rotunda of paintings round black water, one skylight; painted figures small and soft
+- scene__genii: 6, About 47 lamps, not seventy-two, and the ring is easy to count
+- scene__geolab: 5, Shows a sailor's magnetic compass; the job is the drawing compass with its arcs; dial has scribbled marks
+- scene__glossary: 7, Cabinet of curiosities behind glass with empty brass labels; tiny clock dials
+- scene__goetia: 5, Brass vessel carries a clear band of fake letters round the shoulder and figure signs below
+- scene__habits: 6, About eighteen stepping stones, not thirteen; the row is the subject and can be counted
+- scene__herbal: 7, Apothecary hall grown over by its herbs, green light, glass vessels; a little fantasy-book in manner
+- scene__import: 7, Harbour with a ship unloading glowing chests under an alabaster vault
+- scene__kemet: 7, Lotus-column hall with sunrise bar on the far shrine door; the Gothic windows are foreign to Egypt
+- scene__mylib: 7, Tower study with books, lamp and the whole night sky in mosaic; small line marks on the open book
+- scene__mytalismans: 6, Ten discs float in the ring, not nine; two are the same brass
+- scene__pd: 7, Vaulted night library with ladders and nameless globes, one place prepared; small line marks on the open book
+- scene__practice: 7, Library opened into forest, lamp still lit; the skull is more plain than hidden
+- scene__recite: 7, Empty Gothic stalls with hanging breath; gold scratches on the back panels come near to signs but are only lines
+- scene__regna: 6, Only six thrones can be counted, not seven; two metal rings hang in the air without sense
+- scene__runebuilder: 7, Carver's hall in snow, fire, stacked blank staves, plain standing stone in the door; gold carving a bit heavy
+- scene__scrying: 7, Black mirror on an easel of bone and silver, mist inside, two candles; pale paper margin
+- scene__spellbook: 7, Spellbook opening with herbs, feathers and threads in the air; jewelled pages are a little odd
+- scene__sumerian: 6, The dark foreground figure is a Thai or Cambodian guardian, wrong for Sumer, and the ziggurat top is cut off
+- scene__tables: 7, Wall of countless small drawers, a few open and lit, seen from above
+- scene__talisman: 6, Eight metal arms hold the disc, not seven
+- scene__timeline: 7, Line of moons over a calm sea to the horizon; the nearest three are all nearly full
+- sign__gemini: 6, The two youths are tiny in the picture (the subject is a cathedral bridge) and wear 20th-century clothes; useless for Gemini at card size
+- spirit__01-bael: 7, Cat, toad and man grown together in one body as the text says; the second man in the archway is one too many but reads as his human shape
+- spirit__04-samigina: 7, Small ass and the human shape side by side under red dusk, plain and calm
+- spirit__05-marbas: 7, Great lion and human shape in storm light; the wheel instrument in his hand is not in the text
+- spirit__07-amon: 7, Raven head with dog teeth, wolf hide, serpent tail, flame; mixes both shapes of the text in one
+- spirit__11-gusion: 6, The papers under his hand and at the table edge carry clear lines of fake handwriting
+- spirit__17-botis: 7, Human shape with great teeth, two horns and bright sword, the viper at his feet
+- spirit__18-bathin: 7, Strong man with a serpent tail on a pale horse in moonlight; the tail loops behind and comes forward where the leg should be
+- spirit__hept-king-baligon-aliter-carmara-vel-marmara: 5, The scroll at the lower left carries lines of fake writing; little dragons and pixies in the air are stock fantasy
+- spirit__hept-king-bnaspol: 7, Red-robed crowned king and ministers about a little hill of clay, great crowd far behind; palms are shown empty, without the letters
+- spirit__hept-king-bynepor: 7, King among smoke ghosts each with a glittering spark; two or three smokes have hands though the text says without form
+- spirit__hept-king-carmara-and-blvmaza: 6, Eight men wait on him (four left, four right), the text says seven
+- spirit__hept-prince-befafes: 7, Lean pale prince with feathers under his robe and gold girdle, ministers standing in the water; his breast is closed, the text has him open it
+- spirit__hept-prince-bornogo: 7, Prince with gold coronet, fine portrait; close to 641 in type but the right being for its own job
+- spirit__olympic-aratron: 7, Mountain court where beasts, ferns and treasure turn to stone and coal, no figure; a little dark-fantasy in the throne
+- spirit__olympic-bethor: 7, Bright metal mountain court in royal blue, violet and white, no figure, lively brush
+- spirit__olympic-ophiel: 6, Generic elf-castle fantasy, nothing of Mercury in it; ragged plank edge all round
+- spirit__olympic-phaleg: 5, Generic dark-fantasy game look: spiked throne, skull heaps, banners with invented emblems
+- spirit__olympic-phul: 7, Silver mountain court with moonlit pool and vessels, no figure; sky curls are pattern only, a little like a colouring book
+- state__error: 7, Clay cup in two halves on stone, calm above; a few small chips beside
+- state__loading: 7, Water clock with one drop, calm dark above; a gold line divides the picture and the drop has just left the spout
+- state__missing: 6, The niche is not empty: key, leaf and bottle stand in it, and the painted frame is cut off at the bottom edge
+- state__nosearch: 7, Owl looking at an empty branch, charming; the frame is cut at the foot, better use only the inner picture
+- state__offline: 7, Raised drawbridge over calm dusk water; the fruit still life in front was not asked for
+- still__black-mirror: 5, Seen from the side in a library, not straight on; no silver rim; a window is mirrored in it, so the surface is not empty
+- still__book-opens: 6, The book lies open on a stand seen from the side; job is a closed book from straight above
+- still__candle: 6, Candle stands on a stone table in a church; job wants pure black ground and no table edge
+- still__cards-shuffle: 5, The backs are bare cloth, no serpent pattern; not from above; the fan is cut at the right edge
+- still__element-air: 5, A ruined colonnade, not a frame full of cloud; ground and stone everywhere
+- still__element-earth: 6, Forest floor seen into the distance, not a close wall of earth; no quartz, no water
+- still__element-fire: 6, Small fire of embers among stones, not a wall of flame from edge to edge
+- still__element-water: 5, A stone basin with ripples seen from above, not under water looking up; the basin is cut off
+- still__flame-breath: 5, A candle in a wall niche with a blown flame, not a lamp flame exactly centred on black
+- still__incense: 5, A censer in a church hall, no incense stick, no black ground
+- still__incense-on-coal: 6, Bowl is cut at the right, smoke already moves though this is a first frame, and the resin lies in clumps, not three grains
+- still__lamp-lit: 5, The lamp burns (job: unlit) and is a glass paraffin lamp on a desk, not a small bronze oil lamp on stone
+- still__lamp-out: 5, The lamp is out (job: burning) and is not the same lamp as its partner picture
+- still__licence: 4, Shows a tied letter and a key; no door, no night, no smoke
+- still__starfield: 6, Night sky seen through a ruined arch with a horizon and floor; job is only sky
+- still__veil-parts: 6, Blue curtains already parted with light between; job is a closed violet and gold woven veil
+- still__water-bowl: 5, Dark clay bowl on a wooden table from the side, no moon in it, no silver, no black cloth
+- tile__g-angel-squares: 7, Small blank ivory tiles half set in a wooden frame; frame runs out of the picture at the right
+- tile__g-figure-atlas: 7, Etching press with a blank copper plate; workshop behind is a little busy but the plate reads when tiny
+- tile__g-geomancy: 4, The stylus is a modern electronic tablet pen with a side button; wrong object
+- tile__g-i-ching: 7, Tied bundle of dry yarrow, clear when tiny; stalks still carry their flower heads and are more than fifty
+- tile__g-magic-squares: 6, The board has ten squares along its side, not nine (counted at the front edge)
+- tile__g-spreads-and-readings: 6, Nine cards lie in the cross, not ten; the backs look like empty card fronts
+- tile__g-statement-sigil: 7, One big wet ink curl on vellum, strong when tiny, not a letter; at the middle it splits into two strands
+- tile__g-tarot: 7, Silk-wrapped deck beside a face-down patterned card, clear when tiny; the card is thick like a small pack
+- tile__genii: 6, Seventy-nine lamps in a double ring (45 outside, 34 inside), not seventy-two
+- tile__heptarchia: 6, Seven crowns are right in number, but they are small and far in a big room; at 80 pixels only a dark table is left; one object group should fill the square
+- tile__mytalismans: 7, Good and right, but a repeat of 699 with darker, less distinct metals; only one is kept
+- tile__runebuilder: 7, Pale uncarved staves and small knife on wool; one stave quite crooked
+- tool__candle-jupiter: 5, scribbled caption on the paper at left and star charts behind; Jupiter sign pressed in the wax was not asked for
+- tool__candle-mars: 5, handwritten tag tied to the candle; Mars sign not asked for
+- tool__candle-mercury: 6, Mercury sign on the wax was not asked for and a chart with signs stands behind; colours, fern and hazel are right
+- tool__candle-moon: 5, a Jupiter sign stands on the Moon candle
+- tool__candle-saturn: 4, the word SATURN is written on the wax
+- tool__candle-sun: 4, the words THE SUN on the wax and pages of handwriting round it
+- tool__candle-venus: 5, readable handwriting and a chart in the lower left; Venus sign not asked for
+- tool__grand-crook-flail: 6, clear rows of hieroglyph-like signs on the slate right behind the crook; crook and flail themselves are excellent
+- tool__grand-girdle-lion: 6, a modern trouser belt with a shop buckle, narrow, not a broad ritual girdle
+- tool__grand-nemyss-black-white: 7, black and white nemyss with uraeus on a stand; a tiny unreadable museum label lies at the right, paint it out
+- tool__grand-robe-red: 6, it is a portrait of an old man on a throne, his face looks like a living actor's; the robe is second
+- tool__grand-robe-white: 6, looks like a modern bathrobe on a hanger, and the hem is cut off by the frame
+- tool__grand-sash: 7, white satin sash with rich gold ends; one fringe just touches the left edge
+- tool__grand-sceptre-uraeus: 7, sceptre with golden serpent, very fine metal; foot runs off the frame and the snake is a viper, not a cobra
+- tool__grand-serpent-staff: 7, one serpent round a bronze staff, whole; worn carvings on the pillar at right
+- tool__grand-sword-solomon: 5, blade is hollow with broken tracery inside, an impossible fantasy sword; the job wanted a solid blank blade
+- tool__grand-trumpet: 6, gold letter-like signs on the black bands; workshop wall shows a drawing of a saxophone
+- tool__incense-jupiter: 5, handwritten sheet at left and Jupiter sign on the lid
+- tool__incense-mars: 6, Mars sign cut into the lid was not asked for; box and resins are excellent
+- tool__incense-mercury: 4, two sheets of handwriting and rings of false signs on the box
+- tool__incense-moon: 7, fine silver box with poppy, camphor and frankincense, moon and leaf relief, no writing; lid runs out of the top of the frame
+- tool__incense-saturn: 4, readable handwriting and a chart beside the box, signs on its side
+- tool__incense-sun: 6, rings of letter-like signs round the medallions on the box front, script on the paper behind
+- tool__incense-venus: 5, sheet of handwriting behind the box and two Venus signs on its front; copper and roses are right
+- tool__ink-jupiter: 4, the word JUPITER on the bottle, handwriting all round, modern screw neck
+- tool__ink-mars: 4, sheets full of handwriting and sums under the bottle; Mars sign on it
+- tool__ink-mercury: 4, the word MERCURY on the bottle and handwriting in every corner
+- tool__ink-moon: 4, the word MOON on the bottle and a page of handwriting
+- tool__ink-saturn: 4, handwriting left and right, signs all over the bottle, bottle shaped as a cartoon planet
+- tool__ink-sun: 4, plaque with SOL, zodiac ring, handwriting under everything
+- tool__ink-venus: 4, plaque with VENVS and a letter in handwriting; relief copies Botticelli's Venus
+- tool__jupiter-wand: 6, Jupiter sign and small zodiac signs on the silver ribbon, star charts behind; the head is excellent
+- tool__mars-altar-set: 6, a badly formed Mars sign is scratched into the dish, not asked for; everything else is excellent
+- tool__mars-wand: 5, signs stamped in the iron bands, chart with figures behind, butt cut off by the frame
+- tool__mat-dove-blood-ink: 6, large printed label DOVE'S BLOOD RESIN INK; writing was not asked for
+- tool__mat-kyphi: 6, the front of the bowl carries a prominent band of false hieroglyphs; the kyphi itself is excellent
+- tool__mat-virgin-parchment: 7, clean white roll, no marks; runs out of the frame at right and looks more like paper than skin
+- tool__mercury-altar-set: 6, rows of Mercury signs on the rim of the dish and on a coin; tealights stand in the filling holes of the lamps instead of a flame at the spout
+- tool__mercury-wand: 5, false letters on every silver band, handwriting and chart behind
+- tool__moon-altar-set: 6, each lamp carries two flames (one in the bowl, one on the spout) and the cloth's front edge has sigil-like embroidered signs
+- tool__moon-wand: 5, rune-like letters along the silver ribbon on the shaft; butt end cut off by the frame
+- tool__oil-jupiter: 5, label on the neck reads "JUPITER OIL"; a planet picture inside the glass
+- tool__oil-mars: 5, paper tag with invented glyphs beside the Mars sign
+- tool__oil-mercury: 5, paper tag reads "MERCURY"; more labels behind
+- tool__oil-saturn: 5, legible handwriting on the paper at left, Saturn signs on the cage that were not asked for
+- tool__oil-sun: 7, red gold cage, topaz and chrysolite, frankincense, cinnamon, laurel; out-of-focus manuscript on the wall costs a point, darken it
+- tool__play-altar-kemet: 5, front face covered in prominent false hieroglyphs and cartouches
+- tool__play-altar-round: 5, false lettering carved in a ring on the drum and on the top
+- tool__play-altar-round: 3, a loaf of bread on a plate, not an altar
+- tool__play-candle-lit: 6, good burning candle, but the holder is not the one of the unlit candle 787, so the states cannot be swapped
+- tool__play-candle-low: 6, good low candle, but a third, different holder with a ring handle; does not match 787
+- tool__play-censer-lit: 6, a different censer from 788 (round, three feet, lid on), so it cannot replace it in the same place; chain ends hang loose
+- tool__play-cup-full: 2, a plain kitchen tumbler in a modern kitchen, not the petal cup
+- tool__play-dagger-air: 5, plastic game-style dagger: neon yellow hilt, glass blade with smoke; smoke wraps the edge so it cannot be cut cleanly
+- tool__play-hoodwink: 4, looks like a folded nylon pouch with straps, not a blindfold
+- tool__play-knife-black: 5, false signs cut into blade and black handle
+- tool__play-knife-white: 4, false signs all over the white handle and blade; bowie-knife shape
+- tool__play-lamp-lit: 2, electric ceiling lamp with a filament bulb, not the oil lamp
+- tool__play-lamp-unlit: 6, broken construction: a chain runs down through the shade and the glass chimney into the wick; the lit state 805 is unusable too
+- tool__play-scourge-chain-cord: 1, electric power cords with plugs, not ritual cords
+- tool__play-staff: 4, runes carved on the shaft; crystal, bones and feathers make it a fantasy prop, not an elder staff
+- tool__play-statue-stand: 7, empty shrine, two doors open on true hinges; Japanese in style, not Egyptian or Western; CUT-OUT: yes, clean, plain wall behind
+- tool__play-sword: 4, line of false letters down the blade; game-style hilt
+- tool__play-wand-lotus: 6, the lotus is stuck flat on the middle of the rod with the white shaft sticking out above it; it must sit at the head
+- tool__saturn-altar-set: 6, dish engraved with false planetary signs round its rim
+- tool__saturn-breastplate: 6, Saturn signs stand on both shoulder plates, not asked for; otherwise fine lead and onyx armour
+- tool__saturn-cloak: 6, Saturn signs and circle signs run down both front borders, not asked for; ravens, tortoise and yew are excellent
+- tool__saturn-crown: 6, Saturn sign engraved on the front point, not asked for; otherwise fine relief of yew
+- tool__saturn-wand: 3, printed and handwritten words all round, one map even repeats the prompt misspelt; Saturn signs on the shaft
+- tool__sun-cloak: 7, lion, cock, laurel and sunflower in gold and amber; the hood sits a little oddly
+- tool__sun-wand: 4, star charts with false words beside the wand, signs on the metal band, butt cut off
+- tool__venus-wand: 4, handwritten pages round the wand, false signs on the copper ribbon
+- ui__banner: 6, A sheet of hammered gold between rods, not vellum with curled ends; heavy jewellery gold
+- ui__button-gem-pressed: 5, Not the same setting as 849: broad granulated gold rim and a low side view; cannot serve as the pressed state
+- ui__button-round: 6, A finger ring with its band seen from the side, not a round button seen from the front
+- ui__cartouche: 5, Turned into a finger ring: a band runs behind and through the empty middle
+- ui__check-off: 6, Does not match its partner 854: other setting, seen from above at a corner; the pair cannot switch
+- ui__slider-knob: 3, A whole necklace with one topaz bead, not a slider knob seen from above
+- ui__toggle-track: 6, Seen slanting and in perspective like a dish; a toggle track must lie level and flat
+- ui__unlock: 4, Fake grey checkerboard painted in as ground, another lock than 861, two shackle holes side by side make no sense
+- ui__wax-seal: 6, Gold lace is wrapped round the seal; the job is plain red wax with its own irregular edge
+- up__archangel-samael: 5, Only four wings can be counted; the text demands twelve.
+- up__decan-aquarius-1-agrippa: 7, Prudent man and woman spinning in two windows of a cliff chapel; right, but both are small.
+- up__decan-aquarius-2-picatrix: 7, Crowned king on his throne in violet immensity, ibis and stream; right, figure is small.
+- up__decan-aquarius-3-picatrix: 7, Hooded man with the old woman before him; face lost in the hood and the cloak rises like a wing.
+- up__decan-aries-3-agrippa: 6, Three arms: elbow behind the back at left, the staff arm, and a third hand on the right edge of the mirror.
+- up__decan-cancer-1-agrippa: 5, The maiden is a tiny dark back view; a giant skull is the subject.
+- up__decan-cancer-2-picatrix: 7, Fair woman with green crown and lily stem by the pool; small, and the song is only hinted.
+- up__decan-capricorn-2-agrippa: 7, Two women and a man looking up at the flying bird; exact; armour a little like television fantasy.
+- up__decan-capricorn-3-agrippa: 6, One figure instead of two: the wise woman herself counts the coins, the banker is missing.
+- up__decan-gemini-1-agrippa: 6, The master being served has no face (rod and leaves cover it) and the two bodies melt into the ivy.
+- up__decan-gemini-2-picatrix: 6, Plain human hook-nosed face, not the bird-like Anqa; crown is seen only in the mirror and not on his head.
+- up__decan-gemini-3-picatrix: 7, Man in mail with quiver, arrows and bow very near; right, face a little too modern.
+- up__decan-leo-1-picatrix: 7, Ragged rider on a wolf-dog, looking away, raven, tortoise, bronze; man and rider made one figure.
+- up__decan-leo-3-picatrix: 6, Only meat in the mouth, the fruit is missing; reads as a coarse caricature.
+- up__decan-libra-1-agrippa: 6, One man instead of two: the angry pipe smoker is also the reader; page lines imitate print.
+- up__decan-libra-1-picatrix: 6, The upside-down bird hangs in the air beside the spear; his left hand does not hold it.
+- up__decan-libra-2-agrippa: 5, The seated man wears a modern suit and looks like the Lincoln Memorial; figures tiny, picture nearly black.
+- up__decan-libra-3-picatrix: 6, The beast of prey is behind the ass, the text puts it before him; a giant face steals the scene.
+- up__decan-pisces-1-picatrix: 6, Two heads and four arms on ONE body; the text asks a man of two bodies.
+- up__decan-pisces-3-picatrix: 7, Cunning man enthroned, woman mounted on an ass with a bird in her hand; exact; his face is very portrait-like, look twice.
+- up__decan-sagittarius-1-agrippa: 7, Man in mail coat, sword held point-down, face in hand mirror, steppe under racing clouds; exact.
+- up__decan-sagittarius-2-picatrix: 7, Man driving cattle, wolf and ape walking before; exact but small and dark.
+- up__decan-sagittarius-3-agrippa: 6, Idle golden man with staff is right, but he has huge wings the text does not give.
+- up__decan-scorpio-1-picatrix: 7, Man with spear in right hand, left open and empty, seen from above in an eye-shaped pool; armour a bit like a game.
+- up__decan-taurus-1-picatrix: 7, Curly-haired woman in fiery garment and child in ember clothes, lapis terraces; right but small, great tree face competes.
+- up__decan-taurus-3-agrippa: 6, The dart has a hilt and reads as a sword; the whole is a rug in an ordinary modern room.
+- up__decan-taurus-3-picatrix: 6, Body is a horse centaur, not elephant-like; two calves instead of one; stray little figures set into the thighs.
+- up__decan-virgo-2-picatrix: 5, His body is sunk to the waist in the stone floor and both hands melt away into it.
+- up__decan-virgo-3-agrippa: 6, Mixes the two readings: a woman leaning on the old man's staff; also a heron, not an ibis.
+- up__great-jupiter: 6, The stag has wings (chimera) and the steps carry griffins and cat-dog mixes, not living eagles and stags.
+- up__great-saturn: 7, Saturn in an eye of arches, empty throne, ravens, tortoises, bones; dark foreground warrior takes much room.
+- up__mansion-1-agrippa: 7, Black man, girded rough garment, lance level, iron ring as seal, black wax running; hand on the lance is a little stiff.
+- up__mansion-2-agrippa: 4, Main subject nearly invisible: a tiny dark crowned bust in amber, not white wax; the labyrinth floor is the picture.
+- up__mansion-3-agrippa: 5, The woman lies on the floor instead of sitting; ring is a tiny speck.
+- up__neter-amun: 4, A European king with two loose ostrich feathers in a Gothic crown, Corinthian hall; not Amun's tall double plumes, and a stair sits in his robe.
+- up__neter-atum: 4, Wrong crown: an egg in a bishop's mitre, not the double crown of Egypt; bishop's robes.
+- up__neter-auset: 5, Wrong crown: a stack of European crowns instead of the throne of Isis.
+- up__neter-heka: 7, Youth with two crossed serpent wands, sun, censer, drum, sistrum; right items, but he looks Roman.
+- up__neter-heru: 5, Double crown is cut off by the top edge; signature-like scribble at bottom right; arms missing.
+- up__neter-het-her: 7, Tiny horned figure with sun disc, sistrum, drum, cow, cobra under storm light; correct but only a silhouette.
+- up__neter-khnum: 5, Khnum has been given great wings, which he never has; also stray bright tiles at top left.
+- up__neter-khons: 5, Fantasy coat and boots, loose long hair instead of a side-lock, ruler with a hole, town lights behind.
+- up__neter-mut: 6, Double crown has wrong colours (red bulb in a gold crown; it must be white in red).
+- up__neter-nebt-het: 5, Wrong crown: a cottage with a chimney in a fruit basket, not the sign of Nephthys.
+- up__neter-nefertum: 6, Reads as a woman, with a Hindu forehead mark; not the youth Nefertum.
+- up__neter-neit: 6, Clear readable-looking hieroglyphs on throne, walls and columns right beside the goddess.
+- up__neter-nekhebet: 4, White crown is a milk bottle in a basket with a hole below; a stair hangs under it.
+- up__neter-nut: 6, Nut is bent backwards, belly up, one arm twisted behind; sign-like scratches in the gold rings.
+- up__pieces-angel-book: 7, archangel with closed jewelled book, blue and gold wings, hands sound; outlined illustration style
+- up__pieces-angel-staff: 7, staff, small fish, green and violet wings, all right; heavier comic outline than 990
+- up__pieces-angel-sword: 6, a second pair of wings grows from behind the elbows, not asked for; generic game-fantasy look
+- up__pieces-book: 7, splendid closed book with two clasps, but it is the book itself, not a round medallion like its set
+- up__pieces-crown: 6, twelve-rayed star brooch, does not read as a crown
+- up__pieces-cube: 7, rock crystal cube from one corner with colours inside; at 80 pixels the big moonstone competes with it
+- up__pieces-div-laurel: 6, the blue ribbon at the centre is missing, a gold rosette stands there instead
+- up__pieces-god-anubis: 5, no was sceptre: he holds an ankh, and by the wrong end
+- up__pieces-god-bastet: 6, arms and head are black but the feet are light brown human feet; colours do not belong to one body
+- up__pieces-god-hathor: 5, dress is white linen, not red beadwork; ankh held upside down
+- up__pieces-god-isis: 4, half figure with wings cut off by the frame, horns and disc instead of the throne crown
+- up__pieces-god-osiris: 6, not full length: the figure is cut off at the shins by the frame; attributes otherwise right
+- up__pieces-god-thoth: 6, the lunar disc is missing from his head; palette and pen are right
+- up__pieces-grid-tablet: 6, tablet has twelve by ten stones, not twelve by thirteen
+- up__pieces-key: 6, keys are fused wrongly: each shaft has one gold and one silver bit, so neither key is gold or silver
+- up__pieces-labyrinth: 6, not seven rings, and the ruby thread runs in closed loops with no way to the centre
+- up__pieces-letter-e: 6, page is seen at an angle and turned, frame corner cut off at left; will not sit with the other letters
+- up__pieces-letter-n: 6, the white hairline pattern breaks up into short letter-like strokes all over the ground and in the frame; other letters have true vines
+- up__pieces-mouth: 7, open lips breathing rings of gold; at 80 pixels it reads only just
+- up__pieces-pentacle: 6, a large carved pentagram lies on it although no signs were wanted; quarters are red, blue, ochre, green
+- up__pieces-plate-tree: 6, eleven sockets, not ten: five in the middle column
+- up__pieces-ribbon-gold: 7, hammered gold banner with curled ends, blank; gently arched
+- up__pieces-ribbon-lapis: 7, blank dark middle and gold edges as asked, but it is lapis stone, not silk
+- up__pieces-ribbon-parchment: 7, blank, light and smooth middle, whole; rolled ends are plain, not gilded
+- up__pieces-ritual-circle: 7, three plain rings, four small flames at the quarters; flames are metal, not burning
+- up__pieces-rose: 7, fine rose with dew, about forty petals can be seen, forty-nine cannot be proved; ground is crimson, cut by mask
+- up__pieces-scarab-amethyst: 7, clear amethyst with violet flame inside; purple edges are close to the ground, cut by hand mask, not by colour
+- up__pieces-scarab-lapis: 7, deep lapis with gold flecks and gold legs, but painted head down (turn it round) and with stag-beetle jaws
+- up__pieces-scarab-winged: 6, no turquoise feathers, gold ones instead; weaker third winged scarab beside 1067 and 1068
+- up__pieces-tex-gold: 6, not seamless: when tiled, a hard line with a jump from dark to light runs across; dark torn patch at the bottom
+- up__pieces-tex-marble: 7, good quiet marble; NOT truly seamless, veins break at the tile edge, blend the edges before tiling
+- up__pieces-wand: 6, two pieces of wood run into each other, reads as driftwood and not as a wand, worst at 80 pixels
+- up__pieces-zodiac-gemini: 7, twins in one cloak, colonnade, opal and agate; two slits in the lapis show the ground and will become holes, fill them
+- up__pieces-zodiac-sagittarius: 6, the bow has no string, although the archer is drawing it; centaur also sits small in the corner at 80 pixels
+- up__pieces-zodiac-scorpio: 7, scorpion with arched tail, green water crypt, iron with garnet and bloodstone; at 80 pixels it is dark, tail and claws only just read
+- up__plates-archive: 6, Opening far too narrow: 29 percent of the width instead of 53 (43 percent high, sitting low); little room for text. The portal itself is fine.
+- up__plates-planet-mercury: 7, Winged head, ibises, lavender, caduceus in opal and quicksilver; a little too glossy. Flat opening 41 x 31 percent, centre 43 down.
+- up__plates-tarot: 6, The great serpent has no head, only coils and two tail ends, one lying over the opening; opening 45 percent wide instead of 64.
+- up__sephirah-3: 7, Small seated woman in black with crimson cloth, one lamp, violet dusk; quiet and right, figure is small.
+- up__sephirah-4: 6, The king has great wings, not in the text; greens outweigh the blue.
+- up__sephirah-5: 7, Crowned warrior in red in his chariot, sword point down, spears racked, two horses; right, a little storybook.
+- up__tile-amulets: 7, Pouch, pendant, exactly seven rings, herbs, stone; at 80 px small parts, but pouch and glow hold.
+- up__tile-armillary: 7, Gilded armillary sphere with small earth; very clear at 80 px. One inner ring has a loose end, seen only at full size.
+- up__tile-astrotools: 6, Fake letters and signs on the astrolabe bands and rim.
+- up__tile-circle: 5, Only four lamps and two censers, not seven lamps; at 80 px a black square.
+- up__tile-concord: 5, Only one book; the job needs two books joined by thread.
+- up__tile-counter: 5, Oil lamp burns with two flames (lid and spout); modern digital counter; tangled at 80 px.
+- up__tile-findhour: 6, Only six planetary lamps, not seven; Roman numerals on the sundial.
+- up__tile-florilegium: 7, Bench, flowers on the open book, hymn scroll with notes, candle; soft but readable small.
+- up__tile-glossary: 6, Open dictionary is full of fake print and scribbled figures.
+- up__tile-goetia: 4, Ring of seals is broken and the seals are far more than one ring; unreadable at 80 px.
+- up__tile-graph: 7, Gold threads, gems and pins on a dark board, aurora; faint ring marks only; web shows at 80 px.
+- up__tile-habits: 6, Fourteen lamps counted at 100%, the job needs exactly thirteen.
+- up__tile-kemet: 5, A giant face of black strokes takes over the court, and the scroll carries fake writing.
+- up__tile-mined: 7, Open old book with gold ribbon, lens, ornamented leaves; the ring light is a bit modern.
+- up__tile-mylib: 5, Violet mush at 80 px: shelves, branches and roots run together; scribble on the spines.
+- up__tile-occsci: 6, Fake signs and numerals on the rim of the planetary chart; one card has broken figures.
+- up__tile-palace: 7, Mirrored hall with objects on plinths under aurora; heavy curtain at right.
+- up__tile-pd: 7, Tall bookcase, ladder, open book, lamp, looking up; text is mere line hatching.
+- up__tile-practice: 6, Pages are covered with fake handwriting in the foreground.
+- up__tile-settings: 5, A desk standing in flood water; objects too small at 80 px; fake labels on the panel.
+- up__tile-seven: 6, Seven right candles but they are dots at 80 px; the window is the picture.
+- up__tile-spellbook: 6, At 80 px it is a big face, not a spellbook; the extra face has become the subject.
+- up__tile-sumerian: 7, Clay tablet with wedges, reed, ziggurat, lamp; a third of the tile is black shoulder.
+- up__tile-tables: 6, Floor and roots melt into flowing mush; glaring green; quill hard to find.
+- up__tile-timeline: 5, Scroll is smeared, folded wrongly, with scribbles; markers lost; muddy at 80 px.
+- up__tile-variants: 7, Two old volumes with different gilded initials (B and K), lens between; right edge is cut.
+- vis__archangel-cassiel-face: 7, Crowned, dark-winged, dragon and arrow in glass; the face is a little modern and only the arrow head shows
+- vis__archangel-gabriel-face: 7, Fair womanly face, blue and orange robe, cup overflowing with light; the wave at the lower right has rings that read as letters, the crop removes them
+- vis__archangel-metatron-full: 7, Vast crowned figure with many eyed wings above the world; the hidden key is much too plain and the wings are uneven
+- vis__archangel-michael-full: 7, Glass Michael on the coiled dragon over a cathedral, sword of flame; the hand on the hilt is loosely drawn
+- vis__archangel-michael-hod-full: 7, Orange and emerald, long spear in the right hand over the temple; the spear has a head at both ends
+- vis__archangel-raphael-tiphareth-face: 7, Blaze of gold with the light running through the skin; signature at the lower right, the crop removes it
+- vis__archangel-raphael-tiphareth-full: 6, Bare-chested armoured hero with crystal wings, the stock look of a fantasy game; the body is flesh and armour, not light
+- vis__archangel-raziel-face: 7, Yellow glory, blue wing, liquid grey robe, curtain; the face is a bit too easy to see and only one wing shows
+- vis__archangel-samael-face: 7, Pearl and enamel face, gem-covered crimson and black wings, hard to look at; near to film make-up in style
+- vis__archangel-samael-full: 6, Clear fake runes run down both red lapels and the robe borders; a monogram at the lower right
+- vis__archangel-sandalphon-black-face: 7, Black robe with dark sparks flying off, engraved line; crown of the head and the fingers are cut by the frame
+- vis__archangel-sandalphon-black-full: 6, No face but a beaked helmet with a blue flame, bright pearl armour: the stock look of a video game, not a tall angel in a black robe
+- vis__archangel-tzadkiel-face: 7, White wings, blue robe, golden hair and blue eyes; reads as a photograph of a man more than a kingly being
+- vis__archangel-uriel-gate-full: 7, Fire angel at the garden gate with a turning sword; a black key shape hangs oddly on the cloak
+- vis__lbrp-01-light-above: 7, Lone robed figure from behind among galaxies, small earth under bare feet; the white sphere stands behind the head more than above it
+- vis__lbrp-02-cross-down: 6, Under the crown there is no face, only muddled stone; the light stops at the back of the head and starts again at the throat
+- vis__lbrp-03-cross-across: 6, Winged armoured warrior in place of the plain robed figure; the upright beam runs past the cheek, not through the body
+- vis__lbrp-04-cross-heart: 6, Bare-chested man with the head cut off by the door frame; the rose sits at the belly, not at the breast
+- vis__lbrp-05-east-star: 6, A full ring of clear fake runes on the floor; star and dagger themselves are perfect, so this one is worth an edit that cleans the floor
+- vis__lbrp-06-circle-line: 4, The star has eight points, not five; the floor is full of fake signs
+- vis__lbrp-07-four-stars: 6, The stars stand at the four corners, not at the walls, and the lower two are bent out of shape with no clear point upward
+- vis__lbrp-09-gabriel: 6, A stranger in a modern jacket stands in front (it must be your own eyes); a big white key shape hangs beside the body; fake runes in the ring
+- vis__lbrp-12-column: 6, The two near archangels stand with their backs to us and face inward (they must face outward); the stars are ringed and burn orange, not blue
+- vis__pillar-1-crown: 6, The body is full of lightning and golden bones; the text wants only the sphere above the head lit and all else still dark
+- vis__pillar-2-throat: 7, White sphere, shaft and lavender sphere at the throat; a dark crystal in the breast and the big eclipse were not asked for
+- vis__pillar-3-heart: 6, The light starts at the chin, not at the crown, and runs on past the breast into the ground, which is a later stage of the rite
+- vis__pillar-7-front-to-back: 7, Band of light down the front, returning behind the head; the bowl of coals in front was not asked for
+- vis__pillar-8-fountain: 6, A stone statue on a plinth in a museum room with spotlights, not a sitter in a rite
+- vis__pillar-9-tree-in-aura: 6, Fifteen spheres are counted, not ten
+- vis__rite-circle-lit: 6, The circle is full of fake runes and signs; only three candles are seen
+
+## Jobs that still need a picture
+
+- **a blue robe of mercy.** (1): a blue robe of mercy.
+- **a gold and lapis ankh.** (1): a gold and lapis ankh.
+- **dragon** (17): alchemy-wingless, azure, colchis, fafnir, guardian, jormungandr, ladon, michael, mushussu, naga, nidhogg, quetzalcoatl, realm-mars, realm-moon, realm-saturn, realm-sun, tiamat
+- **genius** (6): 02-jeliel, 03-sitael, 04-elemiah, 08-kahetel, 13-jezalel, 14-mebahel
+- **hekate** (9): agriope, aurobore, kratais, nictopolis-chthonie, phosphoros, skylakitin, soteira, thea-deinos, zootrophos
+- **hour** (1): mercury-day
+- **house** (2): house-11, house-4
+- **hymn** (5): orphic-17-poseidon, orphic-18-plouton, orphic-20-zeus, orphic-24-nereids, orphic-6-protogonos
+- **hyper** (78): alchemy-1-seed, alchemy-2-root, alchemy-5-whole, ancestors-1-seed, ancestors-3-field, ancestors-4-crown, angel-1-seed, angel-2-root, art-1-seed, art-2-root, business-2-root, business-3-field, business-4-crown, business-5-whole, completion-1-seed, completion-3-field, completion-4-crown, completion-5-whole, dream-1-seed, dream-2-root, dream-3-field, dream-4-crown, dream-5-whole, dreams-1-seed, dreams-2-root, dreams-3-field, dreams-4-crown, dreams-5-whole, earth-1-seed, earth-2-root, earth-4-crown, earth-5-whole, home-2-root, home-3-field, home-5-whole, justice-1-seed, justice-2-root, justice-3-field, justice-4-crown, justice-5-whole, luck-1-seed, luck-2-root, luck-3-field, luck-4-crown, luck-5-whole, magick-1-seed, magick-2-root, magick-3-field, magick-4-crown, magick-5-whole, mastery-2-root, mastery-3-field, mastery-4-crown, memory-4-crown, memory-5-whole, peace-1-seed, peace-4-crown, peace-5-whole, protection-1-seed, protection-4-crown, protection-5-whole, time-1-seed, time-4-crown, travel-1-seed, travel-2-root, travel-3-field, travel-4-crown, travel-5-whole, trust-1-seed, trust-2-root, trust-3-field, trust-4-crown, trust-5-whole, voice-1-seed, voice-2-root, voice-3-field, voice-4-crown, voice-5-whole
+- **implement** (3): fire-wand, lamp, white-robe
+- **light** (2): amber, green-gold
+- **own** (1): studio-15
+- **palace** (6): akashic-library-hall, angelic-archives-hall, chamber-of-quintessence-hall, egyptian-mysteries-hall, halls-of-amenti-hall, infinite-library-hall
+- **phase** (4): first-quarter, new, waning-gibbous, waxing-gibbous
+- **planet** (8): jupiter-instrument, mars-garden, mars-instrument, saturn-instrument, sun-beasts, sun-instrument, sun-throne, venus-instrument
+- **practice** (5): rite-banishing, rite-cleansing, rite-consecration, rite-full-moon, rite-initiation
+- **red ritual slippers.** (1): red ritual slippers.
+- **scene** (30): armillary, astrotools, circle, counter, cube, esoterica, findhour, florilegium, gallery, genii, geolab, glossary, goetia, habits, herbal, import, kemet, mylib, mytalismans, pd, practice, recite, regna, runebuilder, scrying, spellbook, sumerian, tables, talisman, timeline
+- **sign** (1): gemini
+- **spirit** (18): 01-bael, 04-samigina, 05-marbas, 07-amon, 11-gusion, 17-botis, 18-bathin, hept-king-baligon-aliter-carmara-vel-marmara, hept-king-bnaspol, hept-king-bynepor, hept-king-carmara-and-blvmaza, hept-prince-befafes, hept-prince-bornogo, olympic-aratron, olympic-bethor, olympic-ophiel, olympic-phaleg, olympic-phul
+- **state** (5): error, loading, missing, nosearch, offline
+- **still** (17): black-mirror, book-opens, candle, cards-shuffle, element-air, element-earth, element-fire, element-water, flame-breath, incense, incense-on-coal, lamp-lit, lamp-out, licence, starfield, veil-parts, water-bowl
+- **tile** (11): g-angel-squares, g-figure-atlas, g-geomancy, g-i-ching, g-magic-squares, g-spreads-and-readings, g-statement-sigil, g-tarot, genii, heptarchia, runebuilder
+- **tool candle** (7): candle-jupiter, candle-mars, candle-mercury, candle-moon, candle-saturn, candle-sun, candle-venus
+- **tool grand** (10): grand-crook-flail, grand-girdle-lion, grand-nemyss-black-white, grand-robe-red, grand-robe-white, grand-sash, grand-sceptre-uraeus, grand-serpent-staff, grand-sword-solomon, grand-trumpet
+- **tool incense** (7): incense-jupiter, incense-mars, incense-mercury, incense-moon, incense-saturn, incense-sun, incense-venus
+- **tool ink** (7): ink-jupiter, ink-mars, ink-mercury, ink-moon, ink-saturn, ink-sun, ink-venus
+- **tool jupiter** (1): jupiter-wand
+- **tool mars** (2): mars-altar-set, mars-wand
+- **tool mat** (3): mat-dove-blood-ink, mat-kyphi, mat-virgin-parchment
+- **tool mercury** (2): mercury-altar-set, mercury-wand
+- **tool moon** (2): moon-altar-set, moon-wand
+- **tool oil** (5): oil-jupiter, oil-mars, oil-mercury, oil-saturn, oil-sun
+- **tool play** (17): play-altar-kemet, play-altar-round, play-candle-lit, play-candle-low, play-censer-lit, play-cup-full, play-dagger-air, play-hoodwink, play-knife-black, play-knife-white, play-lamp-lit, play-lamp-unlit, play-scourge-chain-cord, play-staff, play-statue-stand, play-sword, play-wand-lotus
+- **tool saturn** (5): saturn-altar-set, saturn-breastplate, saturn-cloak, saturn-crown, saturn-wand
+- **tool sun** (2): sun-cloak, sun-wand
+- **tool venus** (1): venus-wand
+- **ui** (9): banner, button-gem-pressed, button-round, cartouche, check-off, slider-knob, toggle-track, unlock, wax-seal
+- **up archangel** (1): archangel-samael
+- **up decan** (28): decan-aquarius-1-agrippa, decan-aquarius-2-picatrix, decan-aquarius-3-picatrix, decan-aries-3-agrippa, decan-cancer-1-agrippa, decan-cancer-2-picatrix, decan-capricorn-2-agrippa, decan-capricorn-3-agrippa, decan-gemini-1-agrippa, decan-gemini-2-picatrix, decan-gemini-3-picatrix, decan-leo-1-picatrix, decan-leo-3-picatrix, decan-libra-1-agrippa, decan-libra-1-picatrix, decan-libra-2-agrippa, decan-libra-3-picatrix, decan-pisces-1-picatrix, decan-pisces-3-picatrix, decan-sagittarius-1-agrippa, decan-sagittarius-2-picatrix, decan-sagittarius-3-agrippa, decan-scorpio-1-picatrix, decan-taurus-1-picatrix, decan-taurus-3-agrippa, decan-taurus-3-picatrix, decan-virgo-2-picatrix, decan-virgo-3-agrippa
+- **up great** (2): great-jupiter, great-saturn
+- **up mansion** (3): mansion-1-agrippa, mansion-2-agrippa, mansion-3-agrippa
+- **up neter** (14): neter-amun, neter-atum, neter-auset, neter-heka, neter-heru, neter-het-her, neter-khnum, neter-khons, neter-mut, neter-nebt-het, neter-nefertum, neter-neit, neter-nekhebet, neter-nut
+- **up pieces** (35): pieces-angel-book, pieces-angel-staff, pieces-angel-sword, pieces-book, pieces-crown, pieces-cube, pieces-div-laurel, pieces-god-anubis, pieces-god-bastet, pieces-god-hathor, pieces-god-isis, pieces-god-osiris, pieces-god-thoth, pieces-grid-tablet, pieces-key, pieces-labyrinth, pieces-letter-e, pieces-letter-n, pieces-mouth, pieces-pentacle, pieces-plate-tree, pieces-ribbon-gold, pieces-ribbon-lapis, pieces-ribbon-parchment, pieces-ritual-circle, pieces-rose, pieces-scarab-amethyst, pieces-scarab-lapis, pieces-scarab-winged, pieces-tex-gold, pieces-tex-marble, pieces-wand, pieces-zodiac-gemini, pieces-zodiac-sagittarius, pieces-zodiac-scorpio
+- **up plates** (3): plates-archive, plates-planet-mercury, plates-tarot
+- **up sephirah** (3): sephirah-3, sephirah-4, sephirah-5
+- **up tile** (26): tile-amulets, tile-armillary, tile-astrotools, tile-circle, tile-concord, tile-counter, tile-findhour, tile-florilegium, tile-glossary, tile-goetia, tile-graph, tile-habits, tile-kemet, tile-mined, tile-mylib, tile-occsci, tile-palace, tile-pd, tile-practice, tile-settings, tile-seven, tile-spellbook, tile-sumerian, tile-tables, tile-timeline, tile-variants
+- **vis** (30): archangel-cassiel-face, archangel-gabriel-face, archangel-metatron-full, archangel-michael-full, archangel-michael-hod-full, archangel-raphael-tiphareth-face, archangel-raphael-tiphareth-full, archangel-raziel-face, archangel-samael-face, archangel-samael-full, archangel-sandalphon-black-face, archangel-sandalphon-black-full, archangel-tzadkiel-face, archangel-uriel-gate-full, lbrp-01-light-above, lbrp-02-cross-down, lbrp-03-cross-across, lbrp-04-cross-heart, lbrp-05-east-star, lbrp-06-circle-line, lbrp-07-four-stars, lbrp-09-gabriel, lbrp-12-column, pillar-1-crown, pillar-2-throat, pillar-3-heart, pillar-7-front-to-back, pillar-8-fountain, pillar-9-tree-in-aura, rite-circle-lit

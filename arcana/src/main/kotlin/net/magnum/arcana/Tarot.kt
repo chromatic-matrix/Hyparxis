@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Context
 import androidx.compose.animation.core.animateFloatAsState
@@ -43,8 +44,8 @@ import net.magnum.ui.*
 
 
 private const val NOTE_SOURCES = "Sources. Waite: The Pictorial Key to the Tarot (1911, public domain, verbatim). Golden Dawn: Book T (public domain, verbatim; Hebrew re-lettered from the transcription) " +
-    "and Liber 777 titles; this is the text Godfrey Dowson's Hermetic Tarot illustrates. Dowson's own booklet is not in your library. Thoth: Crowley's card titles and numbering only; " +
-    "his Book of Thoth is not in your library. Golden Serpent: card art by stalkinghyena from your copy; the card descriptions are the deck author's own words from your copy of the deck and its booklet, with its page numbers, for private use only."
+    "and Liber 777 titles; this is the text Godfrey Dowson's Hermetic Tarot illustrates. Dowson's own booklet is not in your library. Thoth: Crowley, The Book of Thoth, restated from your copy with its pages, and Wen's glossary. " +
+    "Golden Serpent: card art by stalkinghyena from your copy; the card descriptions are the deck author's own words from your copy of the deck and its booklet, with its page numbers, for private use only."
 
 /** Tarot display preferences, kept per device. */
 object TarotPrefs {
@@ -237,6 +238,7 @@ fun TarotHome(core: CoreDb, onBack: () -> Unit, onGallery: () -> Unit, onKey: ()
         } }
         spread?.let { sp -> item {
             val tt = remember { core.gdTrumpTitles() }
+            ReadFromBooks { ReaderRequest(question, "", Decks.label(ctx), "Celtic method (Waite)", spreadHow, sp.mapIndexed { i, c -> ReaderCard(c.card, c.reversed, positions.getOrNull(i)?.first ?: "Position ${i + 1}", positions.getOrNull(i)?.second ?: "") }) }
             TarotPromptPanel(core, question, sp.mapIndexed { i, c -> promptCard(core, positions.getOrNull(i)?.first ?: "Position ${i + 1}", c.card, c.reversed, alts, tt) },
                 Decks.label(ctx), appVersion(LocalContext.current)) } }
         spread?.let { sp -> items(sp.size) { i ->
@@ -390,7 +392,7 @@ fun CardPage(core: CoreDb, name: String, reversed: Boolean, onBack: () -> Unit, 
                         if (t.divinatory.isNotBlank()) KV("In divination", t.divinatory)
                         if (t.yesNo.isNotBlank()) KV("Yes or no", t.yesNo)
                         Text("Restated from your copy, pdf p. ${t.page}.", fontSize = 12.sp, color = Dim) } }
-                    if (srcs.isEmpty()) Text("Card titles and numbering of the Crowley–Harris deck. Crowley's commentary (The Book of Thoth) is not in your library, so no Thoth meanings are given here; add the book and they can be summarised.", fontSize = 12.sp, color = Dim)
+                    if (srcs.isEmpty()) Text("Card titles and numbering of the Crowley–Harris deck.", fontSize = 12.sp, color = Dim)
                 }
             }
             else -> item {

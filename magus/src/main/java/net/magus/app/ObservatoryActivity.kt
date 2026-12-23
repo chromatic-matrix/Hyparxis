@@ -1,5 +1,6 @@
 package net.magus.app
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Context
 import android.content.Intent

@@ -22,7 +22,7 @@ object Assistant {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("assistant_keys", Context.MODE_PRIVATE)
     fun key(ctx: Context, e: Engine) = prefs(ctx).getString(e.name, "") ?: ""
-    fun model(ctx: Context, e: Engine) = prefs(ctx).getString(e.name + "_model", if (e == Engine.CLAUDE) "claude-sonnet-5-5" else "gemini-2.5-flash")!!
+    fun model(ctx: Context, e: Engine) = prefs(ctx).getString(e.name + "_model", if (e == Engine.CLAUDE) "claude-sonnet-5-6" else "gemini-2.5-flash")!!
     fun save(ctx: Context, e: Engine, key: String, model: String) = prefs(ctx).edit().putString(e.name, key.trim()).putString(e.name + "_model", model.trim()).apply()
 
     /** The passages an answer may use: meaning matches and exact-word notes, each with its book or source. */
@@ -83,11 +83,11 @@ object Assistant {
     suspend fun localSurvey(): List<Pair<String, String>> = LOCAL_MODELS.map { (name, stage, pref) -> name to runCatching { word(client(stage, pref).checkStatus()) }.getOrDefault("unavailable") }
     suspend fun downloadLocal(progress: (String) -> Unit) { (localClient ?: com.google.mlkit.genai.prompt.Generation.getClient()).download().collect { progress(it.toString().substringAfterLast('.').take(60)) } }
 
-    suspend fun ask(ctx: Context, engine: Engine, prompt: String): String = withContext(Dispatchers.IO) {
+    suspend fun ask(ctx: Context, engine: Engine, prompt: String, longest: Int = 1500): String = withContext(Dispatchers.IO) {
         when (engine) {
             Engine.LOCAL -> (localClient ?: com.google.mlkit.genai.prompt.Generation.getClient()).generateContent(prompt).candidates.firstOrNull()?.text ?: "(no answer)"
             Engine.CLAUDE -> post("https://api.anthropic.com/v1/messages", mapOf("x-api-key" to key(ctx, engine), "anthropic-version" to "2023-06-01"),
-                JSONObject().put("model", model(ctx, engine)).put("max_tokens", 1500).put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))).let { r ->
+                JSONObject().put("model", model(ctx, engine)).put("max_tokens", longest).put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", prompt)))).let { r ->
                 JSONObject(r).optJSONArray("content")?.let { a -> (0 until a.length()).joinToString("") { a.getJSONObject(it).optString("text") } } ?: r }
             Engine.GEMINI -> post("https://generativelanguage.googleapis.com/v1beta/models/${model(ctx, engine)}:generateContent", mapOf("x-goog-api-key" to key(ctx, engine)),
                 JSONObject().put("contents", JSONArray().put(JSONObject().put("parts", JSONArray().put(JSONObject().put("text", prompt)))))).let { r ->
@@ -95,7 +95,7 @@ object Assistant {
         }
     }
     private fun post(url: String, headers: Map<String, String>, body: JSONObject): String {
-        val c = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = "POST"; doOutput = true; connectTimeout = 20_000; readTimeout = 120_000
+        val c = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = "POST"; doOutput = true; connectTimeout = 20_000; readTimeout = 300_000
             setRequestProperty("content-type", "application/json"); headers.forEach { (k, v) -> setRequestProperty(k, v) } }
         c.outputStream.use { it.write(body.toString().toByteArray()) }
         val ok = c.responseCode in 200..299

@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.combinedClickable
 
@@ -61,7 +62,17 @@ fun RuneWheel(selected: Int?, items: List<WheelRune> = Runes.FUTHARK.map { Wheel
         val dens = LocalDensity.current
         val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(Brush.radialGradient(listOf(Color(0x3346A6B9), Color.Transparent)), c, Offset(c, c))
+            // a carved ring of stone compartments between gold fillets, a night of stars and a star of the wheel's number inside
+            val o = Offset(c, c); val out = rad * 1.17f; val inn = rad * 0.83f
+            drawCircle(Brush.radialGradient(listOf(Color.Black.copy(alpha = 0.6f), Color.Transparent), o, out * 1.12f), out * 1.12f, o)
+            drawCircle(Jewel.gold(Offset(c - out, c - out), Offset(c + out, c + out)), out, o); drawCircle(Color(0xFF14110F), out - rad * 0.03f, o)
+            drawCircle(Brush.radialGradient(listOf(Color(0xFF3A3129), Color(0xFF26201C), Color(0xFF15120F)), o, out), out - rad * 0.035f, o)
+            for (i in items.indices) { val a = Math.toRadians(-90.0 + spin + i * 360.0 / items.size); val e = Offset(cos(a).toFloat(), sin(a).toFloat())
+                drawLine(Color.Black.copy(alpha = 0.7f), o + e * inn + Offset(1.5f, 1.5f), o + e * (out - rad * 0.035f) + Offset(1.5f, 1.5f), rad * 0.018f); drawLine(StyleBible.GoldBody, o + e * inn, o + e * (out - rad * 0.035f), rad * 0.011f) }
+            drawCircle(Jewel.gold(Offset(c + inn, c + inn), Offset(c - inn, c - inn)), inn, o); drawCircle(Color(0xFF0A0E18), inn - rad * 0.028f, o)
+            drawCircle(Brush.radialGradient(listOf(Color(0xFF1E3350), Color(0xFF0E1626), Color(0xFF080B12)), o, inn), inn - rad * 0.03f, o)
+            val ri = inn - rad * 0.06f; val pts = List(items.size) { i -> val a = Math.toRadians(-90.0 + spin + i * 360.0 / items.size); o + Offset(cos(a).toFloat(), sin(a).toFloat()) * ri }
+            for (i in pts.indices) { drawLine(StyleBible.GoldLight.copy(alpha = 0.28f), pts[i], pts[(i + items.size / 3) % items.size], 1.2f); drawCircle(StyleBible.GoldLight, rad * 0.012f, pts[i]) }
             val step0 = 360f / items.size
             for (a in 0..2) { val first = items.indexOfFirst { it.aett == a }; val cnt = items.count { it.aett == a }
                 drawArc(AETT_COLOR[a].copy(alpha = 0.55f), -90f + spin + first * step0 + 2f, cnt * step0 - 4f, false, Offset(c - rad * 1.12f, c - rad * 1.12f), Size(rad * 2.24f, rad * 2.24f), style = Stroke(3f)) }
@@ -73,7 +84,7 @@ fun RuneWheel(selected: Int?, items: List<WheelRune> = Runes.FUTHARK.map { Wheel
             val sz = with(dens) { 34.dp.toPx() }
             Box(Modifier.offset { IntOffset((x - sz / 2).roundToInt(), (y - sz / 2).roundToInt()) }.size(34.dp)
                 .background(if (selected == i) AETT_COLOR[r.aett].copy(alpha = 0.35f) else Color.Transparent, CircleShape).clickable { haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress); onPick(i) }, contentAlignment = Alignment.Center) {
-                Text(r.glyph, fontFamily = RunicFont, fontSize = 22.sp, color = Ink,
+                Text(r.glyph, fontFamily = RunicFont, fontSize = 22.sp, color = Color(0xFFFFF3D6),
                     style = TextStyle(shadow = Shadow(AETT_COLOR[r.aett], Offset.Zero, 14f)))
             }
         }

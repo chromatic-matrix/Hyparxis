@@ -110,6 +110,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("genii", "Genii", "The 72 genii of Janos: the genius of the moment, your three, the wheel and The 144 side by side", 9, "✡"),
     Tool("temple", "The working temple", "Perform rites with your own hands: turn to the quarters, light the candles, trace the stars in flame, vibrate the Names", 9, "☩"),
     Tool("readysigils", "Ready sigils", "152 statements for every need, each reduced to its exact sigil, on its own plate", 7, "✦"),
+    Tool("hypersigils", "Hypersigils", "One wish told in five plates, with your own sigil engraved in each and your story kept beside it", 7, "✺"),
     Tool("visions", "What you see", "The angels, spirits and gods as the books describe them, and each step of the rites, for the inner eye", 3, "◉"),
     Tool("godform", "God-forms", "Take on the form of a god step by step, with the picture, a count for the Name, and the way back out", 9, "☥"),
     Tool("abramelin18", "The eighteen months", "The Abramelin operation in full: your dates, each day's list with sun times, the steps, and two editions side by side", 9, "☉"),
@@ -177,6 +178,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "visions" -> VisionsScreen(back)
             "temple" -> TempleScreen(back)
             "readysigils" -> ReadySigilsScreen(back)
+            "hypersigils" -> HypersigilsScreen(back)
             "abramelin18" -> Abramelin18Screen(back)
             "psalmamulet" -> PsalmAmuletScreen(back)
             "geomancy" -> GeomancyScreen(back)

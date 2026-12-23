@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import android.content.Context
 import android.view.WindowManager
 import androidx.compose.foundation.Image

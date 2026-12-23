@@ -1,5 +1,6 @@
 package net.magnum.astra
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import net.magnum.core.MansionTimes
 import androidx.compose.ui.semantics.semantics

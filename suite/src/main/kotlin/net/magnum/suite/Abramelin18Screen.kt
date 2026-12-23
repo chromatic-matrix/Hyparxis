@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts

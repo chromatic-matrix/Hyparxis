@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
 import android.Manifest

@@ -1,4 +1,10 @@
 
+## 23 December 2026
+- Flow pictures: "I only want the best of the best in the app dont automatically add everything you must critically examine and review everything before adding it". Applied: score 8 or 9 only; 7 only for working parts. Audit: proj/FLOW_AUDIT_2026-12-23.md.
+- Tarot reading: must interpret from the mined tarot books and all relevant books; all correspondences are universal whichever deck is used; differing interpretations are kept and explained in relation to the reading, the question and the spread. Built as core TarotReader + suite TarotReaderScreen.
+- He remade app screens in Flow (22 December): carved enamel bottom tiles, engraved metal tabs, jewelled Tree with enamel paths, leather and gold planet pages, large ornamented titles. This is the design direction (ui Jewel.kt).
+- "Use huggingface free models": every try on 23 December was refused (ZeroGPU daily runs used up).
+
 ## 22 December 2026 (late evening): objects, temple, performing rites, hypersigils
 
 He asks for source-based prompts for "planetary pentacles, sigils, reduction statement sigils for absolutely everything", "seals, psalm amulets, talismans, amulets, magick objects, magick images", all "ceremonial magick tools, implements, materials", "building my sacred ceremonial temple a temple space and everything inside", "perform rituals and ceremonial magick visually in the app with all of the actual tools", and "the most advanced most extensive most detailed hypersigils ever created". Method kept: Flow paints the object with an empty face; the exact seal is engraved by rule.

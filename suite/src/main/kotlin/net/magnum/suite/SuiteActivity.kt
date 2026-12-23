@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.magnum.core.Settings
+import net.magnum.ui.carvedTile
 import net.magnum.ui.Gold
 import net.magnum.ui.MagnumTheme
 import net.magnum.ui.Night
@@ -140,6 +141,7 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     // item, search and scroll it had (they used to start over, since nothing saved them once they left the screen).
     if (ArCircleState.open.value) { androidx.activity.compose.BackHandler { ArCircleState.open.value = false }; holder.SaveableStateProvider("o:circle") { ArCircleScreen { ArCircleState.open.value = false } }; return }
     if (DataDeskState.open.value) { androidx.activity.compose.BackHandler { DataDeskState.open.value = false }; holder.SaveableStateProvider("o:desk") { DataDeskScreen { DataDeskState.open.value = false } }; return }
+    net.magnum.ui.ReadingDesk.open.value?.let { rq -> androidx.activity.compose.BackHandler { net.magnum.ui.ReadingDesk.open.value = null }; holder.SaveableStateProvider("o:reader${rq.hashCode()}") { TarotReaderScreen(rq) { net.magnum.ui.ReadingDesk.open.value = null } }; return }
     if (CandleState.open.value) { androidx.activity.compose.BackHandler { CandleState.open.value = false }; holder.SaveableStateProvider("o:candle") { CandleScreen { CandleState.open.value = false } }; return }
     if (net.magnum.ui.RecentsState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.RecentsState.open.value = false }; holder.SaveableStateProvider("o:recents") { net.magnum.ui.RecentsScreen(Gold) { net.magnum.ui.RecentsState.open.value = false } }; return }
     if (net.magnum.ui.FavState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.FavState.open.value = false }; holder.SaveableStateProvider("o:favs") { net.magnum.ui.FavouritesScreen(Gold) { net.magnum.ui.FavState.open.value = false } }; return }
@@ -184,7 +186,11 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     }
 }
 
-/** The destination bar: five drawn emblems over an engraved guilloche rule, the selected one gilt with a halo. */
+/** The enamel of each area's tile in the bottom bar. */
+private val TILE = mapOf(Area.TODAY to androidx.compose.ui.graphics.Color(0xFF6B4A1E), Area.COSMOS to androidx.compose.ui.graphics.Color(0xFF1E4A78), Area.GRIMOIRE to androidx.compose.ui.graphics.Color(0xFF5A3A24),
+    Area.WORKSHOP to androidx.compose.ui.graphics.Color(0xFF8C1F22), Area.ARCHIVE to androidx.compose.ui.graphics.Color(0xFF3F4F63))
+
+/** The destination bar: five carved enamel tiles, each with its painted or drawn emblems over an engraved guilloche rule, the selected one gilt with a halo. */
 @Composable
 fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
     Column(Modifier.fillMaxWidth().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(net.magnum.ui.Obsidian, Night))).navigationBarsPadding()) {
@@ -195,9 +201,9 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                 val h = e.currentHour(now); val tot = java.time.Duration.between(h.start, h.end).seconds.coerceAtLeast(1)
                 (java.time.Duration.between(h.start, now).seconds.toFloat() / tot).coerceIn(0f, 1f) to (net.magnum.ui.PLANET_COLOR[h.ruler] ?: Gold) }.getOrNull() }
             kotlinx.coroutines.delay(60_000) } }
-        Row(Modifier.fillMaxWidth().height(62.dp)) {
+        Row(Modifier.fillMaxWidth().height(70.dp).padding(horizontal = 3.dp, vertical = 3.dp)) {
             Area.entries.forEach { a -> val sel = a == area
-                Column(Modifier.weight(1f).fillMaxHeight().clickable { onSelect(a) }
+                Column(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 2.dp).carvedTile(TILE.getValue(a), sel).clickable { onSelect(a) }
                     .semantics { contentDescription = a.label; role = androidx.compose.ui.semantics.Role.Tab; selected = sel },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Box(contentAlignment = Alignment.Center) {   // art skin: the area's painted emblem (sun over the sea, armillary, book, pentagram, temple)
@@ -211,7 +217,7 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                         // art skin: the area's medallion glows faintly behind its drawn emblem
                         net.magnum.ui.Medallion(net.magnum.ui.ArtSkin.manifest?.areaMedallions?.get(a.name.lowercase()) ?: "", 34.dp, alpha = if (sel) 0.5f else 0.22f)
                         NavEmblem(a, sel, if (a == Area.TODAY) hour else null) } }
-                    Text(a.label, fontSize = 12.sp, color = if (sel) Gold else net.magnum.ui.Soft, fontFamily = net.magnum.ui.TitleFont, maxLines = 1)
+                    Text(a.label, fontSize = 12.sp, color = androidx.compose.ui.graphics.Color(if (sel) 0xFFFFE9AE else 0xFFE6DFCF), fontFamily = net.magnum.ui.TitleFont, maxLines = 1)
                 }
             }
         }

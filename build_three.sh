@@ -37,6 +37,7 @@ python3 -I tools/gen_abramelin18.py /home/claude/archive/mining/records/agent/AR
 python3 -I tools/flow/gen_vision.py $LOG/vision.txt $LOG/vision.json core/build-assets/visions.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/flow/gen_works.py $LOG core/build-assets/statements.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_book_reviews.py /home/claude/archive/mining/records/agent proj/decisions/book_use.json core/build-assets/book_reviews.json >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_tarot_evidence.py core/build-assets/core.sqlite /home/claude/archive/mining/records/agent core/build-assets/tarot_evidence.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_psalm_amulet.py /home/claude/archive/mining/records/agent/ARCHIVE-BOOK-KAB-0014.json core/build-assets/psalm_amulet.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_geomancy_earth.py /home/claude/archive/mining/records/agent core/build-assets/geomancy_earth.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_rune_builder.py /home/claude/archive/mining/records/agent core/build-assets/rune_builder.json >> $LOG/gen_dossier.log 2>&1 || exit 1

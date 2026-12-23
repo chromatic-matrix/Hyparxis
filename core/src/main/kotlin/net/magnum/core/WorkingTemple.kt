@@ -55,7 +55,34 @@ object WorkingTemple {
     /** Laying one's own sigil on the altar and charging it. */
     fun charge(): Rite = Rite("charge", "Charge a sigil", "Your statement sigil lies on the altar and is filled with light", "Modern practice; the order of steps is the app's own", buildList { addAll(light()); add(CROSS); add(Use("sigil", "Uncover the sigil on the altar. Read your statement once, aloud."))
         repeat(3) { add(Vibrate("IAO", "${it + 1} of 3. Hold, and pour light through your hands into the figure.")) }; add(See("vis__rite-talisman", "It shines by itself", "Look until you no longer think of the words.")); add(Use("sigil", "Cover it with black silk and let it go from your mind.")); addAll(out()) })
-    val RITES: List<Rite> by lazy { listOf(lesser(false), lesser(true), pillar, quarters(), charge()) }
+    /** One elemental weapon and the powers called on it (King and Skinner, Techniques of High Magic, pdf pp. 75-86; names exactly as printed). */
+    data class Weapon(val element: String, val tool: String, val dir: Dir, val colour: Long, val name: String, val say: String, val quarter: String, val archangel: String, val angel: String, val ruler: String, val words: String, val king: String, val seniors: String, val pages: String)
+    val WEAPONS = listOf(
+        Weapon("Fire", "dagger", Dir.SOUTH, 0xFFFF5A36, "Elohim", "El-o-heem", "Darom", "Michael", "Aral", "Seraph", "Oip Teaa Pedoce", "Edel Pernaa", "Aaetpoi, Aapdoce, Adoeoet, Anodoin, Alndvod, Arinnap", "75-79"),
+        Weapon("Air", "wand", Dir.EAST, 0xFFFFE066, "YHVH", "Ye-ho-wah", "Mizrach", "Raphael", "Chassan", "Ariel", "Oro Ibah Aozpi", "Bataivah", "Habioro, Ahaozpi, Aaozaif, Avtotar, Htmorda, Hipotga", "79-81"),
+        Weapon("Water", "cup", Dir.WEST, 0xFF4E8DFF, "El", "El", "Mearab", "Gabriel", "Taliahad", "Tharsis", "Empeh Arsel Gaiol", "Ra Agiosel", "Lsrahpm, Slgaiol, Saiinor, Soniznt, Laoaxrp, Ligdisa", "81-84"),
+        Weapon("Earth", "pentacle", Dir.NORTH, 0xFF62B36B, "Adonai", "Ah-doh-nai", "Tzaphon", "Auriel", "Phorlakh", "Kerub", "Emor Dial Hectega", "Iczhicial", "Laidrom, Alphctga, Aczinor, Ahmlicv, Lzinopo, Liiansa", "84-86"))
+    private const val ADORATION = "Holy art Thou, Lord of the Universe. Holy art Thou, whom Nature hath not formed. Holy art Thou, the Vast and Mighty One, Lord of the Light and of the Darkness."
+    private const val WATER = "So therefore first the Priest who governeth the works of Fire must sprinkle with the Lustral Water of the loud-resounding Sea."
+    private const val FIRE = "And when, after all the Phantoms are vanished, thou shalt see that Holy formless Fire, that Fire which darts and flashes through the hidden depths of the Universe, hear thou the Voice of Fire."
+    /** The full consecration of an elemental weapon, in the order of the book. */
+    fun consecrate(w: Weapon): Rite { val thing = "weapon-${w.element}"; val own = Pentagram.path(w.element, true); val spirit = Pentagram.spirit(Pentagram.spiritIsActive(w.element), true); val hidden = if (Pentagram.spiritIsActive(w.element)) "Eheieh" else "Agla"
+        val lesser = lesser(false).acts.drop(3).dropLast(2)
+        fun round(first: String) = Dir.entries.mapIndexed { i, d -> Turn(d, if (i == 0) first else "Carry it on to the ${d.label}.") } + Turn(Dir.EAST, "Back to the East. The circle is complete.")
+        fun stars() = Dir.entries.flatMap { d -> listOf(Turn(d, "Face the ${d.label}."), Trace(spirit, 0xFFF4F0FF, "Trace the star of Spirit and vibrate $hidden."), Trace(own, w.colour, "Over it trace the star of ${w.element}."), Vibrate(w.name, "Charge the star: ${w.say}.")) }
+        return Rite("consecrate-${w.element.lowercase()}", "Consecrate the ${w.element} weapon", "All eighteen steps, for your ${w.tool}. This book gives Fire the dagger and Air the wand; the Golden Dawn gives Fire the wand and Air the dagger. Use whichever you work with.",
+            "King and Skinner, Techniques of High Magic, pp. ${w.pages}. Names as printed; the long prayers are described, not copied", buildList { addAll(light()); addAll(lesser)
+            add(Use("cup", "Take up the holy water.")); addAll(round("Sprinkle the East.")); add(See("vis__rite-lustral", WATER, "Say this as you sprinkle the four quarters."))
+            add(Use("censer", "Take up the incense.")); addAll(round("Cense the East.")); add(See("vis__rite-fire-word", FIRE, "Say this as you pause at each quarter."))
+            repeat(3) { i -> add(See("vis__rite-round", ADORATION, "Walk round with the sun, ${listOf("the first", "the second", "the third")[i]} time. In the East, say the Adoration.")) }
+            addAll(stars()); add(Turn(w.dir, "Stand at the altar and face the ${w.dir.label}, the quarter of ${w.element}, called ${w.quarter}.")); add(Use(thing, "Lay your hand over the ${w.tool}.")); add(Trace(own, w.colour, "Trace the star of ${w.element} over the ${w.tool}."))
+            add(Vibrate(w.name, "Pray by this name in your own words: that ${w.archangel} guide it, ${w.angel} watch over it and ${w.ruler} give it strength."))
+            add(Trace(own, w.colour, "Trace the star of ${w.element} again, in the air.")); add(Vibrate(w.words, "The three Holy Names of the quarter.")); add(Vibrate(w.king, "Call the King of the quarter."))
+            add(See("vis__rite-seniors", w.seniors, "With your hand draw Saturn's six-rayed star over the ${w.tool}, and call the Six Seniors by name.")); add(Use(thing, "Take up the ${w.tool}. Now it draws the stars itself.")); addAll(stars()); add(Turn(Dir.EAST, "Return to the East.")); add(CROSS)
+            add(Use(thing, "Wrap the ${w.tool} in silk or linen of its colour, or white.")); add(Use("cup", "Purify the temple with water as at the beginning.")); addAll(round("Sprinkle the East.")); add(Use("censer", "Consecrate it with fire as at the beginning.")); addAll(round("Cense the East."))
+            add(See("vis__rite-round", ADORATION, "Walk three times round against the sun, saying the Adoration in the West. The authors say you may leave this out here, because it tends to undo a charge."))
+            add(Turn(Dir.WEST, "Stay in the West.")); add(See("vis__rite-licence", "In the name of Yeheshuah", "By this name set free every spirit this ceremony may have held, and let them go in peace.")); addAll(lesser); addAll(out()) }) }
+    val RITES: List<Rite> by lazy { listOf(lesser(false), lesser(true), pillar, quarters(), charge()) + WEAPONS.map(::consecrate) }
 
     /** Follows a finger along a star: [done] corners reached in order. */
     class Tracer(val path: List<String>, private val reach: Float = .17f) { var done = 0; private set

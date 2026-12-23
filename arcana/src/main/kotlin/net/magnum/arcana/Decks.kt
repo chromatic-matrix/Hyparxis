@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Context
 import android.net.Uri
@@ -43,8 +44,8 @@ object Decks {
     }.getOrDefault(emptyMap()).also { up = it }
     fun versions(ctx: Context, card: String): List<Version> = upgraded(ctx)[slug(card)].orEmpty()
     /** Which picture of a card the owner chose: a version number, or -1 for the first painting. */
-    fun choice(ctx: Context, card: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).getInt("ver_" + slug(card), 0)
-    fun choose(ctx: Context, card: String, n: Int) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putInt("ver_" + slug(card), n).apply()
+    fun choice(ctx: Context, card: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).getInt("ver2_" + slug(card), 0)
+    fun choose(ctx: Context, card: String, n: Int) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putInt("ver2_" + slug(card), n).apply()
     fun label(ctx: Context) = if (activeId(ctx) == UPGRADED) "Golden Serpent, upgraded" else active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)"
     fun setActive(ctx: Context, id: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putString("deck", id).apply()
     @Volatile private var cache: Pair<String, Deck?>? = null

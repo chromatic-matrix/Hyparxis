@@ -1,5 +1,6 @@
 package net.magnum.arcana
 
+import net.magnum.ui.FilterChip
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -16,6 +17,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.*
@@ -56,13 +58,12 @@ private fun DrawScope.paintSwatch(sw: TreeOfLife.Swatch, center: Offset, r: Floa
 
 private fun DrawScope.paintPath(sw: TreeOfLife.Swatch, a: Offset, b: Offset, w: Float) {
     val cs = sw.colors.map { Color(it) }
-    drawLine(Color.Black.copy(alpha = 0.6f), a, b, w + 4f, StrokeCap.Round)
     when (sw.pattern) {
-        TreeOfLife.Pattern.SOLID -> drawLine(cs[0], a, b, w, StrokeCap.Round)
+        TreeOfLife.Pattern.SOLID -> drawLine(cs[0], a, b, w)
         TreeOfLife.Pattern.QUARTERED, TreeOfLife.Pattern.BANDS -> { val n = cs.size
             for (i in 0 until n) drawLine(cs[i], a + (b - a) * (i / n.toFloat()), a + (b - a) * ((i + 1) / n.toFloat()), w) }
-        TreeOfLife.Pattern.RAYED -> { drawLine(cs[0], a, b, w, StrokeCap.Round); drawLine(cs[1], a, b, w * 0.3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(w * 0.8f, w * 0.6f))) }
-        TreeOfLife.Pattern.FLECKED -> { drawLine(cs[0], a, b, w, StrokeCap.Round); val len = (b - a).getDistance(); val steps = (len / (w * 0.9f)).toInt()
+        TreeOfLife.Pattern.RAYED -> { drawLine(cs[0], a, b, w); drawLine(cs[1], a, b, w * 0.3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(w * 0.8f, w * 0.6f))) }
+        TreeOfLife.Pattern.FLECKED -> { drawLine(cs[0], a, b, w); val len = (b - a).getDistance(); val steps = (len / (w * 0.9f)).toInt()
             for (i in 1 until steps) { val t = i / steps.toFloat(); val off = if (i % 2 == 0) 0.22f else -0.22f
                 val n = Offset(-(b - a).y, (b - a).x) / len; drawCircle(cs[1 + i % (cs.size - 1)], w * 0.13f, a + (b - a) * t + n * (w * off)) } }
     }
@@ -99,13 +100,36 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
             item { FilterChip(flow == "flash", { flow = if (flow == "flash") "" else "flash" }, { Text("Lightning Flash", fontSize = 12.sp) }, Modifier.padding(2.dp)) }
             item { FilterChip(flow == "serpent", { flow = if (flow == "serpent") "" else "serpent" }, { Text("Serpent of Wisdom", fontSize = 12.sp) }, Modifier.padding(2.dp)) } } }
         item {
-            BoxWithConstraints(Modifier.fillMaxWidth().padding(8.dp).background(Brush.verticalGradient(listOf(Color(0xFF14112E), Color(0xFF07060F)).map { if (LocalCosmos.current.on) it.copy(alpha = 0.55f) else it }), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))) {
+            BoxWithConstraints(Modifier.fillMaxWidth().padding(8.dp).background(Brush.verticalGradient(listOf(Color(0xFF101A2E), Color(0xFF07080F))), androidx.compose.foundation.shape.RoundedCornerShape(12.dp))) {
                 val wPx = constraints.maxWidth.toFloat()
                 val h = 600.dp
+                // the jewelled Tree itself is painted once and kept; only the chosen place and the flowing light are drawn on every frame
+                Spacer(Modifier.fillMaxWidth().height(h).drawWithCache {
+                    val W = size.width; val H = size.height; val layer = ImageBitmap(W.toInt().coerceAtLeast(1), H.toInt().coerceAtLeast(1))
+                    androidx.compose.ui.graphics.drawscope.CanvasDrawScope().draw(this, layoutDirection, androidx.compose.ui.graphics.Canvas(layer), size) {
+                        fun pt(n: Int) = TreeOfLife.POS.getValue(n).let { (x, y) -> Offset(W / 2 + x * W * 0.32f, H * 0.07f + y * H * 0.1f) }
+                        val r = W * 0.075f; val pw = r * 0.36f; engravedNight(777)
+                        for (k in 1..3) drawCircle(StyleBible.GoldLight.copy(alpha = 0.2f), W * 0.17f * k, pt(6), style = Stroke(1.2f))
+                        for (n in listOf(1, 6)) for (k in 0 until 32) { val an = k * PI / 16; val e = Offset(cos(an).toFloat(), sin(an).toFloat()); drawLine(StyleBible.GoldLight.copy(alpha = 0.55f), pt(n) + e * (r * 1.32f), pt(n) + e * (r * if (k % 2 == 0) 1.95f else 1.6f), if (k % 2 == 0) 2.2f else 1.2f) }
+                        TreeOfLife.PATHS.forEach { (n, e) -> val a = pt(e.first); val b = pt(e.second); enamelBar(a, b, pw) { paintPath(sw(n), a, b, pw) } }
+                        if (showLetters) TreeOfLife.PATHS.forEach { (n, e) -> val m = (pt(e.first) + pt(e.second)) / 2f
+                            goldSetting(m, r * 0.29f, beads = false); drawCircle(Color(0xFF0B0A14), r * 0.29f, m)
+                            drawContext.canvas.nativeCanvas.drawText(TreeOfLife.letter(n), m.x, m.y + r * 0.14f, android.graphics.Paint().apply { color = 0xFFFFE9B8.toInt(); textSize = r * 0.42f; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true; isFakeBoldText = true }) }
+                        for (n in 1..10) { val c = pt(n); val own = Color(sw(n).colors[0].toInt() or 0xFF000000.toInt()); goldSetting(c, r)
+                            paintSwatch(sw(n), c, r, n * 31); glassOver(c, r, own)
+                            fun word(t: String, y: Float, sz: Float, col: Int, edge: Int) { val p = android.graphics.Paint().apply { textSize = sz; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true; isFakeBoldText = true }
+                                p.style = android.graphics.Paint.Style.STROKE; p.strokeWidth = sz * 0.2f; p.color = edge; p.strokeJoin = android.graphics.Paint.Join.ROUND; drawContext.canvas.nativeCanvas.drawText(t, c.x, y, p)
+                                p.style = android.graphics.Paint.Style.FILL; p.color = col; drawContext.canvas.nativeCanvas.drawText(t, c.x, y, p) }
+                            val darkInk = Jewel.light(own) > 0.55f
+                            word("$n", c.y + r * 0.24f, r * 0.7f, if (darkInk) 0xFF14100A.toInt() else 0xFFFFF8E6.toInt(), if (darkInk) 0x66FFFFFF else 0x99000000.toInt())
+                            word(TreeOfLife.SEPHIROTH[n - 1], c.y + r * 1.68f, r * 0.4f, 0xFFF6DA9A.toInt(), 0xE6050409.toInt()) }
+                        gildedFrame(W * 0.026f, Color(0xFF1F3F9C))
+                    }
+                    onDrawBehind { drawImage(layer) } })
                 Canvas(Modifier.fillMaxWidth().height(h).pointerInput(scale) {
                     detectTapGestures { p ->
                         val W = size.width.toFloat(); val H = size.height.toFloat()
-                        fun pt(n: Int) = TreeOfLife.POS.getValue(n).let { (x, y) -> Offset(W / 2 + x * W * 0.32f, H * 0.07f + y * H * 0.105f) }
+                        fun pt(n: Int) = TreeOfLife.POS.getValue(n).let { (x, y) -> Offset(W / 2 + x * W * 0.32f, H * 0.07f + y * H * 0.1f) }
                         val r = W * 0.075f
                         val node = (0..10).minByOrNull { (pt(it) - p).getDistance() }!!
                         if ((pt(node) - p).getDistance() < r * 1.25f) { sel = node; return@detectTapGestures }
@@ -113,16 +137,9 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
                         TreeOfLife.PATHS.minByOrNull { (_, e) -> segDist(pt(e.first), pt(e.second)) }?.let { (n, e) -> if (segDist(pt(e.first), pt(e.second)) < r * 0.6f) sel = n }
                     } }) {
                     val W = size.width; val H = size.height
-                    fun pt(n: Int) = TreeOfLife.POS.getValue(n).let { (x, y) -> Offset(W / 2 + x * W * 0.32f, H * 0.07f + y * H * 0.105f) }
+                    fun pt(n: Int) = TreeOfLife.POS.getValue(n).let { (x, y) -> Offset(W / 2 + x * W * 0.32f, H * 0.07f + y * H * 0.1f) }
                     val r = W * 0.075f; val pw = r * 0.34f
-                    // faint pillars
-                    for (x in listOf(-1f, 0f, 1f)) drawLine(Color.White.copy(alpha = 0.04f), Offset(W / 2 + x * W * 0.32f, 0f), Offset(W / 2 + x * W * 0.32f, H), r * 1.6f)
-                    TreeOfLife.PATHS.forEach { (n, e) -> val a = pt(e.first); val b = pt(e.second)
-                        if (n == sel) drawLine(Gold.copy(alpha = 0.45f * pulse), a, b, pw * 2.4f, StrokeCap.Round)
-                        paintPath(sw(n), a, b, pw) }
-                    if (showLetters) TreeOfLife.PATHS.forEach { (n, e) -> val m = (pt(e.first) + pt(e.second)) / 2f
-                        drawCircle(Color(0xCC0B0A1A), r * 0.32f, m)
-                        drawContext.canvas.nativeCanvas.drawText(TreeOfLife.letter(n), m.x, m.y + r * 0.13f, android.graphics.Paint().apply { color = android.graphics.Color.WHITE; textSize = r * 0.42f; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true }) }
+                    TreeOfLife.PATHS[sel]?.let { e -> drawLine(Gold.copy(alpha = 0.5f * pulse), pt(e.first), pt(e.second), pw * 2.6f, StrokeCap.Round); drawLine(Color.White.copy(alpha = 0.35f * pulse), pt(e.first), pt(e.second), pw * 0.5f, StrokeCap.Round) }
                     // Light flowing on the Tree: Lightning Flash (Kether to Malkuth through the ten in order) or the Serpent (paths 32 to 11).
                     if (flow.isNotEmpty()) {
                         val segs: List<Pair<Offset, Offset>> = if (flow == "flash") (1..9).map { k -> Pair(pt(k), pt(k + 1)) }
@@ -137,17 +154,7 @@ fun TreeScreen(core: CoreDb, onBack: () -> Unit, onRow: (String, String) -> Unit
                     }
                     // Daath
                     drawCircle(Color.White.copy(alpha = if (sel == 0) 0.8f else 0.35f), r * 0.85f, pt(0), style = Stroke(3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))))
-                    for (n in 1..10) { val c = pt(n)
-                        val own = Color(sw(n).colors[0].toInt() or 0xFF000000.toInt())
-                        drawCircle(Brush.radialGradient(listOf(own.copy(alpha = 0.35f), Color.Transparent), c, r * 1.9f), r * 1.9f, c)
-                        if (n == sel) drawCircle(Gold.copy(alpha = 0.5f * pulse), r * 1.35f, c)
-                        drawCircle(Color.Black, r + 3f, c); paintSwatch(sw(n), c, r, n * 31)
-                        drawCircle(if (n == sel) Gold else Color.White.copy(alpha = 0.5f), r, c, style = Stroke(if (n == sel) 5f else 2f))
-                        val p = android.graphics.Paint().apply { textSize = r * 0.62f; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true; isFakeBoldText = true
-                            val bg = sw(n).colors[0]; val lum = ((bg shr 16 and 0xFF) * 0.3 + (bg shr 8 and 0xFF) * 0.59 + (bg and 0xFF) * 0.11); color = if (lum > 140) android.graphics.Color.BLACK else android.graphics.Color.WHITE }
-                        drawContext.canvas.nativeCanvas.drawText("$n", c.x, c.y + r * 0.22f, p)
-                        drawContext.canvas.nativeCanvas.drawText(TreeOfLife.SEPHIROTH[n - 1], c.x, c.y + r * 1.55f, android.graphics.Paint().apply { color = 0xFFE3C26B.toInt(); textSize = r * 0.36f; textAlign = android.graphics.Paint.Align.CENTER; isAntiAlias = true })
-                    }
+                    if (sel in 1..10) { val c = pt(sel); drawCircle(Brush.radialGradient(listOf(Color.Transparent, Gold.copy(alpha = 0.75f * pulse), Color.Transparent), c, r * 1.75f), r * 1.75f, c); drawCircle(Color(0xFFFFF2C4), r * 1.24f, c, style = Stroke(3f)) }
                 }
             }
         }

@@ -119,8 +119,8 @@ fun SearchScreen(refresh: () -> Unit = {}) {
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = net.magnum.ui.rememberKeptListState()) {
         item { HallHero("Archive", "Search every rite, name, figure, text and note. Ask your books. Keep your journals.", 8) }
         item { androidx.compose.foundation.layout.Row(Modifier.padding(horizontal = 12.dp)) {
-            androidx.compose.material3.FilterChip(true, {}, { Text("Search") }, Modifier.padding(end = 6.dp))
-            androidx.compose.material3.FilterChip(false, { askMode = true }, { Text("Ask your books") }) } }
+            net.magnum.ui.FilterChip(true, {}, { Text("Search") }, Modifier.padding(end = 6.dp))
+            net.magnum.ui.FilterChip(false, { askMode = true }, { Text("Ask your books") }) } }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), singleLine = true, label = { Text("Search everything (any spelling: Hebrew, Greek, Latin)") },
             trailingIcon = { androidx.compose.foundation.layout.Row { net.magnum.ui.ClearButton(q) { q = "" }; androidx.compose.material3.TextButton({ runCatching { voice.launch(android.content.Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL, android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
@@ -196,7 +196,7 @@ fun AppIconChooser() {
     val ctx = LocalContext.current
     Folio("App icon", Gold, key = "appicon", summary = "Choose the launcher icon") {
         var cur by remember { mutableStateOf(SuiteIcons.current(ctx)) }
-        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class) androidx.compose.foundation.layout.FlowRow { SuiteIcons.ALL.forEach { (label, alias) -> androidx.compose.material3.FilterChip(cur == alias, { SuiteIcons.choose(ctx, alias); cur = alias }, { Text(label) }, Modifier.padding(end = 6.dp)) } }
+        @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class) androidx.compose.foundation.layout.FlowRow { SuiteIcons.ALL.forEach { (label, alias) -> net.magnum.ui.FilterChip(cur == alias, { SuiteIcons.choose(ctx, alias); cur = alias }, { Text(label) }, Modifier.padding(end = 6.dp)) } }
         Text("The launcher may take a moment to show the new icon.", fontSize = 12.sp, color = Dim)
     }
 }

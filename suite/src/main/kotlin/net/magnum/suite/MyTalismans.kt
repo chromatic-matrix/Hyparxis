@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import net.magnum.ui.FilterChip
 import android.app.WallpaperManager
 import android.graphics.Bitmap
 import android.net.Uri

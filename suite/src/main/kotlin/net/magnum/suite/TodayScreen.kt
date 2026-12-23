@@ -381,6 +381,6 @@ private fun TodayChapters(marks: Map<String, Int>, first: Int, go: (Int) -> Unit
     val current = at.lastOrNull { it.third <= first }?.first ?: "now"
     androidx.compose.foundation.lazy.LazyRow(Modifier.fillMaxWidth().background(net.magnum.ui.Night.copy(alpha = 0.94f)).padding(horizontal = 6.dp, vertical = 4.dp)) {
         items(at.size) { j -> val (k, l, i) = at[j]
-            androidx.compose.material3.FilterChip(k == current, { go(i) }, { Text(l, fontSize = 14.sp) }, Modifier.padding(horizontal = 3.dp)) } }
+            net.magnum.ui.FilterChip(k == current, { go(i) }, { Text(l, fontSize = 14.sp) }, Modifier.padding(horizontal = 3.dp)) } }
 }
 
