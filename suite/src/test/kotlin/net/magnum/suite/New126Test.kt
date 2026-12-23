@@ -39,11 +39,11 @@ class New126Test {
         rule.onNodeWithText("Spreads").performClick(); see("Window of Tolerance"); rule.onNodeWithText("Window of Tolerance").performClick(); see("3 Panic"); shot("shadow_spread")
         assertTrue(ALL_TOOLS.any { it.id == "shadow" }); assertTrue(WORKSHOP_GROUPS.any { "shadow" in it.second }) }
     @Test fun treasury() { val ps = Treasury.load(rule.activity); assertTrue(ps.size >= 20); assertEquals(ps.size, ps.map { it.code }.toSet().size)
-        ps.forEach { p -> rule.activity.assets.open(p.file).use { assertTrue(p.code, it.available() > 20000) }; rule.activity.assets.open(p.thumb).use { assertTrue(it.available() > 3000) }
+        ps.forEach { p -> assertTrue(p.file.startsWith("art_hi/treasury_")); assertTrue(Packs.accepts(p.file)); rule.activity.assets.open(p.thumb).use { assertTrue(p.code, it.available() > 8000) }   /* the small picture is in the app, the full one comes by pack */
             if (p.inscription.isNotBlank()) { assertTrue(p.code, p.checked.startsWith("Read letter by letter")); assertTrue(p.code, p.source.contains("p. ")) } }   /* writing only with a page and a check */
         val k = ps.first { it.code == "T01" }; assertEquals("אהיה", k.inscription); assertTrue(k.facts.any { it.first.startsWith("Perfume") && it.second.startsWith("Ambergris") }); assertEquals("ΑΒΛΑΝΑΘΑΝΑΛΒΑ", ps.first { it.code == "T10" }.inscription)
         val it3 = Treasury.item(ps.first { it.code == "T03" }); assertTrue(it3.credit.contains("smoothed")); assertEquals(2, it3.sections.size); assertTrue(Treasury.item(ps.first { it.code == "T14" }).sections.isEmpty())
-        assertNotNull(it3.load!!(rule.activity))
+        assertNotNull(it3.load!!(rule.activity)); assertFalse(Treasury.full(rule.activity, ps[0])); assertTrue(Treasury.item(ps[0], false).credit.contains("Treasury pack")); assertFalse(Treasury.item(ps[0], true).credit.contains("Treasury pack"))
         val st = ps.first { it.code == "M09" }; assertTrue(st.place); assertTrue(st.shows.startsWith("Stonehenge on Salisbury Plain")); assertTrue(Treasury.item(st).credit.contains("not a photograph")); assertTrue(st.source.contains("not from your books")); assertTrue(ps.none { it.code == "M07" || it.code == "M05" })   /* two held back for marks that look like writing */
         screen { TreasuryScreen {} }; see("Shrines of the Tree"); see("Shrine of Kether"); shot("treasury"); assertTrue(ALL_TOOLS.any { it.id == "treasury" }); assertTrue(WORKSHOP_GROUPS.any { "treasury" in it.second }) }
 }

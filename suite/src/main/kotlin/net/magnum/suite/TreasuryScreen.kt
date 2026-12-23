@@ -28,13 +28,15 @@ object Treasury {
     @Volatile private var kept: List<Piece>? = null
     fun load(ctx: android.content.Context): List<Piece> = kept ?: runCatching { parse(ctx.assets.open("treasury.json").bufferedReader().use { it.readText() }) }.getOrDefault(emptyList()).also { kept = it }
     /** What the viewer says of a piece: its inscription and where the spelling stands, then what it is dressed with, cell by cell. */
-    fun item(p: Piece): SeeItem = SeeItem("treasury_${p.code}", p.title, p.group,
-        credit = (if (p.place) "A picture of a real place, made for this app; it is not a photograph." else if (p.inscription.isBlank()) "A new piece made for this app; it carries no writing." else "A new piece made for this app, not a historical object.") + (if (p.note.isNotBlank()) " ${p.note}" else "") + (if (p.flag.isNotBlank()) " Marked: ${p.flag}" else ""),
+    /** True when the Treasury pack is on the phone: the viewer then shows the full-size picture, otherwise the app's own smaller one. */
+    fun full(ctx: android.content.Context, p: Piece): Boolean = Packs.file(ctx, p.file) != null
+    fun item(p: Piece, full: Boolean = true): SeeItem = SeeItem("treasury_${p.code}", p.title, p.group,
+        credit = (if (p.place) "A picture of a real place, made for this app; it is not a photograph." else if (p.inscription.isBlank()) "A new piece made for this app; it carries no writing." else "A new piece made for this app, not a historical object.") + (if (p.note.isNotBlank()) " ${p.note}" else "") + (if (p.flag.isNotBlank()) " Marked: ${p.flag}" else "") + (if (!full) " This is the smaller picture that comes with the app; add the Treasury pack to see it at full size." else ""),
         sections = listOfNotNull(
             if (p.inscription.isNotBlank()) SeeSection("The inscription", listOf(SeeFact("Reads", p.inscription + " (${p.script}, ${p.direction})", p.source), SeeFact("Checked", p.checked, "")).filter { it.value.isNotBlank() }) else null,
             if (p.facts.isNotEmpty()) SeeSection("What it is dressed with", p.facts.map { (k, v) -> SeeFact(k, v, p.factsSource) }) else null,
             if (p.inscription.isBlank() && (p.source.isNotBlank() || p.shows.isNotBlank())) SeeSection(if (p.place) "About this place" else "About this piece", listOfNotNull(if (p.shows.isNotBlank()) SeeFact("What is shown", p.shows, "") else null, if (p.source.isNotBlank()) SeeFact(if (p.place) "Standing of these facts" else "Sources", p.source, "") else null)) else null),
-        load = { c -> runCatching { c.assets.open(p.file).use { BitmapFactory.decodeStream(it) } }.getOrNull() })
+        load = { c -> runCatching { (Packs.file(c, p.file)?.inputStream() ?: c.assets.open(p.thumb)).use { BitmapFactory.decodeStream(it) } }.getOrNull() })
 }
 
 @Composable
@@ -48,7 +50,7 @@ fun TreasuryScreen(back: () -> Unit) {
             val wide = ps.first().place
             items(ps.chunked(if (wide) 1 else 2), key = { it.first().code }) { pair -> Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp)) {
                 pair.forEach { p -> val bmp by rememberAssetBitmap(p.thumb)
-                    Column(Modifier.weight(1f).padding(4.dp).clickable { SacredView.show(Treasury.item(p)) }) {
+                    Column(Modifier.weight(1f).padding(4.dp).clickable { SacredView.show(Treasury.item(p, Treasury.full(ctx, p))) }) {
                         Box(Modifier.fillMaxWidth().aspectRatio(if (wide) 1.78f else 0.8f)) { bmp?.let { Image(it, p.title, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) } }
                         Text(p.title, Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 18.sp)
                         if (p.inscription.isNotBlank()) Text(p.inscription, color = Soft, fontSize = 13.sp); if (p.flag.isNotBlank()) Text("Kept for study", color = Warn, fontSize = 12.sp) } }

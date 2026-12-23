@@ -1,4 +1,4 @@
-# NEXT SESSION (written at 1.26, 23 Dec 2026 evening)
+# NEXT SESSION (written at 1.26.1, 23 Dec 2026 evening)
 
 ## What 1.26 added
 - Shadow work (Workshop, Daily practice): `tools/gen_shadow.py` -> `shadow_work.json`; `core/ShadowWork.kt`; `suite/ShadowWorkScreen.kt` (+ `ShadowJournal`, file `shadow_journal.json` on the phone). The books' safeguards are shown first and must be read once; the app's one own line (crisis) is marked as the app's. 228 prompts, 30-day course (Knight pp. 179-182), 21 spreads, 104 exercises and rites, 63 ideas.
@@ -7,6 +7,7 @@
 - Mined: GDQ-0413 Greer, The Earth Mysteries Workbook (68 sites, ley test pp. 70-71, alignment method pp. 76-77); PGM-0016 the papyri collection EPUB (111 spells, 58 objects, 39 with printed inscriptions; OCR spellings must be checked against Betz before use).
 
 ## Next, in order
+0. FIRST: slim the app (owner's instruction, see OWNER_RULINGS "app size, packs, Drive"). 1.26.1 is 399.7 MiB, at the 400 MiB chat limit. Move tarot/gsu, art/painted2, tarot/gs, art/gallery and the rest to packs; all readers through Packs.open with a plain line when a picture is absent; test every hall with no packs. Intake now takes a fourth argument (pack folder) and writes Hyparxis-pack-treasury-1.zip.
 1. Take in what he makes next: batch 2 second versions as alternates (Drive folder Batch_02..., the newer of the two), batches 3-6 as they come. For S01-S03 and F16 read every letter against the manifest before listing in checked.json. For E-pieces confirm there is no writing at all.
 2. Remake lines for M05 and M07 are in the 1.26 report ("fix 5", "fix 7").
 3. Offline Earth module (astrocartography, local space, calendrics), separate and off by default; Greer's ley test and alignment watch belong there. The book gives no formula for solstice or standstill azimuths: use the app's own astronomy and say so.

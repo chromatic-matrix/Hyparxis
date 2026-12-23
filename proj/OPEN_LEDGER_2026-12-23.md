@@ -16,6 +16,8 @@ Everything the owner has asked for that is not finished, in one place. Checked a
 | First pictures shown, alternates one tap away | Done in 1.24 |
 | Harmful workings shown in full for study | Done in 1.24 (shown by default, never built into a rite; physical poisons named, not written as steps) |
 
+| Make the app smaller; asset packs; use Drive | 1.26.1: Treasury full-size pictures moved to a pack; app 399.7 MiB. The full slimming (tarot and art to packs, target under 200 MB) is the first job next round |
+
 ## Carried from earlier in the project
 - Not yet seen on a phone: everything since 1.19 (PDF files, print to size, the viewer's Alternate button, the calendar button).
 - Audit after 1.24: 525 built, 456 partly, 732 not built, 133 not calculable, of 1,846. Named gaps: #698 Liber Lunae squares; the 5,200 timing rules.
