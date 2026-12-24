@@ -53,7 +53,7 @@ for b in BOOKS:
         assert [a['number'] for a in angels] == list(range(1, 361)) and angels[0]['name'] == 'Biel' and (angels[0]['sign'], angels[0]['degree']) == ('Aries', 1)   # the book's worked call, pp. 38, 42
         methods[b] = {'when': s(meth.get('timing')), 'need': s(meth.get('materials')), 'prep': s(meth.get('preparation')), 'steps': lst(meth.get('steps')), 'words': lst(meth.get('words')), 'spoken': s(meth.get('spoken'))}
         for a in angels:
-            sp = a.get('sigil_page'); pic = ''
+            sp = a.get('sigil_page'); pic = ''; pic2 = ''
             if sp and os.path.exists(pdf):
                 pic = f'art_hi/make_{b.replace("-", "_")}_p{int(sp)}.webp'; dst = f'{pack}/{pic}'
                 if not os.path.exists(dst):
@@ -62,13 +62,15 @@ for b in BOOKS:
                         from PIL import Image
                         Image.open(tmp + '.jpg').convert('RGB').save(dst, 'WEBP', quality=78, method=4); os.remove(tmp + '.jpg')
                     else: pic = ''
+            if a.get('correction') and pic and os.path.exists(f'{pack}/art_hi/make_{b.replace("-", "_")}_p{int(sp)}c.webp'):   # a misprinted sigil put right from the book's own printing (tools/repairs/fix_the0021_sigils.py); the print is kept
+                pic2 = pic; pic = f'art_hi/make_{b.replace("-", "_")}_p{int(sp)}c.webp'
             caut = '; '.join(x for x in [s(a.get('cautions')), s(a.get('sigil_warning')), s(a.get('extra_instruction'))] if x)
             img = s(a.get('image_restated'))
             rows.append({'id': f'{b}#a{a["number"]}', 'b': b, 't': f'{a["name"]}, angel of {a["sign"]} {a["degree"]}', 'who': a['name'], 'n': a['number'],
                          'p': [x.strip() for x in re.split(r';\s*(?![^()]*\))', s(a.get('powers'))) if x.strip()], 'cat': 'invoking', 'pg': f'{a["page"]}-{sp}' if sp else s(a.get('page')),
                          'when': '', 'need': '', 'prep': '', 'steps': [], 'm': b,
-                         'words': [f'{a["name"]}: {s(a.get("pronunciation"))}' + (f'   {s(a.get("hebrew_on_sigil"))}' if s(a.get('hebrew_check')).startswith('read') and s(a.get('hebrew_on_sigil')) else '')],
-                         'spoken': '', 'why': '', 'caut': caut, 'flag': s(a.get('ethics_flag')), 'held': s(a.get('image_note')), 'sub': '', 'close': '', 'named': False, 'make': '', 'pic': pic,
+                         'words': [f'{a["name"]}: {s(a.get("pronunciation"))}' + (f'   {s(a.get("hebrew_on_sigil"))}' if s(a.get('hebrew_check')).startswith(('read', 'corrected')) and s(a.get('hebrew_on_sigil')) else '')],
+                         'spoken': '', 'why': '', 'caut': caut, 'flag': s(a.get('ethics_flag')), 'held': s(a.get('image_note')), 'sub': '', 'close': '', 'named': False, 'make': '', 'pic': pic, 'pic2': pic2, 'fix': s(a.get('correction')),
                          'note': ('The image the book gives for this degree, restated: ' + img) if img else ''})
     for i, r in enumerate(d.get('rituals') or []):
         if not isinstance(r, dict): continue

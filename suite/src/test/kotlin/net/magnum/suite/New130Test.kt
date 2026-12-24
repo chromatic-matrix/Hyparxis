@@ -33,11 +33,15 @@ class New130Test {
         (1..84).forEach { n -> val names = t.names(n)!!; assertEquals(n, t.number(names)); val r = d.row(t.ids[n - 1])!!; assertTrue(r.who, r.who == "Collective $n: " + names.joinToString(", ")) }   /* all 84 as printed */
         val g = d.degrees!!; assertEquals(360, g.ids.size); assertEquals("the book's worked call, pp. 38, 42", "Biel", d.row(g.id(0, 1)!!)!!.who); assertEquals("Caiael", d.row(g.id(11, 30)!!)!!.who); assertNull(g.id(0, 31)); assertNull(g.id(12, 1))
         d.row(g.id(0, 1)!!)!!.let { r -> assertTrue(r.steps.size >= 8 && r.words.first().startsWith("Biel: BEE-EL") && r.words.contains("EE-AH-OH-EH") && r.pic.endsWith("_p43.webp")) }   /* the one method, kept once, reaches every angel */
-        assertTrue("the angel whose sigil prints another angel's name says so", d.row(g.id(0, 27)!!)!!.cautions.contains("Tohael"))
+        d.row(g.id(0, 27)!!)!!.let { r -> assertTrue("Aries 27: the name bar put right from the figure, the print kept", r.words.first().endsWith("טבאל") && r.pic.endsWith("_p95c.webp") && r.printedPic.endsWith("_p95.webp") && r.correction.contains("טוהאל")) }
+        d.row(g.id(2, 19)!!)!!.let { r -> assertTrue("Gemini 19", r.who == "Chazael" && r.words.first().endsWith("חזיאל") && r.pic.endsWith("_p201c.webp") && r.printedPic.endsWith("_p201.webp")) }
+        assertEquals("two corrected, no more", 2, d.rows.count { it.correction.isNotBlank() })
+        assertEquals(0 to 1, g.at(0.0)); assertEquals(0 to 1, g.at(0.99)); assertEquals(0 to 2, g.at(1.0)); assertEquals(0 to 30, g.at(29.999)); assertEquals(1 to 1, g.at(30.0)); assertEquals(11 to 30, g.at(359.99)); assertEquals(0 to 15, g.at(374.42)); assertEquals(11 to 30, g.at(-0.5))
         val sleep = d.find("I can't sleep"); assertTrue(sleep.take(5).map { it.row.title }.toString(), sleep.take(5).any { it.row.title == "Obtain Peaceful Sleep and Dreams" })
         val money = d.find("money"); assertTrue(money.size > 20 && money.first().found == listOf("money")); assertTrue("a need word list reaches the books' other words", d.find("", need = "Money").size > money.count { it.found.isNotEmpty() })
         assertTrue(d.find("qqqqzz").isEmpty()); assertEquals(d.rows.size, d.find("").size); assertTrue(d.find("", showFlagged = false).none { it.row.flagged }); assertTrue(d.find("love", book = "THE-0009").all { it.row.book == "THE-0009" })
         assertTrue(d.rows.none { Regex("suicid|self-harm", RegexOption.IGNORE_CASE).containsMatchIn(it.title + it.powers) })
+        assertTrue(d.rows.filter { it.flagged || it.namedOnly }.all { d.playerSteps(it).isEmpty() }); d.row(g.id(0, 1)!!)!!.let { r -> val p = d.playerSteps(r); assertTrue(p.size == r.steps.size + 4 && p.takeLast(r.steps.size) == r.steps && p.any { it.contains("BEE-EL") }) }
         d.rows.filter { it.namedOnly }.let { n -> assertTrue(n.isNotEmpty() && n.all { it.steps.isEmpty() && it.prep.isEmpty() && it.spoken.isEmpty() && it.page.isNotBlank() }) }   /* named with aim and page; the preparation is not written out */
         val k = Wafq.keySquare(14294)!!; assertEquals(3566, k.key); assertEquals(0, k.remainder)
         assertEquals("cell for cell as printed, Red Magick p. 100", listOf(listOf(3572, 3569, 3578, 3575), listOf(3566, 3573, 3574, 3581), listOf(3568, 3571, 3576, 3579), listOf(3570, 3567, 3580, 3577)), k.quarters); assertTrue(k.quarters.all { it.sum() == 14294 })
@@ -48,6 +52,8 @@ class New130Test {
         rule.onNode(hasSetTextAction()).performTextInput("sleep"); see("Obtain Peaceful Sleep and Dreams"); see("found"); shot("powers_need")
         rule.onNodeWithText("Obtain Peaceful Sleep and Dreams").performClick(); see("Calm a period of broken sleep"); see("pp. 35-36"); shot("powers_rite")
         screen { PowersScreen {} }; see("Angel of a degree"); rule.onNode(hasText("Angel of a degree") and hasClickAction()).performClick(); see("Biel"); see("BEE-EL"); shot("powers_degree")
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Tropical zodiac, as in your settings", substring = true)); see("A planet at 14°25′ is in the 15th degree"); shot("powers_chart")
+        rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Three of nine"))
         rule.onNode(hasText("Three of nine") and hasClickAction()).performScrollTo().performClick(); see("Choose three")
         listOf("Elubatel", "Ebuhuel", "Atuesuel").forEach { rule.onNode(hasText(it) and hasClickAction()).performClick(); rule.waitForIdle() }; see("Disruption of Reality in Financial Areas"); see("place among the 84"); shot("powers_three") }
 

@@ -12,7 +12,8 @@ object Powers {
     data class Row(val id: String, val book: String, val title: String, val who: String, val n: Int, val powers: List<String>, val cat: String, val page: String, val whenDone: String,
                    val need: String, val prep: String, val steps: List<String>, val words: List<String>, val spoken: String, val why: String, val cautions: String, val flag: String,
                    val held: String, val substitute: String, val closing: String, /** aim, cautions and page only: the preparation is not written out */ val namedOnly: Boolean, val make: String,
-                   /** the page of his own copy that prints this rite's sigil, in the figures pack; empty when a Making Bench row carries it instead */ val pic: String = "", val note: String = "") {
+                   /** the page of his own copy that prints this rite's sigil, in the figures pack; empty when a Making Bench row carries it instead */ val pic: String = "", val note: String = "",
+                   /** when the book's sigil was misprinted and has been put right: the page as printed, and what was corrected and why */ val printedPic: String = "", val correction: String = "") {
         val flagged get() = flag.isNotBlank()
         val head get() = who.ifBlank { title }
         internal val aimWords: Set<String> by lazy { wordsOf(powers.joinToString(" ")) }
@@ -28,6 +29,11 @@ object Powers {
     class Degrees(val book: String, val page: String, val signs: List<String>, val ids: List<String>) {
         /** [sign] 0 = Aries .. 11 = Pisces; [degree] 1..30 as the book counts them. */
         fun id(sign: Int, degree: Int): String? = if (sign in 0..11 && degree in 1..30) ids.getOrNull(sign * 30 + degree - 1) else null
+        /**
+         * The sign (0 = Aries) and the book's degree number of an ecliptic longitude. The book numbers the degrees 1 to 30 and never names a degree 0, so the
+         * first degree is taken as 0°00' up to 1°00' (the ordinal count usual in lists of degrees). The book does not state this; the screen says so.
+         */
+        fun at(longitude: Double): Pair<Int, Int> { val l = ((longitude % 360.0) + 360.0) % 360.0; val s = (l / 30.0).toInt().coerceIn(0, 11); return s to ((l - s * 30.0).toInt().coerceIn(0, 29) + 1) }
     }
     class Need(val label: String, val words: List<String>)
     /** The app's own word lists, for searching only. */
@@ -60,6 +66,10 @@ object Powers {
     class Data(val books: List<Book>, val rows: List<Row>, val triad: Triad?, val degrees: Degrees? = null) {
         val bookOf: Map<String, Book> = books.associateBy { it.id }
         fun row(id: String) = rows.firstOrNull { it.id == id }
+        /** The cards of the step-by-step player, or none: a marked working, or one named only, is never given to the player (owner ruling: kept apart). */
+        fun playerSteps(r: Row): List<String> = if (r.flagged || r.namedOnly || r.steps.isEmpty()) emptyList() else
+            listOfNotNull(if (r.need.isNotBlank()) "Have ready: ${r.need}." else null, if (r.whenDone.isNotBlank()) "When: ${r.whenDone}." else null, if (r.prep.isNotBlank()) "Before you begin: ${r.prep}" else null,
+                if (r.cautions.isNotBlank()) "Caution: ${r.cautions}" else null, if (r.words.isNotEmpty()) "The names and words you will use, as printed:\n" + r.words.joinToString("\n") else null) + r.steps
         fun source(r: Row) = (bookOf[r.book]?.let { it.title.substringBefore(':') + (if (it.author.isNotBlank()) " (" + it.author.substringBefore(" (") + ")" else "") } ?: r.book) + (if (r.page.isNotBlank()) (if (r.page.any { it == '-' || it == ',' || it == ';' }) ", pp. " else ", p. ") + r.page else "")
         /**
          * Rites for a need said in plain words. A word found in what the book says the rite is for counts most, in its name less; words of the same
@@ -85,7 +95,7 @@ object Powers {
                 Row(x.getString("id"), x.getString("b"), x.getString("t"), x.optString("who"), x.optInt("n"), strs(x.optJSONArray("p")), x.optString("cat"), x.optString("pg"), k?.optString("when") ?: x.optString("when"),
                 k?.optString("need") ?: x.optString("need"), k?.optString("prep") ?: x.optString("prep"), k?.let { strs(it.optJSONArray("steps")) } ?: strs(x.optJSONArray("steps")), strs(x.optJSONArray("words")) + (k?.let { strs(it.optJSONArray("words")) } ?: emptyList()),
                 k?.optString("spoken") ?: x.optString("spoken"), x.optString("why"), x.optString("caut"), x.optString("flag"),
-                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note")) } },
+                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note"), x.optString("pic2"), x.optString("fix")) } },
             t?.let { Triad(it.getString("book"), it.optString("page"), strs(it.getJSONArray("angels")), strs(it.getJSONArray("ids"))) },
             dg?.let { Degrees(it.getString("book"), it.optString("page"), strs(it.getJSONArray("signs")), strs(it.getJSONArray("ids"))) })
     }

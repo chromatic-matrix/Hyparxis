@@ -1,3 +1,15 @@
+# NEXT SESSION (written at 1.31, 24 Dec 2026)
+
+## State
+- Shipped 1.31.0-beta (versionCode 132). Newest rulings at the end of proj/decisions/OWNER_RULINGS.md: misprinted sigils fixed from the book's own printing; degree angels by the tropical zodiac, ordinal degrees.
+- Drive checked up to about 01:00 UTC 24 Dec 2026: nothing new. Oracle deck from Flow still to come. Prompt batch 11 (Gods of the North, code V) is with him.
+- 1.31: The 360 Angels of Power, Aries 27 and Gemini 19 sigils corrected (tools/repairs/fix_the0021_sigils.py; pictures make_THE_0021_p95c / p201c in the private figures pack; printed pages kept as printedPic). "The angels of your chart" and "The sky now" in Who answers this need, Angel of a degree (Powers.Degrees.at). "Begin, step by step" for unmarked rites (Powers.Data.playerSteps).
+- The sigil figures of THE-0021 are Rose-of-22-letters traces of the Hebrew name (ring at the first letter, foot bar at the last, fitted to the triangle). The tracer and fit were scratch work in /tmp (not kept); the method is written in the repair script's header and OWNER_RULINGS. 86 figures tested and agree; figures with crossing lines are untested.
+- Mined this round: HGA-0006 The Key of Abramelin (501 pp, OCR; 79 squares, 302 makes, 291 figure pages) and ENO-0019 (3 pp). Left about 760 titles, about 71,400 pages. The reader's caveats for HGA-0006: sigils not described part by part; quoted Mathers/psalm text has OCR noise (proof before showing as exact); 13 squares do not mirror as printed (compare with Mathers HGA-0004 and Leitch HGA-0002, already mined); no Square 14; angel date chain breaks at pp. 113/114 and 120/121 (compute from the ephemeris instead).
+- Not built yet: HGA-0006's 72-angel degree wheel with psalms (compare with the Shem angels already in the app before building: no duplication), its square library (compare with the existing Abramelin squares from gen_abramelin.py), six-moon tracker (the app has "The eighteen months"; the six-moon form is Mathers'). Still open from earlier rounds: five-step call player (THE-0024), mansion pathworking with today's mansion (THE-0009), Almadel calendar (SOL-0073), 17-breath pacer (KAB-0006), talisman-script encoder (SOL-0053), goal chain (THE-0021 pp. 30-31).
+- Question waiting for him: the "360 Heads of the Earth Zone" volumes (UNC-0004 to 0007) are another author's books on the spirits of Bardon's Practice of Magical Evocation, which he ruled out entirely. Read them or leave them out? Do not mine them until he answers.
+- Still needs him: Android OAuth client for the Drive link.
+
 # NEXT SESSION (written at 1.30, 24 Dec 2026)
 
 ## State

@@ -52,7 +52,7 @@ class New127Test {
         assertFalse(Hidden.isHidden(c, "treasury_T01")); assertEquals(5000L, Hidden.hide(c, pk)); assertFalse(f.exists()); assertTrue(Hidden.isHidden(c, "treasury_T01"))   /* a pack's file is deleted and the space given back */
         SacredView.show(listOf(a, b), 1); assertEquals(listOf("treasury_T02"), SacredView.items.map { it.key }); assertEquals(0, SacredView.at); SacredView.close()
         SacredView.show(listOf(a), 0); assertTrue(SacredView.items.isEmpty())   /* a removed picture cannot be opened */
-        assertEquals("Shrine of Kether", Hidden.list(c)[0][1]); screen { TreasuryScreen {} }; see("Shrine of Chokmah"); assertTrue(rule.onAllNodesWithText("Shrine of Kether").fetchSemanticsNodes().isEmpty())
+        assertEquals("Shrine of Kether", Hidden.list(c)[0][1]); screen { TreasuryScreen {} }; see("Shrine of Chokmah"); rule.waitForIdle(); rule.waitUntil(15000) { rule.onAllNodesWithText("Shrine of Kether").fetchSemanticsNodes().isEmpty() }   /* waits out a frame of the screen before: this check failed once in a joint run and passed alone (24 Dec 2026) */
         screen { RemovedPicturesScreen {} }; see("1 removed by you"); see("Shrine of Kether"); shot("removed"); rule.onNodeWithText("Bring back").performClick(); see("0 removed by you"); assertFalse(Hidden.isHidden(c, "treasury_T01"))
         assertTrue(ARCHIVE_ROOMS.any { it.id == "removed" }) }
     @Test fun everyPackIsAccountedFor() { val c = rule.activity; val k = Packs.known(c); assertTrue(k.map { it.id }.toSet().containsAll(setOf("tarot-upgraded", "painted-pictures", "treasury", "book-figures", "oracle-names", "flow-best-1", "flow-tarot-more-1", "flow-films-1", "art-full")))
