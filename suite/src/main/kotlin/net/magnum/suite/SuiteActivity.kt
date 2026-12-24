@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -111,7 +112,9 @@ class SuiteActivity : ComponentActivity() {
         net.magnum.ui.FavState.extra = { SuiteNav.extraFavourites(it) }; net.magnum.ui.FavState.unstarExtra = { c, f -> SuiteNav.toggleExtra(c, f) }
         val version = runCatching { packageManager.getPackageInfo(packageName, 0).versionName }.getOrNull() ?: ""
         setContent { var tick by remember { mutableIntStateOf(0) }
-            MagnumTheme(Gold) { key(tick) { Box(Modifier.fillMaxSize()) { SuiteApp(this@SuiteActivity) { tick++ }
+            MagnumTheme(Gold) { key(tick) { Box(Modifier.fillMaxSize().nestedScroll(net.magnum.ui.HeaderScroll.connection)) {
+                val dens = androidx.compose.ui.platform.LocalDensity.current; val reading = net.magnum.ui.ReadingMode.on.value
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale * (if (reading) 1.15f else 1f))) { SuiteApp(this@SuiteActivity) { tick++ } }
                 net.magnum.ui.SacredViewHost(); net.magnum.ui.PackInstallHost()
                 net.magnum.ui.UndoHost(Modifier.align(Alignment.BottomCenter).padding(bottom = 72.dp))
                 if (version.isNotBlank()) net.magnum.ui.WhatsNewSheet(version) } } } }

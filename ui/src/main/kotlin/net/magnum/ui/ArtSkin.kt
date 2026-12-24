@@ -617,7 +617,7 @@ fun PaintedPiece(key: String?, width: Dp, height: Dp = width, modifier: Modifier
 /** True when [text] can be set in the painted capitals: the skin and its lettering on, A-Z and spaces only (any other character: the font). */
 @Composable
 fun illuminatedTitleOn(text: String): Boolean {
-    if (!artSkinOn() || !ArtSkin.letters) return false
+    if (!artSkinOn() || !ArtSkin.letters || ReadingMode.on.value) return false
     val t = text.trim()
     return t.isNotEmpty() && t.length <= 32 && t.all { it == ' ' || it in 'A'..'Z' || it in 'a'..'z' } && t.all { it == ' ' || ArtSkin.piece(ArtSkin.letterKey(it)) != null }
 }

@@ -47,7 +47,7 @@ class New130Test {
         val sleep = d.find("I can't sleep"); assertTrue(sleep.take(5).map { it.row.title }.toString(), sleep.take(5).any { it.row.title == "Obtain Peaceful Sleep and Dreams" })
         val money = d.find("money"); assertTrue(money.size > 20 && money.first().found == listOf("money")); assertTrue("a need word list reaches the books' other words", d.find("", need = "Money").size > money.count { it.found.isNotEmpty() })
         assertTrue(d.find("qqqqzz").isEmpty()); assertEquals(d.rows.size, d.find("").size); assertTrue(d.find("", showFlagged = false).none { it.row.flagged }); assertTrue(d.find("love", book = "THE-0009").all { it.row.book == "THE-0009" })
-        assertTrue(d.rows.none { Regex("suicid|self-harm", RegexOption.IGNORE_CASE).containsMatchIn(it.title + it.powers) })
+        assertTrue("no working aimed at self-harm is offered; a head that guards against it is not such a working", d.rows.none { "#h" !in it.id && Regex("suicid|self-harm", RegexOption.IGNORE_CASE).containsMatchIn(it.title + it.powers) })
         assertTrue(d.rows.filter { it.flagged || it.namedOnly }.all { d.playerSteps(it).isEmpty() }); d.row(g.id(0, 1)!!)!!.let { r -> val p = d.playerSteps(r); assertTrue(p.size == r.steps.size + 4 && p.takeLast(r.steps.size) == r.steps && p.any { it.contains("BEE-EL") }) }
         d.rows.filter { it.namedOnly }.let { n -> assertTrue(n.isNotEmpty() && n.all { it.steps.isEmpty() && it.prep.isEmpty() && it.spoken.isEmpty() && it.page.isNotBlank() }) }   /* named with aim and page; the preparation is not written out */
         val k = Wafq.keySquare(14294)!!; assertEquals(3566, k.key); assertEquals(0, k.remainder)

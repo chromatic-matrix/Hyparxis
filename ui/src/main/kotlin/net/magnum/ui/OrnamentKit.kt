@@ -75,11 +75,15 @@ object Decor {
     const val KEY = "decor_kit"
     const val DENSITY_KEY = "decor_density"
     private val flag = mutableStateOf(true)
-    private val level = mutableStateOf(OrnamentDensity.RICH)
+    private val level = mutableStateOf(OrnamentDensity.values().last())
     @Volatile private var loaded = false
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE)
     fun load(ctx: Context) { if (!loaded) { loaded = true; val p = prefs(ctx); flag.value = p.getBoolean(KEY, true)
-        level.value = OrnamentDensity.values().getOrElse(p.getInt(DENSITY_KEY, OrnamentDensity.RICH.ordinal)) { OrnamentDensity.RICH } } }
+        /* Owner, 24 Dec 2026: "Density settings Maximal ornament everywhere entire app always by default". Set once to the fullest; he can still choose another. */
+        val full = OrnamentDensity.values().last()
+        if (!p.getBoolean("decor_full_default_1_35", false)) p.edit().putInt(DENSITY_KEY, full.ordinal).putBoolean("decor_full_default_1_35", true).apply()
+        level.value = OrnamentDensity.values().getOrElse(p.getInt(DENSITY_KEY, full.ordinal)) { full }
+        ReadingMode.on.value = p.getBoolean("reading_mode", false); HeaderScroll.on.value = p.getBoolean("header_scrolls_away", true) } }
     val on: Boolean get() = flag.value
     /** The chosen density (read in composition, so screens redraw when it changes). */
     val density: OrnamentDensity get() = level.value
@@ -87,13 +91,36 @@ object Decor {
     fun setDensity(ctx: Context, v: OrnamentDensity) { load(ctx); prefs(ctx).edit().putInt(DENSITY_KEY, v.ordinal).apply(); level.value = v }
 }
 
+/** Reading mode (owner, 24 Dec 2026: "3 Toggelable"): a plain page for long texts. While on, ornament falls to its least, the scene picture and painted titles are put away and the type is set larger. One switch, kept. */
+object ReadingMode {
+    val on = mutableStateOf(false)
+    fun set(ctx: Context, v: Boolean) { on.value = v; ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).edit().putBoolean("reading_mode", v).apply() }
+}
+
+/**
+ * The title bar slides away as a page is scrolled up and comes back when it is scrolled down (owner, 24 Dec 2026: "when you scroll only the bottom
+ * part of the page moves"). One connection at the app's root hears every scroll; [TopBar] lays itself out shorter by [offset]. Off in tests and
+ * wherever the root does not install it, since nothing then moves [offset].
+ */
+object HeaderScroll {
+    val on = mutableStateOf(true); val offset = androidx.compose.runtime.mutableFloatStateOf(0f); @Volatile var height = 0f
+    fun set(ctx: Context, v: Boolean) { on.value = v; if (!v) offset.floatValue = 0f; ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).edit().putBoolean("header_scrolls_away", v).apply() }
+    val connection = object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {
+        override fun onPreScroll(available: androidx.compose.ui.geometry.Offset, source: androidx.compose.ui.input.nestedscroll.NestedScrollSource): androidx.compose.ui.geometry.Offset {
+            if (!on.value || height <= 0f || available.y == 0f || kotlin.math.abs(available.x) > kotlin.math.abs(available.y)) return androidx.compose.ui.geometry.Offset.Zero
+            val old = offset.floatValue; val now = (old + available.y).coerceIn(-height, 0f); offset.floatValue = now
+            return androidx.compose.ui.geometry.Offset(0f, now - old)   /* the bar takes the movement first, then the page scrolls */
+        }
+    }
+}
+
 /** True when decorative touches are on. */
 @Composable
-fun decorOn(): Boolean { val ctx = LocalContext.current; remember { Decor.load(ctx); 0 }; return Decor.on }
+fun decorOn(): Boolean { val ctx = LocalContext.current; remember { Decor.load(ctx); 0 }; return Decor.on && !ReadingMode.on.value }
 
 /** The chosen ornament density. */
 @Composable
-fun ornamentDensity(): OrnamentDensity { decorOn(); return Decor.density }
+fun ornamentDensity(): OrnamentDensity { decorOn(); return if (ReadingMode.on.value) OrnamentDensity.MINIMAL else Decor.density }
 
 /** The ARS SACRA style bible's fixed colours. Parchment is never pure white. */
 object StyleBible {

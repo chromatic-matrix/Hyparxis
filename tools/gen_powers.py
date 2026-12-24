@@ -144,9 +144,6 @@ for b in ['UNC-0004', 'UNC-0005', 'UNC-0006', 'UNC-0007']:
                                     'Things to do with it: ' + s(h.get('activities') or h.get('further_activities')) if s(h.get('activities') or h.get('further_activities')) else '',
                                     'Its image: ' + s(h.get('magical_image')) + '.' if s(h.get('magical_image')) else '', 'Kin: ' + s(h.get('similar') or h.get('similar_spirits')) if s(h.get('similar') or h.get('similar_spirits')) else '',
                                     f'Its conjuration is on p. {cpage} of the volume.' if cpage else 'Its conjuration is in its entry in the volume.'] if x)
-        NOT = re.compile(r'suicid|self-harm|self harm', re.I)   # never offered (rulings): such clauses are left out of every field of the app; they stay in the record's not_for_apps
-        teach = [x for x in teach if not NOT.search(x)]; note = ' '.join(x for x in re.split(r'(?<=[.;])\s+', note) if not NOT.search(x)); caut = ' '.join(x for x in re.split(r'(?<=[.;])\s+', caut) if not NOT.search(x))
-        if NOT.search(s(h.get('faculty'))): h = dict(h, faculty='')
         rows.append({'id': f'{b}#h{n}', 'b': b, 't': f'{name}, head of {sign} {dg}', 'who': name, 'n': n, 'p': ([s(h.get('faculty'))] if s(h.get('faculty')) else []) + teach, 'cat': 'evocation', 'pg': s(h.get('pages') if not isinstance(h.get('pages'), list) else f'{h["pages"][0]}-{h["pages"][-1]}') or s(h.get('page')),
                      'when': '', 'need': '; '.join(need), 'prep': '', 'steps': [], 'm': b, 'words': (['Names for the circle: ' + ', '.join(names)] if names else []), 'spoken': '', 'why': '', 'caut': caut, 'flag': flag, 'held': '', 'sub': '', 'close': '',
                      'named': False, 'make': '', 'pic': pic, 'pic2': '', 'fix': '', 'alt': '', 'altn': '', 'note': note})

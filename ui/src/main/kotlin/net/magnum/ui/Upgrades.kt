@@ -78,6 +78,7 @@ object HeaderScene {
 
 @Composable
 fun SceneHeader(): Boolean {
+    if (ReadingMode.on.value) return false
     val id = LocalToolPicture.current ?: return false; val p = FlowArt.find(paintedIndex(), "scene__$id") ?: return false
     val ctx = LocalContext.current; val moving = remember(Packs.generation.intValue) { FlowArt.moving(ctx) }; val tilt by rememberTilt(moving)
     val img by rememberArtImage(p.path, 1080, 608)

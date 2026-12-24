@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """The stories and beings of the mythology books, for the storytelling layer (owner, 24 Dec 2026: "I think we should add mythology and mysticism to
 the app ... Storytelling is very important"). Reads the "myths" and "beings" lists the readers write (READER_BRIEF 4f) and writes myths.json.
-A telling is the reader's restatement with the book's pages; nothing is added here. Clauses about suicide or self-harm are left out (rulings).
+A telling is the reader's restatement with the book's pages; nothing is added and nothing is taken out (owner, 24 Dec 2026: "you need the light and dark to see the whole picture ... yes keep the stories").
 Usage: gen_myths.py <records dir> <out myths.json>"""
 import json, sys, os, re, glob
 rec, out = sys.argv[1:3]
 NOT = re.compile(r'suicid|self-harm|kills? (him|her|them)sel|hang(s|ed)? (him|her)self|took (his|her) own life', re.I)
 def s(x): return '' if x is None else (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)).strip()
 def lst(x): return [s(v) for v in x if s(v)] if isinstance(x, list) else ([s(x)] if s(x) else [])
-def clean(t): return ' '.join(p for p in re.split(r'(?<=[.!?])\s+', s(t)) if not NOT.search(p))
+def clean(t): return s(t)
 books, stories, beings = [], [], []
 for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
     if re.search(r'\.v\d', f): continue
@@ -29,6 +29,5 @@ for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
         beings.append({'id': f'{b}#b{i}', 'b': b, 'n': s(x['name']), 'o': lst(x.get('other_names')), 'kin': clean(x.get('kin')), 'dom': clean(x.get('domain')), 'sym': s(x.get('symbols_and_animals')),
                        'st': [t for t in lst(x.get('stories')) if t in titles], 'pg': s(x.get('page')), 'app': clean(x.get('appearance')) if d.get('public_domain') else ''})
     books.append({'id': b, 'title': s(d.get('title')), 'author': s(d.get('author')), 'n': len(stories) - n0, 'pd': bool(d.get('public_domain'))})
-assert all(not NOT.search(json.dumps(x, ensure_ascii=False)) for x in stories), 'a telling still carries a barred clause'
 json.dump({'books': books, 'stories': stories, 'beings': beings}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('stories', len(stories), 'beings', len(beings), 'books', [(x['id'], x['n']) for x in books], os.path.getsize(out) // 1024, 'KB')

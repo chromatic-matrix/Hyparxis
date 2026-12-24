@@ -20,7 +20,6 @@ class MythsTest {
     @Test fun theStoriesAreThereAndKeptApartByBook() {
         assertTrue(data.stories.size >= 250 && data.beings.size >= 800 && data.stories.map { it.id }.toSet().size == data.stories.size)
         assertTrue(data.stories.all { it.telling.length >= 40 && it.pages.isNotBlank() })
-        assertTrue(data.stories.none { Regex("suicid|self-harm", RegexOption.IGNORE_CASE).containsMatchIn(it.telling + it.title + it.variants) })
         Testimony.PLANETS.forEach { pl -> val g = data.godsOf(pl); assertTrue(pl, g.isNotEmpty()); g.forEach { assertNotNull(it.name, data.being(it.name, it.book)) } }
         assertTrue(data.storiesOf("Hermes", "PAN-0001").size >= 10); assertTrue(data.storiesOf("Odin", "NOR-0014").all { it.book == "NOR-0014" })
         assertTrue(data.find("fire", book = "PAN-0001").isNotEmpty()); assertTrue(data.find("qqqzz").isEmpty()); assertEquals(data.stories.size, data.find("").size)

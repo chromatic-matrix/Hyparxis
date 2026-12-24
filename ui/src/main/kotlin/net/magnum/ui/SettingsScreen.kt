@@ -1,5 +1,6 @@
 package net.magnum.ui
 
+import androidx.compose.ui.Alignment
 import androidx.compose.runtime.saveable.rememberSaveable
 import net.magnum.ui.FilterChip
 import androidx.compose.material3.Switch
@@ -205,6 +206,9 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
                 Text("  Decorative touches: corner pieces, flourishes, framed texts, initials and tailpieces", fontSize = 12.sp) }
             run { val decoNow = decorOn(); val level = ornamentDensity()
                 Text("Ornament density", Modifier.padding(top = 4.dp), fontSize = 13.sp)
+                Row(verticalAlignment = Alignment.CenterVertically) { Switch(HeaderScroll.on.value, { HeaderScroll.set(ctx, it) }); Text("  The title bar slides away when a page is scrolled", color = Ink, fontSize = 14.sp) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Switch(ReadingMode.on.value, { ReadingMode.set(ctx, it) }); Text("  Reading mode: a plain page with larger type (also the Aa in any title bar)", color = Ink, fontSize = 14.sp) }
+                Row(verticalAlignment = Alignment.CenterVertically) { Switch(HeaderScene.tall.value, { HeaderScene.set(ctx, it) }); Text("  Show the picture at the top of a page tall", color = Ink, fontSize = 14.sp) }
                 androidx.compose.foundation.layout.FlowRow { OrnamentDensity.values().forEach { lv ->
                     FilterChip(level == lv, { Decor.setDensity(ctx, lv); changed() }, { Text(lv.label) }, Modifier.padding(2.dp), enabled = decoNow) } }
                 Text(level.note, fontSize = 12.sp, color = Dim) }

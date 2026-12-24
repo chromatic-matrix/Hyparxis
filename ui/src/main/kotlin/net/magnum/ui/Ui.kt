@@ -1,5 +1,7 @@
 package net.magnum.ui
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.runtime.saveable.rememberSaveable
 import net.magnum.core.Settings
 
@@ -171,7 +173,10 @@ fun Flourish(accent: Color, modifier: Modifier = Modifier, centered: Boolean = t
 fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack: (() -> Unit)? = null) {
     // art skin: the area's header band (an illumination border, tile panel or frieze, darkened for 7:1) lies behind the bar
     val bandOn = artSkinOn() && ArtSkin.band(LocalArtArea.current) != null
-    Box(Modifier.fillMaxWidth()) {
+    LaunchedEffect(title) { HeaderScroll.offset.floatValue = 0f }   /* a new page starts with its bar in view */
+    val slide = if (HeaderScroll.on.value) HeaderScroll.offset.floatValue else 0f
+    Box(Modifier.fillMaxWidth().clipToBounds().layout { m, c -> val pl = m.measure(c); HeaderScroll.height = pl.height.toFloat()
+        val h = (pl.height + slide).toInt().coerceIn(0, pl.height); layout(pl.width, h) { pl.place(0, h - pl.height) } }) {
     if (bandOn) { val bandArea = LocalArtArea.current; ArtHeaderBand(bandArea, Modifier.matchParentSize().tapToSee("See the painting behind this hall") { SacredView.showBackdrop(bandArea) }) }
     Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(accent.copy(alpha = if (bandOn) .12f else .25f), if (LocalCosmos.current.on || bandOn || LocalArtBackdrop.current) Color.Transparent else Night)))) {
         val scene = SceneHeader()
@@ -184,6 +189,10 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
                     if (painted) IlluminatedTitle(title, 30.dp, Modifier.fillMaxWidth(), semantic = false) }
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
+            // reading mode: one tap for a plain, larger page; again to bring the ornament back
+            run { val rctx = LocalContext.current; val reading = ReadingMode.on.value
+                Text("Aa", Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable(onClickLabel = if (reading) "Leave reading mode" else "Reading mode: a plain page with larger type") { ReadingMode.set(rctx, !reading) }
+                    .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf(if (reading) "Leave reading mode" else "Reading mode") }.padding(horizontal = 8.dp, vertical = 6.dp), color = if (reading) accent else Soft, fontSize = 15.sp) }
             // ask about the screen as it stands: the suite photographs it and opens the reader
             if (AskDesk.open.value == null) Text("✦", Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable(onClickLabel = "Ask about this screen") { AskDesk.capture.value = listOfNotNull(title, subtitle).joinToString(": ") }.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf("Ask about this screen") }.padding(horizontal = 12.dp, vertical = 8.dp), color = accent, fontSize = 20.sp)
             // an open Workshop or Archive tool: its painted tile as the header picture (art skin), in place of the moment emblem
