@@ -84,11 +84,15 @@ fun OracleScreen(back: () -> Unit) {
     var deck by rememberSaveable { mutableStateOf("keys") }; var spread by rememberSaveable { mutableIntStateOf(1) }; var question by rememberSaveable { mutableStateOf("") }
     var drawn by rememberSaveable { mutableStateOf(listOf<String>()) }; var places by rememberSaveable { mutableStateOf(listOf<String>()) }; var open by rememberSaveable { mutableStateOf<String?>(null) }; var all by rememberSaveable { mutableStateOf(false) }; var note by rememberSaveable { mutableStateOf("") }
     val d = decks
+    var mine by rememberSaveable { mutableStateOf(false) }
+    if (mine) { androidx.activity.compose.BackHandler { mine = false }; FlowDeckScreen { mine = false }; return }
     androidx.activity.compose.BackHandler(enabled = open != null) { open = null }
     val opened = open?.let { d?.card(it) }
     if (d != null && opened != null) { OracleCardScreen(opened, places.getOrNull(drawn.indexOf(opened.id))) { open = null }; return }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = rememberKeptListState()) {
         item { TopBar("Oracle", "${d?.titles?.size ?: 8} decks drawn from the tables of your books", Gold, back) }
+        item { val n = remember(Packs.generation.intValue) { FlowDeck.load(ctx)?.cards?.size }
+            OutlinedButton({ mine = true }, Modifier.padding(16.dp, 4.dp)) { Text(if (n == null) "Your own oracle deck" else "Your own oracle deck: $n cards") } }
         if (d == null) { item { Text("Opening the decks…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { (Oracle.ORDER + "all").forEach { k -> FilterChip(deck == k, { deck = k }, { Text(if (k == "all") "All together" else d.titles[k].orEmpty().removePrefix("The "), fontSize = 13.sp) }, Modifier.padding(end = 6.dp)) } } }
         item { Text(if (deck == "all") "Every card of every deck in one pile: ${d.cards.size} cards." else "${Oracle.ABOUT[deck]} ${d.of(deck).size} cards.", Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }

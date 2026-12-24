@@ -314,3 +314,10 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Strength points: "All three" (Papus, Lilly, Wilson) side by side.
 - Via Combusta: "Yes", a setting he chooses among the limits the books print.
 - Offerings and visions that are a modern author's own are labelled "modern author": "I guess."
+
+## 24 Dec 2026, answers after 1.37
+
+- The sample is his oracle deck: "Yes, there are more cards than that the full oracle deck is 300+ cards". (So the 1,037 files of that size hold repeats and versions of 300+ cards.)
+- Brady's stars: compute positions from a modern star catalogue; show her printed figures only as what the book prints: "Yes".
+- Older writers' harsh star readings (Ptolemy, Robson, Ebertin) beside Brady's, each under its own name: "Yes".
+- Greene's private clients' charts stay out of the app entirely: "Yes, but still read Greene".
