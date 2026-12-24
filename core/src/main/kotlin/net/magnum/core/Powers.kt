@@ -9,12 +9,15 @@ import org.json.JSONObject
  */
 object Powers {
     data class Book(val id: String, val title: String, val author: String, val n: Int)
+    /** A figure a rite calls for: its page in the book, the picture of that page in the figures pack, and the words of the rite that call for it. */
+    data class Fig(val page: Int, val pic: String, val caption: String)
     data class Row(val id: String, val book: String, val title: String, val who: String, val n: Int, val powers: List<String>, val cat: String, val page: String, val whenDone: String,
                    val need: String, val prep: String, val steps: List<String>, val words: List<String>, val spoken: String, val why: String, val cautions: String, val flag: String,
                    val held: String, val substitute: String, val closing: String, /** aim, cautions and page only: the preparation is not written out */ val namedOnly: Boolean, val make: String,
                    /** the page of his own copy that prints this rite's sigil, in the figures pack; empty when a Making Bench row carries it instead */ val pic: String = "", val note: String = "",
                    /** when the book's sigil was misprinted and has been put right: the page as printed, and what was corrected and why */ val printedPic: String = "", val correction: String = "",
-                   /** when the page's name and its figure disagree and it cannot be told which slipped: the page with the bar made to agree with the figure, and the evidence */ val altPic: String = "", val altNote: String = "") {
+                   /** when the page's name and its figure disagree and it cannot be told which slipped: the page with the bar made to agree with the figure, and the evidence */ val altPic: String = "", val altNote: String = "",
+                   /** the figures of the book that this rite's own steps point to by page (a sigil to gaze at, a seal to have ready), each a page of his copy in the figures pack */ val figs: List<Fig> = emptyList()) {
         val flagged get() = flag.isNotBlank()
         val head get() = who.ifBlank { title }
         internal val aimWords: Set<String> by lazy { wordsOf(powers.joinToString(" ")) }
@@ -64,7 +67,8 @@ object Powers {
     internal fun wordsOf(s: String): Set<String> = s.lowercase().split(Regex("[^\\p{L}]+")).filter { it.length >= 3 }.toSet()
     private fun has(words: Set<String>, stem: String) = words.any { it.startsWith(stem) }
     class Hit(val row: Row, val score: Int, /** the searched words found in what the book says the rite is for */ val found: List<String>)
-    class Data(val books: List<Book>, val rows: List<Row>, val triad: Triad?, val degrees: Degrees? = null) {
+    class Data(val books: List<Book>, val rows: List<Row>, val triad: Triad?, val degrees: Degrees? = null,
+               /** the 360 heads of the Earth Zone, one to a degree (Talerman, vol. 1 p. 14); counted like the angels */ val heads: Degrees? = null) {
         val bookOf: Map<String, Book> = books.associateBy { it.id }
         fun row(id: String) = rows.firstOrNull { it.id == id }
         /** The cards of the step-by-step player, or none: a marked working, or one named only, is never given to the player (owner ruling: kept apart). */
@@ -89,16 +93,18 @@ object Powers {
     }
     fun parse(json: String): Data { val o = JSONObject(json)
         fun strs(x: org.json.JSONArray?) = if (x == null) emptyList() else (0 until x.length()).map { x.getString(it) }
+        fun figs(x: org.json.JSONArray?) = if (x == null) emptyList() else (0 until x.length()).map { x.getJSONArray(it).let { f -> Fig(f.getInt(0), f.getString(1), f.getString(2)) } }
         val b = o.getJSONArray("books"); val a = o.getJSONArray("rows"); val t = o.optJSONObject("triad"); val dg = o.optJSONObject("degrees"); val ms = o.optJSONObject("methods")
         fun m(x: JSONObject) = x.optString("m").takeIf { it.isNotBlank() }?.let { ms?.optJSONObject(it) }   /* the one method a book gives for all its angels, kept once */
         return Data((0 until b.length()).map { b.getJSONObject(it).let { x -> Book(x.getString("id"), x.optString("title"), x.optString("author"), x.optInt("n")) } },
             (0 until a.length()).map { a.getJSONObject(it).let { x -> val k = m(x)
                 Row(x.getString("id"), x.getString("b"), x.getString("t"), x.optString("who"), x.optInt("n"), strs(x.optJSONArray("p")), x.optString("cat"), x.optString("pg"), k?.optString("when") ?: x.optString("when"),
-                k?.optString("need") ?: x.optString("need"), k?.optString("prep") ?: x.optString("prep"), k?.let { strs(it.optJSONArray("steps")) } ?: strs(x.optJSONArray("steps")), strs(x.optJSONArray("words")) + (k?.let { strs(it.optJSONArray("words")) } ?: emptyList()),
+                listOf(x.optString("need"), k?.optString("need") ?: "").filter { it.isNotBlank() }.joinToString("; ") /* a head's own colour, candles and triangle, then what the method asks for all */, k?.optString("prep") ?: x.optString("prep"), k?.let { strs(it.optJSONArray("steps")) } ?: strs(x.optJSONArray("steps")), strs(x.optJSONArray("words")) + (k?.let { strs(it.optJSONArray("words")) } ?: emptyList()),
                 k?.optString("spoken") ?: x.optString("spoken"), x.optString("why"), x.optString("caut"), x.optString("flag"),
-                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note"), x.optString("pic2"), x.optString("fix"), x.optString("alt"), x.optString("altn")) } },
+                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note"), x.optString("pic2"), x.optString("fix"), x.optString("alt"), x.optString("altn"), figs(x.optJSONArray("figs")) + figs(k?.optJSONArray("figs"))) } },
             t?.let { Triad(it.getString("book"), it.optString("page"), strs(it.getJSONArray("angels")), strs(it.getJSONArray("ids"))) },
-            dg?.let { Degrees(it.getString("book"), it.optString("page"), strs(it.getJSONArray("signs")), strs(it.getJSONArray("ids"))) })
+            dg?.let { Degrees(it.getString("book"), it.optString("page"), strs(it.getJSONArray("signs")), strs(it.getJSONArray("ids"))) },
+            o.optJSONObject("heads")?.let { Degrees(it.getString("book"), it.optString("page"), strs(it.getJSONArray("signs")), strs(it.getJSONArray("ids"))) })
     }
     @Volatile private var kept: Data? = null
     fun load(ctx: android.content.Context): Data = kept ?: parse(ctx.assets.open("powers.json").bufferedReader().use { it.readText() }).also { kept = it }

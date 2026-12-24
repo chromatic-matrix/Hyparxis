@@ -100,12 +100,95 @@ if col:
     for n, combo in enumerate(itertools.combinations(order, 3), 1): assert list(combo) == tri[n - 1], (n, combo, tri[n - 1])   # all 84 as printed
     assert tri[0] == ['Elubatel', 'Ebuhuel', 'Atuesuel']   # the book's own example: these three are Collective 1 (pp. 59, 72)
     triad = {'book': 'THE-0027', 'page': '19-20, 72', 'angels': order, 'ids': [r['id'] for r in col]}
+# The 360 heads of the Earth Zone (Talerman's four volumes, UNC-0004 to 0007; owner, 24 Dec 2026: "Yes read them"). One row for each head, from each
+# volume's own entry: what it teaches, its colour, candles, the things for the triangle, the offering, the names for the circle, and its seal page.
+# The conjurations are located by page, not copied. Bardon's Practice of Magical Evocation itself is not used. Two readers wrote two shapes of record.
+SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
+TOXIC_H = re.compile(r'\b(mandrake|peyote|aconite|monkshood|henbane|belladonna|datura|hemlock|foxglove|lead|mercury|cinnabar|arsenic|blood)\b', re.I)
+heads = {}
+for b in ['UNC-0004', 'UNC-0005', 'UNC-0006', 'UNC-0007']:
+    p = f'{rec}/ARCHIVE-BOOK-{b}.json'
+    if not os.path.exists(p): print('not mined yet, left out:', b); continue
+    d = json.load(open(p)); hs = d.get('spirits') or d.get('heads') or []; n0 = len(rows); nfa = json.dumps(d.get('not_for_apps') or [], ensure_ascii=False)
+    meth = (d.get('rituals') or [{}])[0]; pdf = os.path.join(lib, Q['ARCHIVE-BOOK-' + b]['path']); os.makedirs(f'{pack}/art_hi', exist_ok=True)
+    methods[b] = {'when': s(meth.get('timing')), 'need': '; '.join(lst(meth.get('materials'))), 'prep': s(meth.get('preparation')), 'steps': lst(meth.get('steps')), 'words': [], 'spoken': ''}
+    rf = {}
+    for r in d.get('rituals') or []:
+        m = re.search(r'\(head (\d+)\)', s(r.get('name'))) if isinstance(r, dict) else None
+        if m and s(r.get('ethics_flag')): rf[int(m.group(1))] = s(r.get('ethics_flag'))
+    for h in hs:
+        n = int(h['number']); name = s(h.get('name') or h.get('name_as_printed')); sign = s(h['sign']); dg = int(h['degree'])
+        assert n == 30 * SIGNS.index(sign) + dg, (b, n, sign, dg)   # the book's rule: one head to a degree, thirty to a sign (vol. 1 p. 14)
+        seal = h.get('seal') or h.get('sigil') or {}; sp = seal.get('page') if isinstance(seal, dict) else None
+        if isinstance(seal, dict) and seal.get('printed') is False: sp = None
+        pic = ''
+        if sp and os.path.exists(pdf):
+            pic = f'art_hi/make_{b.replace("-", "_")}_p{int(sp)}.webp'; dst = f'{pack}/{pic}'
+            if not os.path.exists(dst):
+                tmp = dst[:-5]; r = subprocess.run(['pdftoppm', '-f', str(sp), '-l', str(sp), '-scale-to', '1300', '-jpeg', '-jpegopt', 'quality=90', '-singlefile', pdf, tmp], capture_output=True)
+                if r.returncode == 0 and os.path.exists(tmp + '.jpg'):
+                    from PIL import Image
+                    Image.open(tmp + '.jpg').convert('RGB').save(dst, 'WEBP', quality=78, method=4); os.remove(tmp + '.jpg')
+                else: pic = ''
+        tri = h.get('triangle'); tri = [s(v) for v in tri.values()] if isinstance(tri, dict) else lst(tri); tri = [t.strip().rstrip(';.').strip() for t in tri]
+        names = lst(h.get('divine_names') or h.get('divine_and_angelic_names'))
+        need = [x for x in ['Colour of the space: ' + s(h.get('colour') or h.get('space_colour')) if s(h.get('colour') or h.get('space_colour')) else '', 'Candles: ' + s(h.get('candles') or h.get('candles_as_printed')) if s(h.get('candles') or h.get('candles_as_printed')) else '',
+                            'Offering: ' + s(h.get('offering')) if s(h.get('offering')) else ''] + ['In the triangle: ' + t for t in tri if t] if x]
+        conj = h.get('conjuration'); cpage = s(conj.get('page')) if isinstance(conj, dict) else ''
+        caut = s(h.get('cautions')); allt = ' '.join(tri) + ' ' + s(h.get('offering'))
+        tox = sorted({m.group(1).lower() for m in TOXIC_H.finditer(allt)})
+        if tox: caut = (caut + ' ' if caut else '') + 'The list for the triangle names ' + ', '.join(tox) + ': for display only, never to be eaten, drunk, burned or handled bare; use a picture or a safe stand-in.'
+        flag = s(h.get('ethics_flag')) or rf.get(n, '')
+        teach = [x.strip() for x in re.split(r';\s*(?![^()]*\))', s(h.get('teaches'))) if x.strip()]
+        note = ' '.join(x for x in ['Faculty: ' + s(h.get('faculty')) + '.' if s(h.get('faculty')) else '', 'How the book says to approach it: ' + s(h.get('how_to_work') or h.get('how_to_call')) if s(h.get('how_to_work') or h.get('how_to_call')) else '',
+                                    'Things to do with it: ' + s(h.get('activities') or h.get('further_activities')) if s(h.get('activities') or h.get('further_activities')) else '',
+                                    'Its image: ' + s(h.get('magical_image')) + '.' if s(h.get('magical_image')) else '', 'Kin: ' + s(h.get('similar') or h.get('similar_spirits')) if s(h.get('similar') or h.get('similar_spirits')) else '',
+                                    f'Its conjuration is on p. {cpage} of the volume.' if cpage else 'Its conjuration is in its entry in the volume.'] if x)
+        NOT = re.compile(r'suicid|self-harm|self harm', re.I)   # never offered (rulings): such clauses are left out of every field of the app; they stay in the record's not_for_apps
+        teach = [x for x in teach if not NOT.search(x)]; note = ' '.join(x for x in re.split(r'(?<=[.;])\s+', note) if not NOT.search(x)); caut = ' '.join(x for x in re.split(r'(?<=[.;])\s+', caut) if not NOT.search(x))
+        if NOT.search(s(h.get('faculty'))): h = dict(h, faculty='')
+        rows.append({'id': f'{b}#h{n}', 'b': b, 't': f'{name}, head of {sign} {dg}', 'who': name, 'n': n, 'p': ([s(h.get('faculty'))] if s(h.get('faculty')) else []) + teach, 'cat': 'evocation', 'pg': s(h.get('pages') if not isinstance(h.get('pages'), list) else f'{h["pages"][0]}-{h["pages"][-1]}') or s(h.get('page')),
+                     'when': '', 'need': '; '.join(need), 'prep': '', 'steps': [], 'm': b, 'words': (['Names for the circle: ' + ', '.join(names)] if names else []), 'spoken': '', 'why': '', 'caut': caut, 'flag': flag, 'held': '', 'sub': '', 'close': '',
+                     'named': False, 'make': '', 'pic': pic, 'pic2': '', 'fix': '', 'alt': '', 'altn': '', 'note': note})
+        heads[n] = f'{b}#h{n}'
+    books.append({'id': b, 'title': s(d.get('title')), 'author': s(d.get('author')), 'n': len(rows) - n0, 'pd': bool(d.get('public_domain'))})
+headtab = {'book': 'UNC-0004', 'page': 'vol. 1 p. 14', 'signs': SIGNS, 'ids': [heads[i] for i in range(1, 361)]} if len(heads) == 360 else None
+if headtab: assert rows[[r['id'] for r in rows].index(heads[79])]['who'].startswith('Debam')   # the book's own example: 19 Gemini is Debam (vol. 1 p. 14)
+print('heads of the Earth Zone:', len(heads))
 deg = [r['id'] for r in rows if r['b'] == 'THE-0021' and '#a' in r['id']]
 degrees = {'book': 'THE-0021', 'page': '27-28, 42', 'signs': ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'], 'ids': deg} if len(deg) == 360 else None
+# Owner, 24 Dec 2026: "See where it says stare at the activation sigil, but you didnt put the activation sigil in the app?" Wherever a step, a list of
+# things to have ready or a preparation points to a figure of the book by its page (a sigil, seal, pentacle, square, circle, image...), that page of his
+# own copy goes into the figures pack and the rite shows it where it is called for. A page reference that names no figure is left as a reference.
+FIGW = re.compile(r'\b(sigils?|seals?|pentacles?|talismans?|figures?|diagrams?|squares?|images?|circles?|drawings?|illustrat\w+|amulets?|characters?|symbols?|pictures?|glyphs?|kameas?|lamens?|triangles?|plates?)\b', re.I)
+FIGR = re.compile(r'([^.;:]{0,90})\(?\bpdf\s*(?:pp?\.?\s*)?(\d+)(?:\s*[-–]\s*(\d+))?\)?')
+def figs_of(b, o):
+    pdf = os.path.join(lib, Q['ARCHIVE-BOOK-' + b]['path']) if 'ARCHIVE-BOOK-' + b in Q else ''; got = []; seen = set()
+    for t in [o.get('need', ''), o.get('prep', '')] + list(o.get('steps', [])) + list(o.get('words', [])):
+        for x in FIGR.finditer(t or ''):
+            if not FIGW.search(x.group(1)) or re.search(r'\bno\b[^.]{0,40}$|not needed|is needed \($', x.group(1)): continue
+            for pg in range(int(x.group(2)), min(int(x.group(3) or x.group(2)), int(x.group(2)) + 2) + 1):
+                if pg in seen or len(got) >= 6 or not os.path.exists(pdf): continue
+                pic = f'art_hi/make_{b.replace("-", "_")}_p{pg}.webp'; dst = f'{pack}/{pic}'
+                if not os.path.exists(dst):
+                    tmp = dst[:-5]; r = subprocess.run(['pdftoppm', '-f', str(pg), '-l', str(pg), '-scale-to', '1300', '-jpeg', '-jpegopt', 'quality=90', '-singlefile', pdf, tmp], capture_output=True)
+                    if r.returncode != 0 or not os.path.exists(tmp + '.jpg'): continue
+                    from PIL import Image
+                    Image.open(tmp + '.jpg').convert('RGB').save(dst, 'WEBP', quality=78, method=4); os.remove(tmp + '.jpg')
+                cap = re.sub(r'\s+', ' ', x.group(1)).strip(' (,'); cap = cap[0].upper() + cap[1:] if cap else 'The figure'
+                seen.add(pg); got.append([pg, pic, cap])
+    return got
+nfig = 0
+for k, m in methods.items(): m['figs'] = figs_of(k, m); nfig += len(m['figs'])
+for r in rows:
+    if r.get('named'): continue
+    f = figs_of(r['b'], r)
+    if f: r['figs'] = [x for x in f if x[1] != r.get('pic')]; nfig += len(r['figs'])
+print('figures a rite points to, now shown with it:', nfig)
 files = sorted(glob.glob(f'{pack}/art_hi/make_*.webp')); total = sum(os.path.getsize(f) for f in files); zp = os.path.abspath(f'{pack}/../Hyparxis-pack-book-figures-1.zip')
 with zipfile.ZipFile(zp, 'w', zipfile.ZIP_STORED) as z:   # the same pack gen_makes.py writes, now with the angels' sigil pages
     z.writestr('pack.json', json.dumps({'id': 'book-figures', 'title': 'The books\' own figures', 'version': datetime.date.today().isoformat(), 'about': f'{len(files)} pages from your own copies: the drawing each book gives for the things it tells you to make, and the sigil of each angel. For your own use.', 'files': len(files), 'bytes': total}))
     for f in files: z.write(f, 'art_hi/' + os.path.basename(f))
 print('figures pack', len(files), 'pages', total // 1048576, 'MB')
-json.dump({'books': books, 'rows': rows, 'triad': triad, 'degrees': degrees, 'methods': methods}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'books': books, 'rows': rows, 'triad': triad, 'degrees': degrees, 'heads': headtab, 'methods': methods}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('books', [(b['id'], b['n']) for b in books]); print('rows', len(rows), 'degree angels', len(deg), 'flagged', sum(1 for r in rows if r['flag']), 'named only', named_only, 'left out', left_out, 'with figure', sum(1 for r in rows if r['make']), 'triad', bool(triad), os.path.getsize(out) // 1024, 'KB')

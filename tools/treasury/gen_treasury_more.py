@@ -308,3 +308,90 @@ for x, (pg, rune) in zip(m, facts11):
     if rune: x['inscription'] = RUNE[rune][0]; x['script'] = 'Elder Futhark rune'; x['direction'] = 'a single sign'
 json.dump(m, open(f'{out}/treasury_batch_11.json', 'w'), ensure_ascii=False, indent=1)
 print('batch 11 written')
+
+# Batch 12: the other Orphic hymns (owner, 24 Dec 2026: "I want the statues shrines for the orphic hymns that dont have statues like the other ones").
+# One shrine statue for each hymn that batch 10 did not cover, with the fumigation the hymn names burning before it, read from the app's table of the hymns.
+# The form of each is the usual one in Greek art or the plain sense of the hymn's title; general reference, not from the book. No writing.
+ORPHIC = [(0, 'Orpheus', 'A seated statue of a young singer in a long robe and a soft pointed cap, a lyre on his knee, his head lifted in song, wild animals lying quiet round his feet, of pale marble, in a mountain glade.'),
+ (2, 'Prothyraia', 'A standing statue of a woman at a doorway holding a great key in one hand and a torch in the other, a small hound at her side, of warm stone, before the open bronze doors of a house.'),
+ (3, 'Nyx', 'A standing statue of a veiled woman with great dark wings spread, a star-sown mantle billowing over her head, two sleeping infants held in her arms, of black marble flecked with silver, under a night sky.'),
+ (4, 'Ouranos', 'A statue of a bearded man of great age reclining on a cloud bank, his arm sweeping a wide arc of stars overhead, his mantle set with stars, of deep blue stone and silver, on a mountain summit at dusk.'),
+ (5, 'Aither', 'A statue of a radiant youth rising weightless, arms open, his thin mantle streaming upward like flame, of translucent golden alabaster lit from behind, above the clouds in clear upper air.'),
+ (6, 'Protogonos', 'A statue of a winged youth with golden wings stepping out of the two halves of a great broken egg, a serpent coiled about his body, a torch in his hand, of gilded bronze, in a dark vault lit by his own lamp.'),
+ (7, 'The Stars', 'A circle of seven slender maidens in long robes, each holding up a small bright star-lamp, of white marble with silver stars, on a round terrace open to the night sky.'),
+ (10, 'Physis', 'A seated statue of a broad-hipped mother figure crowned with towers of leaves and fruit, animals and birds nestling in the folds of her robe, a cornucopia in her arm, of green serpentine and gold, in a wild garden.'),
+ (12, 'Herakles', 'A standing statue of a powerful bearded man resting on a knotted club, a lion skin over his shoulder and arm, three apples held behind his back in his other hand, of weathered bronze, in a palaestra court.'),
+ (14, 'Rhea', 'An enthroned statue of a stately woman wearing a turreted crown, a round frame drum in her left hand, a lion seated at each side of her throne, of dark marble, in a mountain sanctuary among pines.'),
+ (18, 'Plouton', 'An enthroned statue of a grave bearded king holding a two-pronged sceptre and a horn of plenty, a three-headed hound lying at his feet, of black marble veined with gold, in a cavern hall.'),
+ (19, 'Zeus the Thunderbolt', 'A striding statue of a bearded god, nude, his right arm drawn back to hurl a thunderbolt, an eagle on his outstretched left hand, of dark bronze, on a crag under storm cloud.'),
+ (20, 'Zeus Throwing Lightning', 'A statue of a bearded god standing in a chariot, both hands raising a forked bolt overhead, his mantle torn back by wind, of bronze with gilded lightning, on a bare summit lit by a flash.'),
+ (21, 'The Clouds', 'A group of three women formed of billowing cloud, pouring water from tilted jars, their hair and robes merging into vapour, of white and grey marble, above a rain-soaked field.'),
+ (22, 'The Sea', 'A reclining statue of a sea goddess with crab claws in her hair, an oar in her hand, a dolphin and a sea-serpent under her arm, of sea-green marble, on a rock washed by surf.'),
+ (23, 'Nereus', 'A statue of an old man of the sea, bearded, with a fish tail in place of legs, a staff in one hand, of grey-green bronze crusted with shell, in a sea cave at low tide.'),
+ (24, 'The Nereids', 'A group of three sea maidens riding dolphins and a sea-horse, veils arching over their heads, of pale marble, rising from carved waves.'),
+ (25, 'Proteus', 'A statue of an old sea god caught in the middle of changing shape, one arm a seal flipper, one leg a serpent coil, a lion mane rising from his hair, seals sleeping round him, of dark sea-worn stone, on a beach.'),
+ (26, 'Gaia', 'A statue of a great mother rising waist-high out of the ground itself, offering up fruit and grain with both hands, children at her breast, of brown and green stone, in a ploughed field.'),
+ (27, 'The Mother of the Gods', 'An enthroned statue of a veiled woman with a turreted crown, a libation bowl in one hand and a drum in the other, in a chariot drawn by two lions, of red marble, in a pillared shrine.'),
+ (31, 'The Kouretes in arms', 'A group of three young warriors dancing in a ring, helmeted, beating swords on round shields, an infant in a cradle at the centre, of bronze, in a mountain cave.'),
+ (33, 'Nike', 'A statue of a winged woman alighting on tiptoe, her thin robe pressed back by wind, a wreath held out in her right hand and a palm branch in her left, of white marble, on a ship prow base.'),
+ (35, 'Leto', 'A standing statue of a gentle veiled mother carrying two small children, a boy with a bow and a girl with a quiver, beside a palm tree, of honey-coloured marble, on an island shore.'),
+ (37, 'The Titans', 'A group of three huge bearded figures straining upward out of cracked rock, shoulders bowed under a mass of stone, of rough dark basalt, in a deep chasm lit from below.'),
+ (38, 'The Kouretes', 'A group of three youths in short tunics leaping with spears and shields, wind tearing their cloaks, sea spray behind them, of green bronze, on a headland.'),
+ (39, 'Korybas', 'A statue of a young dancer king in a tall crested helmet, whirling with a spear, a serpent coiled round his arm, of dark bronze, on a night mountainside lit by a fire.'),
+ (41, 'Mother Antaia', 'A statue of a veiled mother walking in search with a torch in each hand, her robe dark and heavy, a basket of grain at her feet, of grey stone, on a road at dusk.'),
+ (42, 'Mise', 'A statue of a youthful figure both male and female, crowned with ivy, carrying a covered ritual basket on the head and a thyrsus in the hand, of rose marble, in a temple porch scented with smoke.'),
+ (43, 'The Horai', 'A group of three young women dancing hand in hand, one crowned with blossom, one with wheat ears, one with grapes, of warm marble, in a meadow.'),
+ (44, 'Semele', 'A statue of a young queen looking upward in awe, her veil thrown back, ivy growing round her feet, a soft fire rising behind her, of white marble with gilded flames, in a palace chamber.'),
+ (45, 'Dionysos Bassareus', 'A statue of a bearded god in a long fox-skin robe, crowned with ivy, a thyrsus raised, a bull standing beside him, of dark bronze, in torchlight among revellers\' discarded masks.'),
+ (46, 'Liknites', 'A statue of an infant god asleep in a winnowing basket heaped with fruit and vine leaves, set on a low altar, of ivory-coloured marble, in a quiet shrine.'),
+ (47, 'Perikionios', 'A statue of a youthful god standing embraced round a tall palace column, ivy winding up the column from his hands, of marble and green bronze, in a shaken hall with one column standing firm.'),
+ (48, 'Sabazios', 'A statue of a bearded god in a tall soft cap and embroidered trousers and tunic, his right hand raised in blessing, a serpent winding up his staff, of bronze, in a hillside shrine.'),
+ (49, 'Hipta', 'A statue of a nurse carrying on her head a winnowing basket wreathed by a serpent, an infant held on her arm, of warm terracotta-coloured stone, on a mountain path.'),
+ (50, 'The God of the Wine-Press', 'A statue of a youthful god treading grapes in a stone vat, a wine cup lifted, juice running from the spout, vines overhead, of honey marble, in a vineyard at harvest.'),
+ (51, 'The Nymphs', 'A group of three maidens beside a spring, one pouring from a jar, one holding a shell, one wringing her hair, of pale marble grown with moss, in a grotto.'),
+ (52, 'The God of Triennial Feasts', 'A statue of a horned youthful god crowned with ivy, holding a thyrsus and a small torch, a panther rearing at his knee, of dark marble, on a night mountain among torches.'),
+ (53, 'The God of Yearly Feasts', 'A statue of a youthful god waking, rising from a couch of leaves, the Horai\'s garland in his hand, of green and white marble, at the mouth of an underworld cave in spring.'),
+ (54, 'Seilenos', 'A statue of a stout, bald, bearded old satyr with a horse\'s ears and tail, leaning on a wineskin, a cup in his hand, two women with thyrsi dancing behind, of weathered bronze, in a wood.'),
+ (56, 'Adonis', 'A statue of a beautiful youth resting with a hunting spear, anemones springing at his feet, a hound beside him, of rose-white marble, in a spring garden.'),
+ (57, 'Chthonic Hermes', 'A statue of a cloaked god with winged cap and sandals, leading by the wrist a small veiled figure, his herald\'s staff lowered, of dark stone, on the bank of a black river.'),
+ (58, 'Eros', 'A statue of a winged boy drawing a small bow, a quiver at his hip, poised on one foot, of polished bronze with gilded wings, in a garden of roses.'),
+ (59, 'The Fates', 'A group of three women in white: one holding a distaff, one drawing out the thread, one with shears, of pale marble, beside a dark pool in a cave.'),
+ (60, 'The Graces', 'A group of three young women standing with arms about each other, one seen from behind, holding a rose, a myrtle sprig and an apple, of luminous white marble, in a meadow.'),
+ (61, 'Nemesis', 'A standing statue of a winged woman with a measuring rod in one hand and a bridle in the other, a wheel at her feet and a griffin beside her, of grey marble, in a bare precinct.'),
+ (62, 'Dike', 'A seated statue of a watchful young woman holding a pair of scales level, a staff in her other hand, an all-seeing eye wrought on her diadem, of white marble, beside a throne.'),
+ (63, 'Justice', 'A standing statue of a woman of even, calm bearing holding a balance and a measuring line, treading level ground, of pale stone, in a market square.'),
+ (64, 'Nomos', 'A statue of a kingly figure seated, holding a sceptre and a blank sealed scroll, the stars carved in a ring above his head, of blue-grey marble, in a hall of pillars.'),
+ (68, 'Hygeia', 'A standing statue of a young woman feeding a great snake from a shallow bowl, the snake coiled round her arm, of white marble, in a temple court with a spring.'),
+ (69, 'The Erinyes', 'A group of three stern winged women with snakes in their hair, carrying torches and whips, striding, of black bronze, at a cave mouth.'),
+ (70, 'The Eumenides', 'A group of three grave women in long robes, snakes held quietly in their hands, torches lowered, seated in a row, of dark marble, in a grove of olive trees.'),
+ (71, 'Melinoe', 'A statue of a young woman in a saffron veil whose body is half pale and half dark from head to foot, walking with one hand outstretched, of white and black marble joined, on a night road.'),
+ (72, 'Tyche', 'A standing statue of a woman with a turreted crown, a ship\'s rudder in her right hand resting on a globe and a horn of plenty in her left, of marble, in a city gate.'),
+ (73, 'The Daimon', 'A statue of a bearded figure, half kindly and half stern, holding a horn of plenty and a libation bowl, a serpent at his feet, of bronze, at a household altar.'),
+ (74, 'Leukothea', 'A statue of a veiled sea goddess rising from the waves, holding out her veil to a swimmer, a sea bird on her shoulder, of white marble, in surf.'),
+ (75, 'Palaimon', 'A statue of a boy riding a dolphin, one hand on its fin, the other raised, of bronze, on a carved wave beside a pine tree.'),
+ (76, 'The Mousai', 'A group of nine women in a half ring, with a lyre, a double pipe, a scroll, tragic and comic masks, a globe and a writing tablet among them, of white marble, on a mountain spring terrace.'),
+ (77, 'Mnemosyne', 'A standing statue of a tall woman deep in thought, wrapped close in her mantle, one hand at her chin, beside a still pool, of dark marble, in a quiet hall.'),
+ (78, 'Eos', 'A statue of a winged woman in a saffron robe rising in a chariot drawn by two winged horses, pouring dew from a jar, of rose and gold marble, at the edge of the sea at first light.'),
+ (79, 'Themis', 'A seated statue of a majestic woman on a tripod, holding a bowl and a sprig of laurel, of honey marble, in the inner room of an oracle.'),
+ (80, 'Boreas', 'A statue of a shaggy bearded winged man striding, hair and beard stiff with ice, his cloak blown forward, of grey stone rimed with frost, on a northern cliff in snow.'),
+ (81, 'Zephyros', 'A statue of a beardless winged youth gliding, carrying spring flowers in the fold of his mantle, of pale green marble, over a meadow in bloom.'),
+ (82, 'Notos', 'A statue of a winged youth emptying a great water jar, his wings heavy and wet, rain streaming from his hair, of dark wet stone, under a low southern cloud.'),
+ (83, 'Okeanos', 'A reclining statue of a huge bearded river god with crab-claw horns, a serpent and an oar in his arms, water pouring from an urn under his elbow, of blue-green marble, at the world\'s edge.'),
+ (85, 'Hypnos', 'A statue of a youth with small wings at his temples, eyes closing, a poppy stalk in one hand and a horn of sleep in the other, of dark bronze, in a dim cave where poppies grow.'),
+ (86, 'Oneiros', 'A statue of a winged figure hovering at a sleeper\'s bedside, a staff in his hand, one finger at his lips, of grey marble, between a gate of horn and a gate of ivory.'),
+ (87, 'Thanatos', 'A statue of a winged youth with a sword at his side, lowering an extinguished torch head-down to the ground, his face calm, of black marble, at a closed bronze door.')]
+O12 = []
+for num, god, form in ORPHIC:
+    t, fd, ft, pg = _k.execute('select title,fum_dunn,fum_taylor,pages from hymn where num=?', (str(num),)).fetchone()
+    fum = '' if (ft or '').strip().lower() in ('none given', '') else re.sub(r'^The FUMIGATION (from|with)\s*', '', ft).strip(' .').lower()
+    burn = (' Before the statue burning torches set in the ground.' if 'torch' in fum else ' Before the statue a single poppy laid on a small altar.' if 'poppy' in fum else
+            f' Before the statue a bronze censer in which {fum} burns, the smoke rising.' if fum else ' Before the statue an empty bronze tripod: the hymn names no fumigation.')
+    O12.append((god, form + burn + ' No writing anywhere: no letters, no names, no signs.', {'Orphic hymn': f'{num}, {t}', 'Fumigation, as Taylor gives it': (ft or '').strip() or 'none given', 'Fumigation, as Dunn gives it': (fd or '').strip()}, pg))
+assert len(O12) == 68
+write(12, 'O', 'treasury_head.txt', [(g, l) for g, l, f, p in O12], 'The_Other_Orphic_Hymns', 'SIXTY-EIGHT MORE GODS AND POWERS OF THE ORPHIC HYMNS, EACH WITH ITS FUMIGATION', '')
+m = json.load(open(f'{out}/treasury_batch_12.json'))
+for x, (g, l, f, p) in zip(m, O12):
+    x['facts'] = f; x['facts_source'] = f'The Orphic Hymns (Dunn, with Thomas Taylor\'s text of 1792), pp. {p}'; x['prompt'] = l
+    x['source'] = "The fumigation is the one the hymn names. The form shown is the usual one in Greek art, or the plain sense of the hymn's title: general reference, not from the book. The statue carries no writing."
+json.dump(m, open(f'{out}/treasury_batch_12.json', 'w'), ensure_ascii=False, indent=1)
+print('batch 12 written')

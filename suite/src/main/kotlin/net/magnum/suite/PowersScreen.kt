@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -39,7 +40,7 @@ fun PowersScreen(back: () -> Unit) {
     val hits = remember(q, need, book, flagged) { d.find(q, need, book, flagged) }; val asking = q.isNotBlank() || need.isNotBlank()
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = rememberKeptListState()) {
         item { TopBar("Who answers this need", "${d.rows.size} rites from ${d.books.size} of your books, by what each is for", Gold, back) }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOfNotNull("By need" to 0, if (d.degrees != null) "Angel of a degree" to 2 else null, if (d.triad != null) "Three of nine" to 1 else null).forEach { (t, i) -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOfNotNull("By need" to 0, if (d.degrees != null) "Angel and head of a degree" to 2 else null, if (d.triad != null) "Three of nine" to 1 else null).forEach { (t, i) -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
         val dgs = d.degrees
         if (tab == 2 && dgs != null) {
             item { Text("The 360 Angels of Power gives one angel to each degree of each sign, counted 1 to 30 (pp. ${dgs.page}). Choose the sign and the degree.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp)
@@ -49,15 +50,21 @@ fun PowersScreen(back: () -> Unit) {
                 r.powers.forEach { Text("• $it", color = Ink, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 2.dp)) }
                 OutlinedButton({ open = r.id }, Modifier.padding(top = 6.dp)) { Text("Open the rite and sigil") }
                 Text("Its own worked call is Aries 1, Biel (pp. 38, 42).", color = Dim, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 6.dp)) } } }
+            d.heads?.id(sign, deg)?.let { d.row(it) }?.let { r -> item { Section("The head of the Earth Zone for ${dgs.signs[sign]} $deg", Gold) { Text((if (r.flagged) "⚠ " else "") + r.who, color = Ink, fontSize = 22.sp)
+                r.powers.take(6).forEach { Text("• $it", color = Ink, fontSize = 14.sp, lineHeight = 20.sp, modifier = Modifier.padding(top = 2.dp)) }
+                OutlinedButton({ open = r.id }, Modifier.padding(top = 6.dp)) { Text("Open its page and seal") }
+                Text("From Talerman's four volumes on the 360 heads (rule: one head to a degree, vol. 1 p. 14; its example is 19 Gemini, Debam). By the same book the heads of the degrees before and after your Sun's are your other two birth guardians (vol. 1 pp. 206-207).", color = Dim, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 6.dp)) } } }
             item { Section("The angels of your chart", Gold) {
                 if (chart == null) Text(if (net.magnum.core.Natal.isSet) "Working out your chart…" else "No birth profile is set yet: enter it in Settings, Your birth data.", color = Soft, fontSize = 14.sp)
                 else chart!!.forEach { (name, lon) -> val (s, g) = dgs.at(lon); val r = dgs.id(s, g)?.let { d.row(it) }
                     Row(Modifier.fillMaxWidth().clickable(enabled = r != null, onClickLabel = "Open the angel of your $name") { sign = s; deg = g; r?.let { open = it.id } }.padding(vertical = 6.dp)) {
-                        Text(name, Modifier.weight(1f), color = Soft, fontSize = 14.sp); Text("${dgs.signs[s]} $g", Modifier.weight(1f), color = Ink, fontSize = 14.sp); Text((if (r?.flagged == true) "⚠ " else "") + (r?.who ?: ""), Modifier.weight(1f), color = Gold, fontSize = 15.sp) } }
+                        Text(name, Modifier.weight(1f), color = Soft, fontSize = 14.sp); Text("${dgs.signs[s]} $g", Modifier.weight(1f), color = Ink, fontSize = 14.sp); Text((if (r?.flagged == true) "⚠ " else "") + (r?.who ?: ""), Modifier.weight(1f), color = Gold, fontSize = 15.sp) }
+                    d.heads?.id(s, g)?.let { d.row(it) }?.let { h -> Text("Head of the Earth Zone: " + (if (h.flagged) "⚠ " else "") + h.who + (if (name == "Sun") ", your birth guardian" else ""), Modifier.fillMaxWidth().clickable(onClickLabel = "Open the head of your $name's degree") { sign = s; deg = g; open = h.id }.padding(bottom = 6.dp), color = Soft, fontSize = 13.sp) } }
                 Text("Tropical zodiac, as in your settings; houses play no part, since the angel belongs to the degree. The book numbers the degrees 1 to 30 and gives no rule for turning a position into a degree, so the first degree is taken here as 0°00′ up to 1°00′, the usual way such lists are counted. A planet at 14°25′ is in the 15th degree.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 6.dp)) } }
             item { Section("The sky now", Gold) { sky?.forEach { (name, lon) -> val (s, g) = dgs.at(lon); val r = dgs.id(s, g)?.let { d.row(it) }
                     Row(Modifier.fillMaxWidth().clickable(enabled = r != null, onClickLabel = "Open the angel of the $name's degree") { sign = s; deg = g; r?.let { open = it.id } }.padding(vertical = 6.dp)) {
-                        Text(name, Modifier.weight(1f), color = Soft, fontSize = 14.sp); Text("${dgs.signs[s]} $g", Modifier.weight(1f), color = Ink, fontSize = 14.sp); Text((if (r?.flagged == true) "⚠ " else "") + (r?.who ?: ""), Modifier.weight(1f), color = Gold, fontSize = 15.sp) } }
+                        Text(name, Modifier.weight(1f), color = Soft, fontSize = 14.sp); Text("${dgs.signs[s]} $g", Modifier.weight(1f), color = Ink, fontSize = 14.sp); Text((if (r?.flagged == true) "⚠ " else "") + (r?.who ?: ""), Modifier.weight(1f), color = Gold, fontSize = 15.sp) }
+                    d.heads?.id(s, g)?.let { d.row(it) }?.let { h -> Text("Head of the Earth Zone: " + (if (h.flagged) "⚠ " else "") + h.who, Modifier.fillMaxWidth().clickable(onClickLabel = "Open the head of the $name's degree") { sign = s; deg = g; open = h.id }.padding(bottom = 6.dp), color = Soft, fontSize = 13.sp) } }
                 Text("The degrees the Sun and Moon stand in at this minute. The book sets no timing for its rite; this is offered as a way to choose, not as its rule.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
         }
         val tri = d.triad
@@ -97,7 +104,13 @@ private fun PowerPage(d: Powers.Data, r: Powers.Row, clip: androidx.compose.ui.p
     val picPath = make?.pic?.takeIf { it.isNotBlank() } ?: r.pic; val figName = make?.thing ?: "Sigil of ${r.who.ifBlank { r.title }}"
     val fig = remember(picPath, Packs.generation.intValue) { picPath.takeIf { it.isNotBlank() }?.let { Packs.file(ctx, it) } }
     var perform by remember(r.id) { mutableStateOf(false) }; val cards = remember(r.id) { d.playerSteps(r) }
-    if (perform && cards.isNotEmpty()) { RitualPlayer(r.head, "power:${r.id}", cards, Gold) { perform = false }; return }
+    if (perform && cards.isNotEmpty()) { RitualPlayer(r.head, "power:${r.id}", cards, Gold, stepExtra = { step ->
+            /* the figure this step has you look at, on the screen while you do it (owner, 24 Dec 2026) */
+            r.figs.firstOrNull { f -> Regex("\\bpdf\\s*(?:pp?\\.?\\s*)?${f.page}\\b").containsMatchIn(step) }?.let { f ->
+                val bmp = remember(f.pic, Packs.generation.intValue) { Packs.file(ctx, f.pic)?.let { file -> runCatching { file.inputStream().use { BitmapFactory.decodeStream(it) } }.getOrNull() } }
+                if (bmp != null) androidx.compose.foundation.Image(bmp.asImageBitmap(), "${f.caption}, page ${f.page} of your copy", Modifier.fillMaxWidth().padding(vertical = 8.dp).clickable(onClickLabel = "Open the figure large") {
+                    SacredView.show(SeeItem("power_${r.id}_fig${f.page}", "${f.caption}, p. ${f.page}", "From your own copy", credit = "${d.source(r)}. The book's own page, from your copy, for your own use.", load = { bmp })) }, contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                else Text("This step uses the figure on p. ${f.page}. Add the picture pack \"The books' own figures\" to have it here.", color = Dim, fontSize = 12.sp) } }) { perform = false }; return }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar(r.head, d.source(r), Gold, back) }
         if (r.who.isNotBlank() && r.who != r.title) item { Text(r.title, Modifier.padding(horizontal = 16.dp), color = Soft, fontSize = 15.sp) }
@@ -105,6 +118,11 @@ private fun PowerPage(d: Powers.Data, r: Powers.Row, clip: androidx.compose.ui.p
         if (r.powers.isNotEmpty()) item { Section("What the book says it is for", Gold) { r.powers.forEach { Text("• $it", color = Ink, fontSize = 15.sp, lineHeight = 22.sp) } } }
         if (r.cautions.isNotBlank()) item { Section("Cautions", Warn) { Text(r.cautions, color = Ink, fontSize = 14.sp, lineHeight = 21.sp) } }
         if (listOf(r.whenDone, r.need, r.prep, r.substitute).any { it.isNotBlank() }) item { Section("Before you begin", Gold) { listOf("When" to r.whenDone, "Have ready" to r.need, "Preparation" to r.prep, "In place of what cannot be had" to r.substitute).forEach { (k, v) -> if (v.isNotBlank()) Text("$k: $v", Modifier.padding(top = 3.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
+        if (r.figs.isNotEmpty()) item { Section("What this rite has you look at", Gold) { r.figs.forEach { f ->
+            val file = remember(f.pic, Packs.generation.intValue) { Packs.file(ctx, f.pic) }
+            Text("${f.caption} (p. ${f.page})", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp)
+            if (file != null) OutlinedButton({ SacredView.show(SeeItem("power_${r.id}_fig${f.page}", "${f.caption}, p. ${f.page}", "From your own copy", credit = "${d.source(r)}. The book's own page, from your copy, for your own use.", load = { runCatching { file.inputStream().use { BitmapFactory.decodeStream(it) } }.getOrNull() })) }, Modifier.padding(top = 4.dp, bottom = 4.dp)) { Text("Open the figure, p. ${f.page}") }
+            else Text("Add the picture pack \"The books' own figures\" to see it here.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } } }
         if (picPath.isNotBlank()) item { Section("The sigil or figure", Gold) { Text(figName, color = Ink, fontSize = 14.sp)
             if (fig != null) OutlinedButton({ SacredView.show(SeeItem("power_${r.id}", figName, "From your own copy", credit = "${d.source(r)}. The book's own drawing, from your copy, for your own use.", load = { runCatching { fig.inputStream().use { BitmapFactory.decodeStream(it) } }.getOrNull() })) }, Modifier.padding(top = 6.dp)) { Text("See the book's own drawing") }
             else Text("The book prints this. Add the picture pack \"The books' own figures\" to see it here.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp)

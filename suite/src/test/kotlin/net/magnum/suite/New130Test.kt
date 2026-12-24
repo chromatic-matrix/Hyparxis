@@ -35,9 +35,14 @@ class New130Test {
         d.row(g.id(0, 1)!!)!!.let { r -> assertTrue(r.steps.size >= 8 && r.words.first().startsWith("Biel: BEE-EL") && r.words.contains("EE-AH-OH-EH") && r.pic.endsWith("_p43.webp")) }   /* the one method, kept once, reaches every angel */
         d.row(g.id(0, 27)!!)!!.let { r -> assertTrue("Aries 27: the name bar put right from the figure, the print kept", r.words.first().endsWith("טבאל") && r.pic.endsWith("_p95c.webp") && r.printedPic.endsWith("_p95.webp") && r.correction.contains("טוהאל")) }
         d.row(g.id(2, 19)!!)!!.let { r -> assertTrue("Gemini 19", r.who == "Chazael" && r.words.first().endsWith("חזיאל") && r.pic.endsWith("_p201c.webp") && r.printedPic.endsWith("_p201.webp")) }
-        assertEquals("two corrected, no more", 2, d.rows.count { it.correction.isNotBlank() })
-        d.rows.filter { it.altNote.isNotBlank() }.let { two -> assertEquals("two pages disagree with themselves and are shown as printed", listOf("Athiel", "Gobiel"), two.map { it.who })
-            assertTrue(two.all { it.pic.matches(Regex(".*_p\\d+\\.webp")) && it.altPic.endsWith("alt.webp") && it.correction.isBlank() && it.altNote.contains("Lesser Key") }) }
+        d.row(g.id(3, 9)!!)!!.let { r -> assertTrue("Cancer 9 follows its figure (owner, 24 Dec 2026): " + r.who + r.words, r.who == "Aphiel" && r.words.first().endsWith("עפיאל") && r.pic.endsWith("_p242c.webp") && r.printedPic.endsWith("_p242.webp") && r.correction.contains("Athiel") && r.correction.contains("עטיאל")) }
+        d.row(g.id(11, 12)!!)!!.let { r -> assertTrue("Pisces 12 follows its figure: " + r.who + r.words, r.who == "Gobiel" && r.words.first().endsWith("גביאל") && r.pic.endsWith("_p736c.webp") && r.printedPic.endsWith("_p736.webp") && r.correction.contains("גוביאל")) }
+        assertEquals("four corrected, no more", 4, d.rows.count { it.correction.isNotBlank() }); assertTrue("no page is left undecided", d.rows.none { it.altNote.isNotBlank() })
+        val h = d.heads!!; assertEquals(360, h.ids.size); assertTrue("the book's own example, vol. 1 p. 14: 19 Gemini is Debam", d.row(h.id(2, 19)!!)!!.who.startsWith("Debam"))
+        d.row(h.id(6, 8)!!)!!.let { r -> assertTrue(r.who + r.need, r.who == "Soteri" && r.need.contains("8 red candles") && r.words.first().contains("Sandalphon") && r.pic.endsWith("UNC_0006_p35.webp") && r.steps.isNotEmpty()) }
+        assertTrue("marked heads are kept apart", d.row(h.id(7, 12)!!)!!.let { it.flagged && d.playerSteps(it).isEmpty() })
+        d.rows.first { it.id == "THE-0027#0" }.let { r -> assertTrue("the activation sigil is with its rite (owner, 24 Dec 2026)", r.figs.single().let { it.page == 57 && it.pic.endsWith("THE_0027_p57.webp") && it.caption.contains("activation sigil") }) }
+        assertTrue("every figure a rite points to has its page", d.rows.flatMap { it.figs }.let { f -> f.size > 150 && f.all { it.pic.matches(Regex("art_hi/make_[A-Z0-9_]+_p\\d+\\.webp")) } })
         assertEquals(0 to 1, g.at(0.0)); assertEquals(0 to 1, g.at(0.99)); assertEquals(0 to 2, g.at(1.0)); assertEquals(0 to 30, g.at(29.999)); assertEquals(1 to 1, g.at(30.0)); assertEquals(11 to 30, g.at(359.99)); assertEquals(0 to 15, g.at(374.42)); assertEquals(11 to 30, g.at(-0.5))
         val sleep = d.find("I can't sleep"); assertTrue(sleep.take(5).map { it.row.title }.toString(), sleep.take(5).any { it.row.title == "Obtain Peaceful Sleep and Dreams" })
         val money = d.find("money"); assertTrue(money.size > 20 && money.first().found == listOf("money")); assertTrue("a need word list reaches the books' other words", d.find("", need = "Money").size > money.count { it.found.isNotEmpty() })
@@ -53,7 +58,7 @@ class New130Test {
     @Test fun thePage() { screen { PowersScreen {} }; see("of your books, by what each is for"); see("What do you need?")
         rule.onNode(hasSetTextAction()).performTextInput("sleep"); see("Obtain Peaceful Sleep and Dreams"); see("found"); shot("powers_need")
         rule.onNodeWithText("Obtain Peaceful Sleep and Dreams").performClick(); see("Calm a period of broken sleep"); see("pp. 35-36"); shot("powers_rite")
-        screen { PowersScreen {} }; see("Angel of a degree"); rule.onNode(hasText("Angel of a degree") and hasClickAction()).performClick(); see("Biel"); see("BEE-EL"); shot("powers_degree")
+        screen { PowersScreen {} }; see("Angel and head of a degree"); rule.onNode(hasText("Angel and head of a degree") and hasClickAction()).performClick(); see("Biel"); see("BEE-EL"); shot("powers_degree")
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Tropical zodiac, as in your settings", substring = true)); see("A planet at 14°25′ is in the 15th degree"); shot("powers_chart")
         rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Three of nine"))
         rule.onNode(hasText("Three of nine") and hasClickAction()).performScrollTo().performClick(); see("Choose three")

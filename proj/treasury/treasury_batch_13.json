@@ -1,0 +1,47 @@
+[
+ {
+  "code": "P01",
+  "title": "Stele of Jeu",
+  "inscription": "ΣΕ ΚΑΛΩ ΤΟΝ ΑΚΕΦΑΛΟΝ ΤΟΝ ΚΤΙΣΑΝΤΑ ΓΗΝ ΚΑΙ ΟΥΡΑΝΟΝ",
+  "script": "Greek capitals",
+  "direction": "left to right, three lines",
+  "source": "Greek Magical Papyri, PGM V.96-172 (the Stele of Jeu the hieroglyphist). The Greek is Preisendanz's text of the papyrus as quoted by the Harvard Center for the Study of World Religions, \"Stele of Ieu\" (notes 11 and 13), set here in capitals without accents as stone is cut; the papyrus hand writes the sigma as a lunate C. The figure follows the rite as your Betz translation gives it (p. 103; record PGM-0022, p. 161 of the file): headless, sight in the feet, thunder and lightning, sweat that falls as rain, a heart encircled by a serpent.",
+  "shows": "A round-topped stele of black basalt with gold-filled carving: the Headless One standing, an eye on each foot, a thunderbolt in his hand, rain falling from him, a heart encircled by a serpent on his breast, under a winged sun. The words are the opening of the rite, PGM V.98-99: \"I call you, the Headless One, who created earth and heaven.\"",
+  "facts": {
+   "Rite": "PGM V.96-172, the Stele of Jeu the hieroglyphist",
+   "Line": "V.98-99",
+   "In English": "I call you, the Headless One, who created earth and heaven"
+  },
+  "facts_source": "Greek Magical Papyri, PGM V"
+ },
+ {
+  "code": "P02",
+  "title": "Heart Encircled by a Serpent",
+  "inscription": "ΟΝΟΜΑ ΜΟΙ ΚΑΡΔΙΑ ΠΕΡΙΕΖΩΣΜΕΝΗ ΟΦΙΝ",
+  "script": "Greek capitals",
+  "direction": "left to right, three lines",
+  "source": "Greek Magical Papyri, PGM V.96-172 (the Stele of Jeu the hieroglyphist). The Greek is Preisendanz's text of the papyrus as quoted by the Harvard Center for the Study of World Religions, \"Stele of Ieu\" (notes 11 and 13), set here in capitals without accents as stone is cut; the papyrus hand writes the sigma as a lunate C. The figure follows the rite as your Betz translation gives it (p. 103; record PGM-0022, p. 161 of the file): headless, sight in the feet, thunder and lightning, sweat that falls as rain, a heart encircled by a serpent.",
+  "shows": "An amulet-stele of green serpentine in a gold frame: a heart with a serpent coiled round it. The words close the Headless One's own speech, PGM V.157-158: \"My name is a heart encircled by a serpent.\"",
+  "facts": {
+   "Rite": "PGM V.96-172, the Stele of Jeu the hieroglyphist",
+   "Line": "V.157-158",
+   "In English": "My name is a heart encircled by a serpent"
+  },
+  "facts_source": "Greek Magical Papyri, PGM V"
+ },
+ {
+  "code": "P03",
+  "title": "The Headless Daimon",
+  "inscription": "ΕΓΩ ΕΙΜΙ Ο ΑΚΕΦΑΛΟΣ ΔΑΙΜΩΝ ΕΝ ΤΟΙΣ ΠΟΣΙΝ ΕΧΩΝ ΤΗΝ ΟΡΑΣΙΝ",
+  "script": "Greek capitals",
+  "direction": "left to right, four lines",
+  "source": "Greek Magical Papyri, PGM V.96-172 (the Stele of Jeu the hieroglyphist). The Greek is Preisendanz's text of the papyrus as quoted by the Harvard Center for the Study of World Religions, \"Stele of Ieu\" (notes 11 and 13), set here in capitals without accents as stone is cut; the papyrus hand writes the sigma as a lunate C. The figure follows the rite as your Betz translation gives it (p. 103; record PGM-0022, p. 161 of the file): headless, sight in the feet, thunder and lightning, sweat that falls as rain, a heart encircled by a serpent.",
+  "shows": "A stele of red porphyry in a temple court at dusk: the headless daimon striding, an eye on each foot, fire at his shoulders, a thunderbolt raised. The words open his speech, PGM V.145-147: \"I am the headless daimon with sight in my feet.\"",
+  "facts": {
+   "Rite": "PGM V.96-172, the Stele of Jeu the hieroglyphist",
+   "Line": "V.145-147",
+   "In English": "I am the headless daimon with sight in my feet"
+  },
+  "facts_source": "Greek Magical Papyri, PGM V"
+ }
+]

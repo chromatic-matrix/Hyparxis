@@ -251,3 +251,16 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 ## 24 Dec 2026 (later): builder's changes that await his word (not rulings yet)
 - The rose of letters. Evidence from two of his books (Echols, Ritual, p. 172, printed letter by letter; The 360 Angels of Power, 360 sigils audited) fixes the arrangement the app's first drawing had guessed: signs down the LEFT side, Peh and Kaph either side of the upright, then Tav on the right. The app now draws this by default (RoseCross.Layout.PRINTED) and keeps the first drawing as a named choice (Layout.FIRST; Telesmatic image, chips). Rose sigils look mirrored compared with before 1.32. Told to him in the 1.32 report. If he wants the first drawing as the rule, change the default in RoseCross.load only on his word.
 - The 360 Angels of Power, full audit (tools/audit/audit_the0021_sigils.py; results in /home/claude/archive/mining/audits/): 358 of 360 figures say their name (325 as spelled; 33 passing each petal once, the book's practice with repeated letters). Corrected from the book's own printing: Aries 27, Gemini 19. Shown as printed with the evidence and a second picture, awaiting his ruling: Cancer 9 (headed Athiel; figure traces Aphiel's name; Lesser Key has Aphiel at Cancer 9) and Pisces 12 (headed Gobiel; figure traces Gimel Beth Yod Aleph Lamed; Lesser Key has Gebiel). Do not rename either angel without his word.
+
+
+## 24 Dec 2026 (third message of the day): three answers, Hugging Face, Claude key
+
+- "Cancer 9 and Pisces 12: keep the printed names, or take what the figures say? Take what the figures say". Done in 1.33: Cancer 9 is shown as Aphiel with the bar of p. 303; Pisces 12 keeps its printed Latin name and takes the Hebrew its figure spells (bar of p. 67). The printed pages are kept beside them (tools/repairs/fix_the0021_sigils.py, RULED).
+- "The rose: keep the printed arrangement as the default, or go back to the first drawing? Keep the printed arrangement". The printed rose stays the rule; the first drawing stays as a choice.
+- "The four 360 Heads of the Earth Zone volumes: read them or leave them out? ... Yes read them". Read as their own books (UNC-0004 to 0007). Bardon's Practice of Magical Evocation itself stays excluded; passages those volumes quote from it are marked.
+- "My huggingface should be usable now" and later "I upgraded my huggingface to pro, you should be able to do significantly more with it now". Pictures are made there first. Nothing of his is uploaded to a public repo without telling him first.
+- "I want the statues shrines for the orphic hymns that dont have statues like the other ones". Treasury batch 12, code O, 68 pieces.
+- "I really need you to make the stuff from the books, the steles, stele of revealing, stele of Jeu, any other steles, other things from the books".
+- "I set up claude console and the api key works in the app".
+- "I also need you to make the upgraded illuminated capital letters for the letter E and the letter N".
+- A folder of 105 books was added to Drive (10Vn5...b2eY): 81 were already in the library, 18 came down (17 books and his Lifelong Reading Plan v4), 6 are over the connector's 10 MB limit.

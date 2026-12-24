@@ -44,7 +44,7 @@ object StepCues {
 /** Full-screen ritual player (owner choice B3): one step at a time, a repetition counter (tap anywhere), a timer,
  *  the screen kept on; finishing logs the session with the sky. The full page stays available behind it. */
 @Composable
-fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Color, onClose: () -> Unit) {
+fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Color, /** drawn under the step counter: the figure a step has you look at, if it names one */ stepExtra: @Composable (String) -> Unit = {}, onClose: () -> Unit) {
     val ctx = LocalContext.current; val view = LocalView.current
     DisposableEffect(Unit) { view.keepScreenOn = true; onDispose { view.keepScreenOn = false } }
     val started = remember { System.currentTimeMillis() }
@@ -107,6 +107,7 @@ fun RitualPlayer(name: String, riteId: String?, steps: List<String>, accent: Col
             if (hands) Text("Hands-free: tap anywhere, press volume down, or knock on the table beside the phone for the next step. Volume up goes back. A step's timer moves on by itself when it ends.", color = Dim, fontSize = 12.sp)
             if (speak) Text("Steps are read in the phone's own voice. Names that carry a pronunciation note are shown, not spoken.", color = Dim, fontSize = 12.sp)
             Text("Step ${i + 1} of ${steps.size}", color = Dim, fontSize = 13.sp)
+            stepExtra(step)
             Column(Modifier.weight(1f).verticalScroll(net.magnum.ui.rememberKeptScrollState()).padding(vertical = 16.dp), verticalArrangement = Arrangement.Center) {
                 if (illuminatedOn()) {   // illuminated reader: the step as a page, its corner medallions the day's planet (the player knows no planet of the rite)
                     val day = LocalCosmos.current.day

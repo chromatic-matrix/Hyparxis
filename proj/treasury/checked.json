@@ -104,5 +104,20 @@
   ],
   "retouch_note": "A thin band under the row of baboons came back with faint marks that look like hieroglyphs and are not real signs. That band is smoothed in the app's copy; the file as it came is kept.",
   "on": "2026-12-23"
+ },
+ "P01": {
+  "read": "ΣΕ ΚΑΛΩ ΤΟΝ ΑΚΕΦΑΛΟΝ ΤΟΝ ΚΤΙΣΑΝΤΑ ΓΗΝ ΚΑΙ ΟΥΡΑΝΟΝ",
+  "ok": true,
+  "on": "2026-12-24"
+ },
+ "P02": {
+  "read": "ΟΝΟΜΑ ΜΟΙ ΚΑΡΔΙΑ ΠΕΡΙΕΖΩΣΜΕΝΗ ΟΦΙΝ",
+  "ok": true,
+  "on": "2026-12-24"
+ },
+ "P03": {
+  "read": "ΕΓΩ ΕΙΜΙ Ο ΑΚΕΦΑΛΟΣ ΔΑΙΜΩΝ ΕΝ ΤΟΙΣ ΠΟΣΙΝ ΕΧΩΝ ΤΗΝ ΟΡΑΣΙΝ",
+  "ok": true,
+  "on": "2026-12-24"
  }
 }

@@ -1,0 +1,180 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+68 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 68 of 68."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 12: SIXTY-EIGHT MORE GODS AND POWERS OF THE ORPHIC HYMNS, EACH WITH ITS FUMIGATION
+
+1. O01 ORPHEUS. A seated statue of a young singer in a long robe and a soft pointed cap, a lyre on his knee, his head lifted in song, wild animals lying quiet round his feet, of pale marble, in a mountain glade. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+2. O02 PROTHYRAIA. A standing statue of a woman at a doorway holding a great key in one hand and a torch in the other, a small hound at her side, of warm stone, before the open bronze doors of a house. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+3. O03 NYX. A standing statue of a veiled woman with great dark wings spread, a star-sown mantle billowing over her head, two sleeping infants held in her arms, of black marble flecked with silver, under a night sky. Before the statue burning torches set in the ground. No writing anywhere: no letters, no names, no signs.
+
+4. O04 OURANOS. A statue of a bearded man of great age reclining on a cloud bank, his arm sweeping a wide arc of stars overhead, his mantle set with stars, of deep blue stone and silver, on a mountain summit at dusk. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+5. O05 AITHER. A statue of a radiant youth rising weightless, arms open, his thin mantle streaming upward like flame, of translucent golden alabaster lit from behind, above the clouds in clear upper air. Before the statue a bronze censer in which saffron burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+6. O06 PROTOGONOS. A statue of a winged youth with golden wings stepping out of the two halves of a great broken egg, a serpent coiled about his body, a torch in his hand, of gilded bronze, in a dark vault lit by his own lamp. Before the statue a bronze censer in which myrrh burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+7. O07 THE STARS. A circle of seven slender maidens in long robes, each holding up a small bright star-lamp, of white marble with silver stars, on a round terrace open to the night sky. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+8. O08 PHYSIS. A seated statue of a broad-hipped mother figure crowned with towers of leaves and fruit, animals and birds nestling in the folds of her robe, a cornucopia in her arm, of green serpentine and gold, in a wild garden. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+9. O09 HERAKLES. A standing statue of a powerful bearded man resting on a knotted club, a lion skin over his shoulder and arm, three apples held behind his back in his other hand, of weathered bronze, in a palaestra court. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+10. O10 RHEA. An enthroned statue of a stately woman wearing a turreted crown, a round frame drum in her left hand, a lion seated at each side of her throne, of dark marble, in a mountain sanctuary among pines. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+11. O11 PLOUTON. An enthroned statue of a grave bearded king holding a two-pronged sceptre and a horn of plenty, a three-headed hound lying at his feet, of black marble veined with gold, in a cavern hall. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+12. O12 ZEUS THE THUNDERBOLT. A striding statue of a bearded god, nude, his right arm drawn back to hurl a thunderbolt, an eagle on his outstretched left hand, of dark bronze, on a crag under storm cloud. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+13. O13 ZEUS THROWING LIGHTNING. A statue of a bearded god standing in a chariot, both hands raising a forked bolt overhead, his mantle torn back by wind, of bronze with gilded lightning, on a bare summit lit by a flash. Before the statue a bronze censer in which frankincense and manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+14. O14 THE CLOUDS. A group of three women formed of billowing cloud, pouring water from tilted jars, their hair and robes merging into vapour, of white and grey marble, above a rain-soaked field. Before the statue a bronze censer in which myrrh burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+15. O15 THE SEA. A reclining statue of a sea goddess with crab claws in her hair, an oar in her hand, a dolphin and a sea-serpent under her arm, of sea-green marble, on a rock washed by surf. Before the statue a bronze censer in which frankincense and manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+16. O16 NEREUS. A statue of an old man of the sea, bearded, with a fish tail in place of legs, a staff in one hand, of grey-green bronze crusted with shell, in a sea cave at low tide. Before the statue a bronze censer in which myrrh burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+17. O17 THE NEREIDS. A group of three sea maidens riding dolphins and a sea-horse, veils arching over their heads, of pale marble, rising from carved waves. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+18. O18 PROTEUS. A statue of an old sea god caught in the middle of changing shape, one arm a seal flipper, one leg a serpent coil, a lion mane rising from his hair, seals sleeping round him, of dark sea-worn stone, on a beach. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+19. O19 GAIA. A statue of a great mother rising waist-high out of the ground itself, offering up fruit and grain with both hands, children at her breast, of brown and green stone, in a ploughed field. Before the statue a bronze censer in which every kind of seed, except beans and aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+20. O20 THE MOTHER OF THE GODS. An enthroned statue of a veiled woman with a turreted crown, a libation bowl in one hand and a drum in the other, in a chariot drawn by two lions, of red marble, in a pillared shrine. Before the statue a bronze censer in which a variety of odoriferous substances burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+21. O21 THE KOURETES IN ARMS. A group of three young warriors dancing in a ring, helmeted, beating swords on round shields, an infant in a cradle at the centre, of bronze, in a mountain cave. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+22. O22 NIKE. A statue of a winged woman alighting on tiptoe, her thin robe pressed back by wind, a wreath held out in her right hand and a palm branch in her left, of white marble, on a ship prow base. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+23. O23 LETO. A standing statue of a gentle veiled mother carrying two small children, a boy with a bow and a girl with a quiver, beside a palm tree, of honey-coloured marble, on an island shore. Before the statue a bronze censer in which myrrh burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+24. O24 THE TITANS. A group of three huge bearded figures straining upward out of cracked rock, shoulders bowed under a mass of stone, of rough dark basalt, in a deep chasm lit from below. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+25. O25 THE KOURETES. A group of three youths in short tunics leaping with spears and shields, wind tearing their cloaks, sea spray behind them, of green bronze, on a headland. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+26. O26 KORYBAS. A statue of a young dancer king in a tall crested helmet, whirling with a spear, a serpent coiled round his arm, of dark bronze, on a night mountainside lit by a fire. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+27. O27 MOTHER ANTAIA. A statue of a veiled mother walking in search with a torch in each hand, her robe dark and heavy, a basket of grain at her feet, of grey stone, on a road at dusk. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+28. O28 MISE. A statue of a youthful figure both male and female, crowned with ivy, carrying a covered ritual basket on the head and a thyrsus in the hand, of rose marble, in a temple porch scented with smoke. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+29. O29 THE HORAI. A group of three young women dancing hand in hand, one crowned with blossom, one with wheat ears, one with grapes, of warm marble, in a meadow. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+30. O30 SEMELE. A statue of a young queen looking upward in awe, her veil thrown back, ivy growing round her feet, a soft fire rising behind her, of white marble with gilded flames, in a palace chamber. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+31. O31 DIONYSOS BASSAREUS. A statue of a bearded god in a long fox-skin robe, crowned with ivy, a thyrsus raised, a bull standing beside him, of dark bronze, in torchlight among revellers' discarded masks. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+32. O32 LIKNITES. A statue of an infant god asleep in a winnowing basket heaped with fruit and vine leaves, set on a low altar, of ivory-coloured marble, in a quiet shrine. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+33. O33 PERIKIONIOS. A statue of a youthful god standing embraced round a tall palace column, ivy winding up the column from his hands, of marble and green bronze, in a shaken hall with one column standing firm. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+34. O34 SABAZIOS. A statue of a bearded god in a tall soft cap and embroidered trousers and tunic, his right hand raised in blessing, a serpent winding up his staff, of bronze, in a hillside shrine. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+35. O35 HIPTA. A statue of a nurse carrying on her head a winnowing basket wreathed by a serpent, an infant held on her arm, of warm terracotta-coloured stone, on a mountain path. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+36. O36 THE GOD OF THE WINE-PRESS. A statue of a youthful god treading grapes in a stone vat, a wine cup lifted, juice running from the spout, vines overhead, of honey marble, in a vineyard at harvest. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+37. O37 THE NYMPHS. A group of three maidens beside a spring, one pouring from a jar, one holding a shell, one wringing her hair, of pale marble grown with moss, in a grotto. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+38. O38 THE GOD OF TRIENNIAL FEASTS. A statue of a horned youthful god crowned with ivy, holding a thyrsus and a small torch, a panther rearing at his knee, of dark marble, on a night mountain among torches. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+39. O39 THE GOD OF YEARLY FEASTS. A statue of a youthful god waking, rising from a couch of leaves, the Horai's garland in his hand, of green and white marble, at the mouth of an underworld cave in spring. Before the statue a bronze censer in which every aromatic except frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+40. O40 SEILENOS. A statue of a stout, bald, bearded old satyr with a horse's ears and tail, leaning on a wineskin, a cup in his hand, two women with thyrsi dancing behind, of weathered bronze, in a wood. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+41. O41 ADONIS. A statue of a beautiful youth resting with a hunting spear, anemones springing at his feet, a hound beside him, of rose-white marble, in a spring garden. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+42. O42 CHTHONIC HERMES. A statue of a cloaked god with winged cap and sandals, leading by the wrist a small veiled figure, his herald's staff lowered, of dark stone, on the bank of a black river. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+43. O43 EROS. A statue of a winged boy drawing a small bow, a quiver at his hip, poised on one foot, of polished bronze with gilded wings, in a garden of roses. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+44. O44 THE FATES. A group of three women in white: one holding a distaff, one drawing out the thread, one with shears, of pale marble, beside a dark pool in a cave. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+45. O45 THE GRACES. A group of three young women standing with arms about each other, one seen from behind, holding a rose, a myrtle sprig and an apple, of luminous white marble, in a meadow. Before the statue a bronze censer in which storax burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+46. O46 NEMESIS. A standing statue of a winged woman with a measuring rod in one hand and a bridle in the other, a wheel at her feet and a griffin beside her, of grey marble, in a bare precinct. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+47. O47 DIKE. A seated statue of a watchful young woman holding a pair of scales level, a staff in her other hand, an all-seeing eye wrought on her diadem, of white marble, beside a throne. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+48. O48 JUSTICE. A standing statue of a woman of even, calm bearing holding a balance and a measuring line, treading level ground, of pale stone, in a market square. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+49. O49 NOMOS. A statue of a kingly figure seated, holding a sceptre and a blank sealed scroll, the stars carved in a ring above his head, of blue-grey marble, in a hall of pillars. Before the statue an empty bronze tripod: the hymn names no fumigation. No writing anywhere: no letters, no names, no signs.
+
+50. O50 HYGEIA. A standing statue of a young woman feeding a great snake from a shallow bowl, the snake coiled round her arm, of white marble, in a temple court with a spring. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+51. O51 THE ERINYES. A group of three stern winged women with snakes in their hair, carrying torches and whips, striding, of black bronze, at a cave mouth. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+52. O52 THE EUMENIDES. A group of three grave women in long robes, snakes held quietly in their hands, torches lowered, seated in a row, of dark marble, in a grove of olive trees. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+53. O53 MELINOE. A statue of a young woman in a saffron veil whose body is half pale and half dark from head to foot, walking with one hand outstretched, of white and black marble joined, on a night road. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+54. O54 TYCHE. A standing statue of a woman with a turreted crown, a ship's rudder in her right hand resting on a globe and a horn of plenty in her left, of marble, in a city gate. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+55. O55 THE DAIMON. A statue of a bearded figure, half kindly and half stern, holding a horn of plenty and a libation bowl, a serpent at his feet, of bronze, at a household altar. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+56. O56 LEUKOTHEA. A statue of a veiled sea goddess rising from the waves, holding out her veil to a swimmer, a sea bird on her shoulder, of white marble, in surf. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+57. O57 PALAIMON. A statue of a boy riding a dolphin, one hand on its fin, the other raised, of bronze, on a carved wave beside a pine tree. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+58. O58 THE MOUSAI. A group of nine women in a half ring, with a lyre, a double pipe, a scroll, tragic and comic masks, a globe and a writing tablet among them, of white marble, on a mountain spring terrace. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+59. O59 MNEMOSYNE. A standing statue of a tall woman deep in thought, wrapped close in her mantle, one hand at her chin, beside a still pool, of dark marble, in a quiet hall. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+60. O60 EOS. A statue of a winged woman in a saffron robe rising in a chariot drawn by two winged horses, pouring dew from a jar, of rose and gold marble, at the edge of the sea at first light. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+61. O61 THEMIS. A seated statue of a majestic woman on a tripod, holding a bowl and a sprig of laurel, of honey marble, in the inner room of an oracle. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+62. O62 BOREAS. A statue of a shaggy bearded winged man striding, hair and beard stiff with ice, his cloak blown forward, of grey stone rimed with frost, on a northern cliff in snow. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+63. O63 ZEPHYROS. A statue of a beardless winged youth gliding, carrying spring flowers in the fold of his mantle, of pale green marble, over a meadow in bloom. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+64. O64 NOTOS. A statue of a winged youth emptying a great water jar, his wings heavy and wet, rain streaming from his hair, of dark wet stone, under a low southern cloud. Before the statue a bronze censer in which frankincense burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+65. O65 OKEANOS. A reclining statue of a huge bearded river god with crab-claw horns, a serpent and an oar in his arms, water pouring from an urn under his elbow, of blue-green marble, at the world's edge. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+66. O66 HYPNOS. A statue of a youth with small wings at his temples, eyes closing, a poppy stalk in one hand and a horn of sleep in the other, of dark bronze, in a dim cave where poppies grow. Before the statue a single poppy laid on a small altar. No writing anywhere: no letters, no names, no signs.
+
+67. O67 ONEIROS. A statue of a winged figure hovering at a sleeper's bedside, a staff in his hand, one finger at his lips, of grey marble, between a gate of horn and a gate of ivory. Before the statue a bronze censer in which aromatics burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+68. O68 THANATOS. A statue of a winged youth with a sword at his side, lowering an extinguished torch head-down to the ground, his face calm, of black marble, at a closed bronze door. Before the statue a bronze censer in which manna burns, the smoke rising. No writing anywhere: no letters, no names, no signs.
+
+End of batch 12. Write: "Batch finished, 68 of 68."

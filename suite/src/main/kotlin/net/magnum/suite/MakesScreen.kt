@@ -17,6 +17,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.magnum.core.Makes
+import androidx.compose.ui.graphics.asImageBitmap
 import net.magnum.ui.*
 
 /** The Making Bench: everything the mined books tell the reader to make, each with its materials, figure, lettering, steps, the book's own drawing and a picture prompt. */
@@ -36,7 +37,13 @@ fun MakesScreen(back: () -> Unit) {
                 listOf("Made of" to m.materials, "Form and size" to m.form, "Colours" to m.colours, "When it is made" to m.whenMade, "In place of what cannot be had" to m.substitute).forEach { (k, v) -> if (v.isNotBlank()) Text("$k: $v", Modifier.padding(top = 3.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
             if (m.figure.isNotBlank() || m.pic.isNotBlank()) item { Section("The figure", Gold) { if (m.figure.isNotBlank()) Text(m.figure, color = Ink, fontSize = 14.sp, lineHeight = 21.sp)
                 if (fig != null) OutlinedButton({ SacredView.show(SeeItem("make_${m.id}", m.thing, "From your own copy", credit = "${d.source(m)}. The book's own drawing, from your copy, for your own use.", load = { runCatching { fig.inputStream().use { BitmapFactory.decodeStream(it) } }.getOrNull() })) }, Modifier.padding(top = 6.dp)) { Text("See the book's own drawing") }
-                else if (m.pic.isNotBlank()) Text("The book prints a drawing of this. Add the picture pack \"The books' own figures\" to see it here.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
+                else if (m.pic.isNotBlank()) Text("The book prints a drawing of this. Add the picture pack \"The books' own figures\" to see it here.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp)
+                /* a thing the book describes in words only: a picture made from that description (owner, 24 Dec 2026), told apart from the book's own drawings */
+                val made = remember(m.id, Packs.generation.intValue) { if (m.pic.isNotBlank()) null else Packs.file(ctx, "art_hi/made_" + m.id.replace(Regex("[^A-Za-z0-9]"), "_") + ".webp") }
+                if (made != null) { val bmp = remember(made) { runCatching { made.inputStream().use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull() }
+                    if (bmp != null) { androidx.compose.foundation.Image(bmp.asImageBitmap(), "${m.thing}, pictured from the book's description", Modifier.fillMaxWidth().padding(top = 8.dp).clickable(onClickLabel = "Open the picture large") {
+                            SacredView.show(SeeItem("made_${m.id}", m.thing, "Pictured from the book's words", credit = "Made on Hugging Face from the description in ${d.source(m)}. It is a picture of what the words say, not the book's own drawing; where the two differ, the words rule.", load = { bmp })) }, contentScale = androidx.compose.ui.layout.ContentScale.FillWidth)
+                        Text("Pictured from the book's description; not the book's own drawing.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } } } }
             if (m.inscription.isNotBlank()) item { Section("The lettering", Gold) { Text(m.inscription, color = Ink, fontSize = 16.sp, lineHeight = 24.sp)
                 Text(if (m.sure) "Copied from the page image of your copy, letter by letter." else "Not confirmed letter by letter" + (if (m.check.isNotBlank()) " (${m.check})" else "") + ". Go by the book's own drawing.", Modifier.padding(top = 4.dp), color = if (m.sure) Soft else Warn, fontSize = 12.sp, lineHeight = 17.sp) } }
             if (m.how.isNotEmpty()) item { Section("How it is made", Gold) { m.how.forEachIndexed { i, s -> Text(if (m.how.size > 1) "${i + 1}. $s" else s, Modifier.padding(vertical = 2.dp), color = Ink, fontSize = 15.sp, lineHeight = 22.sp) } } }
