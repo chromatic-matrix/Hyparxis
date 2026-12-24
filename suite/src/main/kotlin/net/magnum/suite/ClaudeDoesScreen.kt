@@ -34,6 +34,8 @@ object ClaudeTools {
         .put(tool("draft_rite", "Draft a full rite from the owner's books with the app's Rite Designer: aim, timing, tools, steps and words, each line with its book. Returns the written sheet.",
             JSONObject().put("aim", str("The aim in plain words")).put("planet", planet).put("drawing", JSONObject().put("type", "boolean")).put("methods", JSONObject().put("type", "array").put("items", JSONObject().put("type", "string").put("enum", JSONArray(RiteForge.Method.entries.map { it.name }))).put("description", "Which methods to use; leave out for candle and prayer")), listOf("aim", "planet")))
         .put(tool("planet_strength", "Score a planet in the sky of this hour by three printed point tables (Lilly, Wilson, Papus), every row listed.", JSONObject().put("planet", planet), listOf("planet")))
+        .put(tool("draw_oracle_cards", "Draw cards from the owner's own painted oracle deck (775 cards) and return each card's title, group, key words, meaning, light and shadow lines. The draw is random.", JSONObject().put("count", JSONObject().put("type", "integer").put("description", "How many cards, 1 to 5")), listOf("count")))
+        .put(tool("star_parans_today", "List today's parans at the owner's place by Brady's method: which fixed star stands on the horizon or meridian at the same moment as which planet, with the star's meaning in Brady's reading.", JSONObject(), emptyList()))
         .put(tool("find_stories", "Search the myths and beings mined from the owner's books. Returns titles, book and a short telling.", JSONObject().put("query", str("A name or theme")), listOf("query")))
     private val FMT = DateTimeFormatter.ofPattern("EEE d MMM, HH:mm")
     suspend fun run(ctx: android.content.Context, name: String, a: JSONObject): String { val eng = AstroEngine(); val now = ZonedDateTime.now()
@@ -47,6 +49,10 @@ object ClaudeTools {
                 Strength.Book.values().joinToString("\n") { b -> val s = Strength.score(b, a.getString("planet"), sky, asc, net.magnum.core.Condition.above(sky.getValue("Sun").lon, asc)); "${b.label} (${b.page}): total ${s.total}. " + s.lines.joinToString("; ") { "${it.points} ${it.what}" } + ". Not counted: ${b.notCounted}." } }
             "find_stories" -> { val d = Myths.load(ctx); val q = a.getString("query")
                 (d.find(q).take(6).map { "STORY ${it.title} (${d.source(it)}): ${it.telling.take(500)}" } + d.findBeings(q).take(6).map { "BEING ${it.name}: ${it.domain}" }).joinToString("\n").ifBlank { "Nothing found for that." } }
+            "draw_oracle_cards" -> { val deck = FlowDeck.load(ctx) ?: return "The oracle deck's picture pack is not on this phone."; val mean = FlowDeck.meanings(ctx)
+                FlowDeck.draw(deck, a.optInt("count", 1).coerceIn(1, 5), apart = mean.apart.keys).joinToString("\n\n") { c -> val m = mean.by[c.id]; "CARD ${c.title}" + (if (c.sub.isNotBlank()) " (${c.sub})" else "") + (if (m == null) "" else ". Group: ${m.group}. Keys: ${m.keys.joinToString(", ")}. Meaning: ${m.text} Light: ${m.light} Shadow: ${m.shadow}") } }
+            "star_parans_today" -> { val d = net.magnum.core.BradyStars.load(ctx); val pl = net.magnum.core.Settings.current
+                net.magnum.core.Parans.find(now.withZoneSameInstant(pl.zone).toLocalDate().atStartOfDay(pl.zone), pl.lat, pl.lon, d.stars).filter { it.exact }.joinToString("\n") { p -> "${p.star} ${p.starAngle.past} as ${p.planet} ${p.planetAngle.past} (${"%.1f".format(p.apart)} min apart). ${p.star} in Brady: ${d.stars.first { it.name == p.star }.meaning}" }.ifBlank { "No paran within the orb today." } }
             else -> "There is no tool of that name."
         } }
     const val SYSTEM = "You are working inside one practitioner's private study app. Do what is asked by calling the tools; use only what the tools return, and say so plainly when a tool returns nothing. " +

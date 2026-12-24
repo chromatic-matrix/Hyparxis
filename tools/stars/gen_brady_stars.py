@@ -27,12 +27,13 @@ for m in d.get('myths', []):
     for f in (m.get('figures') or []): myths.setdefault(str(f).lower(), m.get('title'))
 rows = []
 for s in d['stars']:
-    name = s['key']; lon = lat = ra = dec = None; cat = ''; h = catalogue(s.get('designation'))
+    name = s['key']; lon = lat = ra = dec = pmra = pmdec = None; cat = ''; h = catalogue(s.get('designation'))
+    if h: pmra = float(h['pmra'] or 0); pmdec = float(h['pmdec'] or 0)
     if h: ra = round(float(h['ra']), 6); dec = round(float(h['dec']), 6); lon, lat = ecl(ra, dec); cat = (h['proper'] or (h['bayer'] + ' ' + h['con'])) + (' (HIP ' + h['hip'] + ')' if h['hip'] else '')
     p = ped(s.get('ped_2000')); diff = None if (p is None or lon is None) else round(abs(((lon - p + 540) % 360) - 180), 2)
     earlier = [x.strip() for x in re.split(r'\.\s+(?=(?:Ptolemy|Robson|Ebertin|Rigor|Allen|Manilius)\b)', s.get('earlier_opinions') or '') if x.strip()]
     rows.append({'name': name, 'con': s.get('constellation', ''), 'des': s.get('designation', ''), 'mag': str(s.get('magnitude', '')), 'meaning': s.get('meaning', ''), 'pages': str(s.get('meaning_pages', '')), 'dataPage': str(s.get('data_page', '')),
         'earlier': earlier, 'printed': {k: str(s.get(k, '')) for k in ('ra_printed', 'dec_printed', 'ped_2000', 'culmination_degree', 'latitude_limits') if s.get(k)}, 'note': s.get('note', '') or '',
-        'cat': cat, 'lon2000': lon, 'lat2000': lat, 'ra2000': ra, 'dec2000': dec, 'pedDiff': diff, 'myth': myths.get(name.lower()) or myths.get((s.get('constellation') or '').lower()) or ''})
+        'cat': cat, 'lon2000': lon, 'lat2000': lat, 'ra2000': ra, 'dec2000': dec, 'pmra': pmra, 'pmdec': pmdec, 'pedDiff': diff, 'myth': myths.get(name.lower()) or myths.get((s.get('constellation') or '').lower()) or ''})
 json.dump({'book': "Brady's Book of Fixed Stars", 'catalogue': 'the HYG star database v4.1 (Hipparcos, Yale Bright Star and Gliese catalogues), J2000', 'stars': rows}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 placed = [r for r in rows if r['lon2000'] is not None]; print(len(rows), 'stars', len(placed), 'placed; her projected degree differs by over 1 degree for', [(r['name'], r['pedDiff']) for r in placed if r['pedDiff'] and r['pedDiff'] > 1])

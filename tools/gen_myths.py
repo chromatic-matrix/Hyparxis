@@ -6,7 +6,8 @@ Usage: gen_myths.py <records dir> <out myths.json>"""
 import json, sys, os, re, glob
 # A telling whose source is not what it seems: said on the story itself, so it is never taken for old lore.
 # Encyclopedias whose 'beings' are every headword: a being, but also a place, a book, an object or an idea. Marked so the app says so.
-HEADWORD_BOOKS = {'M24MYT-266'}
+HEADWORD_BOOKS = {'M24MYT-266': '/home/claude/archive/mining/dennis_kinds.json'}
+BEING_KINDS = {'angel', 'demon', 'spirit or creature', 'divine name or aspect', 'person', 'group of beings'}
 PROVENANCE = {('M24AST-233', 'Creation: Eurynome, Rhea and Zeus'): " Not an ancient text: the book's own note 75 (pdf 348) says this telling comes from Robert Graves' novel The Golden Fleece."}
 rec, out = sys.argv[1:3]
 NOT = re.compile(r'suicid|self-harm|kills? (him|her|them)sel|hang(s|ed)? (him|her)self|took (his|her) own life', re.I)
@@ -29,7 +30,8 @@ for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
         for m in re.finditer(r'(\d+)\s*[-\u2013]\s*(\d+)', str(pg)):
             if 0 < int(m.group(2)) - int(m.group(1)) < 40: pages |= set(range(int(m.group(1)), int(m.group(2)) + 1))
         return [t for p in sorted(pages) for t in conj.get(p, [])][:4]
-    headword = b in HEADWORD_BOOKS
+    kinds = {}
+    if b in HEADWORD_BOOKS and os.path.exists(HEADWORD_BOOKS[b]): kinds = json.load(open(HEADWORD_BOOKS[b]))
     for i, m in enumerate(d['myths']):
         if not isinstance(m, dict) or not s(m.get('title')): continue
         tell = clean(m.get('telling'))
@@ -42,7 +44,7 @@ for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
     for i, x in enumerate(d.get('beings') or []):
         if not isinstance(x, dict) or not s(x.get('name')): continue
         beings.append({'id': f'{b}#b{i}', 'b': b, 'n': s(x['name']), 'o': lst(x.get('other_names')), 'kin': clean(x.get('kin')), 'dom': clean(x.get('domain')), 'sym': s(x.get('symbols_and_animals')),
-                       'st': [t for t in lst(x.get('stories')) if t in titles], 'pg': s(x.get('page') or x.get('pages')), 'app': clean(x.get('appearance')) if d.get('public_domain') else '', 'cj': cj(x.get('page') or x.get('pages')), 'hw': headword})
+                       'st': [t for t in lst(x.get('stories')) if t in titles], 'pg': s(x.get('page') or x.get('pages')), 'app': clean(x.get('appearance')) if d.get('public_domain') else '', 'cj': cj(x.get('page') or x.get('pages')), 'hw': (b in HEADWORD_BOOKS) and kinds.get(str(i)) not in BEING_KINDS, 'kd': kinds.get(str(i), '')})
     books.append({'id': b, 'title': s(d.get('title')), 'author': s(d.get('author')), 'n': len(stories) - n0, 'pd': bool(d.get('public_domain'))})
 json.dump({'books': books, 'stories': stories, 'beings': beings}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('stories', len(stories), 'beings', len(beings), 'books', [(x['id'], x['n']) for x in books], os.path.getsize(out) // 1024, 'KB')

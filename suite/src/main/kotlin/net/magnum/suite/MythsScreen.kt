@@ -118,7 +118,8 @@ private fun BeingPage(d: Myths.Data, b: Myths.Being, openStory: (String) -> Unit
     val st = remember(b.id) { d.storiesOf(b.name, b.book) }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar(b.name, d.source(b), Gold, back) }
-        if (b.headword) item { Text("An encyclopedia headword: it may be a being, but also a place, a book, an object or an idea.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
+        if (b.headword) item { Text(if (b.kind.isBlank()) "An encyclopedia headword: it may be a being, but also a place, a book, an object or an idea." else "An encyclopedia entry for a ${b.kind}, not a being.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
+        else if (b.kind.isNotBlank()) item { Text(b.kind.replaceFirstChar { it.uppercase() }, Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
         if (b.conjectures.isNotEmpty()) item { ConjectureBadge(b.conjectures) }
         item { Section("Who this is", Gold) { if (b.others.isNotEmpty()) Text("Also called: " + b.others.joinToString(", "), color = Soft, fontSize = 14.sp)
             if (b.domain.isNotBlank()) Text(b.domain, color = Ink, fontSize = 15.sp, lineHeight = 22.sp); if (b.kin.isNotBlank()) Text("Kin: ${b.kin}", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp)

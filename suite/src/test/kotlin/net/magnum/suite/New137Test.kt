@@ -35,11 +35,12 @@ class New137Test {
         screen { ClaudeDoesScreen {} }; see("Claude works the app's own tools"); shot("claudedoes")
     }
     @Test fun theToolsClaudeMayRun() = runBlocking {
-        val ctx = rule.activity; assertEquals(4, ClaudeTools.LIST.length()); (0 until 4).forEach { assertTrue(ClaudeTools.LIST.getJSONObject(it).has("input_schema")) }
+        val ctx = rule.activity; assertEquals(6, ClaudeTools.LIST.length()); (0 until 6).forEach { assertTrue(ClaudeTools.LIST.getJSONObject(it).has("input_schema")) }
         val e = ClaudeTools.run(ctx, "find_election", JSONObject().put("planet", "Jupiter").put("days", 7)); assertTrue(e, e.contains("score"))
         val s = ClaudeTools.run(ctx, "planet_strength", JSONObject().put("planet", "Mars")); assertTrue(s, s.contains("Lilly") && s.contains("Wilson") && s.contains("Papus"))
         val m = ClaudeTools.run(ctx, "find_stories", JSONObject().put("query", "Prometheus")); assertTrue(m, m.contains("STORY"))
         val r = ClaudeTools.run(ctx, "draft_rite", JSONObject().put("aim", "steady income").put("planet", "Jupiter")); assertTrue(r.take(200), r.contains("## "))
+        val sp = ClaudeTools.run(ctx, "star_parans_today", JSONObject()); assertTrue(sp, sp.contains(" as ") || sp.contains("No paran")); assertTrue(ClaudeTools.run(ctx, "draw_oracle_cards", JSONObject().put("count", 2)).let { it.contains("CARD") || it.contains("picture pack") })
         File("/home/claude/ship/screens/claude_tools_sample.txt").writeText(listOf(e, s, m.take(600), r.take(1500)).joinToString("\n\n-----\n\n"))
     }
 }

@@ -91,7 +91,7 @@ fun OracleScreen(back: () -> Unit) {
     if (d != null && opened != null) { OracleCardScreen(opened, places.getOrNull(drawn.indexOf(opened.id))) { open = null }; return }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), state = rememberKeptListState()) {
         item { TopBar("Oracle", "${d?.titles?.size ?: 8} decks drawn from the tables of your books", Gold, back) }
-        item { val n = remember(Packs.generation.intValue) { FlowDeck.load(ctx)?.cards?.size }
+        item { val n = remember(Packs.generation.intValue) { val ap = FlowDeck.meanings(ctx).apart; FlowDeck.load(ctx)?.cards?.count { it.id !in ap } }
             OutlinedButton({ mine = true }, Modifier.padding(16.dp, 4.dp)) { Text(if (n == null) "Your own oracle deck" else "Your own oracle deck: $n cards") } }
         if (d == null) { item { Text("Opening the decks…", Modifier.padding(16.dp), color = Dim) }; return@LazyColumn }
         item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { (Oracle.ORDER + "all").forEach { k -> FilterChip(deck == k, { deck = k }, { Text(if (k == "all") "All together" else d.titles[k].orEmpty().removePrefix("The "), fontSize = 13.sp) }, Modifier.padding(end = 6.dp)) } } }

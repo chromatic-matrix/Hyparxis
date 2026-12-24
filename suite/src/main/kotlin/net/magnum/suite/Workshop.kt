@@ -101,7 +101,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("shadow", "Shadow work", "Journal, a thirty-day course, spreads and exercises from your shadow-work books, with the books' own safeguards first", 7, "◐"),
     Tool("makes", "The Making Bench", "Everything your books tell you to make: materials, figure, lettering, steps, the book's own drawing, and a picture prompt for each", 7, "⚒"),
     Tool("strength", "Planet strength, three books", "Each planet of your chart and of this hour scored by Lilly, Wilson and Papus side by side, every point with its row", 7, "♃"),
-    Tool("claudedoes", "Ask Claude to do it", "Say what you want in plain words; Claude uses the app's own tools (elections, the rite designer, planet strength, your stories) and shows each step it took", 7, "✦"),
+    Tool("claudedoes", "Ask Claude to do it", "Say what you want in plain words; Claude uses the app's own tools (elections, the rite designer, planet strength, your stories, your oracle deck, the day's star parans) and shows each step it took", 7, "✦"),
     Tool("stars", "Stars", "Brady's sixty-four stars: her meaning, the older writers beside her, the book's figures as printed, and each star's place from a modern star list", 7, "✶"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
