@@ -465,6 +465,9 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
             Text(rule.plain, color = Dim, fontSize = 12.sp)
             SelectionContainer { Column { SigilBench.steps(full, rule).forEachIndexed { i, s -> Text("${i + 1}. ${s.label}", Modifier.padding(top = 4.dp), color = Gold, fontSize = 12.sp); Text(s.text.ifBlank { "(none)" }, color = Ink, fontSize = 14.sp) } } }
             KV("Letters for the figure", letters.ifBlank { "none" })
+            if (letters.length > 20) { val short = SigilBench.reduce(full, SigilBench.Rule.VOWELS_AND_REPEATS)   /* a long line of letters crosses itself into a knot: say so, and offer the short rule */
+                Text("${letters.length} letters is a long path: the figure will cross itself many times and read as a dense knot. Striking repeated letters as well leaves ${short.length} ($short), which draws as a clear figure.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 13.sp, lineHeight = 19.sp)
+                if (rule != SigilBench.Rule.VOWELS_AND_REPEATS) OutlinedButton({ rule = SigilBench.Rule.VOWELS_AND_REPEATS }, Modifier.padding(top = 4.dp)) { Text("Use the ${short.length} letters") } }
         } }
         item { Section("How it is drawn", Gold) {
             ChipRow("Line", SigilFigure.Line.values().toList(), line, { it.label }) { line = it }
@@ -510,7 +513,7 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
         item { Spacer(Modifier.height(24.dp)) }
     }
     if (saving) sel?.let { (m, pl, prims) ->
-        var title by remember { mutableStateOf(statement.trim().take(40)) }; var purpose by remember { mutableStateOf("Statement sigils") }
+        var title by remember { mutableStateOf(statement.trim().let { t -> if (t.length <= 80) t else t.take(80).substringBeforeLast(' ') }) }   /* the whole statement where it fits, never cut inside a word */; var purpose by remember { mutableStateOf("Statement sigils") }
         AlertDialog(onDismissRequest = { saving = false }, title = { Text("Save to my pieces") },
             text = { Column { OutlinedTextField(title, { title = it }, label = { Text("Title") }); OutlinedTextField(purpose, { purpose = it }, label = { Text("Purpose group") }) } },
             confirmButton = { TextButton({ saving = false; scope.launch { val ok = withContext(Dispatchers.IO) { runCatching {

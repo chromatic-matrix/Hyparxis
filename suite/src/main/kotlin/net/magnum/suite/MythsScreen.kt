@@ -20,6 +20,7 @@ import net.magnum.core.Natal
 import net.magnum.ui.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 
 /** How the owner marks whether a god of his chart rings true: a plain tally kept on the phone, so the matches can be tested over time rather than taken on trust. */
 object MythRing {
@@ -62,6 +63,7 @@ fun MythsScreen(back: () -> Unit) {
                 if (leads == null) item { Text(if (Natal.isSet) "Working out your chart…" else "No birth profile is set yet: enter it in Settings, Your birth data.", Modifier.padding(16.dp), color = Soft, fontSize = 14.sp) }
                 else { leads!!.forEach { l -> item { Section(l.planet, Gold) { l.reasons.forEach { Text("• ${it.rule} (${it.page})", color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
                         d.godsOf(l.planet).forEach { g -> item { GodCard(d, g, 0, { story = it }, { being = it }, ring = true) } } }
+                    item { ChartReading(d, leads!!) }
                     item { Text("With seven planets and hundreds of stories, some story will always seem to fit. That is why each match shows its rule, and why you can mark whether a god rings true: over months the tally shows which rules hold for you and which do not. These are a tradition's symbols offered for reflection, not findings about you.", Modifier.padding(16.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } } }
         }
         item { Spacer(Modifier.height(40.dp)) }
@@ -86,7 +88,9 @@ private fun GodCard(d: Myths.Data, g: Myths.God, pick: Int, openStory: (String) 
 private fun StoryPage(d: Myths.Data, s: Myths.Story, openBeing: (String) -> Unit, back: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar(s.title, d.source(s), Gold, back) }
-        item { Section("The story", Gold) { Text(s.telling, color = Ink, fontSize = 16.sp, lineHeight = 24.sp); Text("Restated from the book in the app's words; the pages are given above.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp) } }
+        item { val clip = androidx.compose.ui.platform.LocalClipboardManager.current; var copied by remember(s.id) { mutableStateOf(false) }
+            Section("The story", Gold) { Text(s.telling, color = Ink, fontSize = 16.sp, lineHeight = 24.sp); Text("Restated from the book in the app's words; the pages are given above.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp)
+                OutlinedButton({ clip.setText(androidx.compose.ui.text.AnnotatedString(net.magnum.core.PicturePrompt.story(s.title, s.telling))); copied = true }, Modifier.padding(top = 8.dp)) { Text(if (copied) "Prompt copied" else "Copy a picture prompt for this story") } } }
         if (s.variants.isNotEmpty()) item { Section("Told otherwise", Gold) { s.variants.forEach { Text("• $it", color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
         if (s.figures.isNotEmpty()) item { Section("Who is in it", Gold) { s.figures.forEach { f -> val b = d.being(f, s.book)
             Text(f, Modifier.fillMaxWidth().clickable(enabled = b != null, onClickLabel = "Open $f") { b?.let { openBeing(it.id) } }.padding(vertical = 5.dp), color = if (b != null) Gold else Soft, fontSize = 15.sp) } } }
@@ -111,3 +115,22 @@ private fun BeingPage(d: Myths.Data, b: Myths.Being, openStory: (String) -> Unit
         item { Spacer(Modifier.height(40.dp)) }
     }
 }
+
+
+/** Claude writes the chart's gods as one reading, from the rules and stories on this screen and nothing else (owner, 24 Dec 2026: Claude option 2). */
+@Composable
+private fun ChartReading(d: Myths.Data, leads: List<Myths.Lead>) {
+    val ctx = LocalContext.current; val scope = rememberCoroutineScope(); var busy by remember { mutableStateOf(false) }; var answer by rememberSaveable { mutableStateOf("") }
+    val has = remember { Assistant.key(ctx, Assistant.Engine.CLAUDE).isNotBlank() }
+    Section("Read as one", Gold) {
+        Text(if (has) "Claude can write what is on this screen as one reading. It is sent the rules and story titles shown here, not your birth data." else "Add your Claude key in Settings to have this written as one reading.", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+        if (has) OutlinedButton({ busy = true; scope.launch { answer = runCatching { Assistant.ask(ctx, Assistant.Engine.CLAUDE, chartPrompt(d, leads), longest = 1400, system = CHART_SYSTEM) }.getOrElse { "Could not get an answer: " + (it.message ?: it.javaClass.simpleName) }; busy = false } }, Modifier.padding(top = 6.dp), enabled = !busy) { Text(if (busy) "Writing…" else if (answer.isBlank()) "Write the reading" else "Write it again") }
+        if (answer.isNotBlank()) Text(answer, Modifier.padding(top = 8.dp), color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
+    }
+}
+internal const val CHART_SYSTEM = "You write for one practitioner's private study app. Use ONLY the planets, rules, gods and story titles given. Do not add placements, aspects, stories or meanings that are not given. " +
+    "For each planet, say by which rule the chart puts it forward (name the rule), then what its gods and their listed stories suggest as themes to reflect on. Keep each tradition's gods apart; never say two gods are the same god. " +
+    "Write plainly, in the second person, about 350 words. End with one sentence that these are a tradition's symbols offered for reflection, to be tested against experience, not findings about the person."
+internal fun chartPrompt(d: Myths.Data, leads: List<Myths.Lead>): String = leads.joinToString("\n\n") { l ->
+    "PLANET: ${l.planet}\nRULES: " + l.reasons.joinToString("; ") { it.rule + " (" + it.page + ")" } + "\n" + d.godsOf(l.planet).joinToString("\n") { g ->
+        "GOD: ${g.name} (${d.books.firstOrNull { it.id == g.book }?.title ?: g.book}). Why linked: ${g.why}. Domain: ${d.being(g.name, g.book)?.domain.orEmpty()}. Stories: " + d.storiesOf(g.name, g.book).take(6).joinToString("; ") { it.title } } }

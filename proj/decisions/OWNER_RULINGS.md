@@ -300,3 +300,10 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Nicholson's ten rites with adult sexual content: "Sexual Content is fine I am 32 years old keep it". Kept and shown, marked adult. (Unchanged: anything sexual that names a minor is one neutral line only.)
 - Stories: "Suicide being left out isnt a rule i made? My rule is no harm, meaning my ethics are that I personally will never do anything to cause harm to myself or others, that doesnt mean I won't read about it? ... you need the light and dark to see the whole picture ... yes keep the stories." He is right that it was the builder's line, not his. Changed: stories, myths, histories and a head's faculty are kept whole, suicide included (gen_myths.py and gen_powers.py no longer strip; READER_BRIEF 4g). What the builder still does not write out, and has told him: instructions or methods for a reader to harm or kill themself.
 - "book mining is always the main priority, but everything else is also high priority".
+
+## 24 Dec 2026, late: large books, Claude options, Workshop by intent
+
+- Link sharing turned on for three Drive folders; 127 large books fetched by link and queued (126 new, 1 duplicate). The owner may turn sharing off again; the copies are in lib/drive_big_2026-12-24.
+- Claude in the app: he chose, "for now", 2 (chart reader), 6 (Claude doing things with the app's own tools), 4 (prompt engineer in the app). A running cost meter was promised with them.
+- Workshop by intent (option 5): "Yes", at Maximal density with the painted tiles and pictures as before.
+- He asked that the statement sigil be checked against his own statement.

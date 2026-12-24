@@ -163,14 +163,13 @@ val PRACTICE_TOOLS = listOf(
 
 /** Every tool of the hall, and the order they are shown in: by what they are for. A tool in no group falls under "More". */
 val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
+/* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
-    "Design and divine" to listOf("forge", "oracle", "geomancy", "runebuilder", "scrying", "findhour", "timeline"),
-    "Rites" to listOf("brand49", "temple", "circle", "godform", "visions", "florilegium", "recite", "praesidium", "portae", "abramelin18", "heptarchia", "kemet"),
-    "Make" to listOf("makes", "talisman", "squares", "amulets", "psalmamulet", "plate", "mytalismans", "readysigils", "hypersigils", "telesmatic", "spellbook", "herbal"),
-    "Powers and names" to listOf("daytables", "angelic", "regna", "seven", "angels", "genii", "namesofhour", "astrotools", "armillary", "cube"),
-    "Daily practice" to listOf("shadow", "habits", "counter", "audio", "living", "palace", "visualpalaces"),
-    "Study the books" to listOf("mined", "arssacra", "geolab", "sacarch", "graph"),
-    "Galleries" to listOf("treasury", "longgallery", "gallery"))
+    "Make" to listOf("forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
+    "Time" to listOf("findhour", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
+    "Study" to listOf("myths", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
+    "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
