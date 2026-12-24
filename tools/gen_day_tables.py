@@ -47,5 +47,20 @@ letters = {'source': "al-Būnī (attrib.), Shams al-Maʿārif al-Kubrā, ch. 13,
 cast = {'source': "al-Būnī (attrib.), Shams al-Maʿārif al-Kubrā, ch. 34, pp. 1037-1039", 'example': 'The book\'s own example: 34 (the sum of a 4 by 4 square of 1 to 16) cast by 12 leaves 10, Capricorn; cast by 7 it leaves 6.',
         'kings': {'1': 'al-Mudhhib', '2': 'al-Ḥāris (as printed)', '4': 'Burqān'}, 'elements': ['fire', 'air', 'water', 'earth'], 'incense': ['animal', 'mineral', 'plant'],
         'note': 'The book gives the divisors and that a remainder of 1 is Aries. Two things are this app\'s reading and not printed: a remainder of nothing is counted as the last of the series, and the days are counted from Sunday, which the kings the book names for 1, 2 and 4 bear out.'}
-json.dump({'key': key, 'letters': letters, 'cast': cast}, open(out, 'w'), ensure_ascii=False)
+# 4. Rune Might, Table 12.1 (pp. 143-144): the sixteen runes of the Younger Futhark as tides of the year and of the day (after Jossé, 1955).
+import datetime
+MON = {m: i for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], 1)}
+rm = json.load(open(f'{rec}/ARCHIVE-BOOK-NOR-0018.json'))['runic_mal_tides_table_12_1']; tides = []
+for i, r in enumerate(rm['rows']):
+    a, b = [x.strip() for x in r['year_mal'].split('-')]; (d1, m1), (d2, m2) = a.split(), b.split()
+    t = r['day_mal_begins'].replace('Midnight', 'AM').replace('Noon', 'PM'); hm, ap = t.split(); h, mi = map(int, hm.split(':')); h = (h % 12) + (12 if ap == 'PM' else 0)
+    assert h * 60 + mi == i * 90, (r, h, mi)   # each tide of the day begins an hour and a half after the one before, from midnight
+    tides.append({'rune': r['rune'], 'from': [MON[m1], int(d1)], 'to': [MON[m2], int(d2)], 'begins': h * 60 + mi})
+assert len(tides) == 16
+for i, t in enumerate(tides):   # the tides of the year leave no day out and share none (checked on a leap year)
+    nxt = tides[(i + 1) % 16]; end = datetime.date(2024, *t['to']); assert (end + datetime.timedelta(days=1)).timetuple()[1:3] == tuple(nxt['from']), (t, nxt)
+hag = next(t for t in tides if t['rune'] == 'Hagall'); assert hag['from'] == [5, 6] and hag['to'] == [5, 28] and hag['begins'] == 540   # the book's own example
+runes = {'source': 'Rune Might, Table 12.1, pp. 143-144 (after Jossé, Die Tala der Raunen, 1955)', 'tides': tides,
+         'note': 'The table gives the clock times for central European time and calls that optional; here your own clock is used. In this table Logr comes before Madhr; the same book\'s Table 6.3 numbers them the other way round and does not reconcile the two.'}
+json.dump({'key': key, 'letters': letters, 'cast': cast, 'runes': runes}, open(out, 'w'), ensure_ascii=False)
 print('Key hours: 24 names, all 24 printed planet rows and 22 of 24 angel rows follow the rule, rows', wrong, 'corrected; day squares: printed whole', whole, '; cells that differ from the print:', {x['day'][:3]: x['differs'] for x in letters['days']})

@@ -30,7 +30,7 @@ fun DayTablesScreen(back: () -> Unit) {
         Box(Modifier.size(40.dp).padding(1.dp).background(if (odd) Warn.copy(alpha = .22f) else Gold.copy(alpha = .10f)), contentAlignment = Alignment.Center) { Text(x, color = Ink, fontSize = 20.sp, textAlign = TextAlign.Center) } } } } } }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("Hours and letters of the days", "The Key of Solomon's hours; the seven letters; casting a number", Gold, back) }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("The Key's hours", "Letters of the days", "Cast a number").forEach { t -> FilterChip(tab == t, { tab = t }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("The Key's hours", "Letters of the days", "Cast a number", "Rune tides").forEach { t -> FilterChip(tab == t, { tab = t }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
         when (tab) {
             "The Key's hours" -> { val hs = d.hours(day); val cur = if (day == today) d.hourAt(now.hour) else 0
                 item { Days() }
@@ -48,6 +48,13 @@ fun DayTablesScreen(back: () -> Unit) {
                     Text(if (l.differs == 0) "Your copy prints this square exactly so (p. ${l.page}). Shown as on the page: read each row from the right." else "${l.differs} of the 49 cells differ between the rule and the print (p. ${l.page}); they are shaded. Shown as on the page: read each row from the right.", Modifier.padding(top = 6.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) } }
                 item { Text(d.lettersNote, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) }
                 item { Text("These are the seven letters that do not occur in the Opening chapter of the Qur'an, each given to a day, a planet and a divine Name. ${d.lettersSource}.", Modifier.padding(horizontal = 16.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
+            "Rune tides" -> { val yr = d.yearRune(now.toLocalDate()); val dr = d.dayRune(now.toLocalTime()); fun md(m: Int, dd: Int) = "$dd ${java.time.Month.of(m).getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH)}"
+                fun clock(min: Int) = "%d:%02d".format(min / 60 % 24, min % 60)
+                item { Section("Now", Gold) { Text("The rune of this tide of the year: ${yr.rune}", color = Ink, fontSize = 18.sp); Text("${md(yr.fromMonth, yr.fromDay)} to ${md(yr.toMonth, yr.toDay)}", color = Soft, fontSize = 14.sp)
+                    Text("The rune of this tide of the day: ${dr.rune}", Modifier.padding(top = 8.dp), color = Ink, fontSize = 18.sp); Text("${clock(dr.begins)} to ${clock(dr.begins + 90)}", color = Soft, fontSize = 14.sp) } }
+                items(d.tides, key = { it.rune }) { t -> Row(Modifier.fillMaxWidth().background(if (t == yr || t == dr) Gold.copy(alpha = .12f) else androidx.compose.ui.graphics.Color.Transparent).padding(horizontal = 16.dp, vertical = 5.dp)) {
+                    Text(t.rune, Modifier.width(90.dp), color = Ink, fontSize = 16.sp); Text("${md(t.fromMonth, t.fromDay)} to ${md(t.toMonth, t.toDay)}", Modifier.weight(1f), color = Soft, fontSize = 14.sp); Text("${clock(t.begins)} to ${clock(t.begins + 90)}", color = Gold, fontSize = 14.sp) } }
+                item { Text(d.runesNote + " " + d.runesSource + ".", Modifier.padding(16.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
             else -> { val n = num.toLongOrNull()
                 item { OutlinedTextField(num, { v -> num = v.filter { it.isDigit() }.take(12) }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("A number: the sum of a square, or of a name") }, singleLine = true) }
                 if (n != null && n > 0) item { d.cast(n).let { c -> Section("$n, cast", Gold) {

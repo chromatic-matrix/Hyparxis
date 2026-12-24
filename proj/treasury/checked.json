@@ -76,5 +76,33 @@
  "M07": {
   "hold": "The band above the colossi shows two clear rows of signs that look like hieroglyphs and cartouches and are not real writing.",
   "on": "2026-12-23"
+ },
+ "S01": {
+  "read": "AŌTH ABRAŌTH BASYM ISAK SABAŌTH IAŌ",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "S02": {
+  "read": "ACHMAGE RARPEPSEI | ACHAPA ADŌNAIE BASMA CHARAKŌ IAKŌB IAŌ Ē PHARPHARĒI",
+  "ok": true,
+  "on": "2026-12-23"
+ },
+ "S03": {
+  "read": "ssssssss | ĒĒĒĒĒĒĒĒ",
+  "ok": true,
+  "on": "2026-12-23",
+  "retouch_note": "Eight and eight, counted by measurement. The eight s are cut as small capitals; your Betz prints them as small letters."
+ },
+ "R06": {
+  "retouch": [
+   [
+    0.255,
+    0.181,
+    0.815,
+    0.219
+   ]
+  ],
+  "retouch_note": "A thin band under the row of baboons came back with faint marks that look like hieroglyphs and are not real signs. That band is smoothed in the app's copy; the file as it came is kept.",
+  "on": "2026-12-23"
  }
 }

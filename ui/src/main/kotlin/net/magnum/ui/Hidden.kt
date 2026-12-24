@@ -21,7 +21,11 @@ object Hidden {
         var freed = 0L; listOfNotNull(Packs.file(ctx, item.path), ArtAbout.hiFile(ctx, item.hi), Packs.file(ctx, "art_hi/${item.key}.webp")).distinct().forEach { f -> freed += f.length(); f.delete() }
         sp(ctx).edit().putString(item.key, JSONObject().put("title", item.title).put("kind", item.kind).put("on", java.time.LocalDate.now().toString()).toString()).apply()
         keys = null; tick.intValue++; PaintedPictures.reload(); return freed }
-    fun restore(ctx: Context, key: String) { sp(ctx).edit().remove(key).apply(); keys = null; tick.intValue++; PaintedPictures.reload() }
+    /** Removes one version of a picture that has two ([key] ends in #up or #first). The new version's file came by pack and is deleted; the first is built in and is hidden. */
+    fun hideVersion(ctx: Context, key: String, title: String, file: java.io.File?): Long { val freed = file?.length() ?: 0L; file?.delete()
+        sp(ctx).edit().putString(key, JSONObject().put("title", title).put("kind", if (key.endsWith("#up")) "the new version" else "the first version").put("on", java.time.LocalDate.now().toString()).toString()).apply()
+        keys = null; tick.intValue++; ArtSkin.forget(); Packs.generation.intValue++; PaintedPictures.reload(); return freed }
+    fun restore(ctx: Context, key: String) { sp(ctx).edit().remove(key).apply(); keys = null; tick.intValue++; ArtSkin.forget(); Packs.generation.intValue++; PaintedPictures.reload() }
     /** key, title, kind, day removed; newest first. */
     fun list(ctx: Context): List<List<String>> = sp(ctx).all.mapNotNull { (k, v) -> runCatching { JSONObject(v as String).let { listOf(k, it.optString("title", k), it.optString("kind"), it.optString("on")) } }.getOrNull() }.sortedByDescending { it[3] }
 }

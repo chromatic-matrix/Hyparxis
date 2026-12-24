@@ -136,6 +136,7 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (tour) { net.magnum.ui.TourScreen({ tour = false; ArchiveState.room.value = "settings"; SuiteNav.area.value = Area.ARCHIVE }) { tour = false }; return }
     if (net.magnum.ui.GuideState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.GuideState.open.value = false }; net.magnum.ui.GuideScreen(Gold) { net.magnum.ui.GuideState.open.value = false }; return }
     net.magnum.ui.ArHooks.openCircle = { ArCircleState.open.value = true }
+    MissingPacksNotice()
     CommandPalette()
     // Overlays sit in the same state holder as the areas, each under its own key: closing one and opening it again finds the tab,
     // item, search and scroll it had (they used to start over, since nothing saved them once they left the screen).
@@ -229,4 +230,21 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
             }
         }
     }
+}
+
+/** Said once per version when a picture pack this version uses is not on the phone: without it the app falls back to older pictures, which looks like work undone. */
+@Composable
+fun MissingPacksNotice() {
+    val ctx = androidx.compose.ui.platform.LocalContext.current; val gen = net.magnum.ui.Packs.generation.intValue
+    val sp = remember { ctx.getSharedPreferences("magnum_settings", android.content.Context.MODE_PRIVATE) }; val ver = remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).let { if (android.os.Build.VERSION.SDK_INT >= 28) it.longVersionCode.toInt() else @Suppress("DEPRECATION") it.versionCode } }.getOrDefault(1) }
+    val missing = remember(gen) { net.magnum.ui.Packs.known(ctx).filter { it.essential && (it.missing || it.grown) } }
+    var show by remember(gen) { mutableStateOf(missing.isNotEmpty() && sp.getInt("packs_notice", 0) != ver && !android.os.Build.FINGERPRINT.contains("robolectric")) }
+    if (!show) return
+    fun done() { sp.edit().putInt("packs_notice", ver).apply(); show = false }
+    androidx.compose.material3.AlertDialog(onDismissRequest = { done() },
+        title = { androidx.compose.material3.Text("Some pictures are not on this phone") },
+        text = { androidx.compose.material3.Text("These picture packs belong to this version and are missing or have grown. Until they are added, the app shows older pictures in their place:\n\n" +
+            missing.joinToString("\n") { "• ${it.title}: ${it.without}" } + "\n\nNothing was removed from Hyparxis. Add the pack files in Settings, under Picture packs.") },
+        confirmButton = { androidx.compose.material3.TextButton({ done(); ArchiveState.room.value = "settings"; SuiteNav.area.value = Area.ARCHIVE }) { androidx.compose.material3.Text("Open Settings") } },
+        dismissButton = { androidx.compose.material3.TextButton({ done() }) { androidx.compose.material3.Text("Later") } })
 }

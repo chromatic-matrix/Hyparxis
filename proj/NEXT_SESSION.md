@@ -1,3 +1,15 @@
+# NEXT SESSION (written at 1.29, 23 Dec 2026 night)
+
+## State
+- Shipped 1.29.0-beta (versionCode 130). Read proj/decisions/OWNER_RULINGS.md last three sections first: nothing lost in slimming (tools/asset_ledger.py before every release), and the picture chooser ruling (new versions are the rule; his single choices stand over it).
+- Drive checked for new pictures up to about 22:39 UTC 23 Dec 2026 (search createdTime after that). Treasury: 129 pieces placed.
+- He is making the full oracle deck in Flow and will upload it: take in with tools/oracle_pack.py (place by code AND name).
+- 1.29 new: Choose your pictures (Archive), per-picture choice and per-version removal, missing-pack notice at start, 16 packs listed in Settings (tools/gen_pack_registry.py), Rune tides (Hours and letters of the days).
+- Mined this round (862 pages, in the DB): THE-0027, PGM-0005, SOL-0006, SOL-0073, KAB-0006, PGM-0028, ENO-0010, ENO-0013, SOL-0053, THE-0009, THE-0024. Left about 763 titles, about 72,600 pages. Next: The 360 Angels of Power (774 pp), The Key of Abramelin (501 pp).
+- Not built from these yet: power finder for the 168 spirits (THE-0027), 4x4 verse-square calculator and talisman-script encoder (SOL-0053 pp. 96-101; several printed squares are misprinted: test first), five-step call player (THE-0024), lunar-angel chooser (THE-0009), Almadel calendar (SOL-0073), 17-breath pacer (KAB-0006), LaVey pronunciations as comparison (ENO-0013).
+- Open for him: SOL-0053 flagged rites (92) follow the standing rule (shown, kept apart from players); Hargrove's seals (THE-0009) forbid copying: figures stay in the private book-figures pack only; misprinted squares in SOL-0053: show corrected beside print unless he says otherwise.
+- Still needs him: Android OAuth client for the Google Drive link (package net.magnum.suite, the SHA-1 in the earlier section, scope drive.file).
+
 # NEXT SESSION (written at 1.28, 23 Dec 2026 late night)
 
 ## Start of every round

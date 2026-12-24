@@ -55,6 +55,12 @@ class New127Test {
         assertEquals("Shrine of Kether", Hidden.list(c)[0][1]); screen { TreasuryScreen {} }; see("Shrine of Chokmah"); assertTrue(rule.onAllNodesWithText("Shrine of Kether").fetchSemanticsNodes().isEmpty())
         screen { RemovedPicturesScreen {} }; see("1 removed by you"); see("Shrine of Kether"); shot("removed"); rule.onNodeWithText("Bring back").performClick(); see("0 removed by you"); assertFalse(Hidden.isHidden(c, "treasury_T01"))
         assertTrue(ARCHIVE_ROOMS.any { it.id == "removed" }) }
+    @Test fun everyPackIsAccountedFor() { val c = rule.activity; val k = Packs.known(c); assertTrue(k.map { it.id }.toSet().containsAll(setOf("tarot-upgraded", "painted-pictures", "treasury", "book-figures", "oracle-names", "flow-best-1", "flow-tarot-more-1", "flow-films-1", "art-full")))
+        assertEquals(setOf("tarot-upgraded", "painted-pictures", "treasury", "flow-best-1"), k.filter { it.essential }.map { it.id }.toSet())   /* the four whose absence shows as older pictures */
+        assertTrue(k.all { it.missing && it.files > 0 && it.bytes > 1_000_000 && it.file.startsWith("Hyparxis-pack-") && it.without.isNotBlank() })   /* a fresh phone has none: each says so and names its file */
+        assertEquals(230, k.first { it.id == "tarot-upgraded" }.files); assertEquals(275, k.first { it.id == "painted-pictures" }.files)
+        assertEquals(Treasury.load(c).size, k.first { it.id == "treasury" }.files)   /* the pack holds a full-size picture for every piece the app lists */
+        screen { androidx.compose.foundation.lazy.LazyColumn { item { PacksPanel() } } }; see("Nothing was taken out of Hyparxis"); see("Not on this phone. Without it the tarot uses the first paintings"); shot("packs_known") }
     @Test fun keysHaveTheirOwnPage() { assertTrue(ARCHIVE_ROOMS.any { it.id == "claude" }); rule.activity.getSharedPreferences("assistant_keys", 0).edit().clear().commit()
         screen { ApiKeysScreen {} }; see("Claude and API keys"); see("Test the Claude key"); see("To set Claude up"); shot("keys_page")
         rule.onNodeWithText("Test the Claude key").assertIsNotEnabled() }   /* nothing to test until a key is saved */
@@ -64,4 +70,29 @@ class New127Test {
         val here = idx.pictures.values.filter { Packs.has(c, it.path) }; assertTrue(here.isNotEmpty()); assertTrue(here.all { it.set == "tiles" || it.set == "practice_headers" })   /* the app itself carries only the tiles and the practice headers */
         val one = idx.pictures.values.first { it.set == "mansions" }; val dst = File(Packs.root(c), one.path); dst.parentFile!!.mkdirs(); File("/home/claude/magnum/packs_src/painted-pictures/" + one.path).copyTo(dst, true)
         assertTrue(Packs.has(c, one.path)); Packs.open(c, one.path).use { assertEquals('R'.code, it.read()) }; dst.delete() }
+
+    /** Every picture with two versions can be set its own way: the new version is the rule, one picture can go back to its first, either version can be removed alone. */
+    @Test fun choosingPicturesOneByOne() { val c = rule.activity; val first = "art/painted2/planets/planetimage_jupiter_1.webp"; val k = net.magnum.ui.Upgrades.key(first)!!
+        val up = java.io.File(net.magnum.ui.Packs.root(c), net.magnum.ui.Upgrades.upPath(k)); up.parentFile!!.mkdirs()
+        val one = java.io.File(net.magnum.ui.Packs.root(c), first); one.parentFile!!.mkdirs()
+        c.assets.open("art/pieces/" + c.assets.list("art/pieces")!!.first { it.endsWith(".webp") }).use { i -> up.outputStream().use { i.copyTo(it) } }; up.copyTo(one, true)
+        net.magnum.ui.Packs.generation.intValue++
+        assertTrue("new versions are the rule", net.magnum.ui.Upgrades.on(c)); assertEquals(net.magnum.ui.Upgrades.upPath(k), net.magnum.ui.Upgrades.path(c, first))
+        net.magnum.ui.Upgrades.choose(c, first, false); assertEquals("one picture set back to its first", first, net.magnum.ui.Upgrades.path(c, first))
+        net.magnum.ui.Upgrades.set(c, true); assertEquals("his single choice outlives the general switch", first, net.magnum.ui.Upgrades.path(c, first))
+        net.magnum.ui.Upgrades.choose(c, first, null); assertEquals(net.magnum.ui.Upgrades.upPath(k), net.magnum.ui.Upgrades.path(c, first))
+        net.magnum.ui.Hidden.hideVersion(c, "$k#first", "Sol (the first version)", null); assertEquals("first removed: the new one shows whatever the switch says", net.magnum.ui.Upgrades.upPath(k), run { net.magnum.ui.Upgrades.set(c, false); net.magnum.ui.Upgrades.path(c, first) })
+        net.magnum.ui.Hidden.restore(c, "$k#first"); assertEquals(first, net.magnum.ui.Upgrades.path(c, first))
+        net.magnum.ui.Hidden.hideVersion(c, "$k#up", "Sol (the new version)", up); assertFalse("the removed new version's file is gone", up.exists()); net.magnum.ui.Upgrades.set(c, true)
+        assertEquals("new version removed: the first shows", first, net.magnum.ui.Upgrades.path(c, first)); assertTrue(one.exists())
+        net.magnum.ui.Hidden.restore(c, "$k#up") }
+
+    /** The chooser's page: a picture with two versions is listed, tapping the first version sets it, and the page says so. */
+    @Test fun chooseYourPicturesPage() { val c = rule.activity; val piece = c.assets.list("art/pieces")!!.first { it.endsWith(".webp") }; val first = "art/pieces/$piece"; val k = Upgrades.key(first)!!
+        File(Packs.root(c), Upgrades.upPath(k)).apply { parentFile!!.mkdirs(); c.assets.open(first).use { i -> outputStream().use { i.copyTo(it) } } }
+        Upgrades.clearChoices(c); Upgrades.set(c, true); screen { PictureChoicesScreen {} }
+        see("1 picture with two versions"); see("New version · shown"); shot("choices")
+        rule.onAllNodes(hasContentDescription("Choose the first picture of", substring = true)).onFirst().performClick(); rule.waitForIdle()
+        assertEquals(false, Upgrades.choice(c, first)); assertEquals(first, Upgrades.path(c, first)); see("First picture · shown"); see("set by you")
+        rule.onNodeWithText("All new versions").performClick(); rule.waitForIdle(); assertNull(Upgrades.choice(c, first)); assertEquals(Upgrades.upPath(k), Upgrades.path(c, first)) }
 }

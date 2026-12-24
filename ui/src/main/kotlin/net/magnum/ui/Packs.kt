@@ -51,6 +51,12 @@ object Packs {
     /** Changes when a pack is added or removed, so loaders read again. */
     val generation = mutableIntStateOf(0)
 
+    /** A pack this version of the app knows of (packs_known.json), and how it stands on this phone. */
+    class Known(val id: String, val title: String, val file: String, val files: Int, val bytes: Long, val without: String, /** files of it on this phone; 0 = not added */ val have: Int, /** without it the app visibly falls back to older pictures */ val essential: Boolean = false) {
+        val missing get() = have == 0; val grown get() = have in 1 until files }
+    fun known(ctx: Context): List<Known> = runCatching { val here = installed(ctx).associateBy { it.id }
+        val a = JSONObject(ctx.assets.open("packs_known.json").bufferedReader().use { it.readText() }).getJSONArray("packs")
+        List(a.length()) { a.getJSONObject(it).let { o -> Known(o.getString("id"), o.getString("title"), o.getString("file"), o.getInt("files"), o.getLong("bytes"), o.getString("without"), here[o.getString("id")]?.files ?: 0, o.optBoolean("essential")) } } }.getOrDefault(emptyList())
     private fun ledger(ctx: Context) = File(root(ctx), "installed.json")
     fun installed(ctx: Context): List<Info> = runCatching { val a = JSONArray(ledger(ctx).readText())
         List(a.length()) { a.getJSONObject(it).let { o -> Info(o.optString("id"), o.optString("title"), o.optString("version"), o.optString("about"), o.optInt("files"), o.optLong("bytes"), o.optString("date")) } } }.getOrDefault(emptyList())
@@ -124,9 +130,15 @@ fun PacksPanel(modifier: Modifier = Modifier) {
         Text(if (list.isEmpty()) "None added yet. A pack brings pictures and data into the app without a new version: download it, open it and choose Hyparxis, or add it here. The button opens your files; choose Drive in its side menu to take packs straight from Google Drive, several at once if you like." else "On this phone:", color = Soft, fontSize = 14.sp, lineHeight = 19.sp)
         list.forEach { p -> Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Text(p.title, color = Ink, fontSize = 16.sp); Text("Version ${p.version} · ${p.files} files · ${Packs.size(p.bytes)} · added ${p.date}", color = Dim, fontSize = 13.sp) }
             TextButton({ Packs.remove(ctx, p.id); reloadAfterPack(); scope.launch(Dispatchers.IO) { syncBooks(ctx.applicationContext) } }) { Text("Remove") } } }
+        val known = remember(gen) { Packs.known(ctx) }
+        if (known.isNotEmpty()) { Text("THE PACKS THIS VERSION USES", Modifier.padding(top = 10.dp), color = Gold, fontFamily = TitleFont, fontSize = 15.sp, letterSpacing = 2.sp)
+            Text("Large pictures live in packs so the app stays small. Nothing was taken out of Hyparxis: every picture is in the app or in one of these.", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+            known.forEach { k -> Column(Modifier.padding(vertical = 4.dp)) { Text(k.title, color = Ink, fontSize = 16.sp)
+                Text(if (k.missing) "Not on this phone. Without it ${k.without}. Add ${k.file} (${k.files} files, ${Packs.size(k.bytes)})." else if (k.grown) "On this phone, but it has grown: ${k.have} of ${k.files} files. Add the newer ${k.file} to have them all." else "On this phone, complete: ${k.files} files.",
+                    color = if (k.missing || k.grown) Warn else Soft, fontSize = 13.sp, lineHeight = 19.sp) } } }
         val better = remember(gen) { Upgrades.count(ctx) }
         if (better > 0) { var on by remember(gen) { mutableStateOf(Upgrades.on(ctx)) }
-            Row(verticalAlignment = Alignment.CenterVertically) { Text("Show the $better new versions in place of the first pictures (off: the first pictures are shown, and each alternate is one tap away when you open a picture large)", Modifier.weight(1f), color = Ink, fontSize = 15.sp); androidx.compose.material3.Switch(on, { on = it; Upgrades.set(ctx, it) }) } }
+            Row(verticalAlignment = Alignment.CenterVertically) { Text("Show the $better new versions in place of the first pictures. This is the general rule; any one picture can be set its own way under Archive, Choose your pictures, or with Show this one in the app when it is open large", Modifier.weight(1f), color = Ink, fontSize = 15.sp); androidx.compose.material3.Switch(on, { on = it; Upgrades.set(ctx, it) }) } }
         OutlinedButton({ pick.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream", "*/*")) }) { Text("Add packs from my phone or Google Drive") }
     }
 }

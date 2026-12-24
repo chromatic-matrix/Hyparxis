@@ -22,8 +22,9 @@ for f in sorted(glob.glob(f'{src}/*.jpg') + glob.glob(f'{src}/*.png') + glob.glo
     if p.get('inscription') and not (c.get('ok') and c.get('read') == p['inscription']): held.append((code, 'inscription not yet checked, or it does not match')); continue
     im = Image.open(f).convert('RGB'); W, H = im.size
     for x0, y0, x1, y1 in c.get('retouch', []):
-        box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)); patch = im.crop(box).filter(ImageFilter.GaussianBlur(26))
-        mask = Image.new('L', patch.size, 0); mask.paste(255, (40, 40, patch.width - 40, patch.height)); im.paste(patch, box, mask.filter(ImageFilter.GaussianBlur(22)))
+        box = (int(x0 * W), int(y0 * H), int(x1 * W), int(y1 * H)); patch = im.crop(box).filter(ImageFilter.GaussianBlur(26 if box[3] - box[1] > 160 else 20))
+        e = min(40, patch.height // 6); bottom = patch.height if box[3] >= H - 2 else patch.height - e   # feathered on every side that does not reach the picture's edge
+        mask = Image.new('L', patch.size, 0); mask.paste(255, (e, e, patch.width - e, bottom)); im.paste(patch, box, mask.filter(ImageFilter.GaussianBlur(max(4, e // 2))))
     big = im.copy(); big.thumbnail((2600, 2600) if p.get('own_file') else (1600, 1600), Image.LANCZOS); big.save(f'{pack}/art_hi/treasury_{code}.webp', 'WEBP', quality=84, method=4)
     th = im.copy(); th.thumbnail((760, 600), Image.LANCZOS); th.save(f'{out}/treasury/t/{code}.webp', 'WEBP', quality=76)
     group = 'Shrines of the Tree' if p.get('script') == 'Hebrew' else 'From the Greek formularies' if p.get('script', '').startswith('Greek') and code[0] == 'T' else {'G': 'Gods of Greece', 'A': 'The Papyrus of Ani', 'R': 'As they were new', 'S': 'Things of the papyri', 'E': 'Gods of Egypt', 'M': 'Pyramids, megaliths and Egypt', 'N': 'Temples of the world', 'F': 'Furnishings, tools and the apothecary'}.get(code[0], 'Sacred things')

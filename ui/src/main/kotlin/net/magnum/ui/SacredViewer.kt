@@ -116,6 +116,8 @@ object ArtAbout {
 }
 
 object SacredView {
+    /** Set just before [show] to open a two-version picture on its first (true) or new (false) version, whichever the app shows; used once. */
+    var wantFirst: Boolean? = null
     var items by mutableStateOf<List<SeeItem>>(emptyList()); private set
     var at by mutableIntStateOf(0)
     fun show(item: SeeItem) = show(listOf(item), 0)
@@ -294,13 +296,20 @@ private fun savePicture(ctx: Context, b: Bitmap, title: String): Boolean = runCa
 private fun SacredViewer() {
     val ctx = LocalContext.current; val scope = rememberCoroutineScope()
     val list = SacredView.items; val raw = list.getOrNull(SacredView.at) ?: return
-    var firstVersion by remember(raw) { mutableStateOf(!Upgrades.on(ctx)) }; val better = remember(raw) { Upgrades.alt(ctx, raw) }; val item = if (firstVersion) raw else better ?: raw
+    val gen = Packs.generation.intValue; val upKey = remember(raw) { Upgrades.key(raw.path) }
+    val better = remember(raw, gen) { Upgrades.alt(ctx, raw) }; val firstGone = remember(raw, gen) { upKey != null && better != null && Upgrades.firstGone(ctx, upKey, raw.path) }
+    val shownUp = remember(raw, gen) { Upgrades.showsUp(ctx, raw.path) }   // the version the app shows everywhere for this picture
+    var firstVersion by remember(raw) { mutableStateOf((SacredView.wantFirst ?: !shownUp).also { SacredView.wantFirst = null }) }; val item = if (better == null) raw else if (firstGone || !firstVersion) better else raw
     var bmp by remember(item) { mutableStateOf<Bitmap?>(null) }; var failed by remember(item) { mutableStateOf(false) }
     var about by remember(item) { mutableStateOf<ArtAbout.About?>(null) }
     var removing by remember(item) { mutableStateOf(false) }
     if (removing) androidx.compose.material3.AlertDialog(onDismissRequest = { removing = false }, title = { Text("Remove this picture?") },
-        text = { Text("\"${item.title}\" will no longer be shown anywhere in the app." + (if (Packs.file(ctx, item.path) != null || ArtAbout.hiFile(ctx, item.hi) != null) " Its file came by picture pack and will be deleted from this phone." else " It is built into the app, so it is hidden, not deleted.") + " You can bring it back under Archive, Removed pictures.") },
-        confirmButton = { TextButton({ removing = false; Hidden.hide(ctx, item); if (item.key != raw.key) Hidden.hide(ctx, raw); SacredView.dropCurrent() }) { Text("Remove", color = Warn) } },
+        text = { Text((if (better != null && !firstGone) "This version of \"${item.title}\" will go; the other version stays and is shown from now on." else "\"${item.title}\" will no longer be shown anywhere in the app.") + (if (Packs.file(ctx, item.path) != null || ArtAbout.hiFile(ctx, item.hi) != null) " Its file came by picture pack and will be deleted from this phone." else " It is built into the app, so it is hidden, not deleted.") + " You can bring it back under Archive, Removed pictures.") },
+        confirmButton = { TextButton({ removing = false
+            if (better != null && upKey != null && !firstGone) {   // one of two versions goes; the other stays and is shown from now on
+                if (item === better) { Hidden.hideVersion(ctx, "$upKey#up", "${raw.title} (the new version)", Packs.file(ctx, better.path)); firstVersion = true }
+                else { Hidden.hideVersion(ctx, "$upKey#first", "${raw.title} (the first version)", null); firstVersion = false } }
+            else { Hidden.hide(ctx, item); if (item.key != raw.key) Hidden.hide(ctx, raw); SacredView.dropCurrent() } }) { Text("Remove", color = Warn) } },
         dismissButton = { TextButton({ removing = false }) { Text("Keep") } })
     LaunchedEffect(item) { withContext(Dispatchers.IO) { val b = loadBitmap(ctx, item); val a = ArtAbout.of(ctx, item.key); withContext(Dispatchers.Main) { bmp = b; failed = b == null; about = a } } }
     var view by remember { mutableStateOf(IntSize.Zero) }
@@ -376,7 +385,10 @@ private fun SacredViewer() {
                 if (gpu) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp)) { SeeLight.entries.forEach { l -> FilterChip(light == l, { light = l; note = "" }, { Text(l.label) }, Modifier.padding(horizontal = 3.dp)) } }
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     TextButton({ reading = true }) { Text("Read about it", color = Gold, fontSize = 16.sp) }
-                    if (better != null) TextButton({ firstVersion = !firstVersion }) { Text(if (firstVersion) "✦ Alternate" else "First picture", color = Gold, fontSize = 16.sp) }
+                    if (better != null && !firstGone) { TextButton({ firstVersion = !firstVersion }) { Text(if (firstVersion) "✦ New version" else "First picture", color = Gold, fontSize = 16.sp) }
+                        val onView = !firstVersion   // true: the new version is on view
+                        if (onView == shownUp) Text("Shown in the app", Modifier.padding(horizontal = 8.dp), color = Soft, fontSize = 13.sp)
+                        else TextButton({ Upgrades.choose(ctx, raw.path, onView) }) { Text("Show this one in the app", color = Gold, fontSize = 16.sp) } }
                     if (list.size > 1) { TextButton({ go(-1) }) { Text("‹ Previous", color = Ink) }; TextButton({ go(1) }) { Text("Next ›", color = Ink) } }
                     TextButton({ removing = true }) { Text("Remove", color = Warn, fontSize = 16.sp) }
                     TextButton({ val bb = bmp

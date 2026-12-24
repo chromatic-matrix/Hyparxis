@@ -35,16 +35,30 @@ object Upgrades {
     /** art/painted2/decans/decan_leo_1_picatrix.webp -> up__decan_leo_1_picatrix; art/pieces/ankh.webp -> up__pieces_ankh; null where no upgrade may stand in. */
     fun key(path: String): String? { val m = ART.matchEntire(path) ?: return null; val (dir, name) = m.destructured
         return "up__" + (if (dir.startsWith("painted2/")) name else "${dir}_$name").lowercase() }
-    /** Whether the new versions stand in for the first pictures. Off unless he turns it on: the first, matching pictures are the display and the others are alternates (owner, 23 Dec 2026). */
-    fun on(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).getBoolean(PREF, false)
-    /** The alternate of a first picture when a pack holds one, whichever of the two is on display; null when there is none. */
-    fun alt(ctx: Context, i: SeeItem): SeeItem? { val k = key(i.path) ?: return null; val up = "art/flow/$k.webp"; if (Packs.file(ctx, up) == null) return null
-        return i.copy(path = up, hi = k, credit = "A new version made for this app, not a historical picture. The first version: " + i.credit, first = i) }
+    /** The general rule: the new versions are shown unless he turns that off (owner, 23 Dec 2026, late: "I want all of the upgraded assets"). Any one picture can be set its own way: see [choose]. */
+    fun on(ctx: Context) = ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).getBoolean(PREF, true)
+    private fun choices(ctx: Context) = ctx.getSharedPreferences("art_choice", Context.MODE_PRIVATE)
+    fun upPath(k: String) = "art/flow/$k.webp"
+    /** True when a pack holds the new version of [k] and he has not removed it. */
+    fun hasUp(ctx: Context, k: String) = Packs.file(ctx, upPath(k)) != null && !Hidden.isHidden(ctx, "$k#up")
+    /** True when the first picture is not to be shown at all: he removed it, or it is not on the phone (its pack is not added). */
+    fun firstGone(ctx: Context, k: String, path: String) = Hidden.isHidden(ctx, "$k#first") || !Packs.has(ctx, path)
+    /** His own choice for one picture: true the new version, false the first, null no choice made (the general rule applies). */
+    fun choice(ctx: Context, path: String): Boolean? = key(path)?.let { when (choices(ctx).getString(it, null)) { "up" -> true; "first" -> false; else -> null } }
+    /** Sets which version of one picture the app shows everywhere; null clears the choice. */
+    fun choose(ctx: Context, path: String, up: Boolean?) { val k = key(path) ?: return
+        choices(ctx).edit().apply { if (up == null) remove(k) else putString(k, if (up) "up" else "first") }.apply(); ArtSkin.forget(); Packs.generation.intValue++ }
+    fun clearChoices(ctx: Context) { choices(ctx).edit().clear().apply(); ArtSkin.forget(); Packs.generation.intValue++ }
+    /** Which version of [path] is shown: the one he chose for it; else by the general rule. Where only one of the two is there to show, that one. */
+    fun showsUp(ctx: Context, path: String): Boolean { val k = key(path) ?: return false; if (!hasUp(ctx, k)) return false; if (firstGone(ctx, k, path)) return true
+        return choice(ctx, path) ?: on(ctx) }
+    /** The other version of a first picture when there is one to offer; null when there is none, or he removed it. */
+    fun alt(ctx: Context, i: SeeItem): SeeItem? { val k = key(i.path) ?: return null; if (!hasUp(ctx, k)) return null
+        return i.copy(path = upPath(k), hi = k, credit = "A new version made for this app, not a historical picture. The first version: " + i.credit, first = i) }
     fun set(ctx: Context, v: Boolean) { ctx.getSharedPreferences("magnum_settings", Context.MODE_PRIVATE).edit().putBoolean(PREF, v).apply(); ArtSkin.forget(); Packs.generation.intValue++ }
     fun count(ctx: Context): Int = java.io.File(Packs.root(ctx), "art/flow").list { _, n -> n.startsWith("up__") }?.size ?: 0
-    /** The path to draw for [path]: its upgrade when a pack holds one and upgrades are on. */
-    fun path(ctx: Context, path: String): String { val k = key(path) ?: return path; val p = "art/flow/$k.webp"
-        return if (Packs.file(ctx, p) != null && on(ctx)) p else path }
+    /** The path to draw for [path]: see [showsUp]. */
+    fun path(ctx: Context, path: String): String = if (showsUp(ctx, path)) upPath(key(path)!!) else path
     /** For the large viewer: the upgraded picture, with a way back to the first version; null when there is none. */
     fun item(ctx: Context, i: SeeItem): SeeItem? { val p = i.path ?: return null; val up = path(ctx, p); if (up == p) return null
         return i.copy(path = up, hi = key(p)!!, credit = "A new version made for this app, not a historical picture. The first version: " + i.credit, first = i) }

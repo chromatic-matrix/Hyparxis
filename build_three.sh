@@ -139,6 +139,8 @@ done
 fi
 # Since 0.32.0 (owner ruling 7 Dec 2026: "drop the three separate apps and ship only the suite") only the Suite is assembled.
 # The three app modules stay in the project because their Robolectric smoke tests start every screen the Suite hosts.
+python3 -I tools/asset_ledger.py /home/claude/ship > $LOG/asset_ledger.log 2>&1 || { echo "ASSET LEDGER: SOMETHING WAS LOST"; cat $LOG/asset_ledger.log; exit 1; }; cat $LOG/asset_ledger.log
+python3 -I tools/gen_pack_registry.py /home/claude/ship core/build-assets/packs_known.json > $LOG/pack_registry.log 2>&1 || { cat $LOG/pack_registry.log; exit 1; }
 gradle --stop > /dev/null 2>&1; gradle :suite:assembleRelease > $LOG/build_suite.log 2>&1 || { tail -30 $LOG/build_suite.log; exit 1; }
 ver() { grep -o 'versionName = "[^"]*"' $1/build.gradle.kts | cut -d'"' -f2; }   # APK names follow the gradle versionName
 mkdir -p $SHIP/apk/previous; rm -f $SHIP/apk/previous/*.apk; for f in $SHIP/apk/*.apk; do [ -e "$f" ] || continue; mv "$f" $SHIP/apk/previous/; done
