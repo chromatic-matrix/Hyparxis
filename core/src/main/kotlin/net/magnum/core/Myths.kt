@@ -13,9 +13,9 @@ import org.json.JSONObject
 object Myths {
     data class Book(val id: String, val title: String, val author: String, val n: Int)
     data class Story(val id: String, val book: String, val title: String, val kind: String, val pages: String, val figures: List<String>, val telling: String,
-                     val motifs: List<String>, val places: List<Pair<String, String>>, val variants: List<String>)
+                     val motifs: List<String>, val places: List<Pair<String, String>>, val variants: List<String>, val conjectures: List<String> = emptyList())
     data class Being(val id: String, val book: String, val name: String, val others: List<String>, val kin: String, val domain: String, val symbols: String,
-                     val stories: List<String>, val page: String, val appearance: String)
+                     val stories: List<String>, val page: String, val appearance: String, val conjectures: List<String> = emptyList(), val headword: Boolean = false)
     /** A god a tradition sets behind a planet: [name] as the book spells it, and [why] the link is made. */
     data class God(val name: String, val book: String, val why: String)
     /** Why a chart puts a planet forward: the rule in plain words and where the manual gives it. */
@@ -79,9 +79,9 @@ object Myths {
         return Data((0 until b.length()).map { b.getJSONObject(it).let { x -> Book(x.getString("id"), x.optString("title"), x.optString("author"), x.optInt("n")) } },
             (0 until s.length()).map { s.getJSONObject(it).let { x -> val pr = x.optJSONArray("pr")
                 Story(x.getString("id"), x.getString("b"), x.getString("t"), x.optString("k"), x.optString("pg"), strs(x.optJSONArray("f")), x.optString("tell"), strs(x.optJSONArray("mo")),
-                    if (pr == null) emptyList() else (0 until pr.length()).map { i -> pr.getJSONArray(i).let { p -> p.getString(0) to p.optString(1) } }, strs(x.optJSONArray("var"))) } },
+                    if (pr == null) emptyList() else (0 until pr.length()).map { i -> pr.getJSONArray(i).let { p -> p.getString(0) to p.optString(1) } }, strs(x.optJSONArray("var")), strs(x.optJSONArray("cj"))) } },
             (0 until g.length()).map { g.getJSONObject(it).let { x -> Being(x.getString("id"), x.getString("b"), x.getString("n"), strs(x.optJSONArray("o")), x.optString("kin"), x.optString("dom"), x.optString("sym"),
-                strs(x.optJSONArray("st")), x.optString("pg"), x.optString("app")) } })
+                strs(x.optJSONArray("st")), x.optString("pg"), x.optString("app"), strs(x.optJSONArray("cj")), x.optBoolean("hw")) } })
     }
     @Volatile private var kept: Data? = null
     fun load(ctx: android.content.Context): Data = kept ?: parse(ctx.assets.open("myths.json").bufferedReader().use { it.readText() }).also { kept = it }

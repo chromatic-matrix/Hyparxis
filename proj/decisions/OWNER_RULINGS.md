@@ -321,3 +321,12 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Brady's stars: compute positions from a modern star catalogue; show her printed figures only as what the book prints: "Yes".
 - Older writers' harsh star readings (Ptolemy, Robson, Ebertin) beside Brady's, each under its own name: "Yes".
 - Greene's private clients' charts stay out of the app entirely: "Yes, but still read Greene".
+
+## 24 Dec 2026, after 1.38
+
+- The 247 pictures of card size that are not cards (app screens, objects, text pages): "Add those to the app".
+- Oracle deck: 782 "sounds about right". Groups worked out from the titles: "Yes". Meanings (verbatim): "the cards have no meanings or groupings yet- research everything and create the meanings from all the research on mythology, mysticism, astrology, planetary magick, ceremonial magick, and anything else relevant".
+- Brady's parans: "build it".
+- Grimm's conjectures: "Yes the badge".
+- Figures in in-copyright books (verbatim): "I think a good way to handle copyright is to create replications using huggingface, google flow, and or Gemini and using the instructions and details from the books to recreate amulets, talismans, etc. Yes they can show as pages also. See with occult books they teach you and show you how to make amulets, talismans, sigils, seals, etc. And much more, Using those instructions and knowledge to create those things as the books show is not a copyright violation and is fair use."
+  Builder's working rule from this: a thing a book instructs the reader to make may be made by its instructions (drawn by the app from the rule, or pictured on Hugging Face/Flow/Gemini from the words) AND the page from his copy may be shown. Unchanged: writing on a made piece is only what was read against the source, never invented; a made picture is marked as made, the page as the book's.

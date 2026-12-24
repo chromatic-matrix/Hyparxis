@@ -36,6 +36,15 @@ object FlowDeck {
             Deck(List(a.length()) { i -> a.getJSONObject(i).let { c -> Card(c.getString("id"), c.getString("title"), c.optString("sub"), c.getJSONArray("pics").let { p -> List(p.length()) { p.getString(it) } }.filter { Packs.file(ctx, "art_hi/$it.webp") != null }, c.optBoolean("unsure")) } }.filter { it.pics.isNotEmpty() },   /* only cards whose picture is on the phone */
                 o.optJSONArray("untitled")?.let { u -> List(u.length()) { u.getString(it) } }.orEmpty()) } }.getOrNull()
         kept = g to d; return d }
+    /** A card's reading, composed from the owner's mined books (24 Dec 2026: "create the meanings from all the research"). [basis] says how much of it rests on his books. */
+    data class Meaning(val group: String, val sub: String, val keys: List<String>, val text: String, val light: String, val shadow: String, val ask: String, val sources: List<Pair<String, String>>, val basis: String)
+    class Meanings(val by: Map<String, Meaning>, val books: Map<String, String>) { val groups: List<Pair<String, Int>> get() = by.values.groupingBy { it.group }.eachCount().toList().sortedByDescending { it.second } }
+    private var meant: Meanings? = null
+    fun meanings(ctx: Context): Meanings = meant ?: runCatching { val o = JSONObject(ctx.assets.open("flowdeck_meanings.json").bufferedReader().use { it.readText() }); val c = o.getJSONObject("cards"); val b = o.getJSONObject("books")
+        fun strs(a: org.json.JSONArray?) = if (a == null) emptyList() else List(a.length()) { a.getString(it) }
+        Meanings(c.keys().asSequence().associateWith { id -> c.getJSONObject(id).let { m -> Meaning(m.optString("group"), m.optString("sub"), strs(m.optJSONArray("keys")), m.optString("meaning"), m.optString("light"), m.optString("shadow"), m.optString("ask"),
+            m.optJSONArray("sources")?.let { a -> List(a.length()) { a.getJSONObject(it).let { x -> x.optString("book") to x.optString("page") } } }.orEmpty(), m.optString("basis")) } },
+            b.keys().asSequence().associateWith { b.getString(it) }) }.getOrElse { Meanings(emptyMap(), emptyMap()) }.also { meant = it }
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("flowdeck", Context.MODE_PRIVATE)
     fun chosen(ctx: Context, c: Card) = prefs(ctx).getInt("pick_" + c.id, 0).coerceIn(0, c.pics.size - 1)
     fun choose(ctx: Context, c: Card, i: Int) = prefs(ctx).edit().putInt("pick_" + c.id, i).apply()
@@ -49,6 +58,7 @@ object FlowDeck {
 fun FlowDeckScreen(back: () -> Unit) {
     val ctx = LocalContext.current; val deck = remember(Packs.generation.intValue) { FlowDeck.load(ctx) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }; var drawn by rememberSaveable { mutableStateOf(listOf<String>()) }; var q by rememberSaveable { mutableStateOf("") }; var tab by rememberSaveable { mutableIntStateOf(0) }
+    val mean = remember { FlowDeck.meanings(ctx) }; var group by rememberSaveable { mutableStateOf("") }
     androidx.activity.compose.BackHandler(enabled = open != null) { open = null }
     val card = open?.let { id -> deck?.cards?.firstOrNull { it.id == id } }
     if (card != null) { FlowCardPage(card) { open = null }; return }
@@ -62,10 +72,13 @@ fun FlowDeckScreen(back: () -> Unit) {
             items(drawn.mapNotNull { id -> deck.cards.firstOrNull { it.id == id } }, key = { "d" + it.id }) { c -> val bmp = remember(c.id, FlowDeck.chosen(ctx, c)) { FlowDeck.bitmap(ctx, c.pics[FlowDeck.chosen(ctx, c)], false) }
                 Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open this card") { open = c.id }.padding(16.dp, 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     if (bmp != null) Image(bmp.asImageBitmap(), c.title, Modifier.fillMaxWidth(if (drawn.size == 1) 0.92f else 0.7f), contentScale = ContentScale.FillWidth)
-                    Text(c.title, Modifier.padding(top = 6.dp), color = Gold, fontSize = 17.sp); if (c.sub.isNotBlank()) Text(c.sub, color = Soft, fontSize = 13.sp) } }
+                    Text(c.title, Modifier.padding(top = 6.dp), color = Gold, fontSize = 17.sp); if (c.sub.isNotBlank()) Text(c.sub, color = Soft, fontSize = 13.sp)
+                    mean.by[c.id]?.let { m -> if (m.keys.isNotEmpty()) Text(m.keys.joinToString("  ·  "), Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp); if (m.light.isNotBlank()) Text(m.light, Modifier.padding(top = 2.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
         } else {
             item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp), label = { Text("Find a card") }, singleLine = true) }
-            val found = FlowDeck.find(deck, q)
+            if (mean.by.isNotEmpty()) item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { FilterChip(group == "", { group = "" }, { Text("All") }, Modifier.padding(end = 6.dp))
+                mean.groups.forEach { (g, n) -> FilterChip(group == g, { group = if (group == g) "" else g }, { Text("$g  $n") }, Modifier.padding(end = 6.dp)) } } }
+            val found = FlowDeck.find(deck, q).filter { group == "" || mean.by[it.id]?.group == group }
             item { Text("${found.size} cards", Modifier.padding(16.dp, 2.dp), color = Dim, fontSize = 12.sp) }
             items(found, key = { it.id }) { c -> val bmp = remember(c.id, FlowDeck.chosen(ctx, c)) { FlowDeck.bitmap(ctx, c.pics[FlowDeck.chosen(ctx, c)], true) }
                 Row(Modifier.fillMaxWidth().clickable(onClickLabel = "Open this card") { open = c.id }.padding(16.dp, 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -87,6 +100,14 @@ private fun FlowCardPage(c: FlowDeck.Card, back: () -> Unit) {
         if (c.pics.size > 1) item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { c.pics.indices.forEach { i -> FilterChip(pick == i, { pick = i; FlowDeck.choose(ctx, c, i) }, { Text("Version ${i + 1}") }, Modifier.padding(end = 6.dp)) } } }
         item { if (bmp != null) Image(bmp.asImageBitmap(), c.title, Modifier.fillMaxWidth().padding(12.dp).clickable(onClickLabel = "Open the picture large") { SacredView.show(SeeItem("flowdeck_${c.id}_$pick", c.title, "Your oracle deck", credit = "Painted by you in Flow.", load = { bmp })) }, contentScale = ContentScale.FillWidth) }
         if (c.pics.size > 1) item { Text("The version you choose here is the one drawn and listed. None is removed.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
+        FlowDeck.meanings(ctx).let { all -> all.by[c.id]?.let { m ->
+            item { Section(listOf(m.group, m.sub).filter { it.isNotBlank() }.joinToString(", "), Gold) { if (m.keys.isNotEmpty()) Text(m.keys.joinToString("  ·  "), color = Gold, fontSize = 14.sp); Text(m.text, Modifier.padding(top = 6.dp), color = Ink, fontSize = 16.sp, lineHeight = 24.sp) } }
+            item { Section("Light and shadow", Gold) { Text("Light: ${m.light}", color = Ink, fontSize = 15.sp, lineHeight = 22.sp); Text("Shadow: ${m.shadow}", Modifier.padding(top = 6.dp), color = Ink, fontSize = 15.sp, lineHeight = 22.sp)
+                if (m.ask.isNotBlank()) Text(m.ask, Modifier.padding(top = 8.dp), color = Gold, fontSize = 15.sp, lineHeight = 22.sp) } }
+            item { Section("Where this reading comes from", Gold) {
+                Text(when (m.basis) { "books" -> "Composed from what your books say of this, restated in the app's words."; "mixed" -> "Composed partly from your books and partly from widely known lore."; else -> "Your books gave nothing under this name; composed from the words on the card and widely known lore." }, color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+                m.sources.forEach { (b, pg) -> Text("• ${all.books[b] ?: b}, $pg", color = Ink, fontSize = 13.sp, lineHeight = 19.sp) }
+                Text("A reading is a tradition's symbol offered for reflection, to be weighed against your own experience of the card you painted.", Modifier.padding(top = 4.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } } } }
         if (c.unsure) item { Text("Part of this card's title could not be read with certainty from the picture; it is shown as far as it could be read.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
         item { Spacer(Modifier.height(40.dp)) }
     }

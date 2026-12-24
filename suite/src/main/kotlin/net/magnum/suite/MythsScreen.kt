@@ -97,6 +97,7 @@ private fun GodCard(d: Myths.Data, g: Myths.God, pick: Int, openStory: (String) 
 private fun StoryPage(d: Myths.Data, s: Myths.Story, openBeing: (String) -> Unit, back: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar(s.title, d.source(s), Gold, back) }
+        if (s.conjectures.isNotEmpty()) item { ConjectureBadge(s.conjectures) }
         item { val clip = androidx.compose.ui.platform.LocalClipboardManager.current; var copied by remember(s.id) { mutableStateOf(false) }
             Section("The story", Gold) { Text(s.telling, color = Ink, fontSize = 16.sp, lineHeight = 24.sp); Text("Restated from the book in the app's words; the pages are given above.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp)
                 if (s.book in MODERN_RETELLING) Text("Modern author: this book's stories are its author's own retellings, and its offerings and visions are the author's suggestions, not old lore.", Modifier.padding(top = 4.dp), color = Gold, fontSize = 12.sp, lineHeight = 17.sp)
@@ -117,6 +118,8 @@ private fun BeingPage(d: Myths.Data, b: Myths.Being, openStory: (String) -> Unit
     val st = remember(b.id) { d.storiesOf(b.name, b.book) }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar(b.name, d.source(b), Gold, back) }
+        if (b.headword) item { Text("An encyclopedia headword: it may be a being, but also a place, a book, an object or an idea.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp) }
+        if (b.conjectures.isNotEmpty()) item { ConjectureBadge(b.conjectures) }
         item { Section("Who this is", Gold) { if (b.others.isNotEmpty()) Text("Also called: " + b.others.joinToString(", "), color = Soft, fontSize = 14.sp)
             if (b.domain.isNotBlank()) Text(b.domain, color = Ink, fontSize = 15.sp, lineHeight = 22.sp); if (b.kin.isNotBlank()) Text("Kin: ${b.kin}", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp)
             if (b.symbols.isNotBlank()) Text("Signs and animals: ${b.symbols}", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } }
@@ -149,3 +152,9 @@ internal fun chartPrompt(d: Myths.Data, leads: List<Myths.Lead>): String = leads
 
 /** Books whose stories are the author's own retellings and whose offerings and visions are the author's suggestions (owner, 24 Dec 2026: label them). */
 internal val MODERN_RETELLING = setOf("M24MYT-033", "M24MYT-131", "ARCHIVE-BOOK-M24MYT-033", "ARCHIVE-BOOK-M24MYT-131")
+
+/** What the author himself marks as his own conjecture on these pages (owner, 24 Dec 2026: "Yes the badge"). */
+@Composable
+private fun ConjectureBadge(list: List<String>) { Section("The author's own conjecture", Gold) {
+    Text("On these pages the author says in his own words that this is his guess, not something attested:", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+    list.forEach { Text("• $it", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }

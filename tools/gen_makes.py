@@ -15,7 +15,7 @@ def steps(v):
     return [re.sub(r'^\d+[.)]\s*', '', p) for p in parts] if len(parts) > 1 else ([v] if v else [])
 rows, figs, books = [], 0, {}
 for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
-    m = re.match(r'ARCHIVE-BOOK-([A-Z]+-\d+)\.json$', os.path.basename(f))
+    m = re.match(r'ARCHIVE-BOOK-([A-Z0-9]+-\d+)\.json$', os.path.basename(f))
     if not m: continue
     d = json.load(open(f)); mk = d.get('makes') or []
     if not mk: continue

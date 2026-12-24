@@ -36,14 +36,19 @@ class New138Test {
         rule.runOnUiThread { Packs.generation.intValue++ }
         val d = FlowDeck.load(ctx)!!; assertEquals(4, d.cards.size); assertEquals(first[0].getString("title"), d.cards[0].title); assertEquals(1, FlowDeck.draw(d, 1, 5).size); assertNotNull(FlowDeck.bitmap(ctx, d.cards[0].pics[0], true))
         screen { FlowDeckScreen {} }; see("4 cards painted by you"); rule.onNode(hasText("All cards") and hasClickAction()).performClick(); see(d.cards[0].title); shot("flowdeck_all")
-        rule.onAllNodes(hasText(d.cards[0].title) and hasClickAction()).onFirst().performClick(); rule.waitForIdle(); shot("flowdeck_card")
+        val mean = FlowDeck.meanings(ctx); assertEquals(782, mean.by.size); assertTrue(mean.groups.size >= 20); assertTrue(mean.by.values.all { it.text.length > 200 && it.basis in setOf("books", "mixed", "general") })
+        rule.onAllNodes(hasText(d.cards[0].title) and hasClickAction()).onFirst().performClick(); rule.waitForIdle()
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText("LIGHT AND SHADOW")); rule.onNode(hasScrollAction()).performScrollToNode(hasText("WHERE THIS READING COMES FROM")); shot("flowdeck_card")
     }
     @Test fun bradysStars() {
         val d = BradyStars.load(rule.activity); assertEquals(64, d.stars.size); val reg = d.stars.first { it.name == "Regulus" }
         val l = BradyStars.longitudeOn(reg, java.time.LocalDate.of(2026, 12, 24))!!; assertEquals(150.2, l, 0.1); assertTrue(BradyStars.place(l).contains("Virgo")); assertTrue(reg.earlier.any { it.startsWith("Robson") })
         assertNull(d.stars.first { it.name == "Facies" }.lon2000)
         assertTrue(WORKSHOP_TOOLS.any { it.id == "stars" })
-        screen { StarsScreen {} }; see("64 stars from Brady"); rule.onNode(hasSetTextAction()).performTextInput("Regulus"); rule.onAllNodes(hasText("Regulus") and hasClickAction() and !hasSetTextAction()).onFirst().performClick()
-        see("THE OLDER WRITERS"); see("AS THE BOOK PRINTS IT"); shot("star_regulus")
+        screen { StarsScreen {} }; see("64 stars from Brady"); rule.onNode(hasScrollAction()).performScrollToNode(hasText("Regulus") and hasClickAction() and !hasSetTextAction()); rule.onAllNodes(hasText("Regulus") and hasClickAction() and !hasSetTextAction()).onFirst().performClick()
+        see("THE OLDER WRITERS"); rule.onNode(hasScrollAction()).performScrollToNode(hasText("AS THE BOOK PRINTS IT")); shot("star_regulus")
+        screen { StarsScreen {} }; rule.onNode(hasText("Parans of today, here") and hasClickAction()).performClick(); rule.waitUntil(120000) { rule.onAllNodesWithText("Turning the sky", substring = true).fetchSemanticsNodes().isEmpty() }; shot("parans_today")
+        rule.onNode(hasScrollAction()).performScrollToNode(hasText("How this is reckoned", substring = true))
+        val m = net.magnum.core.Myths.load(rule.activity); assertTrue(m.beings.any { it.conjectures.isNotEmpty() }); assertTrue(m.beings.any { it.headword })
     }
 }

@@ -36,3 +36,4 @@ tooling/omni-architect/scripts/chart_seed.py
 
 # private picture-pack sources (the owner's upgraded tarot pictures)
 packs_src/tarot-upgraded/
+tools/stars/data/hyg_bright.json
