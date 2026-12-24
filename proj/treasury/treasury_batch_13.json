@@ -43,5 +43,35 @@
    "In English": "I am the headless daimon with sight in my feet"
   },
   "facts_source": "Greek Magical Papyri, PGM V"
+ },
+ {
+  "code": "P04",
+  "title": "Stele of Aphrodite, the figure",
+  "inscription": "",
+  "own_file": "/home/claude/treasury/own/P04_Stele_of_Aphrodite_figure.png",
+  "shows": "The drawing the papyrus gives for the Stele of Aphrodite: a strip of tin engraved with a bronze stylus, a triangle holding the words DAMNAMENEUS AKRAMMACHAMAREI in four lines, characters at the left, and RO, POP and PY at the edges. For friendship, favour, success and friends; be pure while carrying it.",
+  "facts": {
+   "Rite": "PGM VII.215-18, Stele of Aphrodite",
+   "Made of": "a strip of tin, engraved with a bronze stylus",
+   "For": "friendship, favour, success and friends",
+   "Translator's note": "\"Stele\" may mean the triangular shape on the drawing of the tin plate (note 12)"
+  },
+  "facts_source": "The Greek Magical Papyri in Translation, ed. Betz, p. 122",
+  "source": "The Greek Magical Papyri in Translation, ed. H. D. Betz, p. 122 (page 180 of your file): the book's own drawing after the papyrus, with the words in the translator's Latin letters. Shown from your copy, for your own use. Not redrawn."
+ },
+ {
+  "code": "P05",
+  "title": "Phylactery of the Serpent, the figure",
+  "inscription": "",
+  "own_file": "/home/claude/treasury/own/P05_Phylactery_of_the_Serpent_figure.png",
+  "shows": "The drawing the papyrus gives for the phylactery of PGM VII.579-90: a snake biting its tail, the names and the characters written inside the ring, and the words \"Protect my body and the entire soul of me, NN\". To be written on a leaf of gold, silver or tin, or on hieratic papyrus, consecrated and worn.",
+  "facts": {
+   "Rite": "PGM VII.579-90, a phylactery against daimons, phantasms, sickness and suffering",
+   "Made of": "a leaf of gold, silver or tin, or hieratic papyrus",
+   "Names, as the translation prints them": "KMĒPHIS CHPHYRIS IAEŌ IAŌ AEĒ IAŌ OŌ AIŌN IAEŌBAPHRENEMOUNOTHILARIKRIPHIAE Y EAIPHIRKIRALITHANYOMENERPHABŌEAI",
+   "Where text and drawing differ": "the text has KMĒPHIS, the drawing KNĒPHIS; note 103: the copyist wrote ALITHA where the palindrome needs ALITHO; note 104: the words round the serpent are read from the photograph of the papyrus"
+  },
+  "facts_source": "The Greek Magical Papyri in Translation, ed. Betz, p. 134",
+  "source": "The Greek Magical Papyri in Translation, ed. H. D. Betz, p. 134 (page 192 of your file): the book's own drawing after the papyrus. Shown from your copy, for your own use. Not redrawn."
  }
 ]

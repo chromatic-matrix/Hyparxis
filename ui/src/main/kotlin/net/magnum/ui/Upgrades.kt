@@ -1,5 +1,9 @@
 package net.magnum.ui
 
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.unit.sp
 import android.content.Context
 import android.os.Build
 import androidx.compose.foundation.Image
@@ -65,14 +69,27 @@ object Upgrades {
 }
 
 /** A tool's own wide scene (Flow job scene__<tool id>) at the head of its screen, moving a little as the phone is tilted. False when no pack holds it. */
+/** Whether the scene picture at the top of a tool's page is shown tall. Small is the rule (a strip), so that the page has room to scroll; the choice is one for all pages. */
+object HeaderScene {
+    val tall = androidx.compose.runtime.mutableStateOf(false); @Volatile private var loaded = false
+    fun load(ctx: android.content.Context) { if (!loaded) { tall.value = ctx.getSharedPreferences("magnum_settings", android.content.Context.MODE_PRIVATE).getBoolean("header_scene_tall", false); loaded = true } }
+    fun set(ctx: android.content.Context, on: Boolean) { tall.value = on; loaded = true; ctx.getSharedPreferences("magnum_settings", android.content.Context.MODE_PRIVATE).edit().putBoolean("header_scene_tall", on).apply() }
+}
+
 @Composable
 fun SceneHeader(): Boolean {
     val id = LocalToolPicture.current ?: return false; val p = FlowArt.find(paintedIndex(), "scene__$id") ?: return false
     val ctx = LocalContext.current; val moving = remember(Packs.generation.intValue) { FlowArt.moving(ctx) }; val tilt by rememberTilt(moving)
     val img by rememberArtImage(p.path, 1080, 608)
-    Box(Modifier.fillMaxWidth().aspectRatio(1.9f).clipToBounds().tapToSee("See this scene large") { SacredView.show(p) }.semantics { contentDescription = p.caption }) {
+    /* Owner, 24 Dec 2026: "the image at the top takes up way too much space". The scene is a low strip unless he opens it; the choice is kept for every page. */
+    val tall = HeaderScene.tall.value; LaunchedEffect(Unit) { HeaderScene.load(ctx) }
+    val ratio by androidx.compose.animation.core.animateFloatAsState(if (tall) 1.9f else 5.2f, label = "scene")
+    Box(Modifier.fillMaxWidth().aspectRatio(ratio).clipToBounds().tapToSee("See this scene large") { SacredView.show(p) }.semantics { contentDescription = p.caption }) {
         img?.let { Image(it, null, Modifier.fillMaxSize().graphicsLayer { scaleX = 1.1f; scaleY = 1.1f; translationX = tilt.x * size.width * .045f; translationY = tilt.y * size.height * .045f }, contentScale = ContentScale.Crop) }
         Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to Color.Black.copy(alpha = .35f), .3f to Color.Transparent, .62f to Color.Transparent, 1f to Night)))
+        androidx.compose.material3.Text(if (tall) "▴" else "▾", Modifier.align(Alignment.BottomEnd).padding(6.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Color.Black.copy(alpha = .45f))
+            .clickable(onClickLabel = if (tall) "Make the picture at the top small" else "Show the picture at the top tall") { HeaderScene.set(ctx, !tall) }.padding(horizontal = 12.dp, vertical = 4.dp)
+            .semantics { contentDescription = if (tall) "Make the picture at the top small" else "Show the picture at the top tall" }, color = Color.White, fontSize = 16.sp)
     }
     return true
 }

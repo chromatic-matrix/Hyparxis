@@ -264,3 +264,26 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - "I set up claude console and the api key works in the app".
 - "I also need you to make the upgraded illuminated capital letters for the letter E and the letter N".
 - A folder of 105 books was added to Drive (10Vn5...b2eY): 81 were already in the library, 18 came down (17 books and his Lifelong Reading Plan v4), 6 are over the connector's 10 MB limit.
+
+
+## 24 Dec 2026 (later): figures with their rites; mythology and mysticism; Flow Takeout
+
+- "See where it says stare at the activation sigil, but you didnt put the activation sigil in the app? For every single thing in the app, every ritual, everything where a book give instructions for a visualization, a sigil, a seal, a pentacle, a talisman, an amulet, an image, a diagram, or any other instructions for ANYTHING that can be created as an image and added to the app, and I want you to put those items with the corresponding and relevant rituals, practice areas, and any relevant areas in the app, use huggingface to create everything". Done for Who answers this need in 1.33; the rule for all else. Builder's line, told to him: a sigil, seal or pentacle a book prints is shown as its page, never regenerated. READER_BRIEF 4e added.
+- "I think we should add mythology and mysticism to the app ... Storytelling is very important for humans ... what books should I collect ... I can gather up to 100 books ... Brainstorm ideas, conduct deep research, and explore this in every concievable way, then show me and explain all of your findings and we will make the decisions together". Findings and the list: Project doc 73. Nothing of the layer is to be built before his decisions, except reading the mythology books already in the library. READER_BRIEF 4f added.
+- "astrology can tell us more than you realize - you need to really deeply study the astrology books". The library holds one technical manual (Demetra George, PLM-0006); the unused techniques in it come first.
+- "Continue using huggingface until everything is completed or until it runs out of usage limit". The Pro ZeroGPU allowance ran out about 07:00 UTC 24 Dec; the tool said about 22 hours to renewal.
+- Flow: "the images from google flow are being extracted into my google drive right now by takeout ... there are 7552 files ... you will have to examine and sort through everything, deduplicate ... I created a massive oracle deck". To do when he says it is finished. Takeout zips over 10 MB cannot come through the connector; the pictures must sit in Drive as single files.
+- He sent reference pictures: three of a modern painted replica of the Stele of Revealing (front twice, back), a wooden disc and a printed rendering of the serpent phylactery of PGM VII.579-90, and the Betz pages for it and for the Stele of Aphrodite (PGM VII.215-18). The replica makers' pictures are private references: not shown in the app, not fed to a generator. The Betz figures went into the Treasury as P04 and P05 (his copy, pp. 122 and 134), for the next release.
+- "my greek magical papyri does have the greek" then "it is the translation of the PGM but it includes the demotic spells": the uploaded file is byte for byte the copy already in the library; its text layer has no Greek letters (the names are in the translators' Latin letters).
+
+
+## 24 Dec 2026 (evening): his six answers on doc 73
+
+- 1: "You can start too yes but it will be changed as I have compiled all my books on mythology mysticism and astrology 337 books".
+- 2 (signature with the journal test): "Im not sure what you mean, I guess yes". Built as three plain marks with a tally; explained to him in plain words.
+- 3 (fixed order or his own weights): "I dont know". Builder's default until he says otherwise: one fixed order, stated on screen.
+- 4: "Astrology first".
+- 5 (carve the serpent phylactery's Greek restored from the translator's letters, marked as restored): "Yes".
+- 6 (use his photos as a reading aid for the Stele of Revealing, check against a published transcription before drawing): "Yes".
+- "Continue everything".
+- Builder's correction told to him: doc 73 wrongly said the chart lacked sect, bounds, lots, profections and releasing; they were already built.

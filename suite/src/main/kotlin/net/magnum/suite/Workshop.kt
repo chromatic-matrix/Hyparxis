@@ -100,6 +100,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("oracle", "Oracle", "Eight decks from the tables of your books, the Deck of All Keys first; draw, see the cards of the sky and of your birth", 9, "✧"),
     Tool("shadow", "Shadow work", "Journal, a thirty-day course, spreads and exercises from your shadow-work books, with the books' own safeguards first", 7, "◐"),
     Tool("makes", "The Making Bench", "Everything your books tell you to make: materials, figure, lettering, steps, the book's own drawing, and a picture prompt for each", 7, "⚒"),
+    Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
     Tool("treasury", "The Treasury", "Shrines of the spheres, sacred things and holy places made for this app, each with its sources and its checked inscription", 7, "❖"),
@@ -208,6 +209,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "brand49" -> BrandRitesScreen(back)
             "treasury" -> TreasuryScreen(back)
             "daytables" -> DayTablesScreen(back)
+            "myths" -> MythsScreen(back)
             "powers" -> PowersScreen(back)
             "makes" -> MakesScreen(back)
             "shadow" -> ShadowWorkScreen(back)

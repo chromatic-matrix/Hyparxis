@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""The stories and beings of the mythology books, for the storytelling layer (owner, 24 Dec 2026: "I think we should add mythology and mysticism to
+the app ... Storytelling is very important"). Reads the "myths" and "beings" lists the readers write (READER_BRIEF 4f) and writes myths.json.
+A telling is the reader's restatement with the book's pages; nothing is added here. Clauses about suicide or self-harm are left out (rulings).
+Usage: gen_myths.py <records dir> <out myths.json>"""
+import json, sys, os, re, glob
+rec, out = sys.argv[1:3]
+NOT = re.compile(r'suicid|self-harm|kills? (him|her|them)sel|hang(s|ed)? (him|her)self|took (his|her) own life', re.I)
+def s(x): return '' if x is None else (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)).strip()
+def lst(x): return [s(v) for v in x if s(v)] if isinstance(x, list) else ([s(x)] if s(x) else [])
+def clean(t): return ' '.join(p for p in re.split(r'(?<=[.!?])\s+', s(t)) if not NOT.search(p))
+books, stories, beings = [], [], []
+for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
+    if re.search(r'\.v\d', f): continue
+    try: d = json.load(open(f))
+    except Exception: continue
+    if not d.get('myths') or not str(d.get('status', '')).startswith('complete'): continue
+    b = os.path.basename(f)[13:-5]; n0 = len(stories)
+    for i, m in enumerate(d['myths']):
+        if not isinstance(m, dict) or not s(m.get('title')): continue
+        tell = clean(m.get('telling'))
+        if len(tell) < 40: continue
+        pr = [[s(x.get('thing')), s(x.get('page'))] if isinstance(x, dict) else [s(x), ''] for x in (m.get('places_and_rites') or [])]
+        stories.append({'id': f'{b}#m{i}', 'b': b, 't': s(m['title']), 'k': s(m.get('kind')) or 'other', 'pg': s(m.get('pages') or m.get('page')), 'f': lst(m.get('figures')), 'tell': tell,
+                        'mo': lst(m.get('motifs')), 'pr': [x for x in pr if x[0]], 'var': [clean(v) for v in lst(m.get('variants')) if clean(v)]})
+    titles = {x['t'] for x in stories[n0:]}
+    for i, x in enumerate(d.get('beings') or []):
+        if not isinstance(x, dict) or not s(x.get('name')): continue
+        beings.append({'id': f'{b}#b{i}', 'b': b, 'n': s(x['name']), 'o': lst(x.get('other_names')), 'kin': clean(x.get('kin')), 'dom': clean(x.get('domain')), 'sym': s(x.get('symbols_and_animals')),
+                       'st': [t for t in lst(x.get('stories')) if t in titles], 'pg': s(x.get('page')), 'app': clean(x.get('appearance')) if d.get('public_domain') else ''})
+    books.append({'id': b, 'title': s(d.get('title')), 'author': s(d.get('author')), 'n': len(stories) - n0, 'pd': bool(d.get('public_domain'))})
+assert all(not NOT.search(json.dumps(x, ensure_ascii=False)) for x in stories), 'a telling still carries a barred clause'
+json.dump({'books': books, 'stories': stories, 'beings': beings}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
+print('stories', len(stories), 'beings', len(beings), 'books', [(x['id'], x['n']) for x in books], os.path.getsize(out) // 1024, 'KB')
