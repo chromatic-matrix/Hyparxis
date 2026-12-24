@@ -33,6 +33,8 @@ class New137Test {
         screen { MythsScreen {} }; see("Today is the day of"); rule.onNode(hasText("The ascent") and hasClickAction()).performScrollTo().performClick(); see("names no planets"); see("growth and diminution"); shot("ascent")
         screen { StrengthScreen {} }; rule.onNode(hasText("This hour") and hasClickAction()).performClick(); see("Lilly", 90000); see("Papus"); shot("strength")
         screen { ClaudeDoesScreen {} }; see("Claude works the app's own tools"); shot("claudedoes")
+        assertTrue(WORKSHOP_TOOLS.any { it.id == "folk" }); screen { FolkScreen {} }; see("This is lore"); see("Of this season"); shot("folk")
+        rule.onNode(hasText("Charms and rites") and hasClickAction()).performClick(); see("found"); shot("folk_charms")
     }
     @Test fun theToolsClaudeMayRun() = runBlocking {
         val ctx = rule.activity; assertEquals(6, ClaudeTools.LIST.length()); (0 until 6).forEach { assertTrue(ClaudeTools.LIST.getJSONObject(it).has("input_schema")) }

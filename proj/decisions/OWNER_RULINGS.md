@@ -337,3 +337,9 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Title or signature cards of the oracle deck: "They should not be in the deck when doing a reading, they should be visible somehow though I want to be able to see them still".
 - Tarot (verbatim): "There shouldnt be tarot cards in the oracle deck- if there are remove them alot of the oracle cards have tarot symbolism but should not have tarot titles". Builder's handling: a card whose title is a tarot card's name is taken out of the deck and out of readings; its picture is not deleted (nothing is lost) and is listed apart.
 - Grimm's harmful folk customs: shown in full as stories, kept out of the rite builder: "Yes".
+
+## 24 Dec 2026, after 1.40
+
+- Grimm's death omens and lot divinations: "Yes lore only". They are folk customs Grimm collected, shown as what people believed, never turned into a reading about a person.
+- The other Flow pictures (verbatim): "The other 1700 flow images, you will have to examine every one, and also we have added a lot of images to the app, please scan for duplication, also there are some things i didnt want added to the app, I will have to look through the app and remove them myself however I want you to always keep a critical eye and forensic level examination of images, make sure whether it is something worth adding to the app or not".
+  Standing rule from this: every picture is looked at before it enters the app; a picture with false lettering, deformed anatomy, a broken subject, or no use in the app is left out and listed with its reason; duplicates are found by look, not by file.

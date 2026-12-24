@@ -103,6 +103,7 @@ val WORKSHOP_TOOLS = listOf(
     Tool("strength", "Planet strength, three books", "Each planet of your chart and of this hour scored by Lilly, Wilson and Papus side by side, every point with its row", 7, "♃"),
     Tool("claudedoes", "Ask Claude to do it", "Say what you want in plain words; Claude uses the app's own tools (elections, the rite designer, planet strength, your stories, your oracle deck, the day's star parans) and shows each step it took", 7, "✦"),
     Tool("stars", "Stars", "Brady's sixty-four stars: her meaning, the older writers beside her, the book's figures as printed, and each star's place from a modern star list", 7, "✶"),
+    Tool("folk", "Old lore", "Grimm's gathering of what was believed and done: 1,688 superstitions, charms with their old words, customs, herb and stone lore, and the lore of today's season. Lore only", 7, "❦"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
@@ -171,7 +172,7 @@ val WORKSHOP_GROUPS = listOf(
     "Make" to listOf("claudedoes", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
     "Time" to listOf("findhour", "strength", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
-    "Study" to listOf("myths", "stars", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
+    "Study" to listOf("myths", "stars", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
     "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
@@ -214,6 +215,7 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "myths" -> MythsScreen(back)
             "strength" -> StrengthScreen(back)
             "stars" -> StarsScreen(back)
+            "folk" -> FolkScreen(back)
             "claudedoes" -> ClaudeDoesScreen(back)
             "powers" -> PowersScreen(back)
             "makes" -> MakesScreen(back)
