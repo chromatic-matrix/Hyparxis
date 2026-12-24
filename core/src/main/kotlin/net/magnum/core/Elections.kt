@@ -30,7 +30,12 @@ object Elections {
     /** Moon within 12° of the Sun (Picatrix I p. 33; Dykes p. 37 allows Cancer or Taurus). */
     fun moonUnderRays(m: MoonState) = (m.elongation < 12 || m.elongation > 348) && m.sign != "Cancer" && m.sign != "Taurus"
     /** Via Combusta, 8° Libra to 3° Scorpio as printed in Picatrix I p. 33. */
-    fun viaCombusta(moonLon: Double) = moonLon >= 188.0 && moonLon < 213.0
+    fun viaCombusta(moonLon: Double) = VIA[via].let { (((moonLon % 360) + 360) % 360).let { m -> m >= it.from && m < it.to } }
+    /** The bounds the owner's books print for the Via Combusta; he chooses which one the elections use (24 Dec 2026). The first is what the app has always used. */
+    data class ViaBound(val label: String, val from: Double, val to: Double, val source: String)
+    val VIA = listOf(ViaBound("8° Libra to 3° Scorpio", 188.0, 213.0, "Picatrix I p. 33"), ViaBound("14° Libra to 14° Scorpio", 194.0, 224.0, "The Magus p. 105"),
+        ViaBound("15° Libra to 15° Scorpio", 195.0, 225.0, "Lilly pp. 185-187; deVore pdf 339; Papus's translator pdf 58"), ViaBound("18° Gemini to 12° Cancer", 77.0, 102.0, "Papus, Astrology for Initiates pdf 35"))
+    @Volatile var via = 0
 
     /** drawing = true for growth/attraction work (waxing preferred); false for banishing/removal (waning preferred). */
     fun find(eng: AstroEngine, planet: String, drawing: Boolean, from: ZonedDateTime, days: Int = 14,

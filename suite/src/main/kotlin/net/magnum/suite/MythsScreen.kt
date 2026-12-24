@@ -46,7 +46,7 @@ fun MythsScreen(back: () -> Unit) {
             Myths.signature(Natal.ASC, Natal.positions(eng), Hellenistic.profection(Natal.ASC, Natal.BIRTH.toLocalDate(), java.time.LocalDate.now()).lord) } }.getOrNull() } }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("Stories and gods", "${d.stories.size} stories and ${d.beings.size} beings from ${d.books.size} books", Gold, back) }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("Today", "Stories", "Gods and beings", "The gods of your chart").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("Today", "Stories", "Gods and beings", "The gods of your chart", "The ascent").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
         when (tab) {
             0 -> { val planet = DAY_RULER.getValue(java.time.LocalDate.now().dayOfWeek)
                 item { Text("Today is the day of $planet. These are the gods each book sets behind that planet, with a story of each. The link is a naming, shown with its reason; it does not say the gods are one god.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
@@ -59,6 +59,15 @@ fun MythsScreen(back: () -> Unit) {
                 items(found, key = { it.id }) { s -> Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open the story") { story = s.id }.padding(16.dp, 8.dp)) { Text(s.title, color = Ink, fontSize = 16.sp); Text(s.kind + " · " + s.figures.take(4).joinToString(", "), color = Soft, fontSize = 13.sp) } } }
             2 -> { item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(16.dp, 6.dp), label = { Text("A name or a domain") }, singleLine = true) }
                 items(d.findBeings(q), key = { it.id }) { b -> Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open this being") { being = b.id }.padding(16.dp, 8.dp)) { Text(b.name, color = Ink, fontSize = 16.sp); if (b.domain.isNotBlank()) Text(b.domain, color = Soft, fontSize = 13.sp, maxLines = 2) } } }
+            4 -> { item { Text("The soul's way up through seven zones, from your books. The Hermetic text lists what is given up at each zone and names no planets; the planet beside each is another book's reading, and is marked. What a tradition teaches of the soul is shown as that tradition's teaching.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
+                item { Section("Before the gates", Gold) { Text(net.magnum.core.Ascent.BEFORE, color = Ink, fontSize = 15.sp, lineHeight = 22.sp) } }
+                net.magnum.core.Ascent.GATES.forEach { g -> item { Section("Gate ${g.n}", Gold) { Text("Given up: ${g.givenUp}.", color = Ink, fontSize = 16.sp, lineHeight = 23.sp)
+                    Text(net.magnum.core.Ascent.SOURCE, color = Dim, fontSize = 12.sp)
+                    Text("${g.planet}: ${g.planetBy}.", Modifier.padding(top = 6.dp), color = if (g.n == 7) Gold else Soft, fontSize = 13.sp, lineHeight = 19.sp)
+                    d.godsOf(g.planet).take(3).forEach { god -> Text("• ${god.name}", Modifier.clickable(onClickLabel = "Open this god") { d.being(god.name, god.book)?.let { being = it.id } }.padding(vertical = 3.dp), color = Ink, fontSize = 14.sp) } } } }
+                item { Section("Beyond the seven", Gold) { net.magnum.core.Ascent.AFTER.forEach { Text(it, Modifier.padding(bottom = 4.dp), color = Ink, fontSize = 15.sp, lineHeight = 22.sp) }; Text(net.magnum.core.Ascent.CAUTION, color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
+                item { Section("Other ancient lists, which do not agree", Gold) { net.magnum.core.Ascent.OTHER.forEach { (src, rows) -> Text(src, Modifier.padding(top = 6.dp), color = Gold, fontSize = 13.sp); Text(rows.joinToString("; ") { it.first + ": " + it.second }, color = Ink, fontSize = 14.sp, lineHeight = 20.sp) }
+                    Text("As reported by " + net.magnum.core.Ascent.LEWIS + ". Each list is its own; none is laid over another.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp) } } }
             else -> { item { Text("The planets your chart puts first, by rules of the whole-sign Hellenistic method you use, in this order: the light of the sect, the lord of the Ascendant, planets in the four angular places, the lord of this year. The order is this app's, not a book's. Under each planet are the gods each tradition names for it and their stories.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
                 if (leads == null) item { Text(if (Natal.isSet) "Working out your chart…" else "No birth profile is set yet: enter it in Settings, Your birth data.", Modifier.padding(16.dp), color = Soft, fontSize = 14.sp) }
                 else { leads!!.forEach { l -> item { Section(l.planet, Gold) { l.reasons.forEach { Text("• ${it.rule} (${it.page})", color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
@@ -90,6 +99,7 @@ private fun StoryPage(d: Myths.Data, s: Myths.Story, openBeing: (String) -> Unit
         item { TopBar(s.title, d.source(s), Gold, back) }
         item { val clip = androidx.compose.ui.platform.LocalClipboardManager.current; var copied by remember(s.id) { mutableStateOf(false) }
             Section("The story", Gold) { Text(s.telling, color = Ink, fontSize = 16.sp, lineHeight = 24.sp); Text("Restated from the book in the app's words; the pages are given above.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp)
+                if (s.book in MODERN_RETELLING) Text("Modern author: this book's stories are its author's own retellings, and its offerings and visions are the author's suggestions, not old lore.", Modifier.padding(top = 4.dp), color = Gold, fontSize = 12.sp, lineHeight = 17.sp)
                 OutlinedButton({ clip.setText(androidx.compose.ui.text.AnnotatedString(net.magnum.core.PicturePrompt.story(s.title, s.telling))); copied = true }, Modifier.padding(top = 8.dp)) { Text(if (copied) "Prompt copied" else "Copy a picture prompt for this story") } } }
         if (s.variants.isNotEmpty()) item { Section("Told otherwise", Gold) { s.variants.forEach { Text("• $it", color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
         if (s.figures.isNotEmpty()) item { Section("Who is in it", Gold) { s.figures.forEach { f -> val b = d.being(f, s.book)
@@ -126,6 +136,8 @@ private fun ChartReading(d: Myths.Data, leads: List<Myths.Lead>) {
         Text(if (has) "Claude can write what is on this screen as one reading. It is sent the rules and story titles shown here, not your birth data." else "Add your Claude key in Settings to have this written as one reading.", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
         if (has) OutlinedButton({ busy = true; scope.launch { answer = runCatching { Assistant.ask(ctx, Assistant.Engine.CLAUDE, chartPrompt(d, leads), longest = 1400, system = CHART_SYSTEM) }.getOrElse { "Could not get an answer: " + (it.message ?: it.javaClass.simpleName) }; busy = false } }, Modifier.padding(top = 6.dp), enabled = !busy) { Text(if (busy) "Writing…" else if (answer.isBlank()) "Write the reading" else "Write it again") }
         if (answer.isNotBlank()) Text(answer, Modifier.padding(top = 8.dp), color = Ink, fontSize = 15.sp, lineHeight = 23.sp)
+        if (has) { val sp = remember(answer) { Assistant.spent(ctx) }; val u = remember(answer) { Assistant.usage(ctx) }
+            Text("Claude this month through the app: about $" + "%.2f".format(sp.first) + " by list prices, ${u.third} calls. Your Console's Cost page is the true figure.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp) }
     }
 }
 internal const val CHART_SYSTEM = "You write for one practitioner's private study app. Use ONLY the planets, rules, gods and story titles given. Do not add placements, aspects, stories or meanings that are not given. " +
@@ -134,3 +146,6 @@ internal const val CHART_SYSTEM = "You write for one practitioner's private stud
 internal fun chartPrompt(d: Myths.Data, leads: List<Myths.Lead>): String = leads.joinToString("\n\n") { l ->
     "PLANET: ${l.planet}\nRULES: " + l.reasons.joinToString("; ") { it.rule + " (" + it.page + ")" } + "\n" + d.godsOf(l.planet).joinToString("\n") { g ->
         "GOD: ${g.name} (${d.books.firstOrNull { it.id == g.book }?.title ?: g.book}). Why linked: ${g.why}. Domain: ${d.being(g.name, g.book)?.domain.orEmpty()}. Stories: " + d.storiesOf(g.name, g.book).take(6).joinToString("; ") { it.title } } }
+
+/** Books whose stories are the author's own retellings and whose offerings and visions are the author's suggestions (owner, 24 Dec 2026: label them). */
+internal val MODERN_RETELLING = setOf("M24MYT-033", "M24MYT-131", "ARCHIVE-BOOK-M24MYT-033", "ARCHIVE-BOOK-M24MYT-131")

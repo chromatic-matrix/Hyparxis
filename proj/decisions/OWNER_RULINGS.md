@@ -307,3 +307,10 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Claude in the app: he chose, "for now", 2 (chart reader), 6 (Claude doing things with the app's own tools), 4 (prompt engineer in the app). A running cost meter was promised with them.
 - Workshop by intent (option 5): "Yes", at Maximal density with the painted tiles and pictures as before.
 - He asked that the statement sigil be checked against his own statement.
+
+## 24 Dec 2026, answers to the four questions of 1.36
+
+- Saturn on the seventh gate of the Hermetic ascent: "Yes", marked as the app's own inference (neither book states it).
+- Strength points: "All three" (Papus, Lilly, Wilson) side by side.
+- Via Combusta: "Yes", a setting he chooses among the limits the books print.
+- Offerings and visions that are a modern author's own are labelled "modern author": "I guess."

@@ -4,6 +4,8 @@ the app ... Storytelling is very important"). Reads the "myths" and "beings" lis
 A telling is the reader's restatement with the book's pages; nothing is added and nothing is taken out (owner, 24 Dec 2026: "you need the light and dark to see the whole picture ... yes keep the stories").
 Usage: gen_myths.py <records dir> <out myths.json>"""
 import json, sys, os, re, glob
+# A telling whose source is not what it seems: said on the story itself, so it is never taken for old lore.
+PROVENANCE = {('M24AST-233', 'Creation: Eurynome, Rhea and Zeus'): " Not an ancient text: the book's own note 75 (pdf 348) says this telling comes from Robert Graves' novel The Golden Fleece."}
 rec, out = sys.argv[1:3]
 NOT = re.compile(r'suicid|self-harm|kills? (him|her|them)sel|hang(s|ed)? (him|her)self|took (his|her) own life', re.I)
 def s(x): return '' if x is None else (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False)).strip()
@@ -21,6 +23,7 @@ for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
         tell = clean(m.get('telling'))
         if len(tell) < 40: continue
         pr = [[s(x.get('thing')), s(x.get('page'))] if isinstance(x, dict) else [s(x), ''] for x in (m.get('places_and_rites') or [])]
+        tell = tell + PROVENANCE.get((b, s(m['title'])), '')
         stories.append({'id': f'{b}#m{i}', 'b': b, 't': s(m['title']), 'k': s(m.get('kind')) or 'other', 'pg': s(m.get('pages') or m.get('page')), 'f': lst(m.get('figures')), 'tell': tell,
                         'mo': lst(m.get('motifs')), 'pr': [x for x in pr if x[0]], 'var': [clean(v) for v in lst(m.get('variants')) if clean(v)]})
     titles = {x['t'] for x in stories[n0:]}

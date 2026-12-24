@@ -4,7 +4,7 @@ plugins { id("com.android.application"); id("org.jetbrains.kotlin.android"); id(
 // A separate application id, so it installs beside the three original apps (beta beside stable).
 android {
     namespace = "net.magnum.suite"; compileSdk = 35; buildToolsVersion = "34.0.0"
-    defaultConfig { applicationId = "net.magnum.suite"; minSdk = 26; targetSdk = 34; versionCode = 137; versionName = "1.36.0-beta" }
+    defaultConfig { applicationId = "net.magnum.suite"; minSdk = 26; targetSdk = 34; versionCode = 138; versionName = "1.37.0-beta" }
     signingConfigs { create("suite") {
         val p = Properties().apply { rootProject.file("signing/signing.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
         if (p.isNotEmpty()) { storeFile = rootProject.file("signing/magus-suite.keystore"); storePassword = p.getProperty("storePassword"); keyAlias = p.getProperty("keyAlias"); keyPassword = p.getProperty("keyPassword") }

@@ -131,6 +131,29 @@ object Assistant {
                 runCatching { JSONObject(r).getJSONArray("candidates").getJSONObject(0).getJSONObject("content").getJSONArray("parts").getJSONObject(0).getString("text") }.getOrDefault(r) }
         }
     }
+    /**
+     * Claude doing a task with the app's own tools (owner, 24 Dec 2026: Claude option 6). Claude is told which tools exist; when it asks for one the app runs it
+     * on the phone and sends back the result; at most [turns] rounds. [step] is told each tool as it runs, so the screen can show what was done.
+     */
+    suspend fun act(ctx: Context, request: String, system: String, tools: JSONArray, turns: Int = 6, longest: Int = 1800, step: (String) -> Unit = {}, run: suspend (String, JSONObject) -> String): String = withContext(Dispatchers.IO) {
+        val msgs = JSONArray().put(JSONObject().put("role", "user").put("content", request)); val said = StringBuilder()
+        repeat(turns) {
+            val raw = post("https://api.anthropic.com/v1/messages", mapOf("x-api-key" to key(ctx, Engine.CLAUDE), "anthropic-version" to "2023-06-01"),
+                JSONObject().put("model", model(ctx, Engine.CLAUDE)).put("max_tokens", longest).put("system", system).put("tools", tools).put("messages", msgs))
+            val r = runCatching { JSONObject(raw) }.getOrElse { return@withContext raw }; runCatching { count(ctx, r, model(ctx, Engine.CLAUDE)) }
+            val content = r.optJSONArray("content") ?: return@withContext (r.optJSONObject("error")?.optString("message") ?: raw)
+            val results = JSONArray()
+            for (i in 0 until content.length()) { val b = content.getJSONObject(i)
+                when (b.optString("type")) { "text" -> said.append(b.optString("text")).append("\n")
+                    "tool_use" -> { val name = b.optString("name"); val input = b.optJSONObject("input") ?: JSONObject(); step("$name $input")
+                        val out = runCatching { run(name, input) }.getOrElse { "The tool failed: " + (it.message ?: it.javaClass.simpleName) }
+                        results.put(JSONObject().put("type", "tool_result").put("tool_use_id", b.optString("id")).put("content", out.take(12000))) } } }
+            if (r.optString("stop_reason") != "tool_use" || results.length() == 0) return@withContext said.toString().trim()
+            said.setLength(0); msgs.put(JSONObject().put("role", "assistant").put("content", content)); msgs.put(JSONObject().put("role", "user").put("content", results))
+        }
+        said.toString().trim().ifBlank { "Stopped after $turns rounds of tools without a final answer." }
+    }
+
     private fun post(url: String, headers: Map<String, String>, body: JSONObject): String {
         val c = (URL(url).openConnection() as HttpURLConnection).apply { requestMethod = "POST"; doOutput = true; connectTimeout = 20_000; readTimeout = 300_000
             setRequestProperty("content-type", "application/json"); headers.forEach { (k, v) -> setRequestProperty(k, v) } }

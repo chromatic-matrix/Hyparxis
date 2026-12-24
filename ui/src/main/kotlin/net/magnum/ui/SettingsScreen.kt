@@ -207,6 +207,10 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
             run { val decoNow = decorOn(); val level = ornamentDensity()
                 Text("Ornament density", Modifier.padding(top = 4.dp), fontSize = 13.sp)
                 Row(verticalAlignment = Alignment.CenterVertically) { Switch(HeaderScroll.on.value, { HeaderScroll.set(ctx, it) }); Text("  The title bar slides away when a page is scrolled", color = Ink, fontSize = 14.sp) }
+                run { var via by remember { mutableStateOf(net.magnum.core.Elections.via) }
+                    Text("Via Combusta: which bounds the elections use", Modifier.padding(top = 8.dp), color = Ink, fontSize = 14.sp)
+                    net.magnum.core.Elections.VIA.forEachIndexed { i, v -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(via == i, { via = i; net.magnum.core.Elections.via = i
+                        ctx.getSharedPreferences("magnum_settings", android.content.Context.MODE_PRIVATE).edit().putInt("via_combusta", i).apply() }); Text("${v.label} (${v.source})", color = Ink, fontSize = 13.sp) } } }
                 Row(verticalAlignment = Alignment.CenterVertically) { Switch(ReadingMode.on.value, { ReadingMode.set(ctx, it) }); Text("  Reading mode: a plain page with larger type (also the Aa in any title bar)", color = Ink, fontSize = 14.sp) }
                 Row(verticalAlignment = Alignment.CenterVertically) { Switch(HeaderScene.tall.value, { HeaderScene.set(ctx, it) }); Text("  Show the picture at the top of a page tall", color = Ink, fontSize = 14.sp) }
                 androidx.compose.foundation.layout.FlowRow { OrnamentDensity.values().forEach { lv ->

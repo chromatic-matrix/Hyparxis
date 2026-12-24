@@ -83,7 +83,7 @@ object Decor {
         val full = OrnamentDensity.values().last()
         if (!p.getBoolean("decor_full_default_1_35", false)) p.edit().putInt(DENSITY_KEY, full.ordinal).putBoolean("decor_full_default_1_35", true).apply()
         level.value = OrnamentDensity.values().getOrElse(p.getInt(DENSITY_KEY, full.ordinal)) { full }
-        ReadingMode.on.value = p.getBoolean("reading_mode", false); HeaderScroll.on.value = p.getBoolean("header_scrolls_away", true) } }
+        ReadingMode.on.value = p.getBoolean("reading_mode", false); HeaderScroll.on.value = p.getBoolean("header_scrolls_away", true); net.magnum.core.Elections.via = p.getInt("via_combusta", 0).coerceIn(0, net.magnum.core.Elections.VIA.size - 1) } }
     val on: Boolean get() = flag.value
     /** The chosen density (read in composition, so screens redraw when it changes). */
     val density: OrnamentDensity get() = level.value

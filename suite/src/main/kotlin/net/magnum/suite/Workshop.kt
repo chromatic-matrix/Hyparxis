@@ -100,6 +100,8 @@ val WORKSHOP_TOOLS = listOf(
     Tool("oracle", "Oracle", "Eight decks from the tables of your books, the Deck of All Keys first; draw, see the cards of the sky and of your birth", 9, "✧"),
     Tool("shadow", "Shadow work", "Journal, a thirty-day course, spreads and exercises from your shadow-work books, with the books' own safeguards first", 7, "◐"),
     Tool("makes", "The Making Bench", "Everything your books tell you to make: materials, figure, lettering, steps, the book's own drawing, and a picture prompt for each", 7, "⚒"),
+    Tool("strength", "Planet strength, three books", "Each planet of your chart and of this hour scored by Lilly, Wilson and Papus side by side, every point with its row", 7, "♃"),
+    Tool("claudedoes", "Ask Claude to do it", "Say what you want in plain words; Claude uses the app's own tools (elections, the rite designer, planet strength, your stories) and shows each step it took", 7, "✦"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
@@ -165,8 +167,8 @@ val PRACTICE_TOOLS = listOf(
 val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
 /* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
-    "Make" to listOf("forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
-    "Time" to listOf("findhour", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Make" to listOf("claudedoes", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
+    "Time" to listOf("findhour", "strength", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
     "Study" to listOf("myths", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
     "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
@@ -209,6 +211,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "treasury" -> TreasuryScreen(back)
             "daytables" -> DayTablesScreen(back)
             "myths" -> MythsScreen(back)
+            "strength" -> StrengthScreen(back)
+            "claudedoes" -> ClaudeDoesScreen(back)
             "powers" -> PowersScreen(back)
             "makes" -> MakesScreen(back)
             "shadow" -> ShadowWorkScreen(back)
