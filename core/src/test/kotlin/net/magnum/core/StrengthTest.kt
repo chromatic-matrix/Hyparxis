@@ -18,7 +18,7 @@ class StrengthTest {
     @Test fun theThreeBooksDifferWhereTheirTablesDiffer() {
         val sky = mapOf("Sun" to Strength.Body(100.0, 0.98), "Saturn" to Strength.Body(250.0, -0.02), "Jupiter" to Strength.Body(10.0, 0.08), "Venus" to Strength.Body(130.0, 1.2), "Mars" to Strength.Body(200.0, 0.5), "Mercury" to Strength.Body(95.0, 1.0), "Moon" to Strength.Body(40.0, 13.5))
         fun pts(b: Strength.Book, p: String, what: String) = Strength.score(b, p, sky, 0.0, true).lines.firstOrNull { it.what.startsWith(what) }?.points
-        assertEquals(3, pts(Strength.Book.LILLY, "Venus", "in place 5")); assertEquals(2, pts(Strength.Book.WILSON, "Venus", "in place 5")); assertEquals(3, pts(Strength.Book.PAPUS, "Venus", "in place 5"))
+        assertEquals(3, pts(Strength.Book.LILLY, "Venus", "in place 5")); assertEquals(3, pts(Strength.Book.WILSON, "Venus", "in place 5")); assertEquals(5, pts(Strength.Book.WILSON, "Mars", "free from combustion")); assertEquals(3, pts(Strength.Book.PAPUS, "Venus", "in place 5"))
         assertEquals(-5, pts(Strength.Book.LILLY, "Saturn", "retrograde")); assertNull(pts(Strength.Book.PAPUS, "Saturn", "retrograde"))
         assertEquals(-5, pts(Strength.Book.LILLY, "Mercury", "combust")); assertEquals(5, pts(Strength.Book.LILLY, "Mars", "free from combustion"))
         assertNull(pts(Strength.Book.PAPUS, "Mercury", "free of the Combust Way")); assertEquals(5, pts(Strength.Book.PAPUS, "Mars", "free of the Combust Way"))

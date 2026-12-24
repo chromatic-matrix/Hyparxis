@@ -343,3 +343,9 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Grimm's death omens and lot divinations: "Yes lore only". They are folk customs Grimm collected, shown as what people believed, never turned into a reading about a person.
 - The other Flow pictures (verbatim): "The other 1700 flow images, you will have to examine every one, and also we have added a lot of images to the app, please scan for duplication, also there are some things i didnt want added to the app, I will have to look through the app and remove them myself however I want you to always keep a critical eye and forensic level examination of images, make sure whether it is something worth adding to the app or not".
   Standing rule from this: every picture is looked at before it enters the app; a picture with false lettering, deformed anatomy, a broken subject, or no use in the app is left out and listed with its reason; duplicates are found by look, not by file.
+
+## 24 Dec 2026, after 1.41
+
+- The five ideas (cut-out seals, weave of the day, fourth strength table, horary desk, Shem angel cards as a deck): "ALL OF THEM".
+- Louis's example charts: "I dont want his example charts just study them and extract anything of valuable knowledge". They are not used as tests or shown; his rules are.
+- Avelar's strength score: by whole sign and by quadrant houses: "Both".

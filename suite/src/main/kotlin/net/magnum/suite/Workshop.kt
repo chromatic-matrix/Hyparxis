@@ -104,6 +104,9 @@ val WORKSHOP_TOOLS = listOf(
     Tool("claudedoes", "Ask Claude to do it", "Say what you want in plain words; Claude uses the app's own tools (elections, the rite designer, planet strength, your stories, your oracle deck, the day's star parans) and shows each step it took", 7, "✦"),
     Tool("stars", "Stars", "Brady's sixty-four stars: her meaning, the older writers beside her, the book's figures as printed, and each star's place from a modern star list", 7, "✶"),
     Tool("folk", "Old lore", "Grimm's gathering of what was believed and done: 1,688 superstitions, charms with their old words, customs, herb and stone lore, and the lore of today's season. Lore only", 7, "❦"),
+    Tool("weave", "The weave of the day", "Five threads on one page: the day's planet and its gods, the stars on the angles, the season's lore, a card of your own deck and a story, with the words they share", 7, "❋"),
+    Tool("horary", "Horary desk", "Ask one question; the chart of that moment is cast and the books' rules for weighing it are laid out, each with its page. It weighs, it does not decide", 7, "?"),
+    Tool("seals", "Your seal", "Medallions, scarabs and rings you painted, cut out to sit on any page; choose one to wear beside every title", 7, "◉"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
@@ -169,11 +172,11 @@ val PRACTICE_TOOLS = listOf(
 val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
 /* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
-    "Make" to listOf("claudedoes", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
-    "Time" to listOf("findhour", "strength", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Make" to listOf("claudedoes", "seals", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
+    "Time" to listOf("weave", "findhour", "strength", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
     "Study" to listOf("myths", "stars", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
-    "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
+    "Divine" to listOf("oracle", "horary", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
@@ -216,6 +219,9 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "strength" -> StrengthScreen(back)
             "stars" -> StarsScreen(back)
             "folk" -> FolkScreen(back)
+            "weave" -> WeaveScreen(back)
+            "horary" -> HoraryScreen(back)
+            "seals" -> SealScreen(back)
             "claudedoes" -> ClaudeDoesScreen(back)
             "powers" -> PowersScreen(back)
             "makes" -> MakesScreen(back)

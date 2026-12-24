@@ -182,6 +182,9 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
         val scene = SceneHeader()
         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = if (scene) 4.dp else 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") }
+            run { val sealCtx = androidx.compose.ui.platform.LocalContext.current; val sid = Seal.chosen.value   /* the owner's chosen seal, worn in the title bar */
+                if (sid.isNotBlank() && !ReadingMode.on.value) { val sb = androidx.compose.runtime.remember(sid, Packs.generation.intValue) { Seal.bitmap(sealCtx, sid, true) }
+                    if (sb != null) androidx.compose.foundation.Image(sb.asImageBitmap(), "Your seal", Modifier.padding(end = 10.dp).size(38.dp)) } }
             Column(Modifier.weight(1f)) {
                 // the title in the painted illuminated capitals when it is all letters (the plain title stays, hidden, for search, tests and TalkBack)
                 val painted = illuminatedTitleOn(title)
