@@ -1,3 +1,15 @@
+# NEXT SESSION (written at 1.30, 24 Dec 2026)
+
+## State
+- Shipped 1.30.0-beta (versionCode 131). Rulings: proj/decisions/OWNER_RULINGS.md, newest first (picture chooser; nothing lost in slimming).
+- Drive checked up to about 00:10 UTC 24 Dec 2026: nothing new since the 37 pictures placed in 1.29. Oracle deck from Flow still to come (tools/oracle_pack.py).
+- 1.30 new: Workshop tool "Who answers this need" (tools/gen_powers.py -> powers.json; core/Powers.kt; suite/PowersScreen.kt): 1,290 rites of 16 books ranked by need; "Angel of a degree" (The 360 Angels of Power, THE-0021, all 360 with sigil pages in the private figures pack); "Three of nine" (Secret Angel Magick, rule checked against all 84 printed triads). Square maker: Arabic abjad input; verse square by the key (Red Magick pp. 96, 100-101; 14,294 comes out cell for cell as printed p. 100; a remainder is reported, not placed, since the book does not place it).
+- Record repair: REF-0017 (Encyclopedia of Spirits) had four entries joined to the one before (Thoth to Thor, Hypnos to Hyotoko, Nkisi to Njuzu, Hvashang to Hutash). Repaired from the pages by tools/repairs/fix_ref0017_merged.py. If REF-0017 is ever re-read by script, run the repair again and look for other joins (a cell with " | " in the origin column is the sign).
+- Prompt batch 11 written and sent: Gods of the North (code V, 20 pieces; seven carry one rune as the inscription: V02 Thurisaz, V06 Teiwaz, V08 Sowilo, V11 Hagalaz, V12 Laguz, V15 Nauthiz, V17 Laguz). Intake group 'V' added. Check each rune against core/Runes.kt before admitting.
+- Mined this round: THE-0021 (774 pp), spot-checked 17 of 360 against the pages: all right. Left about 762 titles, about 71,900 pages. Next: The Key of Abramelin (HGA-0006, 501 pp), then 360 Heads of the Earth Zone vols 1-4.
+- Open for him: (1) THE-0021 gives no dates, zodiac or degree convention; an "angels of my chart" list needs his choice of zodiac (his astrology settings) and whether degree 1 is 0°00'-0°59'. (2) Two sigils in THE-0021 print another angel's Hebrew name (Aries 27, Gemini 19): shown with a caution. (3) Still needs his Android OAuth client for the Drive link.
+- Not built yet from the last two rounds: five-step call player (THE-0024), mansion pathworking player with today's mansion (THE-0009), Almadel calendar (SOL-0073), 17-breath pacer (KAB-0006), talisman-script encoder (SOL-0053 p. 98, needs the two alphabets traced), goal chain (THE-0021 pp. 30-31), LaVey pronunciations as comparison (ENO-0013).
+
 # NEXT SESSION (written at 1.29, 23 Dec 2026 night)
 
 ## State

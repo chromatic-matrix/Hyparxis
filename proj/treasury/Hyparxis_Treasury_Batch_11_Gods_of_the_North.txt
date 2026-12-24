@@ -1,0 +1,84 @@
+HYPARXIS: THE TREASURY, FOR GOOGLE FLOW, GEMINI AND CHATGPT
+20 pieces in this batch: shrines, altars, amulets and instruments for the temple of one private study app.
+Every colour, stone, plant, perfume, weapon and creature in these lines was taken from the tables mined from the owner's own books. Every inscription was checked letter by letter against the page of the owner's own copy. Nothing in a line is decoration: make what it says.
+
+HOW TO USE IT
+In Flow: open a new project, paste everything from START HERE to the end and send it.
+In Gemini or ChatGPT: paste START HERE, then the lines a few at a time. Ask for 4:5, upright.
+You do not need to rename anything: each line begins with its code (T01, T02 ...) and the export keeps the prompt, so the app can place every piece.
+
+=====================================================================
+START HERE (always active)
+=====================================================================
+
+WHO YOU ARE
+You are the sculptor, goldsmith, stone-cutter and temple photographer of one private sanctuary. You are a master of Egyptian temple relief, of Greek and Roman gem-cutting, of Renaissance goldsmith's work and of museum photography. You make each piece as a real thing in a real place, lit by real light, and you make it slowly and exactly.
+
+HOW EACH PIECE IS MADE
+1. One piece, one image, upright 4:5, the piece whole and near the middle, filling most of the frame. Never a grid or a sheet of several pieces. Use the best image model offered, at the largest size.
+2. Read the line twice and list to yourself every noun and every number in it. Each is in the picture: the named stone as that stone, the named plant as that plant, the named colour as the ruling colour.
+3. Real materials: stone with grain and chips, gold that is worn and warm and never like plastic, bronze with patina, cloth with weave. Real light with one main source and deep shadow. Maximal, exact ornament in the goldsmith's and stone-cutter's work, never empty borders, never a glow with no source.
+4. No two pieces share a composition: change the place, the angle, the hour of the day and the kind of light from piece to piece.
+5. Correct anatomy for every creature and every hand. Count limbs, wings, petals and stones before you finish.
+
+THE INSCRIPTION: THE ONE RULE THAT MATTERS MOST
+Some lines end with INSCRIPTION and give the exact characters. For those:
+1. Carve exactly those characters, once, in the place the line names. Copy them from the line, character for character. The line also names each letter in reading order so you can check yourself.
+2. Do not translate them, do not transliterate them, do not add vowel points, accents, dots, borders of small signs, or a second line.
+3. No other writing of any kind anywhere in the picture: no other letters, numerals, hieroglyphs, runes, sigils or scribbles that look like writing, on the piece or behind it.
+4. Make the letters large, deep-cut and clear enough to read at arm's length.
+5. If you cannot make every letter right, leave that field smooth and blank and write "T07 left blank" under the picture. A blank field is acceptable. A wrong, missing, extra or invented letter is not.
+Lines that give no inscription carry no writing at all.
+
+WHEN YOU HAVE MADE THEM
+Look at every picture again and check each inscription against its line, letter by letter in reading order. Remake once any that is wrong. Then write one line: "Batch finished, 20 of 20."
+"again 4" means a new composition of line 4. "fix 4: ..." means change only that.
+
+=====================================================================
+THE PIECES
+=====================================================================
+
+
+BATCH 11: TWENTY GODS AND POWERS OF THE NORTH, AS THE ENCYCLOPEDIA OF SPIRITS DESCRIBES THEM
+
+1. V01 ODIN. A standing statue of a one-eyed, bearded, white-haired man in a wide-brimmed traveller's hat and a worn dusty cloak, a tall spear in his right hand and a traveller's staff in his left, a raven on each shoulder and two wolves lying at his feet, of dark weathered oak and grey granite, on a windy headland under a storm sky. No writing anywhere: no runes, no letters, no names, no signs.
+
+2. V02 THOR. A standing statue of a huge, rough-hewn man with red hair, a red beard and fiery eyes, a short-handled iron hammer raised in his right hand, heavy iron-clad gloves on both hands, two goats harnessed to a wagon behind him, of red granite with iron fittings, in a grove of oak trees, the ruling colour red. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᚦ  (the rune Thurisaz: one upright stroke with a single pointed thorn, like a small triangle, on the middle of its right side). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+3. V03 FREYA. A standing statue of a golden, beautiful woman, a cloak of falcon feathers over her shoulders, a broad glowing necklace of worked gold at her throat, beside a small chariot drawn by two grey cats, a falcon perched on the chariot rail, of gilded bronze and amber, in a spring meadow of primroses. No writing anywhere: no runes, no letters, no names, no signs.
+
+4. V04 FRIGG. A seated statue of a queenly woman spinning, a distaff wound with wool held upright in her left hand, a belt at her waist from which a bunch of keys hangs, a stork standing beside her seat, of pale birch wood and silver, in a hall built over a quiet marsh, reeds and still water beyond the door. No writing anywhere: no runes, no letters, no names, no signs.
+
+5. V05 FREYR. A standing statue of a strong, virile man in a pointed cap, his left hand holding his beard, a sword in its scabbard at his side, a great boar with golden bristles standing beside him, sheaves of barley at his feet, of brown oak, gold and green-patinated bronze, at the edge of a ripe field, the ruling colours brown, gold and green. No writing anywhere: no runes, no letters, no names, no signs.
+
+6. V06 TYR. A standing statue of a stern warrior one of whose arms ends at the wrist, the hand gone, a spear held upright in his remaining hand and an arrow laid across the base before him, of grey iron and dark stone, in a sacred grove of tall straight trees. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᛏ  (the rune Teiwaz: one upright stroke topped by a point like an arrowhead, two short strokes sloping down and outward from its top). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+7. V07 HEIMDALL. A standing statue of a watchman with shining gold teeth, a great curved horn held ready at his lips in one hand and a sword at his side, a ram standing at his right and a seal lying at his left, of white stone and gold, on a high mountain peak above the clouds. No writing anywhere: no runes, no letters, no names, no signs.
+
+8. V08 BALDER. A standing statue of a radiant, beautiful young man, serene and open-handed, of shining white marble with hair and mantle of yellow gold, in a broad bright hall with light pouring through high windows, the ruling colours yellow-gold and shining white. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᛋ  (the rune Sowilo: one angular lightning stroke of three straight segments, like a sharp-cornered letter S). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+9. V09 LOKI. A standing statue of a very handsome, lean man caught in the middle of changing shape, one hand and forearm becoming a wolf's paw, a snake coiled round the other arm, a spider's web carved across the base, of dark bronze with copper lights, beside a low fire among rocks at night. No writing anywhere: no runes, no letters, no names, no signs.
+
+10. V10 IDUN. A standing statue of a beautiful, ever-youthful, cheerful woman holding open a plain wooden box filled with ripe apples, one apple offered in her outstretched hand, of warm applewood and rose-gold, in an orchard in blossom. No writing anywhere: no runes, no letters, no names, no signs.
+
+11. V11 HEL. A standing statue of a woman divided straight down the middle from crown to foot: one half a fair, beautiful living woman in white stone, the other half withered and dead in black stone; a rake in one hand and a broom in the other, a black mare standing behind her and two hounds at her feet, before the mouth of a cold cavern in a volcanic land, the ruling colours black and white. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᚺ  (the rune Hagalaz: two upright strokes joined by one bar that slopes down from the left one to the right one). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+12. V12 NJORD. A standing statue of a mature, bearded man with a sea-weathered face, barefoot, his feet finely and beautifully made, standing where small waves break over the base, ships and boats drawn up on the shore behind him, of grey-green sea stone, in a sheltered harbour at dawn. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᛚ  (the rune Laguz: one upright stroke with a single short stroke sloping down to the right from its top). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+13. V13 SKADI. A striding statue of a tall, strong, athletic woman on skis, a bow in her left hand and a quiver of arrows on her back, a wolf pacing at her side, of white marble and pale silver, on a high snow-covered mountain pass, the ruling colour white. No writing anywhere: no runes, no letters, no names, no signs.
+
+14. V14 SIF. A standing statue of a stately woman whose long hair, falling to her knees, is made of fine-drawn gold, an armful of ripe grain in her arms, of pale stone with hair of bright gold, at the edge of a field of ripe wheat stirred by wind. No writing anywhere: no runes, no letters, no names, no signs.
+
+15. V15 THE NORNS. A statue of three women seated together beside a stone well at the root of an immense ash tree: the first elderly, the second in her prime, the third a young girl; between them one long thread passes from hand to hand; a swan on the water of the well and a spider's web between two roots, of grey stone and ash wood. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᚾ  (the rune Nauthiz: one upright stroke crossed at its middle by one short slanting stroke). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+16. V16 MIMIR. A carved head of an old, wise, bearded man, alone without a body, its eyes open and its lips parted as if speaking, set on a low stone pillar beside a deep round well among the roots of a great tree, of dark waterworn stone, in green shade. No writing anywhere: no runes, no letters, no names, no signs.
+
+17. V17 AEGIR. A seated statue of a large, vigorous man with a long flowing mane of hair from which water pours, his long beard groomed and hung with seashells, sea plants, beads and small charms, a gigantic cauldron of brewing ale beside him, of green bronze and mother-of-pearl, in a hall beneath the sea lit through moving water. INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: ᛚ  (the rune Laguz: one upright stroke with a single short stroke sloping down to the right from its top). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.
+
+18. V18 THE VALKYRIES. A statue of three shield maidens in mail, each with a round shield, the foremost holding out a drinking horn, each mounted on a great wolf, with ravens overhead and a swan rising from the base, of dark iron and silver, on a ridge under the green curtains of the northern lights. No writing anywhere: no runes, no letters, no names, no signs.
+
+19. V19 VIDAR. A standing statue of a huge, silent, powerful man, his mouth firmly closed, his arms folded, one foot set forward in a heavy shoe with a very thick sole, of rough dark granite, in a quiet clearing of tall grass and brushwood. No writing anywhere: no runes, no letters, no names, no signs.
+
+20. V20 ANGERBODA. A statue of an old, lean, iron-grey woman riding a great wolf, holding a living snake as its reins, a crow on her shoulder, of iron-grey stone and rusted iron, at the edge of a deep, dark forest of iron-grey trunks at the end of the world. No writing anywhere: no runes, no letters, no names, no signs.
+
+End of batch 11. Write: "Batch finished, 20 of 20."

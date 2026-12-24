@@ -37,6 +37,15 @@ object Wafq {
     /** Shams al-Maʿārif's four-square of constant [n4]. */
     fun shams(patterns: Map<String, Pattern>, n4: Int): Square? = if (n4 < 34) null else forSum(patterns, n4, 4, "Earth")?.let { Square(it.grid, it.sum, "(N - 30) / 4 = ${(n4 - 30) / 4}, remainder ${(n4 - 30) % 4}" + if ((n4 - 30) % 4 != 0) ", added to the last four cells." else ".") }
 
+    /**
+     * Red Magick, pp. 96, 100-101: the verse square. key = (T - 30) / 4 whole, and each of the sixteen places of the model square (four quarters, each cut
+     * into a top, left, right and bottom triangle: 7 4 13 10 / 1 8 9 16 / 3 6 11 14 / 5 2 15 12) holds key + place - 1. Each quarter then totals T when nothing is left over.
+     * The book names a remainder (its case: 16,787, key 4,189, remainder 1, p. 96) and does not say where it goes: it is reported, not placed.
+     */
+    class KeySquare(val total: Int, val key: Int, val remainder: Int, /** top-left, top-right, bottom-left, bottom-right; each top, left, right, bottom */ val quarters: List<List<Int>>) { val quarterSum get() = quarters[0].sum() }
+    val KEY_MODEL = listOf(listOf(7, 4, 13, 10), listOf(1, 8, 9, 16), listOf(3, 6, 11, 14), listOf(5, 2, 15, 12))
+    fun keySquare(total: Int): KeySquare? = if (total < 34) null else ((total - 30) / 4).let { k -> KeySquare(total, k, (total - 30) % 4, KEY_MODEL.map { q -> q.map { k + it - 1 } }) }
+
     private val UNITS = "אבגדהוזחט"; private val TENS = "יכלמנסעפצ"; private val HUND = "קרשת"
     private val LAT = mapOf('א' to "A", 'ב' to "B", 'ג' to "G", 'ד' to "D", 'ה' to "H", 'ו' to "V", 'ז' to "Z", 'ח' to "Ch", 'ט' to "T", 'י' to "Y", 'כ' to "K", 'ל' to "L", 'מ' to "M", 'נ' to "N", 'ס' to "S", 'ע' to "O", 'פ' to "P", 'צ' to "Tz", 'ק' to "Q", 'ר' to "R", 'ש' to "Sh", 'ת' to "Th")
     /** A number below 1000 in Hebrew letters, hundreds first (Tav repeated for each 400). */

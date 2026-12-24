@@ -264,3 +264,47 @@ for x, (g, l, f, p) in zip(m, G10):
     x['source'] = "The fumigation is the one the god's Orphic hymn names. The form shown is the god's usual form in Greek art, which is general reference and not from the book. The statue carries no writing."
 json.dump(m, open(f'{out}/treasury_batch_10.json', 'w'), ensure_ascii=False, indent=1)
 print('batch 10 written')
+
+# Batch 11: twenty gods and powers of the North as shrine statues. Every form, attribute, animal, mount and colour is the one the owner's copy of Illes,
+# Encyclopedia of Spirits, gives under the entry's own labels (Manifestation, Attributes, Animals, Birds, Mount, Colors, Realm), re-read from the pages on
+# 24 Dec 2026 and restated; the page is in the manifest. Where the book names exactly one rune for the god, that one rune is the inscription (its sign is the
+# Elder Futhark sign of the app's rune table, core/Runes.kt); where it names several or none, the piece carries no writing.
+RUNE = {'Thurisaz': ('ᚦ', 'one upright stroke with a single pointed thorn, like a small triangle, on the middle of its right side'), 'Teiwaz': ('ᛏ', 'one upright stroke topped by a point like an arrowhead, two short strokes sloping down and outward from its top'),
+        'Sowilo': ('ᛋ', 'one angular lightning stroke of three straight segments, like a sharp-cornered letter S'), 'Hagalaz': ('ᚺ', 'two upright strokes joined by one bar that slopes down from the left one to the right one'),
+        'Laguz': ('ᛚ', 'one upright stroke with a single short stroke sloping down to the right from its top'), 'Nauthiz': ('ᚾ', 'one upright stroke crossed at its middle by one short slanting stroke')}
+NORSE = [
+ ('Odin', '1458-1461', '', 'A standing statue of a one-eyed, bearded, white-haired man in a wide-brimmed traveller\'s hat and a worn dusty cloak, a tall spear in his right hand and a traveller\'s staff in his left, a raven on each shoulder and two wolves lying at his feet, of dark weathered oak and grey granite, on a windy headland under a storm sky.'),
+ ('Thor', '1829-1831', 'Thurisaz', 'A standing statue of a huge, rough-hewn man with red hair, a red beard and fiery eyes, a short-handled iron hammer raised in his right hand, heavy iron-clad gloves on both hands, two goats harnessed to a wagon behind him, of red granite with iron fittings, in a grove of oak trees, the ruling colour red.'),
+ ('Freya', '755-756', '', 'A standing statue of a golden, beautiful woman, a cloak of falcon feathers over her shoulders, a broad glowing necklace of worked gold at her throat, beside a small chariot drawn by two grey cats, a falcon perched on the chariot rail, of gilded bronze and amber, in a spring meadow of primroses.'),
+ ('Frigg', '758-759', '', 'A seated statue of a queenly woman spinning, a distaff wound with wool held upright in her left hand, a belt at her waist from which a bunch of keys hangs, a stork standing beside her seat, of pale birch wood and silver, in a hall built over a quiet marsh, reeds and still water beyond the door.'),
+ ('Freyr', '757', '', 'A standing statue of a strong, virile man in a pointed cap, his left hand holding his beard, a sword in its scabbard at his side, a great boar with golden bristles standing beside him, sheaves of barley at his feet, of brown oak, gold and green-patinated bronze, at the edge of a ripe field, the ruling colours brown, gold and green.'),
+ ('Tyr', '1850', 'Teiwaz', 'A standing statue of a stern warrior one of whose arms ends at the wrist, the hand gone, a spear held upright in his remaining hand and an arrow laid across the base before him, of grey iron and dark stone, in a sacred grove of tall straight trees.'),
+ ('Heimdall', '855-856', '', 'A standing statue of a watchman with shining gold teeth, a great curved horn held ready at his lips in one hand and a sword at his side, a ram standing at his right and a seal lying at his left, of white stone and gold, on a high mountain peak above the clouds.'),
+ ('Balder', '438-440', 'Sowilo', 'A standing statue of a radiant, beautiful young man, serene and open-handed, of shining white marble with hair and mantle of yellow gold, in a broad bright hall with light pouring through high windows, the ruling colours yellow-gold and shining white.'),
+ ('Loki', '1199-1202', '', 'A standing statue of a very handsome, lean man caught in the middle of changing shape, one hand and forearm becoming a wolf\'s paw, a snake coiled round the other arm, a spider\'s web carved across the base, of dark bronze with copper lights, beside a low fire among rocks at night.'),
+ ('Idun', '922', '', 'A standing statue of a beautiful, ever-youthful, cheerful woman holding open a plain wooden box filled with ripe apples, one apple offered in her outstretched hand, of warm applewood and rose-gold, in an orchard in blossom.'),
+ ('Hel', '861-863', 'Hagalaz', 'A standing statue of a woman divided straight down the middle from crown to foot: one half a fair, beautiful living woman in white stone, the other half withered and dead in black stone; a rake in one hand and a broom in the other, a black mare standing behind her and two hounds at her feet, before the mouth of a cold cavern in a volcanic land, the ruling colours black and white.'),
+ ('Njord', '1429-1430', 'Laguz', 'A standing statue of a mature, bearded man with a sea-weathered face, barefoot, his feet finely and beautifully made, standing where small waves break over the base, ships and boats drawn up on the shore behind him, of grey-green sea stone, in a sheltered harbour at dawn.'),
+ ('Skadi', '1748-1750', '', 'A striding statue of a tall, strong, athletic woman on skis, a bow in her left hand and a quiver of arrows on her back, a wolf pacing at her side, of white marble and pale silver, on a high snow-covered mountain pass, the ruling colour white.'),
+ ('Sif', '1722', '', 'A standing statue of a stately woman whose long hair, falling to her knees, is made of fine-drawn gold, an armful of ripe grain in her arms, of pale stone with hair of bright gold, at the edge of a field of ripe wheat stirred by wind.'),
+ ('The Norns', '1433-1434', 'Nauthiz', 'A statue of three women seated together beside a stone well at the root of an immense ash tree: the first elderly, the second in her prime, the third a young girl; between them one long thread passes from hand to hand; a swan on the water of the well and a spider\'s web between two roots, of grey stone and ash wood.'),
+ ('Mimir', '1341', '', 'A carved head of an old, wise, bearded man, alone without a body, its eyes open and its lips parted as if speaking, set on a low stone pillar beside a deep round well among the roots of a great tree, of dark waterworn stone, in green shade.'),
+ ('Aegir', '186-187', 'Laguz', 'A seated statue of a large, vigorous man with a long flowing mane of hair from which water pours, his long beard groomed and hung with seashells, sea plants, beads and small charms, a gigantic cauldron of brewing ale beside him, of green bronze and mother-of-pearl, in a hall beneath the sea lit through moving water.'),
+ ('The Valkyries', '1867-1869', '', 'A statue of three shield maidens in mail, each with a round shield, the foremost holding out a drinking horn, each mounted on a great wolf, with ravens overhead and a swan rising from the base, of dark iron and silver, on a ridge under the green curtains of the northern lights.'),
+ ('Vidar', '1883', '', 'A standing statue of a huge, silent, powerful man, his mouth firmly closed, his arms folded, one foot set forward in a heavy shoe with a very thick sole, of rough dark granite, in a quiet clearing of tall grass and brushwood.'),
+ ('Angerboda', '297-299', '', 'A statue of an old, lean, iron-grey woman riding a great wolf, holding a living snake as its reins, a crow on her shoulder, of iron-grey stone and rusted iron, at the edge of a deep, dark forest of iron-grey trunks at the end of the world.')]
+V11, facts11 = [], []
+for god, pg, rune, form in NORSE:
+    if rune:
+        ch, how = RUNE[rune]
+        line = form + f' INSCRIPTION, cut once, large and deep, alone in the middle of the front of the base, exactly this one rune: {ch}  (the rune {rune}: {how}). It is a single sign made only of straight strokes. No other writing anywhere: no other runes, no letters, no rows of signs.'
+    else: line = form + ' No writing anywhere: no runes, no letters, no names, no signs.'
+    V11.append((god, line)); facts11.append((pg, rune))
+assert len(V11) == 20
+write(11, 'V', 'treasury_head.txt', V11, 'Gods_of_the_North', 'TWENTY GODS AND POWERS OF THE NORTH, AS THE ENCYCLOPEDIA OF SPIRITS DESCRIBES THEM', '')
+m = json.load(open(f'{out}/treasury_batch_11.json'))
+for x, (pg, rune) in zip(m, facts11):
+    x['source'] = f'Judika Illes, Encyclopedia of Spirits, pp. {pg} of your file: the form, attributes, animals, mount and colours are the ones the entry gives under its own labels, restated. Read from the pages 24 Dec 2026.' + (f' The rune is the one rune the entry names ({rune}); its sign is the Elder Futhark sign.' if rune else ' The entry names no single rune, so the piece carries no writing.')
+    if rune: x['inscription'] = RUNE[rune][0]; x['script'] = 'Elder Futhark rune'; x['direction'] = 'a single sign'
+json.dump(m, open(f'{out}/treasury_batch_11.json', 'w'), ensure_ascii=False, indent=1)
+print('batch 11 written')
