@@ -481,6 +481,9 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
             Text(if (hebrew.isEmpty()) "Tap the letters in order." else hebrew.joinToString(" ") { l -> "${Kamea.HEBREW.first { it.name == l }.glyph} $l" }, color = Ink, fontSize = 14.sp)
             FlowRow { Kamea.HEBREW.forEach { L -> OutlinedButton({ hebrew = hebrew + L.name }, Modifier.padding(2.dp), contentPadding = PaddingValues(6.dp)) { Text("${L.glyph} ${L.name}", fontSize = 12.sp) } } }
             if (hebrew.isNotEmpty()) Row { TextButton({ hebrew = hebrew.dropLast(1) }) { Text("Undo") }; TextButton({ hebrew = emptyList() }) { Text("Clear") } }
+            val en = remember(letters) { net.magnum.core.RoseCross.latin(letters) }
+            if (en.path.size >= 2) { OutlinedButton({ hebrew = en.path }, Modifier.padding(top = 4.dp)) { Text("Place the kept letters by Echols' rose of English letters") }
+                Text("Ritual, pp. 169-172, prints the rose with English letters on its petals. Your kept letters fall: " + en.placed.joinToString("; ") + "." + (if (en.twoPetals.isNotEmpty()) " Printed on two petals each, the first taken here: " + en.twoPetals.joinToString("; ") + ". Undo and tap the other petal to change one." else "") + (if (en.left.isNotEmpty()) " Not on the rose, left out: " + en.left.joinToString(", ") + "." else ""), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) }
         } }
         item { Text("THE FIGURES, SIDE BY SIDE", Modifier.padding(start = 16.dp, top = 12.dp), color = Gold, fontFamily = TitleFont, fontSize = 12.sp, letterSpacing = 2.sp) }
         item { FlowRow(Modifier.padding(horizontal = 8.dp)) { figures.forEach { (m, _, prims) ->

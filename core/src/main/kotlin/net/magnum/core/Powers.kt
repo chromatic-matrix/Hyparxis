@@ -13,7 +13,8 @@ object Powers {
                    val need: String, val prep: String, val steps: List<String>, val words: List<String>, val spoken: String, val why: String, val cautions: String, val flag: String,
                    val held: String, val substitute: String, val closing: String, /** aim, cautions and page only: the preparation is not written out */ val namedOnly: Boolean, val make: String,
                    /** the page of his own copy that prints this rite's sigil, in the figures pack; empty when a Making Bench row carries it instead */ val pic: String = "", val note: String = "",
-                   /** when the book's sigil was misprinted and has been put right: the page as printed, and what was corrected and why */ val printedPic: String = "", val correction: String = "") {
+                   /** when the book's sigil was misprinted and has been put right: the page as printed, and what was corrected and why */ val printedPic: String = "", val correction: String = "",
+                   /** when the page's name and its figure disagree and it cannot be told which slipped: the page with the bar made to agree with the figure, and the evidence */ val altPic: String = "", val altNote: String = "") {
         val flagged get() = flag.isNotBlank()
         val head get() = who.ifBlank { title }
         internal val aimWords: Set<String> by lazy { wordsOf(powers.joinToString(" ")) }
@@ -95,7 +96,7 @@ object Powers {
                 Row(x.getString("id"), x.getString("b"), x.getString("t"), x.optString("who"), x.optInt("n"), strs(x.optJSONArray("p")), x.optString("cat"), x.optString("pg"), k?.optString("when") ?: x.optString("when"),
                 k?.optString("need") ?: x.optString("need"), k?.optString("prep") ?: x.optString("prep"), k?.let { strs(it.optJSONArray("steps")) } ?: strs(x.optJSONArray("steps")), strs(x.optJSONArray("words")) + (k?.let { strs(it.optJSONArray("words")) } ?: emptyList()),
                 k?.optString("spoken") ?: x.optString("spoken"), x.optString("why"), x.optString("caut"), x.optString("flag"),
-                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note"), x.optString("pic2"), x.optString("fix")) } },
+                x.optString("held"), x.optString("sub"), x.optString("close"), x.optBoolean("named"), x.optString("make"), x.optString("pic"), x.optString("note"), x.optString("pic2"), x.optString("fix"), x.optString("alt"), x.optString("altn")) } },
             t?.let { Triad(it.getString("book"), it.optString("page"), strs(it.getJSONArray("angels")), strs(it.getJSONArray("ids"))) },
             dg?.let { Degrees(it.getString("book"), it.optString("page"), strs(it.getJSONArray("signs")), strs(it.getJSONArray("ids"))) })
     }

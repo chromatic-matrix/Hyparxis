@@ -64,13 +64,14 @@ for b in BOOKS:
                     else: pic = ''
             if a.get('correction') and pic and os.path.exists(f'{pack}/art_hi/make_{b.replace("-", "_")}_p{int(sp)}c.webp'):   # a misprinted sigil put right from the book's own printing (tools/repairs/fix_the0021_sigils.py); the print is kept
                 pic2 = pic; pic = f'art_hi/make_{b.replace("-", "_")}_p{int(sp)}c.webp'
+            alt = f'art_hi/make_{b.replace("-", "_")}_p{int(sp)}alt.webp' if a.get('figure_note') and sp and os.path.exists(f'{pack}/art_hi/make_{b.replace("-", "_")}_p{int(sp)}alt.webp') else ''
             caut = '; '.join(x for x in [s(a.get('cautions')), s(a.get('sigil_warning')), s(a.get('extra_instruction'))] if x)
             img = s(a.get('image_restated'))
             rows.append({'id': f'{b}#a{a["number"]}', 'b': b, 't': f'{a["name"]}, angel of {a["sign"]} {a["degree"]}', 'who': a['name'], 'n': a['number'],
                          'p': [x.strip() for x in re.split(r';\s*(?![^()]*\))', s(a.get('powers'))) if x.strip()], 'cat': 'invoking', 'pg': f'{a["page"]}-{sp}' if sp else s(a.get('page')),
                          'when': '', 'need': '', 'prep': '', 'steps': [], 'm': b,
                          'words': [f'{a["name"]}: {s(a.get("pronunciation"))}' + (f'   {s(a.get("hebrew_on_sigil"))}' if s(a.get('hebrew_check')).startswith(('read', 'corrected')) and s(a.get('hebrew_on_sigil')) else '')],
-                         'spoken': '', 'why': '', 'caut': caut, 'flag': s(a.get('ethics_flag')), 'held': s(a.get('image_note')), 'sub': '', 'close': '', 'named': False, 'make': '', 'pic': pic, 'pic2': pic2, 'fix': s(a.get('correction')),
+                         'spoken': '', 'why': '', 'caut': caut, 'flag': s(a.get('ethics_flag')), 'held': s(a.get('image_note')), 'sub': '', 'close': '', 'named': False, 'make': '', 'pic': pic, 'pic2': pic2, 'fix': s(a.get('correction')), 'alt': alt, 'altn': s(a.get('figure_note')),
                          'note': ('The image the book gives for this degree, restated: ' + img) if img else ''})
     for i, r in enumerate(d.get('rituals') or []):
         if not isinstance(r, dict): continue

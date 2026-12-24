@@ -1,3 +1,14 @@
+# NEXT SESSION (written at 1.32, 24 Dec 2026)
+
+## State
+- Shipped 1.32.0-beta (versionCode 133). Read the last two sections of proj/decisions/OWNER_RULINGS.md first.
+- Drive checked up to about 02:00 UTC 24 Dec 2026: nothing new. Oracle deck from Flow still to come; prompt batch 11 (code V) is with him.
+- 1.32: the rose of letters follows the printed arrangement (core/RoseCross.kt: Layout.PRINTED default, Layout.FIRST kept; latin() = Echols' rose in English letters; sigil(onlyOnce)). Telesmatic image has the arrangement chips and Each petal once; the sigil bench has "Place the kept letters by Echols' rose". RoseCrossTest checks the app's rose against four sigils printed in The 360 Angels of Power and Echols' word "magick".
+- Full audit of the 360 sigils done (tools/audit/audit_the0021_sigils.py; run it in parts with RANGE=a-b, it is memory-hungry; ONCE=1 applies the once-only rule; DECODE=1 or deep tests what else a figure says). Results: archive/mining/audits/THE-0021_sigil_audit.json.
+- Waiting for his ruling: Cancer 9 (Athiel or Aphiel) and Pisces 12 (Gobiel, figure without the Vav); the 360 Heads of the Earth Zone volumes (read or leave out); Android OAuth client for the Drive link.
+- Mined this round: ALC-0020 The True and Invisible Rosicrucian Order (339 pp; 260 gematria entries, 22 tables, vault of C.R.C. measures; several bad sums flagged), SOL-0075 The Luopan Handbook, KAB-0011 Sepher Yetzirah magic, SOL-0028 Goetic Divination, SOL-0049 The Poison Path Grimoire (see its record's withheld notes: preparations meant to poison are named, not written as steps). SOL-0066 The Goetia of Dr Rudd: the file named in the queue is missing from /home/claude/lib (ask him to re-add it to Drive).
+- Not built yet: Rosicrucian gematria workbench and vault model (ALC-0020), luopan rings (SOL-0075), Sepher Yetzirah letter meditations (KAB-0011), Goetic divination (SOL-0028); earlier backlog: Key of Abramelin squares and 72-angel wheel (compare with what is already in the app first), mansion pathworking with today's mansion (THE-0009), Almadel calendar (SOL-0073), 17-breath pacer (KAB-0006), goal chain (THE-0021).
+
 # NEXT SESSION (written at 1.31, 24 Dec 2026)
 
 ## State

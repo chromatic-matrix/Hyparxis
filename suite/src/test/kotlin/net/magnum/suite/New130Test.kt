@@ -36,6 +36,8 @@ class New130Test {
         d.row(g.id(0, 27)!!)!!.let { r -> assertTrue("Aries 27: the name bar put right from the figure, the print kept", r.words.first().endsWith("טבאל") && r.pic.endsWith("_p95c.webp") && r.printedPic.endsWith("_p95.webp") && r.correction.contains("טוהאל")) }
         d.row(g.id(2, 19)!!)!!.let { r -> assertTrue("Gemini 19", r.who == "Chazael" && r.words.first().endsWith("חזיאל") && r.pic.endsWith("_p201c.webp") && r.printedPic.endsWith("_p201.webp")) }
         assertEquals("two corrected, no more", 2, d.rows.count { it.correction.isNotBlank() })
+        d.rows.filter { it.altNote.isNotBlank() }.let { two -> assertEquals("two pages disagree with themselves and are shown as printed", listOf("Athiel", "Gobiel"), two.map { it.who })
+            assertTrue(two.all { it.pic.matches(Regex(".*_p\\d+\\.webp")) && it.altPic.endsWith("alt.webp") && it.correction.isBlank() && it.altNote.contains("Lesser Key") }) }
         assertEquals(0 to 1, g.at(0.0)); assertEquals(0 to 1, g.at(0.99)); assertEquals(0 to 2, g.at(1.0)); assertEquals(0 to 30, g.at(29.999)); assertEquals(1 to 1, g.at(30.0)); assertEquals(11 to 30, g.at(359.99)); assertEquals(0 to 15, g.at(374.42)); assertEquals(11 to 30, g.at(-0.5))
         val sleep = d.find("I can't sleep"); assertTrue(sleep.take(5).map { it.row.title }.toString(), sleep.take(5).any { it.row.title == "Obtain Peaceful Sleep and Dreams" })
         val money = d.find("money"); assertTrue(money.size > 20 && money.first().found == listOf("money")); assertTrue("a need word list reaches the books' other words", d.find("", need = "Money").size > money.count { it.found.isNotEmpty() })

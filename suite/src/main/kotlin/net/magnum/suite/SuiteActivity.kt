@@ -137,6 +137,7 @@ fun SuiteApp(act: ComponentActivity, refresh: () -> Unit) {
     if (net.magnum.ui.GuideState.open.value) { androidx.activity.compose.BackHandler { net.magnum.ui.GuideState.open.value = false }; net.magnum.ui.GuideScreen(Gold) { net.magnum.ui.GuideState.open.value = false }; return }
     net.magnum.ui.ArHooks.openCircle = { ArCircleState.open.value = true }
     MissingPacksNotice()
+    LaunchedEffect(Unit) { net.magnum.core.RoseCross.load(tctx) }
     CommandPalette()
     // Overlays sit in the same state holder as the areas, each under its own key: closing one and opening it again finds the tab,
     // item, search and scroll it had (they used to start over, since nothing saved them once they left the screen).

@@ -1,6 +1,8 @@
 package net.magnum.ui
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
@@ -66,12 +68,16 @@ fun TelesmaticScreen(accent: Color, onBack: () -> Unit) {
                 KV("Sex of the figure", "${im.sex} (masculine ${im.masculine}, feminine ${im.feminine})"); im.endings.forEach { Text(it.replaceFirstChar { c -> c.uppercase() } + ".", fontSize = 13.sp, color = accent) }
             } }
             item { Section("Rose-cross sigil of the name", accent) {
-                val sg = net.magnum.core.RoseCross.sigil(name)
+                var lay by remember { net.magnum.core.RoseCross.load(ctx); mutableStateOf(net.magnum.core.RoseCross.layout) }
+                Row(Modifier.horizontalScroll(rememberScrollState())) { net.magnum.core.RoseCross.Layout.values().forEach { l -> FilterChip(lay == l, { net.magnum.core.RoseCross.choose(ctx, l); lay = l }, { Text(l.label, fontSize = 13.sp) }, Modifier.padding(end = 6.dp)) } }
+                var once by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+                FilterChip(once, { once = !once }, { Text("Each petal once", fontSize = 13.sp) })
+                val sg = remember(name, lay, once) { net.magnum.core.RoseCross.sigil(name, lay, once) }
                 val ink = Ink; val dim = Dim
                 Canvas(Modifier.fillMaxWidth().aspectRatio(1f).semantics { contentDescription = "Rose-cross sigil: " + sg.marks.joinToString { "${it.kind} at ${it.letter}" } }) {
                     val R = size.minDimension / 2 * 0.86f; val c = Offset(size.width / 2, size.height / 2)
                     fun at(sp: net.magnum.core.RoseCross.Spot) = Offset(c.x + R * sp.x.toFloat(), c.y + R * sp.y.toFloat())
-                    listOf(1.0f, 0.66f, 0.33f).forEach { drawCircle(dim.copy(alpha = 0.35f), R * it, c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.2f)) }
+                    listOf(1.0f, lay.r2.toFloat(), lay.r3.toFloat()).forEach { drawCircle(dim.copy(alpha = 0.35f), R * it, c, style = androidx.compose.ui.graphics.drawscope.Stroke(1.2f)) }
                     drawIntoCanvas { cv -> val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { color = dim.toArgb(); textSize = R * 0.09f; textAlign = android.graphics.Paint.Align.CENTER }
                         net.magnum.core.RoseCross.SPOTS.values.forEach { sp -> val o = at(sp); cv.nativeCanvas.drawText(Kamea.HEBREW.first { it.name == sp.letter }.glyph, o.x, o.y + R * 0.03f, p) } }
                     val pts = sg.path.map { at(it) }
@@ -83,7 +89,9 @@ fun TelesmaticScreen(accent: Color, onBack: () -> Unit) {
                             m.kind == "noose" -> drawCircle(accent, R * 0.04f, at(net.magnum.core.RoseCross.SPOTS.getValue(m.letter)), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5f)) } }
                 }
                 Text(sg.marks.joinToString(" · ") { "${it.kind} (${it.letter})" }, fontSize = 12.sp)
-                Text("Outer ring the 12 single letters (Heh, Aries, at the top), middle the 7 doubles (Daleth over Libra), inner the 3 mothers (Aleph under the air arm). The book does not say on which side the signs descend: drawn clockwise here; the mirror image is equally possible.", fontSize = 12.sp, color = dim)
+                if (once) Text("Each petal once: a letter already used is not visited again, so Yod Daleth Yod Aleph Lamed runs Yod, Daleth, Aleph, Lamed. This is how The 360 Angels of Power draws its sigils: 33 of its 360 names repeat a letter, and every one of those figures passes each petal once.", fontSize = 12.sp, color = dim)
+                Text("Outer ring the 12 single letters (Heh, Aries, at the top), middle the 7 doubles (Daleth over Libra), inner the 3 mothers (Aleph under the air arm). " + (if (lay == net.magnum.core.RoseCross.Layout.PRINTED) "Drawn as two of your books print it: the signs go down the left side, and Peh and Kaph stand either side of the upright (Echols, Ritual, p. 172; and every one of the 360 sigils of The 360 Angels of Power, which were checked against it). Until 24 Dec 2026 the app drew the mirror of this."
+                    else "The app's first drawing, from Zalewski's account of Mathers' lamen (pp. 153-156), which does not say on which side the signs descend: drawn down the right side, the doubles as Peh, Resh, Beth, Daleth, Gimel, Kaph, Tav. It is the mirror of the printed rose, with Kaph and Tav changed about."), fontSize = 12.sp, color = dim)
             } }
             item { Section("Letter by letter", accent) { im.parts.forEach { p -> KV("${p.letter}: ${p.body}", "${p.attribute} · ${p.colour}") } } }
         }

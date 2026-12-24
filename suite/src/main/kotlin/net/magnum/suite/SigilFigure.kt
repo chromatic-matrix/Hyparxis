@@ -78,7 +78,7 @@ object SigilFigure {
         Method.ROSE -> if (hebrew.size < 2 || hebrew.any { it !in RoseCross.SPOTS }) null else {
             val sg = RoseCross.sigil(hebrew)
             Plan(method, sg.path.map { (.5 + .46 * it.x).toFloat() to (.5 + .46 * it.y).toFloat() }, hebrew.joinToString(" "),
-                "On the Golden Dawn rose of 22 petals (Zalewski, Talismans & Evocations of the Golden Dawn pp. 153-156); its own marks: circle, bar, nooses. Spelling yours.",
+                "On the rose of 22 petals, " + (if (RoseCross.layout == RoseCross.Layout.PRINTED) "as your books print it (Echols, Ritual, p. 172; The 360 Angels of Power)" else "in the app's first drawing (Zalewski, Talismans & Evocations of the Golden Dawn pp. 153-156)") + "; its own marks: circle, bar, nooses. Spelling yours.",
                 RoseCross.SPOTS.values.map { sp -> (Kamea.HEBREW.firstOrNull { it.name == sp.letter }?.glyph ?: sp.letter.take(1)) to ((.5 + .46 * sp.x).toFloat() to (.5 + .46 * sp.y).toFloat()) },
                 roseMarks = sg.marks)
         }
