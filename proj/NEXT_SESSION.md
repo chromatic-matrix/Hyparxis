@@ -330,3 +330,4 @@ UPL13-003 | The book of self creation - Jacobus G Swart (wizardforu | None | NOT
 - Free Hugging Face time ran out about 13:50 UTC on 25 Dec; back about 10:25 UTC on 26 Dec. FIRST then: the pieces of ship/prompts/Temple_Statues_Set_1_Prompts.txt (nine Egyptian gods first), Yohach and Kalach, a blank gold plaque.
 - He has the stone tarot prompts (78) and the statue prompts (40) for Flow: when pictures come back, check each, cut the titles, make packs.
 - Swart IM1: ch. 4 done for seals and figures (23 hexagrams and plates in gold). NEXT: chapters 1-3 and 5 (pdf 9-246, 304-425).
+- 1.55: deck "Golden Serpent in stone" (pack stone-tarot, tarot/gss/<slug>.webp, Decks.STONE); tools/deck/stone_deck.py. Sources and results in /home/claude/work/stonetarot. Next stays: Swart IM1 chapters 1-3 and 5; Egyptian gods when free Hugging Face time is back (26 Dec about 10:25 UTC).

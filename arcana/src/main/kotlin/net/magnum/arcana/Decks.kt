@@ -30,10 +30,15 @@ object Decks {
         val j = JSONObject(File(d, "deck.json").readText()); val c = j.getJSONObject("cards")
         Deck(d.name, j.getString("name"), j.optString("courts"), c.keys().asSequence().associateWith { c.getString(it) }, d) }.getOrNull() }.orEmpty().sortedBy { it.name }
     /** The upgraded Golden Serpent is shown first (owner, 22 Dec 2026); a phone that still had the plain one is moved over once, and can move back. */
-    fun activeId(ctx: Context): String { val p = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE); val id = p.getString("deck", null) ?: "gs"
+    fun activeId(ctx: Context): String { val p = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE); var id = p.getString("deck", null) ?: "gs"
+        if (hasStone(ctx) && !p.getBoolean("stone_shown", false)) { p.edit().putBoolean("stone_shown", true).putString("deck", STONE).apply(); return STONE }   // his own stone tablets are shown once their pack is in; any deck can be chosen after
+        if (id == STONE && !hasStone(ctx)) id = "gs"
         if (id != "gs" || p.getBoolean("gsu_shown", false) || upgraded(ctx).isEmpty()) return id
         p.edit().putBoolean("gsu_shown", true).putString("deck", UPGRADED).apply(); return UPGRADED }
     const val UPGRADED = "gsu"
+    const val STONE = "stone"
+    fun stonePath(card: String) = "tarot/gss/" + slug(card) + ".webp"
+    fun hasStone(ctx: Context) = Packs.has(ctx, stonePath("The Fool"))
     data class Version(val path: String, val note: String)
     @Volatile private var up: Map<String, List<Version>>? = null
     @Volatile private var upGen = -1
@@ -47,14 +52,14 @@ object Decks {
     /** Which picture of a card the owner chose: a version number, or -1 for the first painting. */
     fun choice(ctx: Context, card: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).getInt("ver2_" + slug(card), 0)
     fun choose(ctx: Context, card: String, n: Int) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putInt("ver2_" + slug(card), n).apply()
-    fun label(ctx: Context) = if (activeId(ctx) == UPGRADED) "Golden Serpent, upgraded" else active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)"
+    fun label(ctx: Context) = if (activeId(ctx) == STONE) "Golden Serpent in stone" else if (activeId(ctx) == UPGRADED) "Golden Serpent, upgraded" else active(ctx)?.name ?: "Tarot of the Golden Serpent (in-app images)"
     fun setActive(ctx: Context, id: String) = ctx.getSharedPreferences("tarot", Context.MODE_PRIVATE).edit().putString("deck", id).apply()
     @Volatile private var cache: Pair<String, Deck?>? = null
-    fun active(ctx: Context): Deck? { val id = activeId(ctx); if (id == "gs" || id == UPGRADED) return null
+    fun active(ctx: Context): Deck? { val id = activeId(ctx); if (id == "gs" || id == UPGRADED || id == STONE) return null
         cache?.let { if (it.first == id) return it.second }
         return list(ctx).firstOrNull { it.id == id }.also { cache = id to it } }
     /** Image for a card in the active private deck ("file:" path), or null to use the bundled Golden Serpent. */
-    fun image(ctx: Context, card: String): String? = if (activeId(ctx) == UPGRADED) versions(ctx, card).let { v -> val n = choice(ctx, card); if (n < 0) null else (v.getOrNull(n) ?: v.firstOrNull())?.path }
+    fun image(ctx: Context, card: String): String? = if (activeId(ctx) == STONE) stonePath(card).takeIf { Packs.has(ctx, it) } else if (activeId(ctx) == UPGRADED) versions(ctx, card).let { v -> val n = choice(ctx, card); if (n < 0) null else (v.getOrNull(n) ?: v.firstOrNull())?.path }
         else active(ctx)?.let { d -> d.cards[card]?.let { "file:" + File(d.dir, it).absolutePath } }
 
     /** Lists image entries from a folder tree or a zip the user picked. Returns display names and an opener for each. */
@@ -133,7 +138,8 @@ fun DeckManagerSection(onChanged: () -> Unit) {
             scanned(names.map { n -> val (orig, f) = n.split('\u0000'); orig to { File(tmp, f).inputStream() } }) }.onFailure { msg = "Could not read the zip: ${it.message}" } }
     Section("Your decks") {
         Text("Show the cards from a deck you own instead of the Golden Serpent. Images are copied into this app's private storage only; they are never uploaded or shared.", fontSize = 12.sp)
-        LazyRow { if (Decks.upgraded(ctx).isNotEmpty()) item { FilterChip(active == Decks.UPGRADED, { Decks.setActive(ctx, Decks.UPGRADED); active = Decks.UPGRADED; onChanged() }, { Text("Golden Serpent, upgraded") }, Modifier.padding(2.dp)) }
+        LazyRow { if (Decks.hasStone(ctx)) item { FilterChip(active == Decks.STONE, { Decks.setActive(ctx, Decks.STONE); active = Decks.STONE; onChanged() }, { Text("Golden Serpent in stone") }, Modifier.padding(2.dp)) }
+            if (Decks.upgraded(ctx).isNotEmpty()) item { FilterChip(active == Decks.UPGRADED, { Decks.setActive(ctx, Decks.UPGRADED); active = Decks.UPGRADED; onChanged() }, { Text("Golden Serpent, upgraded") }, Modifier.padding(2.dp)) }
             item { FilterChip(active == "gs", { Decks.setActive(ctx, "gs"); active = "gs"; onChanged() }, { Text("Golden Serpent") }, Modifier.padding(2.dp)) }
             items(decks) { d -> FilterChip(active == d.id, { Decks.setActive(ctx, d.id); active = d.id; onChanged() }, { Text("${d.name} (${d.cards.size})") }, Modifier.padding(2.dp)) } }
         Text("File names say which card is which. Courts in the files are named (suggested automatically after you pick files; change it if wrong):", fontSize = 12.sp)
@@ -153,7 +159,7 @@ fun DeckManagerSection(onChanged: () -> Unit) {
                     .onFailure { msg = "Import failed: ${it.message}" } }) { Text("Import ${r.mapped.size} cards") }
                 Spacer(Modifier.width(8.dp)); TextButton(onClick = { pending = null }) { Text("Cancel") } }
         }
-        if (active != "gs" && active != Decks.UPGRADED) TextButton(onClick = { Decks.delete(ctx, active); active = "gs"; decks = Decks.list(ctx); onChanged() }) { Text("Remove the selected deck from this phone") }
+        if (active != "gs" && active != Decks.UPGRADED && active != Decks.STONE) TextButton(onClick = { Decks.delete(ctx, active); active = "gs"; decks = Decks.list(ctx); onChanged() }) { Text("Remove the selected deck from this phone") }
         if (msg.isNotEmpty()) Text(msg, color = Gold, fontSize = 13.sp)
     }
 }
