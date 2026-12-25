@@ -27,7 +27,7 @@ object Makes {
             when { m.inscription.isBlank() -> append("WRITING: none. No letters, numerals or signs anywhere.\n")
                 m.sure -> append("WRITING, exactly these characters in the places named, copied character for character, nothing translated, nothing added: ").append(m.inscription).append("\nNo other writing or signs anywhere.\n")
                 else -> append("WRITING: attach the book's own drawing of this figure and keep every letter and sign exactly as it is drawn there, in the same place. Without the drawing, leave every lettering field smooth and blank. Never invent a letter.\n") }
-            append("HOW TO SHOW IT: one image; the finished thing photographed straight on in real light on a plain ground; true materials (real metal, parchment, ink, wood), no plastic gold, no glow, no decoration the description does not name.")
+            append("HOW TO SHOW IT: one image of one object, standing free and whole on a plain dark ground with clear space on every side, as if it were to be scanned into a 3D temple. Hyperrealistic and fully three-dimensional: real weight, thickness, edges, engraving and tool marks, true reflections of the true materials named above, one soft light. The finest sacred craftsmanship, as a master goldsmith and stone-carver would finish it; a stand of dark marble, gold and lapis lazuli is allowed and is our choice, not the book's. No plastic gold, no glow without a source, no people, room, page or border.")
         }
     }
     fun parse(json: String): Data { val o = JSONObject(json); val b = o.getJSONObject("books"); val a = o.getJSONArray("makes")

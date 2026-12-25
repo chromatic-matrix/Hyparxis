@@ -88,7 +88,7 @@ python3 -I tools/gen_angelic_words.py /home/claude/archive/mining/records/agent 
 python3 -I tools/gen_mansion_dhikr.py /home/claude/archive/mining/records/agent core/build-assets/mansion_dhikr.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_brand_rites.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib core/build-assets >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_shadow.py /home/claude/archive/mining/records/agent core/build-assets/shadow_work.json >> $LOG/gen_dossier.log 2>&1 || exit 1
-python3 -I tools/gen_makes.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib core/build-assets/makes.json /home/claude/ship/pack_figures >> $LOG/gen_dossier.log 2>&1 || exit 1
+python3 -I tools/gen_makes.py /home/claude/archive/mining/records/agent /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib core/build-assets/makes.json /home/claude/ship/pack_figures >> $LOG/gen_dossier.log 2>&1 || exit 1 ; python3 -I tools/add_objects.py /home/claude/archive/mining/records/agent core/build-assets/makes.json /home/claude/ship/exact
 python3 -I tools/gen_powers.py /home/claude/archive/mining/records/agent core/build-assets/makes.json core/build-assets/powers.json /home/claude/archive/mining/MINING_QUEUE.json /home/claude/lib /home/claude/ship/pack_figures >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_day_tables.py /home/claude/archive/mining/records/agent core/build-assets/day_tables.json >> $LOG/gen_dossier.log 2>&1 || exit 1
 python3 -I tools/gen_myths.py /home/claude/archive/mining/records/agent core/build-assets/myths.json >> $LOG/gen_dossier.log 2>&1 || exit 1
