@@ -270,7 +270,7 @@ fun Observatory(ctx: Context, onSettings: () -> Unit) {
         item { Section("Your practice", Brass) {
             val t = remember { Brief.trackers(ctx) }
             KV("Abramelin", t.abramelin ?: "not started"); KV("Golden Dawn grade", t.grade ?: "not started"); KV("Bardon", t.bardon ?: "not started")
-            Row { TextButton({ go(RegimenActivity::class.java) }) { Text("Abramelin") }; TextButton({ go(GradeActivity::class.java) }) { Text("Grades") }
+            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class) androidx.compose.foundation.layout.FlowRow { TextButton({ go(RegimenActivity::class.java) }) { Text("Abramelin") }; TextButton({ go(GradeActivity::class.java) }) { Text("Grades") }
                 TextButton({ go(GradeActivity::class.java, "book" to "ninedoors") }) { Text("Nine Doors") }; TextButton({ go(StepsActivity::class.java) }) { Text("Bardon") }; TextButton({ go(TextsActivity::class.java) }) { Text("Texts") }; TextButton({ go(TalismanActivity::class.java) }) { Text("Talisman") }; TextButton({ go(ScryActivity::class.java) }) { Text("Scry") }; TextButton({ go(AmuletActivity::class.java) }) { Text("Amulets") } }
         } }
         item { Section("Instruments", Brass) {

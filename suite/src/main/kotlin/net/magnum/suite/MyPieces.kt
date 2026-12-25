@@ -94,7 +94,11 @@ object MyPieces {
     fun bitmap(ctx: Context, p: Piece, rel: String, maxDim: Int): Bitmap? {
         if (rel.isBlank()) return null
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        open(ctx, p, rel)?.use { BitmapFactory.decodeStream(it, null, o) } ?: return null
+        // Measuring always answers null (that is what inJustDecodeBounds means), so its answer must not be read as "no picture": only a file that will not open is.
+        // Until 25 Dec 2026 it was read so, and no picture of this library was ever shown (the owner found it).
+        val source = open(ctx, p, rel) ?: return null
+        source.use { BitmapFactory.decodeStream(it, null, o) }
+        if (o.outWidth <= 0 || o.outHeight <= 0) return null
         var s = 1; while (maxOf(o.outWidth, o.outHeight) / (s * 2) >= maxDim) s *= 2
         return open(ctx, p, rel)?.use { BitmapFactory.decodeStream(it, null, BitmapFactory.Options().apply { inSampleSize = s }) }
     }

@@ -59,24 +59,18 @@ object FlowDeck {
 @Composable
 fun FlowDeckScreen(back: () -> Unit) {
     val ctx = LocalContext.current; val deck = remember(Packs.generation.intValue) { FlowDeck.load(ctx) }
-    var open by rememberSaveable { mutableStateOf<String?>(null) }; var drawn by rememberSaveable { mutableStateOf(listOf<String>()) }; var q by rememberSaveable { mutableStateOf("") }; var tab by rememberSaveable { mutableIntStateOf(0) }
+    var open by rememberSaveable { mutableStateOf<String?>(null) }; var q by rememberSaveable { mutableStateOf("") }; var tab by rememberSaveable { mutableIntStateOf(0) }
     val mean = remember { FlowDeck.meanings(ctx) }; var group by rememberSaveable { mutableStateOf("") }
     androidx.activity.compose.BackHandler(enabled = open != null) { open = null }
     val card = open?.let { id -> deck?.cards?.firstOrNull { it.id == id } }
     if (card != null) { FlowCardPage(card) { open = null }; return }
+    if (deck != null && tab != 2) { Column(Modifier.fillMaxSize().statusBarsPadding()) { TopBar("Your oracle deck", "${deck.cards.count { it.id !in mean.apart }} cards painted by you in Flow", Gold, back); DeckTabs(tab) { tab = it }
+        Box(Modifier.weight(1f)) { if (tab == 0) OracleReadTab(deck) { open = it } else OracleKeptTab(deck) { open = it } } }; return }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("Your oracle deck", if (deck == null) "Painted by you in Flow" else "${deck.cards.count { it.id !in mean.apart }} cards painted by you in Flow", Gold, back) }
         if (deck == null) { item { Text("The deck comes as a picture pack. Add the pack \"Your oracle deck\" in Settings, Picture packs, and it opens here.", Modifier.padding(16.dp), color = Soft, fontSize = 15.sp, lineHeight = 22.sp) }; return@LazyColumn }
-        item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("Draw", "All cards").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }
-        if (tab == 0) {
-            item { Row(Modifier.padding(16.dp, 8.dp)) { Button({ drawn = FlowDeck.draw(deck, 1, apart = mean.apart.keys).map { it.id } }) { Text("Draw one") }; Spacer(Modifier.width(8.dp)); OutlinedButton({ drawn = FlowDeck.draw(deck, 3, apart = mean.apart.keys).map { it.id } }) { Text("Draw three") } } }
-            if (drawn.isEmpty()) item { Text("Each title and line is what you wrote on the card. Where you painted a card more than once, every version is kept and you choose which one shows.", Modifier.padding(16.dp, 4.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
-            items(drawn.mapNotNull { id -> deck.cards.firstOrNull { it.id == id } }, key = { "d" + it.id }) { c -> val bmp = remember(c.id, FlowDeck.chosen(ctx, c)) { FlowDeck.bitmap(ctx, c.pics[FlowDeck.chosen(ctx, c)], false) }
-                Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open this card") { open = c.id }.padding(16.dp, 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    if (bmp != null) Image(bmp.asImageBitmap(), c.title, Modifier.fillMaxWidth(if (drawn.size == 1) 0.92f else 0.7f), contentScale = ContentScale.FillWidth)
-                    Text(c.title, Modifier.padding(top = 6.dp), color = Gold, fontSize = 17.sp); if (c.sub.isNotBlank()) Text(c.sub, color = Soft, fontSize = 13.sp)
-                    mean.by[c.id]?.let { m -> if (m.keys.isNotEmpty()) Text(m.keys.joinToString("  ·  "), Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp); if (m.light.isNotBlank()) Text(m.light, Modifier.padding(top = 2.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
-        } else {
+        item { DeckTabs(tab) { tab = it } }
+        run {
             item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(16.dp, 4.dp), label = { Text("Find a card") }, singleLine = true) }
             if (mean.by.isNotEmpty()) item { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { FilterChip(group == "", { group = "" }, { Text("All") }, Modifier.padding(end = 6.dp))
                 mean.groups.forEach { (g, n) -> FilterChip(group == g, { group = if (group == g) "" else g }, { Text("$g  $n") }, Modifier.padding(end = 6.dp)) }
@@ -118,3 +112,6 @@ private fun FlowCardPage(c: FlowDeck.Card, back: () -> Unit) {
         item { Spacer(Modifier.height(40.dp)) }
     }
 }
+
+@Composable
+private fun DeckTabs(tab: Int, go: (Int) -> Unit) { Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { listOf("Read", "Kept readings", "All cards").forEachIndexed { i, t -> FilterChip(tab == i, { go(i) }, { Text(t) }, Modifier.padding(end = 6.dp)) } } }

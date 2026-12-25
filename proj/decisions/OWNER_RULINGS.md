@@ -366,3 +366,12 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Sun Stone, sub-periods, Vedic election checker: "All".
 - More oracle cards in Drive folder 1nuEKBBLEjQyq1gLTfTW9lb82Np89q3SM (verbatim): "there are duplicates dont automatically take all of them select the best ones".
 - Standing (verbatim): "Please make sure the app is organized always seek improvements and upgrades and optimizations to the entire UI, UX, Backend, Frontend, everything".
+
+## 24/25 Dec 2026, after 1.44
+
+- Planetary-hour cards and "repaint": he did not follow the question ("A note for what? Reprint? Both? I dont know what you mean"). Builder's default: the cards stay exactly as painted and in the deck; the meaning under each already gives the books' hour order. Ask in plain words, one thing at a time.
+- The 12 held cards: "Add them?" and "What are you talking about repaints?". Added as they are.
+- Davies's own interpretations: "Show them" (with the conjecture badge).
+- Descent through seven gates, Taliesin path, Raman's days for undertakings: "All".
+- Oracle (verbatim): "I want my oracle deck to have a more robust divination system similar to my tarot system please research all relevant books and upgrade the system significantly".
+- "Mining books is still top priority but everything else is equally important".

@@ -31,9 +31,9 @@ import net.magnum.ui.*
 /** The owner's own wording of the reader's instructions, if he changed them. */
 object ReaderPrompt {
     private fun sp(c: Context) = c.getSharedPreferences("tarot_reader", Context.MODE_PRIVATE)
-    fun original(c: Context) = c.assets.open("tarot_reader_prompt.txt").bufferedReader().use { it.readText() }
-    fun get(c: Context) = sp(c).getString("prompt", null)?.takeIf { it.contains("{{MINED_BOOK_RECORDS_PAYLOAD}}") && it.contains("{{DRAWN_CARDS_JSON_OR_LIST}}") } ?: original(c)
-    fun set(c: Context, t: String?) = sp(c).edit().apply { if (t == null) remove("prompt") else putString("prompt", t) }.apply()
+    fun original(c: Context, kind: String = "tarot") = c.assets.open(if (kind == "oracle") "oracle_reader_prompt.txt" else "tarot_reader_prompt.txt").bufferedReader().use { it.readText() }
+    fun get(c: Context, kind: String = "tarot") = sp(c).getString(if (kind == "oracle") "prompt_oracle" else "prompt", null)?.takeIf { it.contains("{{MINED_BOOK_RECORDS_PAYLOAD}}") && it.contains("{{DRAWN_CARDS_JSON_OR_LIST}}") } ?: original(c, kind)
+    fun set(c: Context, t: String?, kind: String = "tarot") = sp(c).edit().apply { val k = if (kind == "oracle") "prompt_oracle" else "prompt"; if (t == null) remove(k) else putString(k, t) }.apply()
 }
 
 /**
@@ -43,7 +43,7 @@ object ReaderPrompt {
 @Composable
 fun TarotReaderScreen(req: ReaderRequest, back: () -> Unit) {
     val ctx = LocalContext.current; val clip = LocalClipboardManager.current; val scope = rememberCoroutineScope()
-    val ev by produceState<TarotReader.Evidence?>(null) { value = withContext(Dispatchers.IO) { runCatching { TarotReader.load(ctx) }.getOrNull() } }
+    val ev by produceState<TarotReader.Evidence?>(null) { value = withContext(Dispatchers.IO) { runCatching { TarotReader.load(ctx, req.kind) }.getOrNull() } }
     var notes by rememberSaveable { mutableStateOf(req.notes) }; var question by rememberSaveable { mutableStateOf(req.question) }; val r = req.copy(question = question, notes = notes)
     val full = remember(ev) { ev?.let { TarotReader.select(it, req, 6500) }.orEmpty() }
     var open by rememberSaveable { mutableIntStateOf(-1) }; var show by remember { mutableStateOf<TarotReader.Line?>(null) }
@@ -51,7 +51,7 @@ fun TarotReaderScreen(req: ReaderRequest, back: () -> Unit) {
     var local by remember { mutableStateOf("checking") }; LaunchedEffect(Unit) { local = runCatching { Assistant.localStatus() }.getOrDefault("unavailable") }
     var consent by remember { mutableStateOf<Pair<Assistant.Engine, String>?>(null) }; var paste by rememberSaveable { mutableStateOf(false) }; var edit by remember { mutableStateOf<String?>(null) }; var saved by remember(answer) { mutableStateOf(false) }
     var replies by rememberSaveable { mutableStateOf("") }; var clar by remember { mutableStateOf<ReaderRequest?>(null) }
-    fun prompt() = ev!!.let { TarotReader.prompt(ReaderPrompt.get(ctx), it, r, full) }
+    fun prompt() = ev!!.let { TarotReader.prompt(ReaderPrompt.get(ctx, req.kind), it, r, full) }
     fun send(e: Assistant.Engine, p: String, lines: List<TarotReader.Line>) { busy = true; status = "Reading. A long spread can take a minute or two."; scope.launch { answer = runCatching { Assistant.ask(ctx, e, p, 8000) }.getOrElse { status = "No answer: ${it.message}"; "" }; used = lines; if (answer.isNotBlank()) status = ""; busy = false } }
     fun onPhone() { val evd = ev ?: return; busy = true; answer = ""; used = emptyList(); scope.launch { val parts = mutableListOf<String>(); val all = mutableListOf<TarotReader.Line>()
         runCatching { for (i in r.cards.indices) { status = "Reading card ${i + 1} of ${r.cards.size} on this phone…"
@@ -76,10 +76,10 @@ fun TarotReaderScreen(req: ReaderRequest, back: () -> Unit) {
         item { Section("Weave it into one reading", Gold) {
             Text("Everything above comes straight from your books, with no AI. An AI can now join it, using only these passages.", color = Ink, fontSize = 15.sp, lineHeight = 21.sp)
             Button({ clip.setText(AnnotatedString(prompt())); paste = true; status = "Copied. Paste it into Claude, then bring the answer back here to check it."
-                runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, "Tarot reading"); putExtra(Intent.EXTRA_TEXT, prompt()) }, "Send the reading to…")) } }, Modifier.fillMaxWidth().padding(top = 8.dp), enabled = !busy) { Text("Send to the Claude app (best reading, no key)") }
+                runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_SUBJECT, if (req.kind == "oracle") "Oracle reading" else "Tarot reading"); putExtra(Intent.EXTRA_TEXT, prompt()) }, "Send the reading to…")) } }, Modifier.fillMaxWidth().padding(top = 8.dp), enabled = !busy) { Text("Send to the Claude app (best reading, no key)") }
             OutlinedButton({ onPhone() }, Modifier.fillMaxWidth().padding(top = 6.dp), enabled = !busy && local == "available") { Text(if (local == "available") "Read on this phone (${Assistant.localName.ifBlank { "Gemini Nano" }})" else "On this phone: Gemini Nano is $local") }
             Row { listOf(Assistant.Engine.CLAUDE to "Claude key", Assistant.Engine.GEMINI to "Gemini key").forEach { (en, l) -> TextButton({ if (Assistant.key(ctx, en).isBlank()) status = "No ${en.label} key is saved. Add one under Archive, Ask your books, API keys." else consent = en to prompt() }, enabled = !busy) { Text("Use my $l") } } }
-            Row { TextButton({ paste = !paste }) { Text("Paste an answer") }; TextButton({ edit = ReaderPrompt.get(ctx) }) { Text("Edit the instructions") } }
+            Row { TextButton({ paste = !paste }) { Text("Paste an answer") }; TextButton({ edit = ReaderPrompt.get(ctx, req.kind) }) { Text("Edit the instructions") } }
             if (paste) TextButton({ clip.getText()?.text?.let { if (it.length > 80 && !it.startsWith("# ROLE")) { answer = it; used = full; status = ""; paste = false } else status = "The clipboard does not hold an answer yet." } }) { Text("Take the answer from the clipboard") }
             if (status.isNotBlank()) Text(status, color = Gold, fontSize = 15.sp) } }
         if (answer.isNotBlank()) { val by = used.ifEmpty { full }.associateBy { it.n }; val slips = TarotReader.check(answer, used.ifEmpty { full }, r)
@@ -90,18 +90,18 @@ fun TarotReaderScreen(req: ReaderRequest, back: () -> Unit) {
                 OutlinedTextField(replies, { replies = it }, Modifier.fillMaxWidth(), label = { Text("Your answers to its questions") }, minLines = 2)
                 clar?.cards?.forEach { Text("Clarifier for ${it.position}: ${it.card}${if (it.reversed) " (reversed)" else ""}", Modifier.padding(top = 6.dp), color = Ink, fontSize = 16.sp) }
                 Text("Draw one clarifier for:", Modifier.padding(top = 8.dp), color = Dim, fontSize = 14.sp)
-                @OptIn(ExperimentalLayoutApi::class) FlowRow { r.cards.forEachIndexed { i, c -> net.magnum.ui.FilterChip(false, { val taken = (r.cards + clar?.cards.orEmpty()).map { it.card }.toSet(); val deck = CoreDb.get(ctx).tarot().map { it[0] }.filter { it !in taken }
+                @OptIn(ExperimentalLayoutApi::class) FlowRow { r.cards.forEachIndexed { i, c -> net.magnum.ui.FilterChip(false, { val taken = (r.cards + clar?.cards.orEmpty()).map { it.card }.toSet(); val deck = (if (req.kind == "oracle") e.cards.keys.toList() else CoreDb.get(ctx).tarot().map { it[0] }).filter { it !in taken }
                     Tarot.deal(deck, 1).firstOrNull()?.let { d -> clar = r.copy(cards = clar?.cards.orEmpty() + ReaderCard(d.card, d.reversed, c.position, "clarifies ${c.card}")) } }, { Text("${i + 1} ${c.position}", maxLines = 1) }, Modifier.padding(end = 4.dp)) } }
                 Button({ val p = TarotReader.followUp(e, r, answer, replies, clar, 5000); clip.setText(AnnotatedString(p)); paste = true
                     runCatching { ctx.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, p) }, "Send the second round to…")) } }, Modifier.fillMaxWidth().padding(top = 8.dp), enabled = replies.isNotBlank() || clar != null) { Text("Send the second round") }
-                TextButton({ UserDb(ctx).add(LedgerEntry(0, java.time.LocalDateTime.now().toString().take(16), "Tarot", "Reading from my books: ${r.spread}", question, "", TarotReader.table(r) + "\n" + answer, "")); saved = true }, enabled = !saved) { Text(if (saved) "Saved to your journal" else "Save to journal") } } } }
+                TextButton({ UserDb(ctx).add(LedgerEntry(0, java.time.LocalDateTime.now().toString().take(16), if (req.kind == "oracle") "Oracle" else "Tarot", "Reading from my books: ${r.spread}", question, "", TarotReader.table(r) + "\n" + answer, "")); saved = true }, enabled = !saved) { Text(if (saved) "Saved to your journal" else "Save to journal") } } } }
         item { Spacer(Modifier.height(48.dp)) }
     }
     show?.let { l -> AlertDialog({ show = null }, title = { Text("[${l.n}] ${r.cards[l.at].card}", fontSize = 18.sp) }, text = { Column { Text(TarotReader.cite(l), color = Gold, fontSize = 14.sp); Text(l.row.text, Modifier.padding(top = 6.dp), fontSize = 16.sp, lineHeight = 22.sp) } }, confirmButton = { TextButton({ show = null }) { Text("Close") } }) }
     consent?.let { (en, p) -> AlertDialog({ consent = null }, title = { Text("Send to ${en.label}?") }, text = { Text("Your question, your notes, the cards and ${full.size} book passages (${p.length / 1000} thousand characters) go to ${en.label}, ${Assistant.model(ctx, en)}, and are billed to your key. No birth data, journal or files.", fontSize = 15.sp) },
         confirmButton = { TextButton({ consent = null; send(en, p, full) }) { Text("Send") } }, dismissButton = { TextButton({ consent = null }) { Text("Cancel") } }) }
     edit?.let { t0 -> var t by remember { mutableStateOf(t0) }; AlertDialog({ edit = null }, title = { Text("The reader's instructions") }, text = { Column { Text("Keep the parts in double braces: the app fills them.", fontSize = 13.sp, color = Dim); OutlinedTextField(t, { t = it }, Modifier.fillMaxWidth().height(380.dp), textStyle = TextStyle(fontSize = 13.sp)) } },
-        confirmButton = { TextButton({ ReaderPrompt.set(ctx, t); edit = null }) { Text("Save") } }, dismissButton = { TextButton({ ReaderPrompt.set(ctx, null); edit = null }) { Text("Back to the original") } }) }
+        confirmButton = { TextButton({ ReaderPrompt.set(ctx, t, req.kind); edit = null }) { Text("Save") } }, dismissButton = { TextButton({ ReaderPrompt.set(ctx, null, req.kind); edit = null }) { Text("Back to the original") } }) }
 }
 
 /** One line of an answer: headings, bold marks and passage numbers that open the passage. */

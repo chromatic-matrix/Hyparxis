@@ -229,7 +229,10 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                         // art skin: the area's medallion glows faintly behind its drawn emblem
                         net.magnum.ui.Medallion(net.magnum.ui.ArtSkin.manifest?.areaMedallions?.get(a.name.lowercase()) ?: "", 34.dp, alpha = if (sel) 0.5f else 0.22f)
                         NavEmblem(a, sel, if (a == Area.TODAY) hour else null) } }
-                    Text(a.label, fontSize = 12.sp, color = androidx.compose.ui.graphics.Color(if (sel) 0xFFFFE9AE else 0xFFE6DFCF), fontFamily = net.magnum.ui.TitleFont, maxLines = 1)
+                    // the whole word always shows: it is set smaller until it fits its tile, whatever text size the phone uses
+                    var fit by remember(a, androidx.compose.ui.platform.LocalDensity.current.fontScale) { mutableStateOf(12f) }
+                    Text(a.label, fontSize = fit.sp, color = androidx.compose.ui.graphics.Color(if (sel) 0xFFFFE9AE else 0xFFE6DFCF), fontFamily = net.magnum.ui.TitleFont, maxLines = 1, softWrap = false, letterSpacing = 0.sp,
+                        onTextLayout = { r -> if (r.didOverflowWidth && fit > 6f) fit -= 0.5f })
                 }
             }
         }

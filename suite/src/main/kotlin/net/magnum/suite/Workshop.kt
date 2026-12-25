@@ -110,6 +110,8 @@ val WORKSHOP_TOOLS = listOf(
     Tool("nakshatra", "Nakshatras", "The Moon's lunar mansion of India at your birth or now, under four ayanamsas side by side, and the Vimshottari periods, from Dreyer's tables", 3, "☽"),
     Tool("sunstone", "The Sun Stone", "The Aztec Calendar Stone ring by ring: twenty day signs, the Suns before this one in their rival tellings, the five directions, from Alexander", 1, "☼"),
     Tool("vedicday", "The day by Raman's tests", "Tarabala against your birth star, panchaka and Rahu Kala for today, each shown with its sum; a possible expression, never a forecast", 2, "☽"),
+    Tool("descent", "The descent", "Ishtar's way down through seven gates and back: one thing taken at each and given back in reverse, with a note at every gate, from Dalley", 8, "▽"),
+    Tool("bard", "The Bard's path", "The tale of Ceridwen and Taliesin walked chapter by chapter, and 98 bardic poems with Davies's 1809 readings marked as his conjecture", 9, "♪"),
     Tool("horary", "Horary desk", "Ask one question; the chart of that moment is cast and the books' rules for weighing it are laid out, each with its page. It weighs, it does not decide", 7, "?"),
     Tool("seals", "Your seal", "Medallions, scarabs and rings you painted, cut out to sit on any page; choose one to wear beside every title", 7, "◉"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
@@ -181,7 +183,7 @@ val WORKSHOP_GROUPS = listOf(
     "Time" to listOf("weave", "findhour", "vedicday", "daytables", "namesofhour", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Chart" to listOf("strength", "temperament", "nakshatra", "stars", "horary", "astrotools", "armillary"),
     "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
-    "Study" to listOf("myths", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
+    "Study" to listOf("myths", "descent", "bard", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
     "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
@@ -230,6 +232,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "weave" -> WeaveScreen(back)
             "horary" -> HoraryScreen(back)
             "river" -> RiverScreen(back)
+            "descent" -> DescentScreen(back)
+            "bard" -> BardScreen(back)
             "sunstone" -> SunStoneScreen(back)
             "vedicday" -> VedicDayScreen(back)
             "nakshatra" -> NakshatraScreen(back)

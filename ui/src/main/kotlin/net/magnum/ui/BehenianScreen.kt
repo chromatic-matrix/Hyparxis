@@ -47,7 +47,7 @@ fun BehenianScreen(accent: Color, onBack: () -> Unit) {
     CompositionLocalProvider(LocalCornerStyle provides CornerStyle.ZODIACAL) { LazyColumn(state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Behenian stars", "15 fixed stars of Hermes and Agrippa · live places", accent, onBack) }
         item { StarWheel(stars.map { it.n to Behenian.longitude(it.lon2021, now) }, pl, accent) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { listOf(1.0, 2.0, 3.0).forEach { o -> FilterChip(orb == o, { orb = o }, { Text("Orb ${o.toInt()}°") }, Modifier.padding(2.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { listOf(1.0, 2.0, 3.0).forEach { o -> FilterChip(orb == o, { orb = o }, { Text("Orb ${o.toInt()}°") }, Modifier.padding(2.dp)) } } }
         items(stars) { s ->
             val lon = Behenian.longitude(s.lon2021, now)
             val on = pl.filter { (_, l) -> abs(Behenian.arc(lon, l)) <= orb }.keys

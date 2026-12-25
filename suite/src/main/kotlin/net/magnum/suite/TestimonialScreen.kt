@@ -102,7 +102,7 @@ private fun TsWheel(b: Testimonial.Book) {
     val rings = remember(letter, n) { Testimonial.revolutions(b, letter[0], n) }
     LazyColumn(state = rememberKeptListState()) {
         item { LazyRow(contentPadding = PaddingValues(horizontal = 12.dp)) { items(b.letters.keys.toList()) { c -> FilterChip(letter == c.toString(), { letter = c.toString() }, { Text(c.toString(), fontSize = 20.sp) }, Modifier.padding(3.dp)) } }
-            Row(Modifier.padding(horizontal = 12.dp)) { (1..4).forEach { k -> FilterChip(n == k, { n = k }, { Text(if (k == 1) "1 ring" else "$k rings") }, Modifier.padding(3.dp)) } } }
+            Row(Modifier.sideways().padding(horizontal = 12.dp)) { (1..4).forEach { k -> FilterChip(n == k, { n = k }, { Text(if (k == 1) "1 ring" else "$k rings") }, Modifier.padding(3.dp)) } } }
         item { val ink = Gold; val soft = Soft
             Canvas(Modifier.fillMaxWidth().padding(10.dp).aspectRatio(1f)) {
                 val c = center; val R = size.minDimension / 2 - 4f; val step = R / (rings.size + 1f)

@@ -91,7 +91,7 @@ fun SquareMakerScreen(back: () -> Unit) {
             Text(if (text.isBlank()) "Type a number or a name." else if (text.trim().toIntOrNull() != null) "The number $number." else "By $way letter values the name comes to $number." + (if (number == 0) " None of its letters are $way letters." else ""), Modifier.padding(horizontal = 16.dp), color = Soft, fontSize = 14.sp) }
         if (number > 0) {
             item { Text("Element (the book gives each order four forms)", Modifier.padding(start = 16.dp, top = 8.dp), color = Gold, fontSize = 14.sp)
-                Row(Modifier.padding(horizontal = 12.dp)) { Wafq.ELEMENTS.forEach { e -> FilterChip(element == e, { element = e }, { Text(e, fontSize = 13.sp) }, Modifier.padding(end = 6.dp)) } }
+                Row(Modifier.sideways().padding(horizontal = 12.dp)) { Wafq.ELEMENTS.forEach { e -> FilterChip(element == e, { element = e }, { Text(e, fontSize = 13.sp) }, Modifier.padding(end = 6.dp)) } }
                 Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp)) { fits.forEach { (o, why) -> FilterChip(n == o, { order = o }, { Text("$o × $o", fontSize = 13.sp) }, Modifier.padding(end = 6.dp), enabled = why == null) } }
                 fits.filter { it.second != null }.take(3).forEach { Text("${it.first} × ${it.first}: ${it.second}", Modifier.padding(horizontal = 16.dp), color = Dim, fontSize = 12.sp) } }
             if (sq != null) item { Section("$n × $n in $element, every line $number", Gold) {

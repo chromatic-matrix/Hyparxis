@@ -28,7 +28,7 @@ fun MateriaScreen(core: CoreDb, onBack: () -> Unit) {
         item { TopBar("Materia", "Incense, resins and plants · Skinner N", onBack = onBack) }
         item { Text("Historical correspondences only. Several of these plants are poisonous (mandrake, hellebore, henbane, belladonna among them): nothing here is advice to burn, eat or apply anything.",
             Modifier.padding(horizontal = 14.dp, vertical = 4.dp), fontSize = 12.sp, color = net.magnum.ui.Warn) }
-        item { Row(Modifier.padding(horizontal = 10.dp)) { listOf("Perfumes", "Albertus plants").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(2.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 10.dp)) { listOf("Perfumes", "Albertus plants").forEachIndexed { i, t -> FilterChip(tab == i, { tab = i }, { Text(t) }, Modifier.padding(2.dp)) } } }
         if (tab == 0) {
             item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("Find a perfume or plant") }, singleLine = true, trailingIcon = { net.magnum.ui.ClearButton(q) { q = "" } }) }
             items(perf.entries.filter { q.isBlank() || it.key.contains(q, true) || it.value.any { r -> r[3].contains(q, true) } }.toList()) { (ent, rows) ->

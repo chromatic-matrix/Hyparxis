@@ -36,10 +36,10 @@ class New138Test {
         rule.runOnUiThread { Packs.generation.intValue++ }
         val d = FlowDeck.load(ctx)!!; assertEquals(4, d.cards.size); assertEquals(first[0].getString("title"), d.cards[0].title); assertEquals(1, FlowDeck.draw(d, 1, 5).size); assertNotNull(FlowDeck.bitmap(ctx, d.cards[0].pics[0], true))
         screen { FlowDeckScreen {} }; see("4 cards painted by you"); rule.onNode(hasText("All cards") and hasClickAction()).performClick(); see(d.cards[0].title); shot("flowdeck_all")
-        val mean = FlowDeck.meanings(ctx); assertEquals(782, mean.by.size); assertEquals(7, mean.apart.size); assertEquals(3, mean.apart.values.count { it == "title" })
+        val mean = FlowDeck.meanings(ctx); assertEquals(898, mean.by.size); assertEquals(7, mean.apart.size); assertEquals(3, mean.apart.values.count { it == "title" })
         val fake = FlowDeck.Deck(mean.by.keys.map { FlowDeck.Card(it, it, "", listOf("x"), false) }, emptyList())
         for (seed in 0L until 40L) org.junit.Assert.assertTrue(FlowDeck.draw(fake, 3, seed, mean.apart.keys).none { it.id in mean.apart })
-        org.junit.Assert.assertEquals(775, FlowDeck.draw(fake, 999, 1L, mean.apart.keys).size)
+        org.junit.Assert.assertEquals(891, FlowDeck.draw(fake, 999, 1L, mean.apart.keys).size)
         rule.onAllNodes(hasText(d.cards[0].title) and hasClickAction()).onFirst().performClick(); rule.waitForIdle()
         rule.onNode(hasScrollAction()).performScrollToNode(hasText("LIGHT AND SHADOW")); rule.onNode(hasScrollAction()).performScrollToNode(hasText("WHERE THIS READING COMES FROM")); shot("flowdeck_card")
     }

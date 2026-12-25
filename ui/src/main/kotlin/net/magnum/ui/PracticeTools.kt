@@ -61,7 +61,7 @@ fun HabitsScreen(accent: Color, onBack: () -> Unit) {
     val d = LocalDate.parse(day)
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Habits", "The thirteen daily practices · streaks · analytics", accent, onBack) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { listOf("Day", "90 days", "Analytics").forEachIndexed { i, l -> FilterChip(tab == i, { tab = i }, { Text(l) }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { listOf("Day", "90 days", "Analytics").forEachIndexed { i, l -> FilterChip(tab == i, { tab = i }, { Text(l) }, Modifier.padding(end = 6.dp)) } } }
         when (tab) {
             0 -> {
                 item { Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -146,7 +146,7 @@ fun CounterScreen(accent: Color, initialText: String = "", initialGoal: Int? = n
         OutlinedTextField(text, { text = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp), label = { Text("What you are repeating (optional)") })
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(goal, { goal = it.filter(Char::isDigit).take(5) }, Modifier.width(120.dp), label = { Text("Goal") }, singleLine = true)
-            listOf(7, 21, 72, 108).forEach { q -> TextButton({ goal = q.toString() }) { Text("$q") } } }
+            listOf(7, 21, 72, 108).forEach { q -> TextButton({ goal = q.toString() }, contentPadding = PaddingValues(horizontal = 6.dp)) { Text("$q", maxLines = 1, softWrap = false) } } }
         Box(Modifier.fillMaxWidth().weight(1f).padding(16.dp).clip(CircleShape).background(androidx.compose.ui.graphics.Brush.radialGradient(listOf(accent.copy(alpha = 0.35f), Lapis, Obsidian)))
             .clickable { n++; haptic.performHapticFeedback(if (g > 0 && n % g == 0) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove) }
             .semantics { contentDescription = "Count $n. Tap to add one." }, contentAlignment = Alignment.Center) {
@@ -177,7 +177,7 @@ fun PalaceScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
     val loci = if (name == null) emptyList() else Palaces.loci(all, name)
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Memory palace", "The method of loci: rooms, items, images, and a walk to recall them", accent, onBack) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { names.forEach { n -> FilterChip(n == name, { cur = n; walk = -1 }, { Text(n.take(22)) }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { names.forEach { n -> FilterChip(n == name, { cur = n; walk = -1 }, { Text(n.take(22)) }, Modifier.padding(end = 6.dp)) } } }
         item { Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(newName, { newName = it }, Modifier.weight(1f), label = { Text("New palace") }, singleLine = true)
             TextButton({ if (newName.isNotBlank()) { Palaces.put(ctx, newName.trim(), emptyList()); cur = newName.trim(); newName = ""; tick++ } }) { Text("Create") } } }
@@ -234,7 +234,7 @@ fun HourFinderScreen(accent: Color, onBack: () -> Unit) {
             left = "%d:%02d left in this study block".format(s / 60, s % 60); delay(1000) } }
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Find an hour", "The next hours of a planet, and a study timer to the end of this hour", accent, onBack) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { CHALDEAN.forEach { p -> FilterChip(p == planet, { planet = p }, { Text(GLYPH[p] ?: p) }, Modifier.padding(end = 4.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { CHALDEAN.forEach { p -> FilterChip(p == planet, { planet = p }, { Text(GLYPH[p] ?: p) }, Modifier.padding(end = 4.dp)) } } }
         val hs = hours
         if (hs == null) item { Text("Calculating…", Modifier.padding(16.dp), color = Dim) }
         else items(hs) { h -> Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp)) {
@@ -262,8 +262,8 @@ fun TimelineScreen(accent: Color, onBack: () -> Unit) {
     val items by produceState<List<Timeline.Item>?>(null, days) { value = withContext(Dispatchers.Default) { Timeline.events(AstroEngine(), ZonedDateTime.now(Settings.current.zone), days) } }
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { TopBar("Timeline", "Elections, lunations, ingresses, stations, Moon signs and void of course", accent, onBack) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { listOf(14, 30, 90).forEach { d -> FilterChip(days == d, { days = d }, { Text("$d days") }, Modifier.padding(end = 6.dp)) } } }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { kinds.forEach { k -> FilterChip(k !in off, { off = if (k in off) off - k else off + k }, { Text(k, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { listOf(14, 30, 90).forEach { d -> FilterChip(days == d, { days = d }, { Text("$d days") }, Modifier.padding(end = 6.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { kinds.forEach { k -> FilterChip(k !in off, { off = if (k in off) off - k else off + k }, { Text(k, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) } } }
         val its = items
         if (its == null) item { Text("Calculating the coming sky…", Modifier.padding(16.dp), color = Dim) }
         else its.filter { it.kind !in off }.groupBy { it.at.toLocalDate() }.forEach { (d, list) ->

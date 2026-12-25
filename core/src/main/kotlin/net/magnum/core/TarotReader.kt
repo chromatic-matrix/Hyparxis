@@ -6,7 +6,7 @@ import org.json.JSONObject
 /** One card lying in one place of a spread. */
 data class ReaderCard(val card: String, val reversed: Boolean, val position: String, val meaning: String = "", val shownAs: String = card)
 /** Everything the reader needs to know about a reading. */
-data class ReaderRequest(val question: String, val notes: String, val deck: String, val spread: String, val how: String, val cards: List<ReaderCard>)
+data class ReaderRequest(val question: String, val notes: String, val deck: String, val spread: String, val how: String, val cards: List<ReaderCard>, val kind: String = "tarot", val pattern: List<String> = emptyList())
 
 /**
  * Reads a spread from the owner's mined books. The evidence (tools/gen_tarot_evidence.py) holds every line about each card in every book with its page;
@@ -25,8 +25,9 @@ object TarotReader {
             c.keys().asSequence().associateWith { k -> c.getJSONArray(k).let { a -> List(a.length()) { i -> a.getJSONArray(i).let { r -> Row(r.getInt(0), r.getString(1), r.getString(2), r.getString(3)) } } } },
             d.keys().asSequence().associateWith { k -> d.getJSONArray(k).let { a -> List(a.length()) { i -> a.getJSONArray(i).let { w -> val v = w.getJSONArray(1)
                 Difference(w.getString(0), List(v.length()) { j -> v.getJSONArray(j).let { p -> val ix = p.getJSONArray(1); p.getString(0) to List(ix.length()) { m -> ix.getInt(m) } } }) } } } }) }
-    @Volatile private var kept: Evidence? = null
-    fun load(ctx: Context): Evidence = kept ?: parse(ctx.assets.open("tarot_evidence.json").bufferedReader().use { it.readText() }).also { kept = it }
+    private val kept = java.util.concurrent.ConcurrentHashMap<String, Evidence>()
+    /** [kind] "tarot" or "oracle" (the owner's painted deck, tools/deck/build_desk.py). */
+    fun load(ctx: Context, kind: String = "tarot"): Evidence = kept[kind] ?: parse(ctx.assets.open(if (kind == "oracle") "flowdeck_evidence.json" else "tarot_evidence.json").bufferedReader().use { it.readText() }).also { kept[kind] = it }
 
     private val WEIGHT = mapOf("meaning" to 0, "reversed" to 1, "title" to 2, "planet or sign" to 3, "letter" to 3, "element" to 3, "tree" to 4, "number" to 4, "angel" to 5, "image" to 6, "yes or no" to 6, "link" to 7, "timing" to 7, "more" to 8)
     /**
@@ -53,7 +54,9 @@ object TarotReader {
             if (s.size > 1) append("DIFFER, ${d.what}: ${s.joinToString(" against ")}\n") } } }
 
     /** The table in words: each card with its place, neighbours and dignity, then the tallies. */
-    fun table(req: ReaderRequest, only: Int? = null): String { val drawn = req.cards.map { Tarot.Drawn(it.card, it.reversed) }; val g = Spreads.glance(drawn)
+    fun table(req: ReaderRequest, only: Int? = null): String { if (req.kind == "oracle") return buildString { req.cards.forEachIndexed { i, c -> if (only == null || i == only) append("${i + 1}. ${c.position}${if (c.meaning.isNotBlank()) " (${c.meaning})" else ""}: ${c.card}, ${if (c.reversed) "reversed: it speaks from its shadow" else "upright: it speaks from its light"}\n") }
+            if (only == null) append("Worked out by the app: " + req.pattern.joinToString(" ")) }
+        val drawn = req.cards.map { Tarot.Drawn(it.card, it.reversed) }; val g = Spreads.glance(drawn)
         return buildString { req.cards.forEachIndexed { i, c -> if (only != null && i != only) return@forEachIndexed
             append("${i + 1}. ${c.position}${if (c.meaning.isNotBlank()) " (${c.meaning})" else ""}: ${c.card}${if (c.shownAs != c.card) ", called ${c.shownAs} in this deck" else ""}, ${if (c.reversed) "reversed" else "upright"}")
             val nb = listOfNotNull(req.cards.getOrNull(i - 1)?.card, req.cards.getOrNull(i + 1)?.card); if (nb.isNotEmpty()) append("; beside ${nb.joinToString(" and ")}"); append("; dignity: ${g.dignities[i].dignity}\n") }
@@ -67,16 +70,16 @@ object TarotReader {
 
     /** One card at a time, for a small model on the phone whose memory holds about 4,000 words in all. */
     fun cardPrompt(ev: Evidence, req: ReaderRequest, lines: List<Line>, at: Int): String { val c = req.cards[at]
-        return "You read one tarot card for its owner, only from the numbered passages. Put the passage number in brackets after each claim, like [3]. Add nothing from memory. If books disagree, say what each says and what that would change. Talk of tendencies, not fate.\n\n" +
+        return "You read one card for its owner, only from the numbered passages. Put the passage number in brackets after each claim, like [3]. Add nothing from memory. If books disagree, say what each says and what that would change. Talk of tendencies, not fate.\n\n" +
             "Question: ${req.question.ifBlank { "What does this moment show?" }}\nThe card and its place: ${table(req, at).trim()}\n\nPassages:${payload(ev, req, lines)}\n" +
             "Write 90 to 130 words about ${c.card}${if (c.reversed) " reversed" else ""} as \"${c.position}\": first what the books say for this place and question, then where they differ, then one sentence beginning \"I read this as\"." }
-    fun joinPrompt(req: ReaderRequest, parts: List<String>): String = "You join the parts of a tarot reading for its owner. Use only what the parts and the tallies say, and keep the numbers in brackets. Add no new meanings.\n\nQuestion: ${req.question.ifBlank { "What does this moment show?" }}\n${table(req)}\nParts:\n" +
+    fun joinPrompt(req: ReaderRequest, parts: List<String>): String = "You join the parts of a card reading for its owner. Use only what the parts and the tallies say, and keep the numbers in brackets. Add no new meanings.\n\nQuestion: ${req.question.ifBlank { "What does this moment show?" }}\n${table(req)}\nParts:\n" +
         parts.mapIndexed { i, p -> "${i + 1}. ${req.cards[i].card}: ${p.replace(Regex("\\s+"), " ").take(620)}" }.joinToString("\n") +
         "\n\nWrite: THE ANSWER in three sentences. THE CASE AGAINST IT in two. WHAT IS IN YOUR HANDS: one or two acts, each tied to a card. ONE QUESTION for the owner to answer honestly."
 
     /** The second round: his answers and the clarifier cards, joined to the first reading. */
     fun followUp(ev: Evidence, req: ReaderRequest, first: String, answers: String, clarifiers: ReaderRequest?, perCard: Int): String { val lines = clarifiers?.let { select(ev, it, perCard) }.orEmpty().map { it.copy(n = it.n + 1000) }
-        return "Go on with this tarot reading under the same rules: only numbered passages count as book meanings, disagreements are kept, your own inference begins with \"I read this as\".\n\nQuestion: ${req.question}\nThe table:\n${table(req)}\nYour first reading:\n$first\n\nHis answers:\n${answers.ifBlank { "(none)" }}\n\n" +
+        return "Go on with this card reading under the same rules: only numbered passages count as book meanings, disagreements are kept, your own inference begins with \"I read this as\".\n\nQuestion: ${req.question}\nThe table:\n${table(req)}\nYour first reading:\n$first\n\nHis answers:\n${answers.ifBlank { "(none)" }}\n\n" +
             (clarifiers?.let { "Clarifier cards:\n${table(it)}\nPassages for them:${payload(ev, it, lines)}\n" } ?: "") + "Say plainly what these change, what they confirm, and give the revised answer. End with NONE REQUIRED if nothing more should be drawn." }
 
     /** Looks for slips a reader of a machine's answer should know about. Empty when nothing was found. */

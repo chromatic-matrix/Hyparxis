@@ -148,7 +148,7 @@ private fun PieceTile(p: MyPieces.Piece, modifier: Modifier, onClick: () -> Unit
         .clickable(onClick = onClick).semantics(mergeDescendants = true) { contentDescription = "${p.title}, ${p.kind}" }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.Center) {
             img?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) } ?: Text(GLYPH[p.planets.firstOrNull() ?: ""] ?: "✦", color = Gold, fontSize = 40.sp) }
-        Text(p.title, color = Ink, fontFamily = ArtTitleFont, fontSize = 13.sp, maxLines = 2, textAlign = TextAlign.Center)
+        WholeWords(p.title, color = Ink, size = 13f, font = ArtTitleFont, align = TextAlign.Center)
         Text(p.kind + if (p.planets.isNotEmpty()) " · " + p.planets.joinToString(" ") { GLYPH[it] ?: it } else "", color = Dim, fontSize = 11.sp, maxLines = 1)
     }
 }

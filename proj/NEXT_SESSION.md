@@ -1,3 +1,13 @@
+## State at 1.45 (25 Dec 2026 UTC)
+
+FAULT found by the owner: no picture of My talismans ever showed (since 21 Dec). MyPieces.bitmap read inJustDecodeBounds' null as "no picture". Fixed; every picture tested.
+OpenEverythingTest now opens every Workshop tool and Archive room at 360 dp (his phone's width) and lists crashes, failure messages and endless waits (/tmp/every.txt, screenshots ship/screens/every). Run it every release. It found: Hypersigils crashed on narrow screens (Jewel.TitleScroll); observatory buttons past the screen edge; crushed end chips (Modifier.sideways()); titles broken inside a word (Ui.TopBar, WholeWords); Section panels narrower than their frame; filled buttons with dark violet words on a red accent (onColour); bottom bar label cut off.
+Oracle deck reading table: core/OracleDesk.kt, suite/OracleTable.kt, tools/deck/build_desk.py -> flowdeck_ties.json, flowdeck_evidence.json, oracle_spreads.json (166 layouts, 74 pieces of advice on asking). Uses the tarot's real pack (TarotCast, deck key "flow"), reversals = shadow side, families filter, a card for oneself, clarifiers, bottom / advice / last card from the same pack, pattern (threads, odds against chance, neighbours by element, tone, stages), story with Lipp's joining words, yes/no by reversals, reader over book lines (ReaderRequest.kind = "oracle", oracle_reader_prompt.txt), kept readings, returning cards. Own prefs "oracle_table". Ten subjects painted twice: one of each pair sits out by lot. A question about ending one's life shows 988 and no cards.
+Deck 898 cards: the 12 held were added (4 Watchtowers joined to the cards already there as second paintings). Planetary-hour cards stay as painted; their meanings already give the books' order.
+Descent (core/Descent.kt), Bard's path (PathsScreen.kt, bard_poems.json), Raman's days (VedicDay.Act, tools/gen_days.py -> vedic_acts.json).
+Read: DIV-0029 Moore, DIV-0028 Lipp, DIV-0005 Webster, UPL13-013 Katz and Goodwin, M24MYT-076 Johnston, M24AST-175 Place.
+Ideas in the records, not built: gaze and direction tags for each painted card (Lipp pdf 126-153); Judge and Reconciler from four yes/no tags (Webster pdf 192-195); becoming cards (Place pdf 93-94); find-your-card (Katz pdf 123-127); 365 spreads (DIV-0022) unread; automatic wallpaper by the hour still not built.
+
 ## State at 1.44 (25 Dec 2026 UTC)
 
 Rulings: four ayanamsas stay side by side (he wants to study them); Behari's caste labels shown; a computed verdict is "a potential expression not a guarantee"; Sun Stone, sub-periods, Vedic election checker "All"; new cards: pick the best, not all; keep the app organized.

@@ -101,8 +101,8 @@ object Spreads {
         return Draft(s, o.optString("question"), o.optString("method").ifBlank { null }?.let { runCatching { Method.valueOf(it) }.getOrNull() }, o.optString("receipt"),
             (0 until a.length()).map { val c = a.getJSONObject(it); Tarot.Drawn(c.getString("card"), c.getBoolean("rev")) }, o.optString("notes"), o.optBoolean("saved"), o.optString("deck", TAROT)) }
 
-    class Store(ctx: android.content.Context) {
-        private val sp = ctx.getSharedPreferences("tarot_spreads", android.content.Context.MODE_PRIVATE)
+    class Store(ctx: android.content.Context, name: String = "tarot_spreads") {
+        private val sp = ctx.getSharedPreferences(name, android.content.Context.MODE_PRIVATE)
         fun draft(): Draft? = sp.getString("draft", null)?.let { runCatching { draftFrom(JSONObject(it)) }.getOrNull() }
         fun saveDraft(d: Draft) = sp.edit().putString("draft", draftJson(d).toString()).apply()
         fun clearDraft() = sp.edit().remove("draft").apply()

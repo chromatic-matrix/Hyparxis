@@ -376,11 +376,11 @@ private fun DailyPracticeBrowser(core: CoreDb, all: List<DailyPractice.Item>, ad
             FlowRow(Modifier.padding(horizontal = 12.dp)) { families.entries.sortedWith(compareBy({ it.key == "unclear" }, { it.key })).forEach { (f, n) ->
                 FilterChip(family == f, { family = if (family == f) null else f }, { Text("$f · $n", fontSize = 12.sp) }, Modifier.padding(2.dp)) } } }
         label("Time of day the book gives")
-        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.TIMES.forEach { t -> FilterChip(time == t, { time = if (time == t) null else t }, { Text(t, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        FlowRow(Modifier.sideways().padding(horizontal = 12.dp)) { DailyPractice.TIMES.forEach { t -> FilterChip(time == t, { time = if (time == t) null else t }, { Text(t, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
         label("Planet or its day")
-        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.PLANETS.forEach { p -> FilterChip(planet == p, { planet = if (planet == p) null else p }, { Text(p, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        FlowRow(Modifier.sideways().padding(horizontal = 12.dp)) { DailyPractice.PLANETS.forEach { p -> FilterChip(planet == p, { planet = if (planet == p) null else p }, { Text(p, fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
         label("Length")
-        FlowRow(Modifier.padding(horizontal = 12.dp)) { DailyPractice.BUDGETS.forEach { b -> FilterChip(maxMin == b, { maxMin = if (maxMin == b) null else b }, { Text("up to $b min", fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
+        FlowRow(Modifier.sideways().padding(horizontal = 12.dp)) { DailyPractice.BUDGETS.forEach { b -> FilterChip(maxMin == b, { maxMin = if (maxMin == b) null else b }, { Text("up to $b min", fontSize = 12.sp) }, Modifier.padding(2.dp)) } }
         Text("${found.size} item${if (found.size == 1) "" else "s"}" + (if (found.size > SHOW) "; the first $SHOW are shown, narrow the search to see the rest" else "") +
             ". Lengths the book does not give are the app's estimate.", color = Dim, fontSize = 12.sp, modifier = Modifier.padding(16.dp, 8.dp))
         found.take(SHOW).forEach { DpRow(it, DailyPractice.minutesFor(it).note, null, accent, it.id in favs) { onOpen(it.id) } }

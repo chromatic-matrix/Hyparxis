@@ -132,9 +132,9 @@ fun PortaeScreen(core: CoreDb, accent: Color, onBack: () -> Unit) {
                 }
             }
         } }
-        item { Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Portae.GATES.forEach { x -> FilterChip(x.dir == sel, { sel = x.dir }, { Text(x.dir) }, Modifier.padding(end = 4.dp)) }
-            Spacer(Modifier.weight(1f)); FilterChip(align, { align = !align }, { Text(if (align) "Aligned" else "Align to room") }) } }
+            Spacer(Modifier.width(10.dp)); FilterChip(align, { align = !align }, { Text(if (align) "Aligned" else "Align to room") }) } }
         item { Folio("${g.dir}: ${g.archangel}", g.colour, initiallyOpen = true, key = "gate") {
             SourceBadge("Regardie, The Golden Dawn: the Lesser Banishing Ritual of the Pentagram", "", "", accent)
             // art skin: the element's painted medallion (all four elements are painted) and the Kerub's sign

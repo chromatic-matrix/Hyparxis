@@ -13,6 +13,25 @@ object VedicDay {
         return Tables(m("tara"), m("panchaka"), rm) }
     private var kept: Tables? = null
     fun load(ctx: android.content.Context): Tables = kept ?: parse(ctx.assets.open("vedic_day.json").bufferedReader().use { it.readText() }).also { kept = it }
+    /** One of Raman's lists of days (pdf 124-127), as far as the day alone can test it: weekday, star, lunar day. [printed] holds the rest in his record's words. [days] is by direction for travel, else under "". */
+    data class Act(val name: String, val adult: Boolean, val days: Map<String, List<Int>>, val stars: List<Int>, val avoid: List<Int>, val avoidDark: List<Int>, val noFull: Boolean, val noNew: Boolean, val only: List<Int>, val printed: String, val page: String) {
+        /** What the day fails, or empty when it passes every test that can be made of it. */
+        fun against(weekday: Int, star: Int, tithi: Int, dark: Boolean, direction: String = ""): List<String> { val out = ArrayList<String>()
+            (days[direction] ?: days[""])?.let { if (weekday !in it) out += "the weekday" }
+            if (stars.isNotEmpty() && star !in stars) out += "the star"
+            if (tithi in avoid || (dark && tithi in avoidDark) || (only.isNotEmpty() && tithi !in only)) out += "the lunar day"
+            if (noNew && dark && tithi == 15) out += "the new Moon"
+            if (noFull && !dark && tithi == 15) out += "the full Moon"
+            return out } }
+    fun parseActs(text: String): List<Act> { val a = JSONObject(text).getJSONArray("rows"); fun ints(x: org.json.JSONArray?) = if (x == null) emptyList() else List(x.length()) { x.getInt(it) }
+        return List(a.length()) { val r = a.getJSONObject(it); val d = r.getJSONObject("days"); val m = LinkedHashMap<String, List<Int>>(); for (k in d.keys()) m[k] = ints(d.getJSONArray(k))
+            Act(r.getString("name"), r.optBoolean("adult"), m, ints(r.optJSONArray("stars")), ints(r.optJSONArray("avoid")), ints(r.optJSONArray("avoid_dark")), r.optBoolean("no_full"), r.optBoolean("no_new"), ints(r.optJSONArray("only")), r.optString("printed"), r.optString("page")) } }
+    private var acts: List<Act>? = null
+    fun loadActs(ctx: android.content.Context): List<Act> = acts ?: parseActs(ctx.assets.open("vedic_acts.json").bufferedReader().use { it.readText() }).also { acts = it }
+    data class Found(val date: java.time.LocalDate, val weekday: Int, val star: Int, val tithi: Int, val dark: Boolean)
+    /** Each of the next [n] days reckoned at its sunrise, by Raman's ayanamsa. */
+    fun ahead(eng: AstroEngine, from: java.time.LocalDate, n: Int, nk: Nakshatra.Data): List<Found> = (0 until n).mapNotNull { k -> runCatching { val day = from.plusDays(k.toLong()); val t = eng.time(eng.sunEvent(day, true)); val moon = eng.longitude("Moon", t); val (ti, dark) = tithi(eng.longitude("Sun", t), moon)
+        Found(day, day.dayOfWeek.value % 7 + 1, star(moon - nk.raman(day.year)), ti, dark) }.getOrNull() }
     private fun norm(x: Double) = ((x % 360) + 360) % 360
     /** The lunar day counted within its half, 1-15, and whether the Moon is waning; the book's example counts this way (pdf 126). */
     fun tithi(sun: Double, moon: Double): Pair<Int, Boolean> { val t = (norm(moon - sun) / 12).toInt(); return (t % 15 + 1) to (t >= 15) }

@@ -1,5 +1,7 @@
 package net.magnum.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.LocalContentColor
@@ -164,14 +166,16 @@ fun Modifier.leatherPlate(accent: Color, seed: Int = 7): Modifier = drawWithCach
 @Composable
 fun PlateTitle(text: String, accent: Color = Gold, modifier: Modifier = Modifier, size: Int = 40) {
     Row(modifier.fillMaxWidth().padding(horizontal = 26.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-        TitleScroll(accent, false, Modifier.weight(1f)); Text(text, Modifier.padding(horizontal = 10.dp), color = lerp(Gold, Color.White, 0.25f), fontSize = size.sp, fontFamily = TitleFont, textAlign = TextAlign.Center, maxLines = 1); TitleScroll(accent, true, Modifier.weight(1f)) }
+        var fit by androidx.compose.runtime.remember(text) { androidx.compose.runtime.mutableFloatStateOf(size.toFloat()) }
+        TitleScroll(accent, false, Modifier.weight(1f)); Text(text, Modifier.padding(horizontal = 10.dp), color = lerp(Gold, Color.White, 0.25f), fontSize = fit.sp, fontFamily = TitleFont, textAlign = TextAlign.Center, maxLines = 1, softWrap = false, onTextLayout = { if (it.didOverflowWidth && fit > 14f) fit -= 2f }); TitleScroll(accent, true, Modifier.weight(1f)) }
 }
 
 @Composable
 private fun TitleScroll(accent: Color, right: Boolean, modifier: Modifier) {
-    Spacer(modifier.height(26.dp).drawWithCache { val W = size.width; val y = size.height / 2; val u = 1.dp.toPx(); val p = Path(); fun x(t: Float) = if (right) W * t else W * (1 - t)
+    Spacer(modifier.height(26.dp).drawWithCache { val W = size.width; if (W < 14.dp.toPx()) return@drawWithCache onDrawBehind { }   // no room beside a long title: no scroll (this crashed Hypersigils on narrow phones)
+        val y = size.height / 2; val u = 1.dp.toPx(); val p = Path(); fun x(t: Float) = if (right) W * t else W * (1 - t)
         p.moveTo(x(0f), y); p.cubicTo(x(0.3f), y - 9 * u, x(0.55f), y + 9 * u, x(0.98f), y); p.moveTo(x(0f), y); p.cubicTo(x(0.3f), y + 9 * u, x(0.55f), y - 9 * u, x(0.98f), y)
         p.moveTo(x(0.12f), y); p.cubicTo(x(0.2f), y - 13 * u, x(0.42f), y - 12 * u, x(0.4f), y - 3 * u); p.moveTo(x(0.12f), y); p.cubicTo(x(0.2f), y + 13 * u, x(0.42f), y + 12 * u, x(0.4f), y + 3 * u)
         val g = Jewel.gold(Offset(0f, 0f), Offset(W, size.height))
-        onDrawBehind { drawPath(p, Color.Black.copy(alpha = 0.6f), style = Stroke(2.8f * u, cap = StrokeCap.Round)); drawPath(p, g, style = Stroke(1.3f * u, cap = StrokeCap.Round)); drawCircle(accent, 2.6f * u, Offset(x(0.02f).coerceIn(3 * u, W - 3 * u), y)); drawCircle(StyleBible.GoldLight, 1.6f * u, Offset(x(0.97f), y)) } })
+        onDrawBehind { drawPath(p, Color.Black.copy(alpha = 0.6f), style = Stroke(2.8f * u, cap = StrokeCap.Round)); drawPath(p, g, style = Stroke(1.3f * u, cap = StrokeCap.Round)); drawCircle(accent, 2.6f * u, Offset(if (W > 6 * u) x(0.02f).coerceIn(3 * u, W - 3 * u) else W / 2, y)); drawCircle(StyleBible.GoldLight, 1.6f * u, Offset(x(0.97f), y)) } })
 }

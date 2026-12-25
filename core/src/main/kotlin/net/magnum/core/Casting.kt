@@ -148,6 +148,8 @@ object Casting {
      * Without reversals every card is first set upright. The pack's own tally of what was done (for the receipt) is not reset here:
      * call [Pack.takeUp] when the pack is picked up for a new reading.
      */
+    /** Riffles that mix a pack of [n] thoroughly: three halves of log2 n (Bayer and Diaconis). */
+    fun enough(n: Int): Int = Math.ceil(1.5 * Math.log(n.toDouble().coerceAtLeast(2.0)) / Math.log(2.0)).toInt()
     fun waite(pack: Pack, rnd: java.util.Random, reversals: Boolean, times: Int = 3, riffles: Int = 4) {
         if (!reversals) pack.allUpright()
         repeat(times) { repeat(riffles) { i -> pack.riffle(rnd, reversals && i == 0) }; pack.cut(pack.handCut(rnd)) }

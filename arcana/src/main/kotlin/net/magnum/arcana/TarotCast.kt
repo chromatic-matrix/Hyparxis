@@ -138,7 +138,7 @@ fun TarotCast(names: List<String>, count: Int, title: String, without: Set<Strin
     fun turnSome() { pool.stir(System.nanoTime()); pack.turnPacket(0, pack.handCut(pool)); byHand = true; tick++; haptic.performHapticFeedback(HapticFeedbackType.LongPress)
         scope.launch { turnAnim.snapTo(0.01f); turnAnim.animateTo(1f, tween(520)) } }
     fun cutAt(k: Int) { pool.stir(System.nanoTime(), k.toLong()); pack.cut(k); byHand = true; cutting = false; tick++; haptic.performHapticFeedback(HapticFeedbackType.LongPress) }
-    fun forMe() { pool.stir(System.nanoTime()); Casting.waite(pack, pool, reversals); tick++
+    fun forMe() { pool.stir(System.nanoTime()); Casting.waite(pack, pool, reversals, riffles = maxOf(4, (Casting.enough(names.size) + 2) / 3)); tick++
         scope.launch { repeat(3) { riffleAnim.snapTo(0.01f); riffleAnim.animateTo(1f, tween(300)) } } }
     Dialog(onCancel, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize().stirTouches(pool), color = Base) {
@@ -172,7 +172,7 @@ fun TarotCast(names: List<String>, count: Int, title: String, without: Set<Strin
                     }) { Text(if (count == 1) "Turn up the top card" else "Deal the first $count cards") }
                     if (tick.let { pack.riffles == 0 }) Text("Shuffle first: with no shuffle the card on top is simply the one left there last time" + (if (pack.fresh) " (in a new pack, the first card of the printed order)." else "."), fontSize = 12.sp, color = Dim)
                     Text("How this works. The pack is a real object in the app: " + (if (pack.fresh) "this one is new, in printed order, every card upright. " else "it lies as you left it after your last reading. ") +
-                        "A riffle cuts it near the middle and lets the two halves fall together the way hands do (the Gilbert-Shannon-Reeds model); about ten riffles mix 78 cards thoroughly. " +
+                        "A riffle cuts it near the middle and lets the two halves fall together the way hands do (the Gilbert-Shannon-Reeds model); about ${Casting.enough(names.size)} riffles mix ${names.size} cards thoroughly. " +
                         "A card lies reversed only if a packet holding it has been turned end for end. " + (if (reversals) "" else "You have reversed cards switched off, so every card is kept upright. ") +
                         "The riffles draw on your touches and the movement of the phone in your hand as well as the phone's own generator, and the card is whatever lies on top when you turn it up.", Modifier.padding(top = 10.dp), fontSize = 12.sp, color = Dim, lineHeight = 15.sp)
                 }

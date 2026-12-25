@@ -71,7 +71,7 @@ fun VedicDayScreen(back: () -> Unit) {
         Day(ti, dark, VedicDay.star(moon - ay), (d.sidereal(net.magnum.core.Angles.ascMc(eng, sr).first, ay) / 30).toInt() + 1, dow.value % 7 + 1, dow.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH), birth, ay, sr) }.getOrNull() } }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("The day by Raman's tests", "Tarabala, panchaka and Rahu Kala for today", Gold, back) }
-        item { Text("Three quick tests of a day from B. V. Raman, Hindu Predictive Astrology (pdf 126-127), reckoned at today's sunrise where you are, in the sidereal zodiac by Raman's own ayanamsa since the rules are his. The words beside each result are the book's. They name one way a day of that kind may show itself; they are not a forecast and nothing here is certain. His lists of days for particular undertakings (pdf 124-125) are not built yet.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
+        item { Text("Three quick tests of a day from B. V. Raman, Hindu Predictive Astrology (pdf 126-127), reckoned at today's sunrise where you are, in the sidereal zodiac by Raman's own ayanamsa since the rules are his. The words beside each result are the book's. They name one way a day of that kind may show itself; they are not a forecast and nothing here is certain. Below them are his lists of days for particular undertakings.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
         val d = day
         if (d == null || nk == null || tb == null) item { Text("Working it out…", Modifier.padding(16.dp), color = Soft) }
         else { item { Section("Today at sunrise", Gold) { Text("${d.dayName}. Lunar day ${d.tithi} of the ${if (d.dark) "dark" else "bright"} half. The Moon's star: ${d.star}. ${nk.list[d.star - 1].name}. Rising sign at sunrise: ${net.magnum.core.Dignities.SIGNS[d.rising - 1]} (sidereal).", color = Ink, fontSize = 15.sp, lineHeight = 22.sp)
@@ -88,6 +88,27 @@ fun VedicDayScreen(back: () -> Unit) {
             item { Section("Rahu Kala", Gold) { val r = tb.rahu[d.dayName]
                 Text(if (r == null) "Not in the table" else "${r.first} to ${r.second}", color = Ink, fontSize = 18.sp)
                 Text("The hour and a half the book says to avoid for beginnings on a ${d.dayName}. Its table is printed for a sunrise at 6 a.m. and it gives no rule for other sunrises, so the times are shown as printed, not shifted to your sunrise. Raman, pdf 127.", Modifier.padding(top = 4.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) } } }
+        if (nk != null) { item { DaysForActs(nk) } }
         item { Spacer(Modifier.height(24.dp)) }
     }
+}
+
+
+/** Raman's days for undertakings (pdf 124-127): choose one and see which of the coming days pass every test the day itself can be put to. */
+@Composable
+private fun DaysForActs(nk: Nakshatra.Data) {
+    val ctx = LocalContext.current; val acts = remember { runCatching { VedicDay.loadActs(ctx) }.getOrDefault(emptyList()) }; var pick by rememberSaveable { mutableStateOf("") }; var dir by rememberSaveable { mutableStateOf("East") }
+    val days by produceState<List<VedicDay.Found>?>(null) { value = withContext(Dispatchers.Default) { runCatching { VedicDay.ahead(AstroEngine(), java.time.LocalDate.now(), 60, nk) }.getOrDefault(emptyList()) } }
+    Section("Days for an undertaking", Gold) {
+        Text("Choose what you mean to do. The next sixty days are tested at sunrise by weekday, star and lunar day, as his lists give them.", color = Soft, fontSize = 14.sp, lineHeight = 20.sp)
+        @OptIn(ExperimentalLayoutApi::class) FlowRow(Modifier.sideways().padding(top = 6.dp)) { acts.forEach { a -> FilterChip(pick == a.name, { pick = if (pick == a.name) "" else a.name }, { Text(a.name + (if (a.adult) " (adult)" else "")) }, Modifier.padding(end = 6.dp)) } }
+        val a = acts.firstOrNull { it.name == pick } ?: return@Section
+        if ("" !in a.days && a.days.isNotEmpty()) Row(Modifier.sideways().padding(top = 4.dp)) { a.days.keys.forEach { d -> FilterChip(dir == d, { dir = d }, { Text(d) }, Modifier.padding(end = 6.dp)) } }
+        if (a.name == "Taking medicines") Text("Take what a doctor has prescribed when it is due. Do not wait for a day from this list.", Modifier.padding(top = 8.dp), color = Gold, fontSize = 14.sp, lineHeight = 20.sp)
+        if (a.stars.isEmpty() && a.days.isEmpty()) Text("He gives only rising signs and places of the planets for this, which the day alone cannot test.", Modifier.padding(top = 8.dp), color = Ink, fontSize = 15.sp, lineHeight = 21.sp)
+        else { val all = days; if (all == null) Text("Reckoning sixty sunrises…", Modifier.padding(top = 8.dp), color = Soft) else { val good = all.filter { a.against(it.weekday, it.star, it.tithi, it.dark, dir).isEmpty() }
+            Text(if (good.isEmpty()) "None of the next sixty days passes every test." else "${good.size} of the next sixty days pass:", Modifier.padding(top = 8.dp), color = Gold, fontSize = 15.sp)
+            good.take(12).forEach { g -> Text(g.date.format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM", java.util.Locale.ENGLISH)), Modifier.padding(top = 4.dp), color = Ink, fontSize = 16.sp); Text("Star ${nk.list[g.star - 1].name}, lunar day ${g.tithi} of the ${if (g.dark) "dark" else "bright"} half", color = Soft, fontSize = 13.sp) } } }
+        Text("His other conditions, to weigh yourself: ${a.printed}.", Modifier.padding(top = 8.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+        Text("Raman, pdf ${a.page}. The star and lunar day can change later in the day. A day that passes is one his tradition favours; it promises nothing.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) }
 }

@@ -80,6 +80,15 @@ val Raised: Color get() = ThemeState.pack.raised.c()
 /** Open Font License typefaces bundled with the apps: Cinzel for titles, EB Garamond as an optional body face. */
 val BookFont = FontFamily(androidx.compose.ui.text.font.Font(R.font.ebgaramond))
 
+/** Words on a filled button: near-black or near-white, whichever reads better on [c]. (Material's own default was a dark violet, unreadable on a red accent.) */
+fun onColour(c: Color): Color {
+    val dark = Color(0xFF120E08); val light = Color(0xFFFFFBF2); val l = luminanceOf(c)
+    val onDark = (l + 0.05f) / (luminanceOf(dark) + 0.05f); val onLight = (luminanceOf(light) + 0.05f) / (l + 0.05f)
+    return if (onDark >= onLight) dark else light
+}
+private fun linearPart(v: Float): Float = if (v <= 0.03928f) v / 12.92f else Math.pow((v + 0.055) / 1.055, 2.4).toFloat()
+private fun luminanceOf(x: Color): Float = 0.2126f * linearPart(x.red) + 0.7152f * linearPart(x.green) + 0.0722f * linearPart(x.blue)
+
 @Composable
 fun MagnumTheme(accent: Color = Gold, artArea: String? = null, content: @Composable () -> Unit) {
     val body = if (net.magnum.core.Settings.font == "garamond") BookFont else bodyFamily(net.magnum.core.Settings.font) ?: FontFamily.Default
@@ -94,7 +103,7 @@ fun MagnumTheme(accent: Color = Gold, artArea: String? = null, content: @Composa
         else darkColorScheme(primary = accent, secondary = Gold, background = if (cos.on) Color.Transparent else Night, surface = Panel,
         onBackground = Ink, onSurface = Ink, surfaceVariant = Raised, onSurfaceVariant = Dim)
     val field = backgroundField()
-    MaterialTheme(colorScheme = scheme, typography = typo) {
+    MaterialTheme(colorScheme = scheme.copy(onPrimary = onColour(scheme.primary), onSecondary = onColour(scheme.secondary)), typography = typo) {
         val dens = androidx.compose.ui.platform.LocalDensity.current
         CompositionLocalProvider(LocalCosmos provides cos, androidx.compose.material3.LocalContentColor provides Ink,
             androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale / net.magnum.core.Settings.contextTextScale * net.magnum.core.Settings.textScale)) {
@@ -134,7 +143,7 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     val texture = if (ribbon) Modifier.artTexture("tex_lapis", shape) else Modifier
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).then(artMod).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
-        Column(Modifier.background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).then(texture).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
+        Column(Modifier.fillMaxWidth().background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).then(texture).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
             if (ribbon) ArtBanner("ribbon_lapis", Modifier.padding(bottom = 2.dp), 38.dp) {
                 Text(title.uppercase(), color = artBannerInk("ribbon_lapis") ?: titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp) }
             else {
@@ -188,18 +197,22 @@ fun TopBar(title: String, subtitle: String? = null, accent: Color = Gold, onBack
             Column(Modifier.weight(1f)) {
                 // the title in the painted illuminated capitals when it is all letters (the plain title stays, hidden, for search, tests and TalkBack)
                 val painted = illuminatedTitleOn(title)
-                Box { Text(title, Modifier.hiddenIf(painted), color = Ink, fontSize = 22.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp)
+                var titleSize by androidx.compose.runtime.remember(title, androidx.compose.ui.platform.LocalDensity.current.fontScale) { androidx.compose.runtime.mutableFloatStateOf(22f) }
+                Box { Text(title, Modifier.hiddenIf(painted), color = Ink, fontSize = titleSize.sp, fontFamily = TitleFont, letterSpacing = 0.5.sp,   // never broken inside a word: set smaller instead
+                        onTextLayout = { r -> if (titleSize > 13f && (0 until r.lineCount - 1).any { l -> val e = r.getLineEnd(l); e in 1 until title.length && !title[e - 1].isWhitespace() && title[e - 1] != '-' && !title[e].isWhitespace() }) titleSize -= 1f })
                     if (painted) IlluminatedTitle(title, 30.dp, Modifier.fillMaxWidth(), semantic = false) }
                 if (subtitle != null) Text(subtitle, color = Soft, fontSize = 13.sp)
             }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {   // picture above, the two small buttons under it: the title keeps the width of the bar
+                if (!scene && !ToolHeaderPicture(60.dp, Modifier.padding(start = 6.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 6.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
             // reading mode: one tap for a plain, larger page; again to bring the ornament back
             run { val rctx = LocalContext.current; val reading = ReadingMode.on.value
                 Text("Aa", Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable(onClickLabel = if (reading) "Leave reading mode" else "Reading mode: a plain page with larger type") { ReadingMode.set(rctx, !reading) }
                     .semantics { this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf(if (reading) "Leave reading mode" else "Reading mode") }.padding(horizontal = 8.dp, vertical = 6.dp), color = if (reading) accent else Soft, fontSize = 15.sp) }
             // ask about the screen as it stands: the suite photographs it and opens the reader
             if (AskDesk.open.value == null) Text("✦", Modifier.clip(androidx.compose.foundation.shape.CircleShape).clickable(onClickLabel = "Ask about this screen") { AskDesk.capture.value = listOfNotNull(title, subtitle).joinToString(": ") }.semantics { this[androidx.compose.ui.semantics.SemanticsProperties.ContentDescription] = listOf("Ask about this screen") }.padding(horizontal = 12.dp, vertical = 8.dp), color = accent, fontSize = 20.sp)
-            // an open Workshop or Archive tool: its painted tile as the header picture (art skin), in place of the moment emblem
-            if (!scene && !ToolHeaderPicture(64.dp, Modifier.padding(start = 8.dp)) && decorOn()) MomentEmblem(accent, Modifier.padding(start = 8.dp))
+                } }
         }
         // at Rich and Maximal with the skin: the area's painted divider bar in place of the drawn flourish
         val paintedRule = decorOn() && ornamentDensity() >= OrnamentDensity.RICH && PaintedDivider(LocalArtArea.current, Modifier.padding(horizontal = 28.dp), 20.dp)

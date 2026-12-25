@@ -48,7 +48,7 @@ fun AskScreen(onSearch: () -> Unit) {
         item { TopBar("Ask your books", "Answers only from your library, with citations", Gold) }
         item { Row(Modifier.padding(horizontal = 12.dp)) { FilterChip(false, onSearch, { Text("Search") }, Modifier.padding(end = 6.dp)); FilterChip(true, {}, { Text("Ask your books") }) } }
         item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(12.dp), label = { Text("Your question") }, minLines = 2) }
-        item { Row(Modifier.padding(horizontal = 12.dp)) { Assistant.Engine.entries.forEach { e -> FilterChip(engine == e, { engine = e }, { Text(e.label, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) } } }
+        item { Row(Modifier.sideways().padding(horizontal = 12.dp)) { Assistant.Engine.entries.forEach { e -> FilterChip(engine == e, { engine = e }, { Text(e.label, fontSize = 12.sp) }, Modifier.padding(end = 4.dp)) } } }
         if (engine == Assistant.Engine.LOCAL) item { var survey by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }; var choice by remember { mutableStateOf(Assistant.localChoice) }
             LaunchedEffect(local, choice) { survey = Assistant.localSurvey() }
             Column(Modifier.padding(horizontal = 12.dp)) {

@@ -83,7 +83,7 @@ fun SourceBadge(book: String, page: String, rights: String, accent: Color) {
     Row(Modifier.padding(vertical = 4.dp).border(1.dp, accent.copy(alpha = 0.45f), RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically) {
         Text("SOURCE", color = accent, fontSize = 12.sp, letterSpacing = 1.sp, fontFamily = TitleFont)
-        Text("  $book" + (if (page.isNotBlank()) ", p. $page" else "") + (if (rights.isNotBlank()) " · $rights" else ""), color = Soft, fontSize = 12.sp, maxLines = 2)
+        Text("  $book" + (if (page.isNotBlank()) ", p. $page" else "") + (if (rights.isNotBlank()) " · $rights" else ""), color = Soft, fontSize = 12.sp, lineHeight = 16.sp)
     }
 }
 
