@@ -2,6 +2,7 @@ package net.magnum.suite
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
@@ -58,6 +59,9 @@ fun WeaveScreen(back: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("The weave of the day", today.format(java.time.format.DateTimeFormatter.ofPattern("EEEE d MMMM")), Gold, back) }
         item { Seal.chosen.value.takeIf { it.isNotBlank() }?.let { id -> Seal.bitmap(ctx, id, false)?.let { Image(it.asImageBitmap(), "Your seal", Modifier.fillMaxWidth().height(150.dp).padding(top = 4.dp), contentScale = ContentScale.Fit) } } }
+        item { val mine = remember(Seal.chosen.value) { Seal.forPlanet(ctx, planet) }
+            if (mine.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(16.dp, 4.dp), verticalAlignment = Alignment.CenterVertically) { Text("Your seals of $planet:  ", color = Soft, fontSize = 13.sp)
+                mine.take(4).forEach { s0 -> Seal.bitmap(ctx, s0.id, true)?.let { b -> Image(b.asImageBitmap(), s0.what, Modifier.size(46.dp).clickable(onClickLabel = "Wear this seal today") { Seal.choose(ctx, s0.id) }.padding(2.dp)) } } } }
         item { Text("Five threads from five parts of your library, laid side by side. Nothing here says they are connected; the page lets you see where they echo, and what you make of it is yours.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) }
         item { Section("The day's planet: $planet", Gold) { if (gods.isEmpty()) Text("No god is set behind this planet in your books yet.", color = Soft) else gods.take(4).forEach { g -> Text("• ${g.name}: ${g.why}", color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
         item { Section("The stars on the angles today", Gold) { val ps = parans
@@ -90,15 +94,21 @@ fun WeaveScreen(back: () -> Unit) {
 @Composable
 fun SealScreen(back: () -> Unit) {
     val ctx = LocalContext.current; val all = remember(Packs.generation.intValue) { Seal.all(ctx) }
+    var picked by remember { mutableStateOf<Seal.One?>(null) }; var given by remember(picked) { mutableStateOf(picked?.let { Seal.planetOf(ctx, it.id) } ?: "") }
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding()) {
         item { TopBar("Your seal", if (all.isEmpty()) "Medallions and rings you painted" else "${all.size} medallions, scarabs and rings you painted", Gold, back) }
         if (all.isEmpty()) { item { Text("The seals come as a picture pack. Add the pack \"Your seals and rings\" in Settings, Picture packs, and they open here.", Modifier.padding(16.dp), color = Soft, fontSize = 15.sp, lineHeight = 22.sp) }; return@LazyColumn }
-        item { Text("These are pieces you painted on a magenta ground, cut out so they sit on any page. Choose one to wear beside the title of every page and at the head of the weave of the day.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) }
+        if (picked != null) item { val s0 = picked!!; Section("This seal", Gold) { Text(s0.what, color = Ink, fontSize = 14.sp, lineHeight = 20.sp)
+            Row(Modifier.padding(top = 6.dp)) { Button({ Seal.choose(ctx, s0.id) }) { Text(if (Seal.chosen.value == s0.id) "Worn" else "Wear it") }; Spacer(Modifier.width(8.dp)); OutlinedButton({ picked = null }) { Text("Close") } }
+            Text("Its planet, by your own choice:", Modifier.padding(top = 8.dp), color = Soft, fontSize = 13.sp)
+            Row(Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())) { (listOf("") + net.magnum.core.CHALDEAN).forEach { p -> FilterChip(given == p, { given = p; Seal.give(ctx, s0.id, p) }, { Text(if (p == "") "None" else p) }, Modifier.padding(end = 6.dp)) } }
+            Text("When a seal has a planet, the weave of the day offers it on that planet's day. The pairing is yours; no book is behind it.", color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
+        item { Text("These are pieces you painted on a magenta ground, cut out so they sit on any page. Tap one to wear it beside the title of every page and at the head of the weave of the day, and to give it a planet.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) }
         item { OutlinedButton({ Seal.choose(ctx, "") }, Modifier.padding(16.dp, 2.dp), enabled = Seal.chosen.value.isNotBlank()) { Text("Wear no seal") } }
         all.chunked(3).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp)) { row.forEach { s -> val bmp = remember(s.id) { Seal.bitmap(ctx, s.id, true) }
-            Column(Modifier.weight(1f).clickable(onClickLabel = "Wear this seal") { Seal.choose(ctx, s.id) }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(Modifier.weight(1f).clickable(onClickLabel = "Open this seal") { picked = s }.padding(6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 if (bmp != null) Image(bmp.asImageBitmap(), s.what, Modifier.fillMaxWidth().aspectRatio(1f), contentScale = ContentScale.Fit)
-                if (Seal.chosen.value == s.id) Text("Worn", color = Gold, fontSize = 12.sp) } }
+                Text(listOfNotNull(if (Seal.chosen.value == s.id) "Worn" else null, Seal.planetOf(ctx, s.id).ifBlank { null }).joinToString(" · "), color = Gold, fontSize = 12.sp) } }
             repeat(3 - row.size) { Spacer(Modifier.weight(1f)) } } } }
         item { Spacer(Modifier.height(40.dp)) }
     }

@@ -207,6 +207,9 @@ fun SettingsScreen(notifications: Boolean, onBack: () -> Unit, onChanged: () -> 
             run { val decoNow = decorOn(); val level = ornamentDensity()
                 Text("Ornament density", Modifier.padding(top = 4.dp), fontSize = 13.sp)
                 Row(verticalAlignment = Alignment.CenterVertically) { Switch(HeaderScroll.on.value, { HeaderScroll.set(ctx, it) }); Text("  The title bar slides away when a page is scrolled", color = Ink, fontSize = 14.sp) }
+                run { var mid by remember { mutableStateOf(net.magnum.core.HourCount.fromMidnight) }
+                    Row(verticalAlignment = Alignment.CenterVertically) { Switch(mid, { mid = it; net.magnum.core.HourCount.fromMidnight = it; ctx.getSharedPreferences("magnum_settings", android.content.Context.MODE_PRIVATE).edit().putBoolean("hours_from_midnight", it).apply() })
+                        Text("  Planetary hours counted from midnight (Wilson's variant). Off: from sunrise, the usual way", color = Ink, fontSize = 14.sp) } }
                 run { var via by remember { mutableStateOf(net.magnum.core.Elections.via) }
                     Text("Via Combusta: which bounds the elections use", Modifier.padding(top = 8.dp), color = Ink, fontSize = 14.sp)
                     net.magnum.core.Elections.VIA.forEachIndexed { i, v -> Row(verticalAlignment = Alignment.CenterVertically) { RadioButton(via == i, { via = i; net.magnum.core.Elections.via = i

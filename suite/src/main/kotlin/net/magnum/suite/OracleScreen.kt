@@ -133,8 +133,27 @@ private fun OracleCardScreen(c: Oracle.Card, place: String?, back: () -> Unit) {
         item { Section("What this card holds", DECK_TINT[c.deck] ?: Gold) { SelectionContainer { Column { c.fields.forEach { f -> Column(Modifier.padding(vertical = 4.dp)) { Text(f.name, color = Gold, fontSize = 13.sp); Text(f.value, color = Ink, fontSize = 16.sp, lineHeight = 22.sp)
             if (f.source.isNotBlank()) Text(f.source, color = Dim, fontSize = 12.sp) } } } }
             AskBooks("The oracle card ${c.title}", "What do my books say about everything on this card, how do its correspondences fit together, and how would I work with it in meditation and ritual?", search = c.title + " " + c.sub) { Oracle.text(c) } } }
+        if (c.deck == "names") item { NameSpellings(c.n) }
         item { Section("The painting asked for", Gold) { Text(if (paint) "Hide" else "Show what the painter is asked to paint for ${c.code}", Modifier.clickable { paint = !paint }.padding(vertical = 4.dp), color = Gold, fontSize = 14.sp)
             if (paint) SelectionContainer { Text(c.scene + (if (c.below.isNotBlank()) "\n\nLower panel: ${c.below}" else ""), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) } } }
         item { Spacer(Modifier.height(24.dp)) }
     }
+}
+
+
+/** How each of the owner's books spells one of the seventy-two (owner, 24 Dec 2026: "there are variations in the names just research them, show the variations?"). Keyed by number, never by sound. */
+private object NameVariants { class One(val app: String, val root: String, val sp: List<Triple<String, List<String>, Int>>)
+    private var kept: Pair<Map<Int, One>, List<String>>? = null
+    fun load(ctx: android.content.Context) = kept ?: runCatching { val o = org.json.JSONObject(ctx.assets.open("names72_variants.json").bufferedReader().use { it.readText() }); val a = o.getJSONArray("angels")
+        val m = (0 until a.length()).associate { i -> val x = a.getJSONObject(i); val s = x.getJSONArray("sp"); x.getInt("n") to One(x.getString("app"), x.optString("root"), List(s.length()) { j -> val y = s.getJSONObject(j); val w = y.getJSONArray("in"); Triple(y.getString("s"), List(w.length()) { w.getString(it) }, y.optInt("more")) }) }
+        val n = o.getJSONArray("notes"); m to List(n.length()) { n.getString(it) } }.getOrDefault(emptyMap<Int, One>() to emptyList()).also { kept = it } }
+
+@Composable
+private fun NameSpellings(n: Int) { val ctx = androidx.compose.ui.platform.LocalContext.current; val all = remember { NameVariants.load(ctx) }; val one = all.first[n] ?: return; var why by remember { mutableStateOf(false) }
+    Section("How your books spell this name", Gold) {
+        Text("Angel $n" + (if (one.root.isNotBlank()) ", from the three letters ${one.root}" else "") + ". ${one.sp.size} spellings in your library; all are the same angel, matched by number, order or root and never by sound.", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+        one.sp.forEach { (s, where, more) -> Column(Modifier.padding(vertical = 4.dp)) { Text(s, color = Ink, fontSize = 17.sp); Text(where.joinToString("; ") + (if (more > 0) "; and $more more" else ""), color = Dim, fontSize = 12.sp, lineHeight = 16.sp) } }
+        Text(if (why) "Hide the notes" else "Notes on the lists", Modifier.clickable { why = !why }.padding(vertical = 6.dp), color = Gold, fontSize = 14.sp)
+        if (why) { Text("Spellings are as the mined records of each book have them; they were not all checked against the page, and a few odd forms may be scanning errors. Many of these books copy one another, so a count of books is not a count of witnesses.", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
+            all.second.forEach { Text("• $it", Modifier.padding(top = 4.dp), color = Soft, fontSize = 13.sp, lineHeight = 19.sp) } } }
 }

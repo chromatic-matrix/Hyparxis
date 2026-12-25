@@ -349,3 +349,11 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - The five ideas (cut-out seals, weave of the day, fourth strength table, horary desk, Shem angel cards as a deck): "ALL OF THEM".
 - Louis's example charts: "I dont want his example charts just study them and extract anything of valuable knowledge". They are not used as tests or shown; his rules are.
 - Avelar's strength score: by whole sign and by quadrant houses: "Both".
+
+## 24 Dec 2026, after 1.42
+
+- The four next ideas (provenance river, the seven gates as a journal, temperament, seals with meaning): "All of them".
+- Wilson's planetary hours from midnight: "Yes a variant but the current method should be the default".
+- Ambiguous angel names (verbatim): "Research the names more i have given you numerous books on angels, there are variations in the names just research them, show the variations?"
+- Drive (verbatim): "are they all backed up to my google drive? Can you organize and compile everything into a single folder on my google drive and just update that folder every time as we develop? Just trying to consolidate everything having everything in numerous different folders makes it difficult to keep track of everything and keep everything organized". Standing: one Drive folder holds everything the builder can put there, updated every round, with an index of every file he should have.
+- Builder's defaults pending his word (25 Dec): Behari's caste labels for the nakshatras are not shown; Raman's verdicts on death, widowhood and morals are lore only; no ayanamsa is chosen for him (four shown side by side).

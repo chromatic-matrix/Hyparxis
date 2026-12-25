@@ -40,6 +40,9 @@ data class MoonState(
  * Astronomy for the apps. Pure Kotlin (Astronomy Engine, MIT licence), offline.
  * Validated against the Python/Swiss Ephemeris almanac by unit tests (vectors.json).
  */
+/** How the planetary hours are counted. False: from sunrise, the usual way and the default. True: from midnight, after Wilson. */
+object HourCount { @Volatile var fromMidnight = false }
+
 class AstroEngine(val place: Place = Settings.current) {
     private val observer = Observer(place.lat, place.lon, 0.0)
 
@@ -76,7 +79,20 @@ class AstroEngine(val place: Place = Settings.current) {
     fun dayRuler(date: LocalDate) = DAY_RULER.getValue(date.dayOfWeek)
 
     /** 24 unequal planetary hours from sunrise to next sunrise, Chaldean sequence from the day ruler. */
+    /**
+     * Wilson's count (Dictionary of Astrology, 1819, pdf 308-309): the day's planet takes the first hour from midnight, not from sunrise. Six night hours run from
+     * midnight to sunrise, twelve day hours to sunset, six night hours to the next midnight. Midnight here is the middle of the night between sunset and sunrise,
+     * which is where the unequal hours put it. A variant the owner may choose; the count from sunrise stays the default (24 Dec 2026).
+     */
+    private fun hoursFromMidnight(date: LocalDate): List<PlanetaryHour> {
+        val pss = sunEvent(date.minusDays(1), false); val sr = sunEvent(date, true); val ss = sunEvent(date, false); val nsr = sunEvent(date.plusDays(1), true)
+        val n0 = Duration.between(pss, sr).toMillis() / 12.0; val dl = Duration.between(sr, ss).toMillis() / 12.0; val n1 = Duration.between(ss, nsr).toMillis() / 12.0; val first = CHALDEAN.indexOf(dayRuler(date))
+        fun at(base: ZonedDateTime, len: Double, k: Int) = base.plusNanos((len * k * 1e6).toLong())
+        return (0 until 24).map { i -> val (st, en, day) = when { i < 6 -> Triple(at(pss, n0, 6 + i), at(pss, n0, 7 + i), false); i < 18 -> Triple(at(sr, dl, i - 6), at(sr, dl, i - 5), true); else -> Triple(at(ss, n1, i - 18), at(ss, n1, i - 17), false) }
+            PlanetaryHour(i + 1, CHALDEAN[(first + i) % 7], st, en, day) } }
+
     fun planetaryHours(date: LocalDate): List<PlanetaryHour> {
+        if (HourCount.fromMidnight) return hoursFromMidnight(date)
         val sr = sunEvent(date, true); val ss = sunEvent(date, false); val nsr = sunEvent(date.plusDays(1), true)
         val dayLen = Duration.between(sr, ss).toMillis() / 12.0
         val nightLen = Duration.between(ss, nsr).toMillis() / 12.0

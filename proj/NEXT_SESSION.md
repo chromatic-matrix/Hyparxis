@@ -1,3 +1,21 @@
+## State at 1.43 (25 Dec 2026 UTC)
+
+Built: the river of astrology (RiverScreen, core/Provenance.kt, tools/gen_provenance.py from Campion M24AST-250: 87 moments, 53 borrowing claims each with its standing);
+temperament (core/Temperament.kt, Avelar pdf 295-298; whole-sign aspects, nodes left out; the authors' totals NOT reproducible from the record, tested on a hand-counted chart);
+the gates as a journal (GateJournal in MythsScreen, Ledger kind "Ascent") with the Mithraic grades beside; gate 7 now cites Campion pdf 209 (Saturn printed there), no longer the app's inference;
+seals carry a planet of the owner's choosing and the weave offers them on that planet's day; Wilson's hours from midnight as a setting (HourCount.fromMidnight, default off);
+spellings of the 72 angels on every Names card (tools/gen_names72.py from archive/mining/names72_variants.json, 26 lists, BAR-0007 left out); five researched cards added to the oracle-painted-2 pack
+(21 Nelchael, 42 Mikael, 69 Rochel, 62 Iah-Hel sure; 35 Chavaquiah likely and marked so);
+Nakshatras (core/Nakshatra.kt, tools/gen_nakshatra.py from Dreyer M24AST-244: 27 spans, Krishnamurti table 1900-2010 extended at the table's own step, four ayanamsas side by side, Vimshottari mahadasas; tested on the book's two worked charts).
+Pack registry now counts files, not folders (the false "it has grown" lines on his phone); book-figures pack rebuilt whole (1,961 pages).
+Drive: one folder "Hyparxis - everything in one place" (id 15bfqAN1vD11Tahcxo0rxX6HkYYDKejMD) with 1 packs (he fills; 7 MB upload limit), 2 source backups (id 1nTvjCSMrVjoVGmhLNiRz63Q6L1fGi88h, bundles go here as before),
+3 records (id 1i0BYyge8pxkuvzxcxkoAvpHTXQSA861W), 4 reports and prompts (id 1isVGF_oVBQAGS-P9EhL9pMwOg_Dzoqrg), 5 main storage, 6 older backup. Rewrite the index file (id 1dvzwrx53ql6sM7cu15nFRG0-mBhDBMuY cannot be edited in place: upload a new one and say so) every round.
+Read this round: Alexander, Mythology of All Races XI Latin-American (M24MYT-311: 104 myths, 194 beings; Sun Stone key pdf 176, world ages pdf 159-169, five directions pdf 95-99; no day-sign patrons, nothing to tie the 260-day count to a date);
+Dreyer, Vedic Astrology (M24AST-244: 60 rules incl. 24 yogas, 61 tables; no nakshatra deities or symbols; its two worked people are private individuals, used as calculation tests only).
+Also read and in the DB: Behari, Introduction to Hindu Esoteric Astrology (M24AST-251; 245 is the same book): nakshatra deities and symbols now on the Nakshatra screen, marked as his, caste column left out; Raman, Hindu Predictive Astrology (M24AST-278): his ayanamsa rule (zero year 397, 50 1/3"/y) now used for the Raman row; election rules pdf 124-127 not built.
+Open with the owner: which ayanamsa he prefers (all four shown meanwhile); a source for nakshatra deities/symbols (book points to Behari and Roebuck) and for Aztec day-sign patrons and the Tzolkin correlation; Hunab Ku figure.
+Not built yet: Sun Stone / world ages / five directions screens; bhukti and antara sub-periods; Dreyer's yogas; Campion/Wilson remaining screens as listed under 1.42.
+
 ## State at 1.42 (24 Dec 2026)
 
 ALL FIVE IDEAS BUILT.

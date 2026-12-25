@@ -29,6 +29,6 @@ class StrengthTest {
             Elections.via = 3; assertTrue(Elections.viaCombusta(80.0)); assertFalse(Elections.viaCombusta(200.0)) } finally { Elections.via = was }
     }
     @Test fun ascentKeepsItsSourcesApart() {
-        assertEquals(7, Ascent.GATES.size); assertEquals("Saturn", Ascent.GATES.last().planet); assertTrue(Ascent.GATES.last().planetBy.contains("inference")); assertTrue(Ascent.GATES.take(6).all { it.planetBy == Ascent.LEWIS })
+        assertEquals(7, Ascent.GATES.size); assertEquals("Saturn", Ascent.GATES.last().planet); assertTrue(Ascent.GATES.last().planetBy.contains("Campion")); assertTrue(Ascent.GATES.take(6).all { it.planetBy == Ascent.LEWIS })
     }
 }

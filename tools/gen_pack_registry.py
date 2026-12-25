@@ -17,11 +17,11 @@ rows = []
 for pid, why in WITHOUT.items():
     f = f'Hyparxis-pack-{pid}-1.zip'; z = zipfile.ZipFile(os.path.join(src, f)); m = json.loads(z.read('pack.json'))
     assert m['id'] == pid, (pid, m['id'])
-    rows.append({'id': pid, 'title': m['title'], 'file': f, 'files': len(z.namelist()) - 1, 'bytes': sum(i.file_size for i in z.infolist()), 'without': why, 'essential': pid in ESSENTIAL})
+    rows.append({'id': pid, 'title': m['title'], 'file': f, 'files': sum(1 for n in z.namelist() if not n.endswith('/')) - 1, 'bytes': sum(i.file_size for i in z.infolist()), 'without': why, 'essential': pid in ESSENTIAL})
 for name, (why, ess) in OLDER.items():
     f = f'Hyparxis-pack-{name}.zip'; p = os.path.join(src, f)
     if not os.path.exists(p): print('not built here, left out of the list:', f); continue
     z = zipfile.ZipFile(p); m = json.loads(z.read('pack.json'))
-    rows.append({'id': m['id'], 'title': m['title'], 'file': f, 'files': len(z.namelist()) - 1, 'bytes': sum(i.file_size for i in z.infolist()), 'without': why, 'essential': ess})
+    rows.append({'id': m['id'], 'title': m['title'], 'file': f, 'files': sum(1 for n in z.namelist() if not n.endswith('/')) - 1, 'bytes': sum(i.file_size for i in z.infolist()), 'without': why, 'essential': ess})
 assert len({r['id'] for r in rows}) == len(rows)
 json.dump({'packs': rows}, open(out, 'w'), ensure_ascii=False); print([(r['id'], r['files'], r['bytes'] // 1048576) for r in rows])

@@ -59,13 +59,16 @@ fun MythsScreen(back: () -> Unit) {
                 items(found, key = { it.id }) { s -> Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open the story") { story = s.id }.padding(16.dp, 8.dp)) { Text(s.title, color = Ink, fontSize = 16.sp); Text(s.kind + " · " + s.figures.take(4).joinToString(", "), color = Soft, fontSize = 13.sp) } } }
             2 -> { item { OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().padding(16.dp, 6.dp), label = { Text("A name or a domain") }, singleLine = true) }
                 items(d.findBeings(q), key = { it.id }) { b -> Column(Modifier.fillMaxWidth().clickable(onClickLabel = "Open this being") { being = b.id }.padding(16.dp, 8.dp)) { Text(b.name, color = Ink, fontSize = 16.sp); if (b.domain.isNotBlank()) Text(b.domain, color = Soft, fontSize = 13.sp, maxLines = 2) } } }
-            4 -> { item { Text("The soul's way up through seven zones, from your books. The Hermetic text lists what is given up at each zone and names no planets; the planet beside each is another book's reading, and is marked. What a tradition teaches of the soul is shown as that tradition's teaching.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
+            4 -> { item { Text("The soul's way up through seven zones, from your books. The Hermetic text lists what is given up at each zone and names no planets; the planet beside each is another book's reading, and is marked. At each gate you can keep a dated note of your own work on what is given up there; the notes go to your journal. What a tradition teaches of the soul is shown as that tradition's teaching.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
                 item { Section("Before the gates", Gold) { Text(net.magnum.core.Ascent.BEFORE, color = Ink, fontSize = 15.sp, lineHeight = 22.sp) } }
                 net.magnum.core.Ascent.GATES.forEach { g -> item { Section("Gate ${g.n}", Gold) { Text("Given up: ${g.givenUp}.", color = Ink, fontSize = 16.sp, lineHeight = 23.sp)
                     Text(net.magnum.core.Ascent.SOURCE, color = Dim, fontSize = 12.sp)
                     Text("${g.planet}: ${g.planetBy}.", Modifier.padding(top = 6.dp), color = if (g.n == 7) Gold else Soft, fontSize = 13.sp, lineHeight = 19.sp)
+                    GateJournal(g.n, g.givenUp, g.planet)
                     d.godsOf(g.planet).take(3).forEach { god -> Text("• ${god.name}", Modifier.clickable(onClickLabel = "Open this god") { d.being(god.name, god.book)?.let { being = it.id } }.padding(vertical = 3.dp), color = Ink, fontSize = 14.sp) } } } }
                 item { Section("Beyond the seven", Gold) { net.magnum.core.Ascent.AFTER.forEach { Text(it, Modifier.padding(bottom = 4.dp), color = Ink, fontSize = 15.sp, lineHeight = 22.sp) }; Text(net.magnum.core.Ascent.CAUTION, color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
+                item { Section("A different ladder: the Mithraic grades", Gold) { net.magnum.core.Ascent.MITHRAIC.forEachIndexed { i, (grade, planet) -> Text("${i + 1}. $grade: $planet", color = Ink, fontSize = 15.sp, lineHeight = 22.sp) }
+                    Text(net.magnum.core.Ascent.MITHRAIC_SOURCE + ". Seven grades of initiation in another cult, each under a planet; their order of planets is not the Hermetic one, and the two are not the same ladder.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) } }
                 item { Section("Other ancient lists, which do not agree", Gold) { net.magnum.core.Ascent.OTHER.forEach { (src, rows) -> Text(src, Modifier.padding(top = 6.dp), color = Gold, fontSize = 13.sp); Text(rows.joinToString("; ") { it.first + ": " + it.second }, color = Ink, fontSize = 14.sp, lineHeight = 20.sp) }
                     Text("As reported by " + net.magnum.core.Ascent.LEWIS + ". Each list is its own; none is laid over another.", Modifier.padding(top = 6.dp), color = Dim, fontSize = 12.sp) } } }
             else -> { item { Text("The planets your chart puts first, by rules of the whole-sign Hellenistic method you use, in this order: the light of the sect, the lord of the Ascendant, planets in the four angular places, the lord of this year. The order is this app's, not a book's. Under each planet are the gods each tradition names for it and their stories.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
@@ -159,3 +162,17 @@ internal val MODERN_RETELLING = setOf("M24MYT-033", "M24MYT-131", "ARCHIVE-BOOK-
 private fun ConjectureBadge(list: List<String>) { Section("The author's own conjecture", Gold) {
     Text("On these pages the author says in his own words that this is his guess, not something attested:", color = Soft, fontSize = 13.sp, lineHeight = 19.sp)
     list.forEach { Text("• $it", Modifier.padding(top = 4.dp), color = Ink, fontSize = 14.sp, lineHeight = 20.sp) } } }
+
+
+/** A dated note at one gate of the ascent, kept in the journal (Ledger) under the kind "Ascent". The practice of journalling the gates is the owner's own; the books give only the list. */
+@Composable
+private fun GateJournal(n: Int, givenUp: String, planet: String) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current; var open by remember { mutableStateOf(false) }; var note by remember { mutableStateOf("") }
+    val sp = remember { ctx.getSharedPreferences("ascent_journal", android.content.Context.MODE_PRIVATE) }; var count by remember { mutableIntStateOf(sp.getInt("gate_$n", 0)) }; var last by remember { mutableStateOf(sp.getString("gate_${n}_last", "") ?: "") }
+    if (count > 0) Text("Your notes at this gate: $count, the last on $last", Modifier.padding(top = 6.dp), color = Gold, fontSize = 13.sp)
+    if (!open) OutlinedButton({ open = true }, Modifier.padding(top = 4.dp)) { Text("Write at gate $n") }
+    else { OutlinedTextField(note, { note = it }, Modifier.fillMaxWidth().padding(top = 6.dp), label = { Text("What of this did you meet today, and what did you set down?") }, minLines = 3)
+        Row { Button({ if (note.isNotBlank()) { val at = java.time.LocalDateTime.now().toString().take(16); net.magnum.core.UserDb(ctx).add(net.magnum.core.LedgerEntry(0, at, "Ascent", "Gate $n: $planet", "To give up: $givenUp", "", note.trim(), ""))
+                count += 1; last = at.take(10); sp.edit().putInt("gate_$n", count).putString("gate_${n}_last", last).apply(); note = ""; open = false } }, Modifier.padding(top = 4.dp)) { Text("Keep in my journal") }
+            TextButton({ open = false }) { Text("Close") } } }
+}
