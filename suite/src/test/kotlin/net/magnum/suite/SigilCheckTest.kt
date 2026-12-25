@@ -18,7 +18,7 @@ class SigilCheckTest {
         assertEquals("MGFTDHNLPSWKBR", SigilBench.reduce(full, SigilBench.Rule.VOWELS_AND_REPEATS))
         File("/home/claude/ship/screens").mkdirs()
         SigilFigure.plan(SigilFigure.Method.GRID, "MGFTDHNLPSWKBR", full, null, SigilFigure.Numerals.WESTERN, emptyList(), false)!!.let { pl -> File("/home/claude/ship/screens/sigcheck_SHORT.png").outputStream().use { SigilFigure.bitmap(SigilFigure.build(pl, SigilFigure.Style(), full), 700).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) } }
-        listOf(SigilFigure.Method.GRID, SigilFigure.Method.WHEEL, SigilFigure.Method.STAVE, SigilFigure.Method.MONOGRAM, SigilFigure.Method.NINE, SigilFigure.Method.COELBREN, SigilFigure.Method.MARS, SigilFigure.Method.KEYS, SigilFigure.Method.TWIGS).forEach { m ->
+        listOf(SigilFigure.Method.GRID, SigilFigure.Method.WHEEL, SigilFigure.Method.STAVE, SigilFigure.Method.MONOGRAM, SigilFigure.Method.NINE, SigilFigure.Method.COELBREN, SigilFigure.Method.MARS, SigilFigure.Method.KEYS, SigilFigure.Method.TWIGS, SigilFigure.Method.CHAMBERS).forEach { m ->
             val plan = SigilFigure.plan(m, letters, full, null, SigilFigure.Numerals.WESTERN, emptyList(), false)!!
             assertTrue(m.name, plan.pts.size >= 2 || plan.strokes.size > 5)
             val bmp = SigilFigure.bitmap(SigilFigure.build(plan, SigilFigure.Style(enclosure = SigilFigure.Enclosure.TRIANGLE), full), 700)
@@ -41,6 +41,6 @@ class SigilCheckTest {
         // Agiel on Saturn: a wave where 1 is met twice running; and the noose of a letter in the middle of a straight line (4, 9, 2 in a row)
         val at = { n: Int -> val r = sat.rows.indexOfFirst { n in it }; (sat.rows[r].indexOf(n) + .5f) / 3 to (r + .5f) / 3 }
         assertEquals(listOf(Triple("wave", 2, 1)), SigilFigure.marks(listOf(1, 3, 1, 1, 3).map(at))); assertEquals(listOf(Triple("noose", 1, 1)), SigilFigure.marks(listOf(4, 9, 2).map(at))); assertEquals("m", SigilFigure.marks(listOf(2, 2, 9, 3).map(at))[0].first)
-        assertEquals(listOf(3 to 4), SigilFigure.twigs("M"))
+        assertEquals("nehame", SigilBench.chant("NHM", "NEW HAMEN")); assertEquals(listOf(3 to 4), SigilFigure.twigs("M"))
         SigilFigure.plan(SigilFigure.Method.KAMEA, "ACJAL", "", sat, w, emptyList(), false)!!.let { pl -> File("/home/claude/ship/screens/sigcheck_AGIEL.png").outputStream().use { SigilFigure.bitmap(SigilFigure.build(pl, SigilFigure.Style(), ""), 700).compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) } } }
 }

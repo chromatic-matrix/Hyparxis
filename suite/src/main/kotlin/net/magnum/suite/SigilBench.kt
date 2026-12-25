@@ -33,6 +33,8 @@ object SigilBench {
     private fun noVowels(s: String) = s.filter { it !in "AEIOU" }
 
     /** The kept letters under [rule]. Rule 1 calls the app's own reducer. */
+    fun chant(letters: String, full: String): String { val v = full.uppercase().filter { it in "AEIOU" }.ifEmpty { "A" }; val k = letters.uppercase().filter { it in 'A'..'Z' && it !in "AEIOU" }
+        return k.mapIndexed { i, ch -> "$ch${v[i % v.length]}" }.chunked(3).joinToString(" ") { it.joinToString("") }.lowercase() }
     fun reduce(text: String, rule: Rule): String = when (rule) {
         Rule.VOWELS_AND_REPEATS -> StatementSigil.reduce(text)
         Rule.REPEATS_ONLY -> clean(text).toList().distinct().joinToString("")

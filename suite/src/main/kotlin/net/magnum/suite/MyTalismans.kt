@@ -502,6 +502,7 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
             Text(if (done) "Complete. It holds still now: tap it to fill the screen with the sigil alone." else "Drawing…", color = if (done) Gold else Dim, fontSize = 14.sp)
             Row { Button({ hold() }, Modifier.padding(2.dp), enabled = done) { Text("Hold it still, full screen") }; OutlinedButton({ replay++ }, Modifier.padding(2.dp)) { Text("Draw it again") } }
             Text(pl.note, color = Dim, fontSize = 13.sp, modifier = Modifier.padding(top = 4.dp))
+            SigilBench.chant(letters, full.orEmpty()).takeIf { it.length > 3 }?.let { KV("The same sigil as a chant", it); KV("About the chant", "Your books turn the kept letters into sounds by adding a few vowels (Liber Azag pdf 38; Monograms of Thought pdf 34). Here the vowels are your statement's own, in order, which is the app's rule. Change them to what feels right.") }
             if (m == SigilFigure.Method.KAMEA) KV("Numbers traced", pl.glyphs.ifBlank { "none" })
             FlowRow {
                 OutlinedButton({ scope.launch(Dispatchers.IO) { FigureTools.share(ctx, FigureTools.png(ctx, SigilFigure.bitmap(prims), name()), "image/png", "Sigil") } }, Modifier.padding(2.dp)) { Text("Share PNG") }

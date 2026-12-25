@@ -381,3 +381,6 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Recording which way each card's figures face: "NO NOT RIGHT NOW". Not done. Instead he can mark what he sees on a card himself (SeenOn, 154 symbols from Amberstone).
 - Automatic wallpaper by the planetary hour: "Yes". Built (HourWall).
 - Standing (verbatim): "Mining books and development is most important, mining books and building the app from the material mined from the books is where most of the allowance needs to go". And: "keep a inventive brainstorming mind ... get creative with me".
+
+## 25 Dec 2026: picture models
+"In the future only use the highest quality highest end image models please" ... "i definitely want to make sure we use the best tools and models in the future". The 3,740 pictures were made with Z-Image-Turbo (8 steps), a fast budget model chosen for quantity; he found some not good. From now on: check which model is the best at the time, make about 10 samples, show him model name, samples and cost per picture, and spend nothing more until he says yes. Fewer and better, never bulk. Prompts must describe one clear subject and be read before they are run.

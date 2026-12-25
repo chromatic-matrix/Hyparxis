@@ -29,7 +29,7 @@ import kotlin.math.*
 object SigilFigure {
     enum class Method(val label: String) {
         GRID("Grid path (the app's way)"), KAMEA("Traced on a kamea"), WHEEL("Letter wheel (circular seal)"),
-        STAVE("Vertical stave"), MONOGRAM("Monogram, letters fused"), NINE("Buckland's square of nine"), COELBREN("Square of the bards"), MARS("Letters on the square of Mars"), KEYS("Keyboard path"), TWIGS("Wheel of twig runes"), ROSE("Rose Cross (your Hebrew spelling)")
+        STAVE("Vertical stave"), MONOGRAM("Monogram, letters fused"), NINE("Buckland's square of nine"), COELBREN("Square of the bards"), MARS("Letters on the square of Mars"), KEYS("Keyboard path"), TWIGS("Wheel of twig runes"), CHAMBERS("Nine chambers meshed"), ROSE("Rose Cross (your Hebrew spelling)")
     }
     enum class Line(val label: String, val w: Float, val double: Boolean = false) { HAIR("Hairline", 4f), FINE("Fine", 7f), MEDIUM("Medium", 11f), BOLD("Bold", 24f), DOUBLE("Double line", 22f, true) }
     enum class Terminal(val label: String) { CIRCLE_BAR("Circle at start, bar at end"), CIRCLES("Circle at both ends"), CROSSES("Small crosses"), NONE("None") }
@@ -99,6 +99,11 @@ object SigilFigure {
             strokes = r.flatMapIndexed { i, (a, n) -> val t = -PI / 2 + i * 2 * PI / max(3, r.size); val ux = cos(t); val uy = sin(t)
                 fun on(d: Double, side: Double): Pair<Float, Float> { return (.5 + ux * d - uy * side).toFloat() to (.5 + uy * d + ux * side).toFloat() }
                 val out = .44 + .0; val step = .036; listOf(listOf(on(0.0, 0.0), on(out, 0.0))) + (0 until a).map { listOf(on(out - .02 - it * step, 0.0), on(out + .02 - it * step, -.05)) } + (0 until n).map { listOf(on(out - .02 - it * step, 0.0), on(out + .02 - it * step, .05)) } }) }
+        Method.CHAMBERS -> { val k = letters.filter { it in 'A'..'Z' }.toList().distinct(); if (k.isEmpty()) null else { val side = kotlin.math.ceil(sqrt(k.size.toDouble())).toInt(); val u = 1f / side
+            Plan(method, emptyList(), k.joinToString(" "), "Each letter is drawn as the outline of its cell in the nine chambers, and the outlines are meshed side by side (Liber Azag, pdf 24). One, two or three points tell which letter of the cell it is (Mathers' cipher). Setting them out in a block is the app's.",
+                strokes = k.flatMapIndexed { i, ch -> val v = (ch - 'A') % 9; val pt = (ch - 'A') / 9 + 1; val r = v / 3; val c = v % 3; val x = (i % side) * u; val y = (i / side) * u; val e = x + u; val b = y + u
+                    listOfNotNull(if (r > 0) listOf(x to y, e to y) else null, if (r < 2) listOf(x to b, e to b) else null, if (c > 0) listOf(x to y, x to b) else null, if (c < 2) listOf(e to y, e to b) else null) +
+                        (0 until pt).map { j -> val px = x + u * (.5f + (j - (pt - 1) / 2f) * .2f); listOf(px - u * .02f to y + u * .5f, px + u * .02f to y + u * .5f) } }) } }
         Method.ROSE -> if (hebrew.size < 2 || hebrew.any { it !in RoseCross.SPOTS }) null else {
             val sg = RoseCross.sigil(hebrew)
             Plan(method, sg.path.map { (.5 + .46 * it.x).toFloat() to (.5 + .46 * it.y).toFloat() }, hebrew.joinToString(" "),
@@ -178,7 +183,7 @@ object SigilFigure {
                 val n = max(1, plan.glyphs.length); val step = (pts[1].second - pts[0].second) / n; val size = min(step * 1.25f, side * .3f)
                 plan.glyphs.forEachIndexed { i, ch -> out += Prim.Txt(pts[0].first, pts[0].second + step * (i + .5f) + size * .36f, "$ch", size, ink, max(w * .6f, 3f)) }
             }
-            Method.MONOGRAM, Method.TWIGS -> plan.strokes.forEach { line(it.map(::set)) }
+            Method.MONOGRAM, Method.TWIGS, Method.CHAMBERS -> plan.strokes.forEach { line(it.map(::set)) }
             else -> if (runs(pts).size >= 2) { path(runs(pts).map { it.first }); if (st.marks) again(out, pts, if (plan.method == Method.NINE) 3 else 0, max(w * .8f, 4f), ink, bg) } else if (pts.isNotEmpty()) out += Prim.Circle(pts[0].first, pts[0].second, w * 1.6f, 0f, ink, true)
         }
         // terminals: on the line's ends (the stave's ends too); the Rose Cross keeps its own marks
