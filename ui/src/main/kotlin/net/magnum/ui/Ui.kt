@@ -145,7 +145,12 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
     Card(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp).then(artMod).materialBorder(m, edge, shape, accent), shape = shape,
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
         Column(Modifier.fillMaxWidth().background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).then(texture).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
-            if (ribbon) ArtBanner("ribbon_lapis", Modifier.padding(bottom = 2.dp), 38.dp) {
+            val headStone = if (ribbon) RealStone.of("Moon") else null
+            if (headStone != null) Box(Modifier.padding(bottom = 4.dp).fillMaxWidth().heightIn(min = 38.dp).slab(headStone, .30f, true).padding(horizontal = 14.dp, vertical = 9.dp), contentAlignment = androidx.compose.ui.Alignment.Center) {
+                var fit by remember(title) { mutableFloatStateOf(14f) }   // a carved lapis slab; the words on one line, made smaller until they fit
+                Text(title.uppercase(), color = Color(0xFFFFEFC2), fontSize = fit.sp, fontFamily = TitleFont, letterSpacing = (fit / 6.5f).sp, maxLines = if (fit > 8f) 1 else 2, softWrap = fit <= 8f, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    style = androidx.compose.ui.text.TextStyle(shadow = androidx.compose.ui.graphics.Shadow(Color.Black, androidx.compose.ui.geometry.Offset(0f, 2f), 4f)), onTextLayout = { if (it.hasVisualOverflow && fit > 8f) fit *= .92f }) }
+            else if (ribbon) ArtBanner("ribbon_lapis", Modifier.padding(bottom = 2.dp), 38.dp) {
                 var fit by remember(title) { mutableFloatStateOf(13f) }   // one line on the ribbon, made smaller until it fits
                 Text(title.uppercase(), color = artBannerInk("ribbon_lapis") ?: titleColor, fontSize = fit.sp, fontFamily = TitleFont, letterSpacing = (fit / 6.5f).sp, maxLines = if (fit > 7f) 1 else 2, softWrap = fit <= 7f, onTextLayout = { if (it.hasVisualOverflow && fit > 7f) fit *= .9f }) }
             else {

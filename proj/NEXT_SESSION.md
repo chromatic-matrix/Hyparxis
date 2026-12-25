@@ -324,3 +324,9 @@ UPL13-003 | The book of self creation - Jacobus G Swart (wizardforu | None | NOT
 ## State at 1.53 (25 Dec 2026)
 - Temple interface shipped; see proj/TEMPLE_ART_PLAN.md. tools/temple_skin.py, hfgen/statue_pack.py. New151Test.templeHalls needs the art skin set on (off by default under Robolectric).
 - NO BOOK READING was done in this round: next round starts with Swart, Immediate Magic Part 1.
+
+## State at 1.54 (25 Dec 2026)
+- Plan item 1 done: lapis heading slabs, planet medals on their stones, seal cards cut in gold, hall heads of stone. Card borders still flat. Corner emblems and tabs still flat.
+- Free Hugging Face time ran out about 13:50 UTC on 25 Dec; back about 10:25 UTC on 26 Dec. FIRST then: the pieces of ship/prompts/Temple_Statues_Set_1_Prompts.txt (nine Egyptian gods first), Yohach and Kalach, a blank gold plaque.
+- He has the stone tarot prompts (78) and the statue prompts (40) for Flow: when pictures come back, check each, cut the titles, make packs.
+- Swart IM1: ch. 4 done for seals and figures (23 hexagrams and plates in gold). NEXT: chapters 1-3 and 5 (pdf 9-246, 304-425).

@@ -63,7 +63,8 @@ fun NavEmblem(a: Area, selected: Boolean, hour: Pair<Float, Color>? = null) {
 /** A big hall header shared by the Workshop and the Archive: title, motto, guilloche band. */
 @Composable
 fun HallHero(title: String, motto: String, n: Int) {
-    Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Lapis, Night))).damask(Gold).statusBarsPadding().padding(top = 14.dp, bottom = 6.dp),
+    val wall = if (LightPage) null else RealStone.of(if (title == "Archive") "Venus" else "Mars")
+    Column(Modifier.fillMaxWidth().then(if (wall != null) Modifier.slab(wall, .58f, false) else Modifier.background(Brush.verticalGradient(listOf(Lapis, Night))).damask(Gold)).statusBarsPadding().padding(top = 14.dp, bottom = 6.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         // the art skin: the hall's painted emblem and its name in the illuminated capitals (the plain name stays, hidden, for tests and TalkBack)
         val area = LocalArtArea.current

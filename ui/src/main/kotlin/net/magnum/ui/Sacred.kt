@@ -1,5 +1,6 @@
 package net.magnum.ui
 
+import androidx.compose.ui.graphics.drawscope.clipPath
 import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.foundation.Canvas
@@ -172,11 +173,15 @@ fun DrawScope.planetStar(planet: String, color: Color, radius: Float, rotDeg: Do
 fun PlanetSeal(planet: String, size: Dp, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val pc = PLANET_COLOR[planet] ?: Gold
     val n = Instrument.ORDER[planet] ?: 0
+    val stone = if (planet == "Saturn") null else RealStone.of(planet)   // Saturn keeps his dark ground
     val m = modifier.size(size).semantics { contentDescription = "$planet medallion, star of $n points (modern design)" }
         .let { if (onClick != null) it.clip(CircleShape).clickable(onClick = onClick) else it }
     Canvas(m) {
         bezel(PLANET_METAL[planet] ?: pc.mix(Gold, 0.35f), field = pc.mix(Obsidian, 0.55f))
         val r = this.size.minDimension / 2
+        if (stone != null) { val q = r * 0.81f; val hole = Path().apply { addOval(androidx.compose.ui.geometry.Rect(center.x - q, center.y - q, center.x + q, center.y + q)) }   // the planet's own stone, domed
+            clipPath(hole) { drawImage(stone, dstOffset = androidx.compose.ui.unit.IntOffset((center.x - q).toInt(), (center.y - q).toInt()), dstSize = androidx.compose.ui.unit.IntSize((2 * q).toInt() + 1, (2 * q).toInt() + 1))
+                drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = .30f), Color.Transparent, Color.Black.copy(alpha = .62f)), center + Offset(-q * .35f, -q * .4f), q * 1.7f), q, center) } }
         planetStar(planet, pc.mix(Color.White, 0.35f), r * 0.66f, width = (r * 0.035f).coerceAtLeast(1f))
         drawCircle(Obsidian.copy(alpha = 0.85f), r * 0.3f, center)
         glyph(GLYPH[planet] ?: "?", center, r * 0.42f, pc.mix(Color.White, 0.5f), bold = true)
@@ -372,7 +377,8 @@ fun SevenRealmsStrip(dayRuler: String, modifier: Modifier = Modifier) {
 /** A chapter hero for a top-level hall: lapis field, title in the display face, motto, the seven realms, a guilloche band. */
 @Composable
 fun ChapterHero(title: String, subtitle: String, motto: String, dayRuler: String) {
-    Column(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(Lapis, Lapis.mix(Night, 0.5f), Night))).damask(Gold).statusBarsPadding().padding(top = 14.dp, bottom = 8.dp),
+    val wall = if (LightPage) null else RealStone.of("Moon")
+    Column(Modifier.fillMaxWidth().then(if (wall != null) Modifier.slab(wall, .68f, false) else Modifier.background(Brush.verticalGradient(listOf(Lapis, Lapis.mix(Night, 0.5f), Night))).damask(Gold)).statusBarsPadding().padding(top = 14.dp, bottom = 8.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Text(title, color = Ink, fontSize = 28.sp, fontFamily = TitleFont)
         Text(subtitle, color = Soft, fontSize = 13.sp)

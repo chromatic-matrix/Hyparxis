@@ -403,15 +403,15 @@ fun VisualShelf(cards: List<ShelfCard>) {
     val ctx = LocalContext.current
     val anim = net.magnum.core.Settings.effects == "full"
     val pulse by rememberInfiniteTransition(label = "shelf").animateFloat(0.35f, 0.85f, infiniteRepeatable(tween(2600), RepeatMode.Reverse), label = "glow")
-    val glow = if (anim) pulse else 0.7f
+    val glow = if (anim) pulse else 0.7f; val metal = net.magnum.ui.artSkinOn()   // the seals cut in gold
     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp, vertical = 6.dp)) {
         cards.forEach { c ->
             val bmp = net.magnum.ui.rememberAssetBitmap(c.image, 2).value
             Box(Modifier.padding(end = 10.dp).size(150.dp, 196.dp).clip(RoundedCornerShape(18.dp))
-                .background(Brush.verticalGradient(listOf(Color(0xFFF6F1E4), Color(0xFFE4D8B8))))
+                .background(if (metal) Brush.linearGradient(listOf(Color(0xFFFFE7A6), Color(0xFFD9A94E), Color(0xFFB37D2C), Color(0xFFE9C173))) else Brush.verticalGradient(listOf(Color(0xFFF6F1E4), Color(0xFFE4D8B8))))
                 .border(1.5.dp, Brush.sweepGradient(listOf(Gold.copy(alpha = glow), Color(0x66FFFFFF), Gold.copy(alpha = glow * 0.6f))), RoundedCornerShape(18.dp))
                 .clickable(onClick = c.go).semantics { contentDescription = c.title }) {
-                if (bmp != null) androidx.compose.foundation.Image(bmp, null, Modifier.fillMaxSize().padding(14.dp, 12.dp, 14.dp, 52.dp))
+                if (bmp != null) { val at = Modifier.fillMaxSize().padding(14.dp, 12.dp, 14.dp, 52.dp); if (metal) net.magnum.ui.EngravedFigure(bmp, at) else androidx.compose.foundation.Image(bmp, null, at) }
                 Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6120E22), Color(0xFF120E22)))).padding(10.dp)) {
                     Text(c.title, fontFamily = TitleFont, fontSize = 14.sp, color = Gold, maxLines = 1); Text(c.sub, fontSize = 12.sp, color = Color(0xFFD9D2C0), maxLines = 1)
                 }

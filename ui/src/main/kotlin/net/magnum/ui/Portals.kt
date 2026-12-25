@@ -1,5 +1,6 @@
 package net.magnum.ui
 
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
@@ -316,3 +317,28 @@ private fun Modifier.stoneDoor(b: androidx.compose.ui.graphics.ImageBitmap): Mod
     val gold = Brush.linearGradient(listOf(Color(0xFFFFE9B0), Color(0xFFC4923F), Color(0xFF4A2F10)), Offset.Zero, Offset(size.width, size.height))
     onDrawBehind { drawImage(b, dstSize = androidx.compose.ui.unit.IntSize(side, side)); drawRect(light); drawRect(dark)
         drawPath(o, Color.Black.copy(alpha = .75f), style = Stroke(16 * u)); drawPath(o, gold, style = Stroke(10 * u)); drawPath(o, Color(0xFF1C1006), style = Stroke(5 * u)) } }
+
+/** One of the six real stones by its planet (Mercury golden jasper, Moon lapis, Venus malachite, Jupiter amethyst, Mars red jasper, Sun carnelian); null when the art skin is off. */
+object RealStone {
+    private val kept = mutableMapOf<String, androidx.compose.ui.graphics.ImageBitmap?>()
+    @Composable fun of(planet: String): androidx.compose.ui.graphics.ImageBitmap? { val ctx = androidx.compose.ui.platform.LocalContext.current; if (!artSkinOn()) return null
+        return kept.getOrPut(planet) { runCatching { ctx.assets.open("cube/$planet.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull() } }
+}
+
+/** A long polished slab for a heading or a hall's head: the stone tiled at its own scale, lit along the top, [shade] darkened for words, with a bevelled gold edge when [edged]. */
+fun Modifier.slab(b: androidx.compose.ui.graphics.ImageBitmap, shade: Float, edged: Boolean): Modifier = drawWithCache {
+    val u = 1.dp.toPx(); val side = if (edged) size.width.coerceAtMost(220 * u) else size.width; val gold = Brush.verticalGradient(listOf(Color(0xFFFFE9B0), Color(0xFFC4923F), Color(0xFF6B4518)))
+    onDrawBehind { drawContext.canvas.save(); drawContext.canvas.clipRect(0f, 0f, size.width, size.height); var x = 0f; var f = false
+        while (x < size.width) { var y = 0f; var g = false; while (y < size.height) { val n = androidx.compose.ui.unit.IntSize(side.toInt() + 1, side.toInt() + 1)
+            scale(if (f) -1f else 1f, if (g) -1f else 1f, Offset(x + side / 2, y + side / 2)) { drawImage(b, dstOffset = androidx.compose.ui.unit.IntOffset(x.toInt(), y.toInt()), dstSize = n) }; y += side; g = !g }; x += side; f = !f }
+        drawContext.canvas.restore(); drawRect(Color.Black.copy(alpha = shade)); drawRect(Brush.verticalGradient(0f to Color.White.copy(alpha = .20f), .25f to Color.Transparent, 1f to Color.Black.copy(alpha = .35f)))
+        if (edged) { drawRect(Color.Black.copy(alpha = .6f), style = Stroke(7 * u)); drawRect(gold, Offset(1.5f * u, 1.5f * u), androidx.compose.ui.geometry.Size(size.width - 3 * u, size.height - 3 * u), style = Stroke(2.4f * u))
+            drawRect(Color(0xFF1C1006), Offset(3.4f * u, 3.4f * u), androidx.compose.ui.geometry.Size(size.width - 6.8f * u, size.height - 6.8f * u), style = Stroke(.8f * u)) } } }
+
+/** A black-on-white figure from a book cut into gold: the paper vanishes into the metal, the ink becomes the cut, with its far wall lit. */
+@Composable fun EngravedFigure(b: androidx.compose.ui.graphics.ImageBitmap, modifier: Modifier = Modifier) {
+    val inv = androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix(floatArrayOf(-.33f, -.33f, -.33f, 0f, 255f, -.33f, -.33f, -.33f, 0f, 235f, -.33f, -.33f, -.33f, 0f, 175f, 0f, 0f, 0f, 1f, 0f)))
+    val grey = androidx.compose.ui.graphics.ColorFilter.colorMatrix(androidx.compose.ui.graphics.ColorMatrix(floatArrayOf(.3f, .59f, .11f, 0f, 30f, .3f, .59f, .11f, 0f, 14f, .3f, .59f, .11f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)))
+    androidx.compose.foundation.Canvas(modifier) { val k = minOf(size.width / b.width, size.height / b.height); val n = androidx.compose.ui.unit.IntSize((b.width * k).toInt(), (b.height * k).toInt()); val o = androidx.compose.ui.unit.IntOffset(((size.width - n.width) / 2).toInt(), ((size.height - n.height) / 2).toInt()); val d = 1.2f.dp.toPx().toInt().coerceAtLeast(1)
+        drawImage(b, dstOffset = o + androidx.compose.ui.unit.IntOffset(d, d), dstSize = n, colorFilter = inv, alpha = .55f, blendMode = androidx.compose.ui.graphics.BlendMode.Screen, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium)
+        drawImage(b, dstOffset = o, dstSize = n, colorFilter = grey, blendMode = androidx.compose.ui.graphics.BlendMode.Multiply, filterQuality = androidx.compose.ui.graphics.FilterQuality.Medium) } }
