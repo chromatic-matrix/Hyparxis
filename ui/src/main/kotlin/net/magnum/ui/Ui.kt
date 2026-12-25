@@ -145,7 +145,8 @@ fun Section(title: String, accent: Color = Gold, modifier: Modifier = Modifier, 
         colors = CardDefaults.cardColors(containerColor = Color.Transparent, contentColor = Ink)) {
         Column(Modifier.fillMaxWidth().background(materialFill(m, if (cos.on) cos.glass.tint.c() else null, cos.on), shape).then(texture).ornament(Settings.ornament, accent).then(decoMod).padding(pad)) {
             if (ribbon) ArtBanner("ribbon_lapis", Modifier.padding(bottom = 2.dp), 38.dp) {
-                Text(title.uppercase(), color = artBannerInk("ribbon_lapis") ?: titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp) }
+                var fit by remember(title) { mutableFloatStateOf(13f) }   // one line on the ribbon, made smaller until it fits
+                Text(title.uppercase(), color = artBannerInk("ribbon_lapis") ?: titleColor, fontSize = fit.sp, fontFamily = TitleFont, letterSpacing = (fit / 6.5f).sp, maxLines = if (fit > 7f) 1 else 2, softWrap = fit <= 7f, onTextLayout = { if (it.hasVisualOverflow && fit > 7f) fit *= .9f }) }
             else {
             Text(title.uppercase(), color = titleColor, fontSize = 13.sp, fontFamily = TitleFont, letterSpacing = 2.sp,
                 modifier = if (Settings.ornament == "grimoire") Modifier.padding(start = 10.dp) else Modifier)

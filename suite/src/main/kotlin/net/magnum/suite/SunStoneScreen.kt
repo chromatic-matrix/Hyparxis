@@ -1,6 +1,10 @@
 package net.magnum.suite
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,7 +31,7 @@ import java.time.ZonedDateTime
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** The Aztec Calendar Stone read ring by ring, the world ages in their rival tellings, and the five directions: all from Alexander's 1920 volume, each with its page. The wheel is the app's own plain diagram of the key, not a copy of the stone. */
+/** The Aztec Calendar Stone read ring by ring, the world ages in their rival tellings, and the five directions: all from Alexander's 1920 volume, each with its page. The stone is the real carving, from the book's photograph. */
 @Composable
 fun SunStoneScreen(back: () -> Unit) {
     val ctx = LocalContext.current; val o = remember { runCatching { JSONObject(ctx.assets.open("sunstone.json").bufferedReader().use { it.readText() }) }.getOrNull() }; var pick by rememberSaveable { mutableIntStateOf(0) }
@@ -35,17 +39,18 @@ fun SunStoneScreen(back: () -> Unit) {
         item { TopBar("The Sun Stone", "The twenty day signs, the Suns before this one, the five directions", Gold, back) }
         if (o == null) { item { Text("The Sun Stone could not be opened.", Modifier.padding(16.dp), color = Soft) }; return@LazyColumn }
         val signs = o.getJSONArray("signs"); val ages = o.getJSONArray("ages"); val dirs = o.getJSONArray("directions")
-        item { Text("From ${o.getString("book")}. The ring of twenty day signs is read from the lettered key on pdf ${o.getString("signs_page")}, counterclockwise from Cipactli. That book prints an English name for only some of the signs and no patron gods or meanings for any, so none are added here. Its scholarship is of 1920. The wheel below is a plain diagram of the key drawn by the app.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
-        item { Box(Modifier.fillMaxWidth().padding(8.dp), contentAlignment = Alignment.Center) { Canvas(Modifier.size(330.dp)) { val c = Offset(size.width / 2, size.height / 2); val r = size.minDimension / 2 - 4
-            drawCircle(Gold, r, c, style = Stroke(3f)); drawCircle(Gold, r * .72f, c, style = Stroke(2f)); drawCircle(Gold, r * .36f, c, style = Stroke(2f))
-            val p = android.graphics.Paint().apply { isAntiAlias = true; textAlign = android.graphics.Paint.Align.CENTER; textSize = r * .1f }
-            for (i in 0 until 20) { val a0 = Math.toRadians(-90.0 - i * 18.0 + 9); drawLine(Gold.copy(alpha = .6f), Offset(c.x + (r * .72f * cos(a0)).toFloat(), c.y + (r * .72f * sin(a0)).toFloat()), Offset(c.x + (r * cos(a0)).toFloat(), c.y + (r * sin(a0)).toFloat()), 1.5f)
-                val a = Math.toRadians(-90.0 - i * 18.0); p.color = if (pick == i + 1) android.graphics.Color.rgb(226, 184, 87) else android.graphics.Color.rgb(232, 224, 208); p.isFakeBoldText = pick == i + 1
-                drawContext.canvas.nativeCanvas.drawText("${i + 1}", c.x + (r * .86f * cos(a)).toFloat(), c.y + (r * .86f * sin(a)).toFloat() + p.textSize * .35f, p) }
-            p.color = android.graphics.Color.rgb(226, 184, 87); p.textSize = r * .11f; drawContext.canvas.nativeCanvas.drawText("4 Olin", c.x, c.y + p.textSize * .35f, p)
-            p.textSize = r * .075f; p.color = android.graphics.Color.rgb(200, 190, 170)
-            listOf("4 Ocelotl" to -135.0, "4 Eecatl" to -45.0, "4 Quiauitl" to 135.0, "4 Atl" to 45.0).forEach { (t, deg) -> val a = Math.toRadians(deg); drawContext.canvas.nativeCanvas.drawText(t, c.x + (r * .54f * cos(a)).toFloat(), c.y + (r * .54f * sin(a)).toFloat(), p) } } } }
-        item { Text("The centre is the present Sun, Four Olin (Motion). The four names round it are the earlier Suns, as lettered in the key; which corner each one holds on the stone is not stated in the record, so their places in this diagram are not the stone's. The date at the top of the stone reads 13 Acatl.", Modifier.padding(16.dp, 4.dp), color = Dim, fontSize = 12.sp, lineHeight = 17.sp) }
+        item { Text("From ${o.getString("book")}. The ring of twenty day signs is read from the lettered key on pdf ${o.getString("signs_page")}, counterclockwise from Cipactli. That book prints an English name for only some of the signs and no patron gods or meanings for any, so none are added here. Its scholarship is of 1920.", Modifier.padding(16.dp, 8.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
+        item { val stone = remember { runCatching { ctx.assets.open("sunstone_carved.webp").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull() }; var turn by remember { mutableFloatStateOf(0f) }
+            Canvas(Modifier.fillMaxWidth().aspectRatio(1f).graphicsLayer { rotationY = turn; cameraDistance = 14f * density }
+                .pointerInput(Unit) { detectHorizontalDragGestures(onDragEnd = { turn = 0f }) { _, d -> turn = (turn + d / 9f).coerceIn(-48f, 48f) } }
+                .pointerInput(Unit) { detectTapGestures { q -> val x = q.x - size.width / 2f; val y = q.y - size.width / 2f; val rr = kotlin.math.hypot(x, y) / (size.width / 2f)
+                    if (rr in .36f..(.60f)) { val g = Math.floorMod(Math.floor((-90.0 - Math.toDegrees(kotlin.math.atan2(y, x).toDouble())) / 18.0).toInt(), 20) + 1; pick = if (pick == g) 0 else g } } }) {
+                val half = size.width / 2; val c = Offset(half, half); val k = 662f / 708f * half   // the carved field inside the picture
+                if (stone != null) drawContext.canvas.nativeCanvas.drawBitmap(stone, null, android.graphics.RectF(0f, 0f, size.width, size.width), android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
+                if (pick > 0) { val a0 = -90f - pick * 18f; val m = k * .492f; drawArc(Gold.copy(alpha = .30f), a0, 18f, false, Offset(c.x - m, c.y - m), androidx.compose.ui.geometry.Size(2 * m, 2 * m), style = Stroke(k * .14f))
+                    for (q in listOf(.42f, .565f)) drawArc(Gold, a0, 18f, false, Offset(c.x - k * q, c.y - k * q), androidx.compose.ui.geometry.Size(2 * k * q, 2 * k * q), style = Stroke(4f)) } } }
+        item { Text(if (pick > 0) "$pick. " + signs.getJSONObject(pick - 1).let { it.getString("name") + it.getString("english").let { e -> if (e.isBlank()) "" else ", $e" } } else "Touch a sign in the ring to name it. Slide sideways to turn the stone.", Modifier.fillMaxWidth().padding(16.dp, 4.dp), color = Gold, fontSize = 19.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
+        item { Text("The carving is the real one: the photograph in your book (Plate XIV, pdf 177), straightened, turned upright by its key and laid into a basalt disc pictured on Hugging Face. In the middle is the face of the Sun with the present age, 4 Olin (Motion). The four earlier Suns by the key: 4 Eecatl upper left, 4 Ocelotl upper right, 4 Quiauitl lower left, 4 Atl lower right. At the top the date 13 Acatl; at the foot the two fire serpents with a head in each mouth.", Modifier.padding(16.dp, 4.dp), color = Soft, fontSize = 14.sp, lineHeight = 20.sp) }
         item { Section("The twenty day signs", Gold) { for (i in 0 until signs.length()) { val s = signs.getJSONObject(i); val n = s.getInt("n")
             Row(Modifier.fillMaxWidth().clickable(onClickLabel = "Mark this sign on the wheel") { pick = if (pick == n) 0 else n }.padding(vertical = 4.dp)) { Text("$n", Modifier.width(34.dp), color = Gold, fontSize = 15.sp)
                 Column { Text(s.getString("name"), color = if (pick == n) Gold else Ink, fontSize = 16.sp); Text(s.getString("english").ifBlank { "No English name is printed for it in this book" }, color = if (s.getString("english").isBlank()) Dim else Soft, fontSize = 13.sp) } } } } }

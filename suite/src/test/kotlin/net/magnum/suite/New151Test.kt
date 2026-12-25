@@ -27,4 +27,5 @@ class New151Test {
     private fun see(text: String, ms: Long = 60000) = rule.waitUntil(ms) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
 
     @Test fun secretsAndCube() { screen { SecretsScreen {} }; see("Tuesday"); shot("secrets"); rule.onNodeWithText("Book of Fate").performClick(); rule.waitForIdle(); rule.onNodeWithText("Spin the pointer").performScrollTo().performClick(); see("in our own plain words")
-        screen { CubeOfSpaceScreen(Gold) {} }; see("Solid stone"); shot("cube") } }
+        screen { CubeOfSpaceScreen(Gold) {} }; see("Solid stone"); shot("cube")
+        screen { SunStoneScreen {} }; see("Touch a sign"); shot("sun") } }

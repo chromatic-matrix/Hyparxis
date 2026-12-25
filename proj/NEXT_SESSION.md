@@ -309,3 +309,14 @@ Owner decisions open: the God-name of Hod as his 777 prints it or in the usual f
 - Pack star-gems-and-seals sent (18). Add it to WITHOUT in gen_pack_registry.py. Free pictures: FLUX 3 Image Klein, Base 50 steps, 1536 (tool gr22) works on the free quota. Sources in /home/claude/work/free. Not in the pack: second Antares scorpion and silver mother and daughter (look again); Sun ring had five horses.
 - HIS ORDER 25 Dec (evening): Claude tester, then ALL seven Claude features (book examiner, talisman designer, picture inspector, photo check, study teacher, journal patterns, research desk); 3D engraved amulets for ALL of Hebrew Amulets and Psalm Amulets (engrave.py on blank plates); working temple: painted rooms, objects, and more rites (greater pentagram, hexagram, planetary, Golden Dawn, Enochian) from the records. Seen in his screenshots: a two-line heading runs off the blue ribbon; Hebrew letters sit on the cube's lines.
 - ORDER NOW: (1) mine ALL Jacobus Swart books whole, Books of Magical Psalms first (check library and Drive for every title); (2) the rest of the books; back up to Drive and write prompts each round. (3) Cube of Space from Hugging Face pictures: six blank stone faces, one per planet of the double letters, plus a gold edge bar; letters cut by code; laid on the turning cube in CubeOfSpace.kt (drawSolidCube already maps a square onto each face, so a face picture replaces the drawn stone). Same way for other turning objects: front, back and sides made apart, then joined.
+
+- 1.51 shipped 25 Dec. Swart books and their state:
+KAB-0013 | The Book Of Magical Psalms Part 3 | 584 | complete
+KAB-0014 | The Book of Magical Psalms Part 2 | 475 | complete
+UPL13-003 | The book of self creation - Jacobus G Swart (wizardforu | None | NOT READ
+
+## State at 1.52 (25 Dec 2026)
+- Shipped: real Sun Stone (photograph of Plate XIV cut into a Hugging Face basalt disc; touch a sign, slide to turn), six Hugging Face stones on the Cube of Space, headings shrink to one line on the ribbon, Swart's amulet records now feed the exact prompts (494).
+- SWART, files in /home/claude/lib/Jacobus_G_Swart; text in /tmp/sw (make again with pdftotext). Magical Psalms 1, 2, 3 and Seals and Amulets have records marked complete. Immediate Magic Part 1 (UPL13-004) STARTED: ch. 4 hexagrams only, 12 made in gold. NOT READ: rest of Immediate Magic 1 (425 pages), Immediate Magic Part 2 (526), Sacred Names (525), Self Creation 2021 edition (468). Best object pages: IM1 pdf 270, 315-316, 409-419; IM2 pdf 298-326, 446-515; SN pdf 91-119, 456-521; SC pdf 247-251, 321-322.
+- More hexagrams in IM1 still to cut: Aknav (pdf 253-259), Achatriel (273-275), peace (276), Psalm 83:14 (275), keeping evil in check (282), Psalm 20:10 (283), health (289), memory (293-295), third on 296, love (299-302), guardians.
+- Blank gold medal: work/free/raw *4041b91c.png, centre 780,812 radius 440. tools: living_hexagrams.py, seals1796.py, sunstone.py, engrave.py.

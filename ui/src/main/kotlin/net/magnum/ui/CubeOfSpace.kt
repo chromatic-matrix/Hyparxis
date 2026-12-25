@@ -63,10 +63,11 @@ fun CubeOfSpaceScreen(accent: Color, onBack: () -> Unit) {
         if (cube.isEmpty()) { item { Section("Not available", accent) { Text("The cube table is missing from this build.") } }; return@LazyColumn }
         item { Section("The cube", accent) {
             val ink = Ink; val dim = Dim
+            val cctx = LocalContext.current; val stones = remember { STONE.keys.associateWith { k -> runCatching { cctx.assets.open("cube/$k.webp").use { android.graphics.BitmapFactory.decodeStream(it) } }.getOrNull() } }
             var glass by remember { mutableStateOf(false) }
             Canvas(Modifier.fillMaxWidth().aspectRatio(1f).pointerInput(Unit) { detectDragGestures { _, d -> yaw += d.x / 220f; pitch = (pitch + d.y / 220f).coerceIn(-1.4f, 1.4f) } }
                 .semantics { contentDescription = "Cube of Space" + (sel?.let { ", $it highlighted" } ?: "") }) {
-                drawSolidCube(cube.map { l -> val (p, q) = cubeSegment(l); CubePart(l.letter, Kamea.HEBREW.firstOrNull { it.name == l.letter }?.glyph ?: l.letter.take(1), l.kind, l.attribution, p, q) }, yaw.toDouble(), pitch.toDouble(), glass, sel, accent)
+                drawSolidCube(cube.map { l -> val (p, q) = cubeSegment(l); CubePart(l.letter, Kamea.HEBREW.firstOrNull { it.name == l.letter }?.glyph ?: l.letter.take(1), l.kind, l.attribution, p, q) }, yaw.toDouble(), pitch.toDouble(), glass, sel, accent, stones)
             }
             Row(Modifier.padding(bottom = 6.dp)) { FilterChip(!glass, { glass = false }, { Text("Solid stone") }, Modifier.padding(end = 6.dp)); FilterChip(glass, { glass = true }, { Text("Clear, to see within") }) }
             Text("Drag to turn the cube. Edges: the 12 simple letters; faces: the doubles; dashed axes: the mothers; the centre: Tav.", fontSize = 12.sp, color = dim)
@@ -83,7 +84,7 @@ internal class CubePart(val name: String, val glyph: String, val kind: String, v
 private val STONE = mapOf("Mercury" to 0xFFD9B23A, "Moon" to 0xFF3F6FC4, "Venus" to 0xFF1F8A55, "Jupiter" to 0xFF6B3FA0, "Mars" to 0xFFB3262B, "Sun" to 0xFFD9772B, "Saturn" to 0xFF2E2F6E)
 
 /** The cube as a solid thing in perspective: six stone faces in the colours of their planets with the letter cut in, gold beams for the twelve edges, the mothers and Tav within. */
-internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSolidCube(parts: List<CubePart>, yaw: Double, pitch: Double, glass: Boolean, sel: String?, accent: Color) {
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSolidCube(parts: List<CubePart>, yaw: Double, pitch: Double, glass: Boolean, sel: String?, accent: Color, stones: Map<String, android.graphics.Bitmap?> = emptyMap()) {
     val s = size.minDimension * 0.235f; val cx = size.width / 2; val cy = size.height / 2
     fun turn(p: Triple<Double, Double, Double>): Triple<Double, Double, Double> { val x = p.first * cos(yaw) + p.third * sin(yaw); val z = -p.first * sin(yaw) + p.third * cos(yaw)
         return Triple(x, p.second * cos(pitch) - z * sin(pitch), p.second * sin(pitch) + z * cos(pitch)) }
@@ -104,8 +105,10 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSolidCube(part
         val al = if (glass) 70 else 255
         drawIntoCanvas { cv -> val n = cv.nativeCanvas; n.save(); n.concat(m); pt.style = android.graphics.Paint.Style.FILL
             pt.shader = android.graphics.LinearGradient(0f, 0f, 200f, 200f, intArrayOf(sh(light * 1.35f, al), sh(light, al), sh(light * .55f, al)), null, android.graphics.Shader.TileMode.CLAMP); n.drawRect(0f, 0f, 200f, 200f, pt); pt.shader = null
+            val stone = stones.entries.firstOrNull { it.key in p.attribution }?.value
+            if (stone != null) { pt.alpha = if (glass) 95 else 255; pt.isFilterBitmap = true; n.drawBitmap(stone, null, android.graphics.RectF(0f, 0f, 200f, 200f), pt); pt.alpha = 255; pt.color = android.graphics.Color.argb(((1.05f - light) * 190).toInt().coerceIn(0, 170) * al / 255, 0, 0, 0); n.drawRect(0f, 0f, 200f, 200f, pt) }
             val rnd = java.util.Random(p.name.hashCode().toLong()); pt.style = android.graphics.Paint.Style.STROKE   // veins of the stone, always the same for a letter
-            repeat(9) { val path = android.graphics.Path(); var x = rnd.nextFloat() * 200; var y = 0f; path.moveTo(x, y); while (y < 200f) { x = (x + rnd.nextFloat() * 44 - 22).coerceIn(0f, 200f); y += 22; path.lineTo(x, y.coerceAtMost(200f)) }
+            if (stone == null) repeat(9) { val path = android.graphics.Path(); var x = rnd.nextFloat() * 200; var y = 0f; path.moveTo(x, y); while (y < 200f) { x = (x + rnd.nextFloat() * 44 - 22).coerceIn(0f, 200f); y += 22; path.lineTo(x, y.coerceAtMost(200f)) }
                 pt.strokeWidth = .5f + rnd.nextFloat(); pt.color = if (it % 3 == 0) android.graphics.Color.argb(al / 3, 255, 226, 150) else android.graphics.Color.argb(al / 5, 0, 0, 0); n.drawPath(path, pt) }
             for ((d, w, cl) in listOf(Triple(14f, 5f, 0xFF3A2409.toInt()), Triple(14f, 3f, 0xFFD8A851.toInt()), Triple(20f, 1f, 0xFFF4DB9A.toInt()))) { pt.strokeWidth = w; pt.color = cl; pt.alpha = if (glass) 150 else 255; n.drawRect(d, d, 200 - d, 200 - d, pt) }
             pt.style = android.graphics.Paint.Style.FILL; pt.textSize = 118f; for ((d, cl) in listOf(2.6f to 0xFFFFF0C4.toInt(), -2.2f to 0xFF120A04.toInt(), 0f to (if (on) accent.toArgb() else 0xFFE3B75E.toInt()))) { pt.color = cl; n.drawText(p.glyph, 100f + d, 142f + d, pt) }

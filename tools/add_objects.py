@@ -9,8 +9,8 @@ def s(x): return re.sub(r'\s+', ' ', '; '.join(map(str, x)) if isinstance(x, lis
 def c(v): v = s(v); return '' if re.match(r'(not stated|none stated|none given|none$|n/a|unknown|not given|unspecified|see )', v, re.I) or not v else v
 KIND = {'talisman': 'talisman', 'amulet': 'amulet', 'charm': 'amulet', 'pentacle': 'pentacle', 'ring': 'ring', 'lamen': 'lamen', 'tool': 'object', 'ritual tool': 'object', 'working tool': 'object', 'wand': 'object', 'weapon': 'object', 'garment': 'object', 'shield': 'object', 'object': 'object', 'other': 'object', 'seal': 'seal'}
 seen = {(r['book'], r['thing'].lower()) for r in rows}; n0 = len(rows)
-for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
-    m = re.match(r'ARCHIVE-BOOK-([A-Z0-9]+-\d+)\.json$', os.path.basename(f))
+for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')) + sorted(glob.glob(f'{rec}/ARCHIVE-UPLD-2026C-0?.json')):
+    m = re.match(r'ARCHIVE-(?:BOOK|UPLD)-([A-Z0-9]+-\d+)\.json$', os.path.basename(f))
     if not m: continue
     d = json.load(open(f)); b = m[1]
     for n, o in enumerate(d.get('objects') or [], 1):
