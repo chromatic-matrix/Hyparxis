@@ -165,8 +165,9 @@ private fun HourCard(all: List<MyPieces.Piece>, open: (MyPieces.Piece) -> Unit) 
     val anyOfPlanet = all.filter { hour.ruler in it.planets }
     Section("Piece for this hour", PLANET_COLOR[hour.ruler]?.legibleOnPanel() ?: Gold) {
         Text("Hour of ${hour.ruler} ${GLYPH[hour.ruler] ?: ""} until ${hour.end.format(TIME)} · Moon ${if (waxing) "waxing" else "waning"} ($phase)", color = Ink, fontSize = 14.sp)
-        Text("Your rotation rule: a waxing Moon shows talismans, a waning Moon shows amulets, of the hour's planet. Automatic wallpaper change is not built yet: set one from a piece's page.",
+        Text("Your rotation rule: a waxing Moon shows talismans, a waning Moon shows amulets, of the hour's planet.",
             color = Dim, fontSize = 12.sp)
+        Button({ WorkshopState.tool.value = "hourwall" }, Modifier.padding(vertical = 4.dp)) { Text("Let it be my wallpaper, hour by hour") }
         val pick = list.ifEmpty { anyOfPlanet }
         if (list.isEmpty()) Text(if (anyOfPlanet.isEmpty()) "None of your pieces belongs to ${hour.ruler} yet." else "No ${if (waxing) "talisman" else "amulet"} of ${hour.ruler}; other pieces of the planet:",
             color = Dim, fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))

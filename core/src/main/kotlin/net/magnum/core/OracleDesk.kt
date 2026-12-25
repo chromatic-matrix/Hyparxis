@@ -19,13 +19,13 @@ object OracleDesk {
         return out }
 
     // ── the books' spreads and their advice on asking ────────────────────────────────────────────────────────────────
-    data class BookSpread(val spread: Spreads.Spread, val purpose: String, val whenToUse: String, val rules: String, val order: String, val book: String, val page: String, val drawn: Boolean) { val cite get() = "$book, pdf $page" }
+    data class BookSpread(val spread: Spreads.Spread, val purpose: String, val whenToUse: String, val rules: String, val order: String, val book: String, val page: String, val drawn: Boolean, val day: String = "", val occasion: String = "") { val cite get() = "$book, pdf $page" }
     data class Advice(val say: String, val before: String, val after: String, val book: String, val page: String, val source: String)
     class Library(val spreads: List<BookSpread>, val advice: List<Advice>)
     fun parseLibrary(text: String): Library { val o = JSONObject(text); val s = o.getJSONArray("spreads"); val a = o.getJSONArray("ask")
         val sp = List(s.length()) { i -> val x = s.getJSONObject(i); val p = x.getJSONArray("p"); val drawn = x.optBoolean("d", true)
             val raw = List(p.length()) { val y = p.getJSONObject(it); Spreads.Pos(y.getString("l"), y.optString("a"), y.optDouble("x", 0.0).toFloat(), y.optDouble("y", 0.0).toFloat()) }
-            BookSpread(Spreads.Spread("book:" + x.getString("id"), x.getString("n"), tidy(raw), "${x.getString("b")}, pdf ${x.getString("pg")}"), x.optString("for"), x.optString("when"), x.optString("r"), x.optString("o"), x.getString("b"), x.getString("pg"), drawn) }
+            BookSpread(Spreads.Spread("book:" + x.getString("id"), x.getString("n"), tidy(raw), "${x.getString("b")}, pdf ${x.getString("pg")}"), x.optString("for"), x.optString("when"), x.optString("r"), x.optString("o"), x.getString("b"), x.getString("pg"), drawn, x.optString("day"), x.optString("oc")) }
         val ad = List(a.length()) { val x = a.getJSONObject(it); Advice(x.optString("a"), x.optString("f"), x.optString("t"), x.optString("b"), x.optString("pg"), x.optString("s")) }
         return Library(sp, ad) }
     /** A layout ready for a phone: moved to the corner, a card laid nearly on another marked as crossing it, and a figure too wide for the screen dealt in rows of four. */
@@ -47,8 +47,10 @@ object OracleDesk {
             else -> Ask.OPEN } }
     private val PICK = mapOf(Ask.OPEN to listOf("situation", "general", "wish to say"), Ask.YES_NO to listOf("yes/no", "will-I", "fixed fate", "either way"), Ask.CHOICE to listOf("either/or", "options", "choice"), Ask.WHEN to listOf("timing", "window"), Ask.HOW to listOf("what can be done", "favour", "remedy", "plan"), Ask.OTHER_PERSON to listOf("specific", "withhold", "do not ask", "relationship"))
     fun adviceFor(q: String, all: List<Advice>): List<Advice> { val w = PICK.getValue(kindOf(q)); return all.map { a -> a to w.count { k -> (a.say + " " + a.before + " " + a.after).contains(k, true) } }.filter { it.second > 0 }.sortedByDescending { it.second * 10 + (if (it.first.after.isNotBlank()) 5 else 0) }.map { it.first }.distinctBy { it.after.ifBlank { it.say } }.take(3) }
+    /** The layout a book gives this day of the year (Graham: one for every date, 29 February too). */
+    fun ofDay(all: List<BookSpread>, d: java.time.LocalDate): BookSpread? = all.firstOrNull { it.day == "%02d-%02d".format(java.util.Locale.ROOT, d.monthValue, d.dayOfMonth) }
     fun spreadsFor(q: String, all: List<BookSpread>): List<BookSpread> { val k = kindOf(q); val rx = when (k) { Ask.YES_NO -> "yes/no|yes or no"; Ask.CHOICE -> "choice|option|fix or replace|heart vs"; Ask.WHEN -> "past-present|winds|season|influences"; Ask.HOW -> "advice|action|challenge|do this|solution"; Ask.OTHER_PERSON -> "relationship|two|other|compromise"; else -> "situation|general|influences|big picture|celtic" }
-        return all.filter { Regex(rx, RegexOption.IGNORE_CASE).containsMatchIn(it.spread.name + " " + it.purpose) }.sortedBy { it.spread.size }.take(6) }
+        return all.filter { it.day.isBlank() && Regex(rx, RegexOption.IGNORE_CASE).containsMatchIn(it.spread.name + " " + it.purpose) }.sortedBy { it.spread.size }.take(6) }
 
     // ── the cards on the table ───────────────────────────────────────────────────────────────────────────────────────
     data class Laid(val id: String, val title: String, val family: String, val reversed: Boolean, val tie: Tie, val place: String, val keys: List<String> = emptyList())

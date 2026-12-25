@@ -40,15 +40,17 @@ for f in sorted(glob.glob(f'{rec}/ARCHIVE-BOOK-*.json')):
         if not isinstance(m, dict) or not s(m.get('title')): continue
         tell = clean(m.get('telling'))
         if len(tell) < 40: continue
-        pr = [[s(x.get('thing')), s(x.get('page'))] if isinstance(x, dict) else [s(x), ''] for x in (m.get('places_and_rites') or [])]
+        pr = [[s(x.get('thing')), s(x.get('page'))] if isinstance(x, dict) else [s(x), ''] for x in ([y.strip() for y in m['places_and_rites'].split(';') if y.strip() and y.strip().lower() not in ('none', 'not given', 'n/a', 'none given')] if isinstance(m.get('places_and_rites'), str) else m.get('places_and_rites') or [])]   # some records give one line of text here; until 25 Dec 2026 it was cut into single letters
         tell = tell + PROVENANCE.get((b, s(m['title'])), '')
         stories.append({'id': f'{b}#m{i}', 'b': b, 't': s(m['title']), 'k': s(m.get('kind')) or 'other', 'pg': s(m.get('pages') or m.get('page')), 'f': lst(m.get('figures')), 'tell': tell,
                         'mo': lst(m.get('motifs')), 'pr': [x for x in pr if x[0]], 'var': [clean(v) for v in lst(m.get('variants')) if clean(v)], 'cj': cj(m.get('pages') or m.get('page')) + bcj(m)})
     titles = {x['t'] for x in stories[n0:]}
-    for i, x in enumerate(d.get('beings') or []):
+    own = d.get('beings') or ([dict(x, other_names=x.get('others'), symbols_and_animals=x.get('symbols'), domain='; '.join(y for y in (s(x.get('people')), s(x.get('domain'))) if y), stories=[t for t in titles if s(x.get('name')) and s(x['name']).lower() in t.lower()]) for x in d.get('names') or [] if isinstance(x, dict)] if b in ('M24MYT-112', 'M24MYT-124') else [])   # two dictionaries list their beings under names
+    for i, x in enumerate(own):
         if not isinstance(x, dict) or not s(x.get('name')): continue
         beings.append({'id': f'{b}#b{i}', 'b': b, 'n': s(x['name']), 'o': lst(x.get('other_names')), 'kin': clean(x.get('kin')), 'dom': clean(x.get('domain')), 'sym': s(x.get('symbols_and_animals')),
                        'st': [t for t in lst(x.get('stories')) if t in titles], 'pg': s(x.get('page') or x.get('pages')), 'app': clean(x.get('appearance')) if d.get('public_domain') else '', 'cj': cj(x.get('page') or x.get('pages')) + bcj(x), 'hw': (b in HEADWORD_BOOKS) and kinds.get(str(i)) not in BEING_KINDS, 'kd': kinds.get(str(i), '')})
     books.append({'id': b, 'title': s(d.get('title')), 'author': s(d.get('author')), 'n': len(stories) - n0, 'pd': bool(d.get('public_domain'))})
+assert not [x['id'] for x in stories if len(x['pr']) > 4 and all(len(p[0]) == 1 for p in x['pr'])]
 json.dump({'books': books, 'stories': stories, 'beings': beings}, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('stories', len(stories), 'beings', len(beings), 'books', [(x['id'], x['n']) for x in books], os.path.getsize(out) // 1024, 'KB')

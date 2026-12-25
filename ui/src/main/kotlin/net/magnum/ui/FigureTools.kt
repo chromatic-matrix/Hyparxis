@@ -166,7 +166,7 @@ object FigureTools {
     }
 
     // ---------- exports ----------
-    private fun outFile(ctx: Context, name: String): File { val d = File(ctx.cacheDir, "figure_exports").apply { mkdirs() }; return File(d, name.replace(Regex("[^A-Za-z0-9._ -]"), "_")) }
+    fun outFile(ctx: Context, name: String): File { val d = File(ctx.cacheDir, "figure_exports").apply { mkdirs() }; return File(d, name.replace(Regex("[^A-Za-z0-9._ -]"), "_")) }
     fun authority(ctx: Context) = ctx.packageName + ".figshare"
 
     fun share(ctx: Context, f: File, mime: String, subject: String) {

@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+"""The thirty scarabs of deTraci (Sacred Scarabs, 2001): the printed figures cut from the owner's copy as line drawings, and the restated meanings by topic, with the five layouts, from the mining record. Private assets (core/build-assets)."""
+import json, subprocess, os, numpy as np, cv2
+R = json.load(open('/home/claude/archive/mining/records/agent/ARCHIVE-BOOK-DIV-0021.json')); q = json.load(open('/home/claude/archive/mining/MINING_QUEUE.json')); F = '/home/claude/lib/' + next(e for e in q if e['id'].endswith('DIV-0021'))['path']
+O = 'core/build-assets/scarabs'; os.makedirs(O, exist_ok=True); out = []; rows = R['tables'][0]['rows']; mats = {r['number']: r for r in R['tables'][1]['rows']}
+for r, m in zip(rows, R['makes'][:30]):
+    p = m['figure_page']; subprocess.run(['pdftoppm', '-gray', '-r', '300', '-f', str(p), '-l', str(p), '-singlefile', F, '/tmp/scb'], check=True); g = cv2.imread('/tmp/scb.pgm', 0); H, W = g.shape; top = g[int(H * .07):int(H * .33)]
+    ink = (top < 110).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(ink, np.ones((9, 9), np.uint8))); k = 1 + int(np.argmax([s[2] * s[3] if s[4] > 800 else 0 for s in st[1:]])); x, y, w, h, _ = st[k]; assert 150 < w < W * .6 and 150 < h, (r['name'], w, h)
+    c = top[max(0, y - 6):y + h + 6, max(0, x - 6):x + w + 6]; a = np.clip((190.0 - c) * 1.7, 0, 255).astype(np.uint8); rgba = np.dstack([np.full_like(a, 91), np.full_like(a, 180), np.full_like(a, 217), a]); s = 420 / max(a.shape); rgba = cv2.resize(rgba, None, fx=s, fy=s, interpolation=cv2.INTER_AREA); cv2.imwrite(f"{O}/{r['number']:02d}.webp", rgba, [cv2.IMWRITE_WEBP_QUALITY, 90])
+    out.append({'n': r['number'], 't': r['name'], 'm': r['meaning'], 'by': {'Love': r['love'], 'Money': r['money'], 'Work': r['career'], 'Family': r['family'], 'Body': r['health_book_claim'], 'Spirit': r['spiritual_path']}, 'who': r['persons'], 'at': r['location'], 'a': mats.get(r['number'], {}).get('amulet_purpose', ''), 'mat': mats.get(r['number'], {}).get('materials_pdf149_150', ''), 'pg': r['page']})
+S = [{'n': s['name'], 'p': s['purpose'], 'r': s['rules'], 'pg': str(s['page']), 'c': [[('For you' if x['label'] == 'significator' else x['label'].capitalize()), x['asks'], x['x'], x['y']] for x in s['positions'] if x['label'] != 'significator']} for s in R['spreads']]
+json.dump({'scarabs': out, 'spreads': S}, open('core/build-assets/scarabs.json', 'w'), ensure_ascii=False, separators=(',', ':')); print(len(out), 'scarabs', [len(s['c']) for s in S])

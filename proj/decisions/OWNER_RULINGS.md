@@ -375,3 +375,9 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Descent through seven gates, Taliesin path, Raman's days for undertakings: "All".
 - Oracle (verbatim): "I want my oracle deck to have a more robust divination system similar to my tarot system please research all relevant books and upgrade the system significantly".
 - "Mining books is still top priority but everything else is equally important".
+
+## 25 Dec 2026 (round 1.46)
+- Cards painted twice (verbatim): "If there are duplicates I will remove them. I dont want a whole bunch of duplication or alternate versions of images, ill edit that myself". So: the app never removes or merges a card or a version for him. It gives him the means (All cards, "Painted twice"; "Take this card out of the deck"; "Remove version N") and until he chooses, only one of each pair can come in a reading. Do not add second paintings or alternates on my own.
+- Recording which way each card's figures face: "NO NOT RIGHT NOW". Not done. Instead he can mark what he sees on a card himself (SeenOn, 154 symbols from Amberstone).
+- Automatic wallpaper by the planetary hour: "Yes". Built (HourWall).
+- Standing (verbatim): "Mining books and development is most important, mining books and building the app from the material mined from the books is where most of the allowance needs to go". And: "keep a inventive brainstorming mind ... get creative with me".

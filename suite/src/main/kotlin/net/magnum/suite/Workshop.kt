@@ -114,6 +114,13 @@ val WORKSHOP_TOOLS = listOf(
     Tool("bard", "The Bard's path", "The tale of Ceridwen and Taliesin walked chapter by chapter, and 98 bardic poems with Davies's 1809 readings marked as his conjecture", 9, "♪"),
     Tool("horary", "Horary desk", "Ask one question; the chart of that moment is cast and the books' rules for weighing it are laid out, each with its page. It weighs, it does not decide", 7, "?"),
     Tool("seals", "Your seal", "Medallions, scarabs and rings you painted, cut out to sit on any page; choose one to wear beside every title", 7, "◉"),
+    Tool("stones", "The casting cloth", "Eight planet stones thrown on the twelve houses, a yes or no by distance, a date on the wheel of the year, and 250 stones with their lore", 8, "◍"),
+    Tool("scarabs", "The thirty scarabs", "An Egyptian oracle: the seal of today's lunar day, a cast from the pouch in five layouts, and each scarab for love, money, work, family and spirit", 7, "𓆣"),
+    Tool("celtic", "Letters of the Celts", "Write a word in Ogham or hide it in seven ciphers, the twenty-five trees, and the bards' Coelbren staves cast, counted and drawn as a sigil", 8, "᚛"),
+    Tool("galdr", "Galdrs of the Edda", "Thirty-eight chants of the Poetic Edda in Old Norse, chosen by need, with a ring to count them", 7, "ᚷ"),
+    Tool("greatwork", "The Great Work", "Twelve stages of alchemy under twelve signs with the Sun's place now, the seven inner stars by colour and note, and Goddard's tower step by step", 9, "🜍"),
+    Tool("who", "The families of the gods", "Any god or hero in any spelling: the family drawn as a tree, how any two are related, and which gods of every people hold one office", 8, "⚭"),
+    Tool("hourwall", "Wallpaper of the hour", "Your talisman or oracle card of the ruling planet as your phone's wallpaper, changing by itself with each planetary hour", 7, "◐"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
     Tool("powers", "Who answers this need", "The rites of sixteen angel, spirit and word books, found in plain words by what each is for; the angel of any degree; and the three-of-nine rule of Secret Angel Magick", 7, "✧"),
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
@@ -179,12 +186,12 @@ val PRACTICE_TOOLS = listOf(
 val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
 /* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
-    "Make" to listOf("claudedoes", "seals", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
+    "Make" to listOf("claudedoes", "seals", "forge", "makes", "talisman", "mytalismans", "hourwall", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
     "Time" to listOf("weave", "findhour", "vedicday", "daytables", "namesofhour", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Chart" to listOf("strength", "temperament", "nakshatra", "stars", "horary", "astrotools", "armillary"),
-    "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
-    "Study" to listOf("myths", "descent", "bard", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
-    "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
+    "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "galdr", "praesidium", "florilegium"),
+    "Study" to listOf("myths", "who", "greatwork", "descent", "bard", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
+    "Divine" to listOf("oracle", "stones", "scarabs", "celtic", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
@@ -226,6 +233,13 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "treasury" -> TreasuryScreen(back)
             "daytables" -> DayTablesScreen(back)
             "myths" -> MythsScreen(back)
+            "who" -> WhoScreen(back)
+            "celtic" -> CelticScreen(back)
+            "scarabs" -> ScarabScreen(back)
+            "stones" -> StoneScreen(back)
+            "galdr" -> GaldrScreen(back)
+            "greatwork" -> GreatWorkScreen(back)
+            "hourwall" -> HourWallScreen(back)
             "strength" -> StrengthScreen(back)
             "stars" -> StarsScreen(back)
             "folk" -> FolkScreen(back)

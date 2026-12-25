@@ -1,3 +1,29 @@
+# State at 1.46 (25 Dec 2026, versionCode 147)
+
+Read OWNER_RULINGS "25 Dec 2026 (round 1.46)" first: he removes duplicate cards himself; no facing tags now; mining and building from the books gets most of the allowance.
+
+Built in 1.46:
+- Wallpaper of the hour (suite/HourWall.kt): living wallpaper service + still-picture alarm fallback; pieces can be set under a planet; talismans waxing / amulets waning stays. Tool "hourwall". NOT seen on a phone: living wallpaper chooser, lock screen, the alarm.
+- Oracle deck: "Painted twice" chip and "Take this card out of the deck" / "Remove version N" (FlowDeck.takeOut, dropVersion; pictures stay in the pack); layout of the day (365 from Graham, DIV-0022; 16 April has none: a choose-your-cards exercise); "Where is a card hiding?" (Pollack); SeenOn: he marks symbols on a card (154 from Amberstone DIV-0038), repeated symbols shown in a reading. 665 layouts.
+- The families of the gods (core/Who.kt, suite/WhoScreen.kt, tools/gen_who.py, work/coleman/extract.py): Coleman's Dictionary of Mythology read BY PROGRAM from the font layout: 27,893 entries, 8,646 kin links (5,051 said from both ends), 125 offices; family tree, road of kinship, goddess-or-god counts by people. Facts only; private asset who.tsvz. The dictionary's prose (tales) is NOT mined: 1,136 pages still to read for stories if wanted.
+- Letters of the Celts (core/Celtic.kt, LettersScreen.kt): Ogham writer with seven ciphers (Pennick NOR-0005), 25 trees, Coelbren staves traced from Greer's 24 printed figures (DIV-0007), casts, gematria (136 of 160 printed sums agree; app counts from letters), name sigil.
+- Galdrs of the Edda (GaldrScreen.kt; NOR-0010): 38 chants, counting ring; 4 curse/coercion chants shown, no ring.
+- The Great Work (GaldrScreen.kt): Case ALC-0011 twelve stages = Goddard ALC-0019 (12 of 12 agree), Sun's sign now and natal, seven stars colour+tone (octave is the app's), Goddard's tower steps with counts.
+- The thirty scarabs (ScarabScreen.kt, tools/gen_scarabs.py; DIV-0021): figures cut from his copy (private), scarab of the lunar day (count from new moon is the app's assumption), 5 layouts.
+- The casting cloth (core/StoneCast.kt, StoneScreen.kt; Amber K DIV-0003): houses, yes/no, year wheel (clockwise, as the figure; text says widdershins once), 250 stones.
+- Fault found and fixed: gen_myths cut a one-line "places_and_rites" string into single letters (about 900 stories since 1.4x); now split on ";" with an assert. Beings of M24MYT-112 and -124 now taken from "names".
+- Tests: core WhoTest, CelticTest, StoneCastTest; suite New146Test (6). OpenEverythingTest 98 of 98 open.
+
+Mined this round (17 books, 5,113 pages): DIV-0022, DIV-0027 (copy lacks pdf 555-558: last court cards and the Readings chapter), UPL13-012, M24AST-026, NOR-0010, DIV-0034, DIV-0021, DIV-0007, NOR-0005, ALC-0011, ALC-0019, DIV-0038, DIV-0003 (table cells cut at page edge in his copy), M24MYT-124, M24MYT-112, NOR-0012, NOR-0002. Plus M24MYT-234 by program (names and kin only; no agent record, so it still counts as unmined).
+
+Not built from them yet: Webster playing cards (53 meanings, 29 combinations, deal-until-significator, week circle); Greer Tarot for Your Self (re-lay one Celtic Cross four ways; birth cards and year-card graph: 17 rules); Pollack (home position, recurring-card alert, decan table with Picatrix lines); Sagittarius nakshatra padas and compatibility; Daligan 24 runes + nine-branches spread, Kincaid 33 rune beings and 13-place year wheel; Lecouteux folk-year calendar and Ana's demon family; Ellis Celtic festival calendar and cognate-god table, 206 tales (in Stories and gods already); Amber K life compass, pentagram board, Valiente stones (cut in his copy); Amberstone 7 symbol spreads; Goddard Round Table seats by natal Sun (tropical or sidereal not stated).
+Ideas not built: Who + chart (gods of your ruling planet through the offices index); kinship roads between oracle cards drawn in one reading; myth of the day from the 2,466 stories by lunar day; stones for the hour's planet beside the wallpaper.
+
+Open for him: Galdr meanings are the app's plain sense (show until a scholarly translation is compared?); Coelbren 16 or 24 letters; Ogham colours (Appendix vs Irish words: both shown); complete copies of Pollack, Amber K, the scarab book (blank scan pages 8, 30, 46...); Lecouteux reports an antisemitic legend (shown as the source's legend, flagged in the telling); reversal rule for picture cards (three in Graham).
+
+
+---
+
 ## State at 1.45 (25 Dec 2026 UTC)
 
 FAULT found by the owner: no picture of My talismans ever showed (since 21 Dec). MyPieces.bitmap read inJustDecodeBounds' null as "no picture". Fixed; every picture tested.

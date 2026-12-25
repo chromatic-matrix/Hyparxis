@@ -50,6 +50,7 @@ dump({'books': books, 'cards': ev, 'differ': {}}, 'flowdeck_evidence.json')
 # ---- spreads
 S = []; seen = set(); SKIP = re.compile(r'78-card|Mathers|Lost object: hunt|Kitten|design example|Herbal layout|manuscript|Aces', re.I)
 def add(book, name, purpose, when, pos, page, rules='', order='', diagram=True):
+    for i, p in enumerate(pos): p['l'] = p['l'].strip() if p['l'].strip() not in ('', 'None') else (re.split(r'[?.,;]', p['a'])[0].strip()[:38] or f'Card {i + 1}')   # a place the book leaves without a name takes its question
     k = (name.lower(), tuple(p['l'].lower() for p in pos))
     if k in seen or not pos or len(pos) > 25: return
     seen.add(k); S.append({'id': f'{book}:{len(S)}', 'n': name, 'for': purpose or '', 'when': when or '', 'p': pos, 'b': titles.get(book, book).split(':')[0], 'pg': str(page), 'r': rules or '', 'o': order or '', 'd': diagram})
@@ -66,8 +67,14 @@ for f in sorted(glob.glob(rec + '/ARCHIVE-BOOK-*.json')):
     if b == 'DIV-0024':
         for t, nm, pu in (('Healing tarot spread', 'Healing', 'Being gentle with yourself and moving through a hard time'), ('New deck getting', 'Getting to know the deck', 'What this deck is like and how to work with it')):
             tb = next(x for x in d['tables'] if str(x.get('name')).startswith(t)); add(b, nm, pu, '', [{'l': re.split(r'[?.,]', r[1])[0][:38], 'a': r[1], 'x': float(i % 4), 'y': float(i // 4)} for i, r in enumerate(tb['rows'])], tb['page'].replace('pdf ', ''), diagram=False)
+# ---- a layout for every day of the year (Graham, 365 Tarot Spreads): the date, what the book ties to it, and its own index headings
+for s in J(f'{rec}/ARCHIVE-BOOK-DIV-0022.json')['day_spreads']:
+    pos = [{'l': str(p['label']), 'a': str(p.get('asks') or ''), 'x': float(p.get('x') or 0), 'y': float(p.get('y') or 0)} for p in s['positions']]; k = len(S); seen.discard((s['name'].lower(), tuple(p['l'].lower() for p in pos)))
+    add('DIV-0022', re.sub(r'\s+Spread$', '', s['name']), s.get('purpose'), ', '.join(s.get('categories') or []), pos, s.get('page'), s.get('extra') or '', '', bool(s.get('figure_pages')))
+    if len(S) > k: S[-1]['day'] = f"{s['month']:02d}-{s['day']:02d}"; S[-1]['oc'] = s.get('occasion') or ''
+print('day layouts', sum('day' in s for s in S))
 ask = []
-for b in ('M24MYT-076', 'M24AST-175', 'DIV-0029', 'DIV-0028', 'DIV-0005', 'UPL13-013'):
+for b in ('M24MYT-076', 'M24AST-175', 'DIV-0029', 'DIV-0028', 'DIV-0005', 'UPL13-013', 'DIV-0034', 'DIV-0027', 'DIV-0007', 'DIV-0021', 'UPL13-012'):
     try: d = J(f'{rec}/ARCHIVE-BOOK-{b}.json')
     except Exception: continue
     for q in d.get('question_advice') or []: ask.append({'a': q.get('advice', ''), 'f': q.get('before') or '', 't': q.get('after') or '', 'b': titles.get(b, b).split(':')[0], 'pg': str(q.get('page', '')), 's': q.get('source') or ''})
