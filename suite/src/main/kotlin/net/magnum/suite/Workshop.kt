@@ -128,6 +128,8 @@ val WORKSHOP_TOOLS = listOf(
     Tool("daytables", "Hours and letters of the days", "The Key of Solomon's 24 hours with names and angels (corrected), the seven day letters with their squares, and casting a number", 7, "☉"),
     Tool("treasury", "The Treasury", "Shrines of the spheres, sacred things and holy places made for this app, each with its sources and its checked inscription", 7, "❖"),
     Tool("brand49", "The forty-nine rites", "Brand's Enochian course rite by rite, each with its sigil from your own copy, paced as his book says", 7, "⊞"),
+    Tool("banners", "Names of the month and hour", "The turned Name and gold seal of the Sun's sign, its morning working, and the angel and Names of this hour", 7, "✡"),
+    Tool("adjure", "Adjuration maker", "Choose a purpose, the Names of God and the angels, and it writes the Hebrew call with how to say it and what it means", 7, "א"),
     Tool("angelic", "Angelic word finder", "Dee's Angelic (Enochian) words in your two dictionaries, either way round, each with its book and page", 5, "⌖"),
     Tool("squares", "Square maker", "A magic square for any name or number in four elemental forms, and the angel and jinn of a number", 7, "▦"),
     Tool("talisman", "Talisman designer", "Planetary talismans: square, seal, character and the time to make it", 6, "☉"),
@@ -189,9 +191,9 @@ val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
 /* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
     "Make" to listOf("claudedoes", "seals", "forge", "makes", "talisman", "mytalismans", "hourwall", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
-    "Time" to listOf("weave", "findhour", "vedicday", "daytables", "secrets1796", "namesofhour", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Time" to listOf("weave", "banners", "findhour", "vedicday", "daytables", "secrets1796", "namesofhour", "seven", "timeline", "abramelin18", "habits", "counter"),
     "Chart" to listOf("strength", "temperament", "nakshatra", "stars", "horary", "astrotools", "armillary"),
-    "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "galdr", "praesidium", "florilegium"),
+    "Call" to listOf("adjure", "powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "galdr", "praesidium", "florilegium"),
     "Study" to listOf("myths", "who", "greatwork", "descent", "bard", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
     "Divine" to listOf("oracle", "stones", "scarabs", "celtic", "geomancy", "scrying", "visions", "shadow"))
 
@@ -230,6 +232,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "forge" -> RiteForgeScreen(back)
             "oracle" -> OracleScreen(back)
             "squares" -> SquareMakerScreen(back)
+            "banners" -> BannerScreen(back)
+            "adjure" -> AdjurationScreen(back)
             "angelic" -> AngelicWordsScreen(back)
             "brand49" -> BrandRitesScreen(back)
             "treasury" -> TreasuryScreen(back)

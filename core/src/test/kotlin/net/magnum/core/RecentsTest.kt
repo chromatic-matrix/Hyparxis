@@ -70,6 +70,6 @@ class RecentsTest {
         assertTrue(WhatsNew.stripShows(null, "1.07.0-beta"))
         assertFalse(WhatsNew.stripShows("1.07.0-beta", "1.07.0-beta"))
         assertTrue(WhatsNew.stripShows("1.07.0-beta", "1.08.0-beta"))
-        assertTrue(WhatsNew.NEW_TOOLS.map { it.first }.containsAll(listOf("plate", "arssacra", "geolab", "sacarch", "angels", "kemet")))
+        assertTrue(WhatsNew.NEW_TOOLS.map { it.first }.containsAll(listOf("adjure", "banners", "secrets1796", "sunstone", "cube", "makes")))
     }
 }

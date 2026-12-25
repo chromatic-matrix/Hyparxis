@@ -1,3 +1,11 @@
+# NEXT SESSION (written at 1.56, 25 Dec 2026)
+- 1.56: Adjuration maker (`adjure`: 16 purposes, 64 Names, 58 angels, two forms, 24 practices and workings incl. the Rite of Rebirth and Venus rite parts), Names of the month and hour (`banners`: 12 gold seals, `BannerHours` computes all 168 hours, tested against the printed table), pack month-seals (12 seals + the copper Venus amulet), What's new notes and the "new tools" strip brought up to date (they had stood still since 1.11).
+- Swart: IM Part 1 worked through (UPL13-004; unread line by line: pdf 33-48, 142-144, 156-161 and tables 199-239). IM Part 2 = new record UPL13-014: pdf 14-46 and 226-411 read; TO READ pdf 46-225 (Omer, meditation, chants) and ch. 10 from pdf 412. Then Sacred Names (525 pp), Self Creation 2021 edition (468 pp).
+- To build from Part 2: planet tables of plants (pdf 301-318) and stones (pdf 327-338) as entries; the breastplate in 3D; the Venus rite as a step rite; the other seven planet rites on its pattern.
+- NOTE: id clash: record UPL13-004 (Immediate Magic Part 1) uses an id that the queue gives to "Complete Guide to Tarot Illuminati". Give the tarot book a new id when it is mined; do not change the record's id (makes and pictures use it).
+- Pictures: free HF time back about 10:25 UTC 26 Dec. First: Temple_Statues_Set_1 (Egyptian gods), then Swart_Sacred_Objects_Set_2.
+- Still open from the art plan: card borders, corner emblems, tab strips. Then "Claude checks the app" and the seven Claude features.
+
 # State at 1.46 (25 Dec 2026, versionCode 147)
 
 Read OWNER_RULINGS "25 Dec 2026 (round 1.46)" first: he removes duplicate cards himself; no facing tags now; mining and building from the books gets most of the allowance.

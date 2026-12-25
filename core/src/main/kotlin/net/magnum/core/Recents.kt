@@ -154,10 +154,18 @@ object WhatsNew {
             "Kemet: a painted image for 24 Neteru; Orphic hymns: a shrine at the head of 26 hymns; the Sephiroth's magical images on the Tree screens.",
             "Tree of Life: a painted plate with each Sephirah's image in its socket. Tap a socket to read it.",
             "Water and Air medallions complete the four elements. Every picture names the book and page it was painted from, and is in the Art gallery.")),
+        Note("1.55", listOf(
+            "The Sun Stone, Cube of Space, planet medals and seals in carved stone and gold; temple halls behind the pages.",
+            "Living amulets, planet shrines, sacred objects and your own stone tarot tablets, each as a picture pack.",
+            "Secrets of 1796: the Heptacle, the night angels and the Book of Fate.")),
+        Note("1.56", listOf(
+            "Adjuration maker (Workshop, Call): choose what it is for, the Names of God and the angels, and it writes the Hebrew call, how to say it, and what it means.",
+            "Under it, 24 practices and workings from Swart: the ten Gates, the Rite of Rebirth, the Mother Breath, the Four Elements, clearing the space, the Tree in your hand and more.",
+            "Names of the month and hour (Workshop, Time): a gold seal and turned Name for each sign, its morning working, and the angel and Names of this hour.")),
     )
     /** The newest tools, for the "New in this version" strip on Today: (Workshop tool id, title). "gallery" opens only once the Workshop has it. */
-    val NEW_TOOLS = listOf("mytalismans" to "My talismans", "plate" to "Sacred plate composer", "arssacra" to "Ars Sacra", "geolab" to "Sacred geometry lab", "sacarch" to "Sacred architecture",
-        "angels" to "Angels", "kemet" to "Kemet", "gallery" to "Sacred art gallery")
+    val NEW_TOOLS = listOf("adjure" to "Adjuration maker", "banners" to "Names of the month and hour", "secrets1796" to "Secrets of 1796", "sunstone" to "The Sun Stone", "cube" to "Cube of Space",
+        "makes" to "The Making Bench", "claudedoes" to "Ask Claude to do it", "gallery" to "Sacred art gallery")
     /** Whether the strip shows: not dismissed for this version (a new version brings it back). */
     fun stripShows(dismissedFor: String?, current: String): Boolean = dismissedFor == null || rank(dismissedFor) < rank(current)
     /** Major.minor as a comparable number ("0.97.0-beta" -> 97). */
