@@ -65,7 +65,7 @@ object Packs {
 
     /** What a zip is, before anything is copied: its pack.json, or null when it is not a pack. */
     fun peek(ctx: Context, uri: Uri): Info? = runCatching { ctx.contentResolver.openInputStream(uri)!!.use { raw -> java.util.zip.ZipInputStream(raw.buffered()).use { z ->
-        var n = 0; while (n < 40) { val e = z.nextEntry ?: break; n++
+        while (true) { val e = z.nextEntry ?: break
             if (e.name == "pack.json") { val o = JSONObject(z.readBytes().toString(Charsets.UTF_8)); return@runCatching Info(o.getString("id"), o.optString("title", o.getString("id")), o.optString("version", "1"), o.optString("about"), o.optInt("files"), o.optLong("bytes"), "") } }
         null } } }.getOrNull()
 

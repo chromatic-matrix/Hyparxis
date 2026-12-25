@@ -63,20 +63,12 @@ fun CubeOfSpaceScreen(accent: Color, onBack: () -> Unit) {
         if (cube.isEmpty()) { item { Section("Not available", accent) { Text("The cube table is missing from this build.") } }; return@LazyColumn }
         item { Section("The cube", accent) {
             val ink = Ink; val dim = Dim
+            var glass by remember { mutableStateOf(false) }
             Canvas(Modifier.fillMaxWidth().aspectRatio(1f).pointerInput(Unit) { detectDragGestures { _, d -> yaw += d.x / 220f; pitch = (pitch + d.y / 220f).coerceIn(-1.4f, 1.4f) } }
                 .semantics { contentDescription = "Cube of Space" + (sel?.let { ", $it highlighted" } ?: "") }) {
-                val s = size.minDimension * 0.27f; val c = Offset(size.width / 2, size.height / 2)
-                fun proj(p: Triple<Double, Double, Double>): Offset { val x1 = p.first * cos(yaw) + p.third * sin(yaw); val z1 = -p.first * sin(yaw) + p.third * cos(yaw)
-                    val y2 = p.second * cos(pitch) - z1 * sin(pitch); return Offset(c.x + s * x1.toFloat(), c.y - s * y2.toFloat()) }
-                val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER; textSize = s * 0.16f }
-                cube.forEach { l -> val (a, b) = cubeSegment(l); val on = l.letter == sel; val col = if (on) accent else when (l.kind) { "edge" -> ink.copy(alpha = 0.7f); "interior axis" -> dim; else -> dim }
-                    when (l.kind) { "edge" -> drawLine(col, proj(a), proj(b), if (on) 7f else 3f)
-                        "interior axis" -> drawLine(col, proj(a), proj(b), if (on) 6f else 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(14f, 10f)))
-                        else -> drawCircle(col, if (on) s * 0.09f else s * 0.05f, proj(a)) }
-                    val m = proj(Triple((a.first + b.first) / 2, (a.second + b.second) / 2, (a.third + b.third) / 2))
-                    val mid = if (l.kind == "interior axis") proj(a) else m
-                    drawIntoCanvas { cv -> paint.color = (if (on) accent else ink).toArgb(); cv.nativeCanvas.drawText(Kamea.HEBREW.firstOrNull { it.name == l.letter }?.glyph ?: l.letter.take(1), mid.x, mid.y - s * 0.06f, paint) } }
+                drawSolidCube(cube.map { l -> val (p, q) = cubeSegment(l); CubePart(l.letter, Kamea.HEBREW.firstOrNull { it.name == l.letter }?.glyph ?: l.letter.take(1), l.kind, l.attribution, p, q) }, yaw.toDouble(), pitch.toDouble(), glass, sel, accent)
             }
+            Row(Modifier.padding(bottom = 6.dp)) { FilterChip(!glass, { glass = false }, { Text("Solid stone") }, Modifier.padding(end = 6.dp)); FilterChip(glass, { glass = true }, { Text("Clear, to see within") }) }
             Text("Drag to turn the cube. Edges: the 12 simple letters; faces: the doubles; dashed axes: the mothers; the centre: Tav.", fontSize = 12.sp, color = dim)
             Row(Modifier.horizontalScroll(rememberScrollState())) { cube.forEach { l -> FilterChip(sel == l.letter, { sel = if (sel == l.letter) null else l.letter }, { Text(l.letter) }, Modifier.padding(2.dp)) } }
         } }
@@ -85,4 +77,47 @@ fun CubeOfSpaceScreen(accent: Color, onBack: () -> Unit) {
         item { Text("Kevin Townley, The Cube of Space (1993), pp. 29-35 and 98-100, paraphrased; Tarot keys as he uses Paul Foster Case's attributions.", Modifier.padding(16.dp), fontSize = 12.sp, color = Dim) }
         item { Spacer(Modifier.height(40.dp)) }
     }
+}
+
+internal class CubePart(val name: String, val glyph: String, val kind: String, val attribution: String, val a: Triple<Double, Double, Double>, val b: Triple<Double, Double, Double>)
+private val STONE = mapOf("Mercury" to 0xFFD9B23A, "Moon" to 0xFF3F6FC4, "Venus" to 0xFF1F8A55, "Jupiter" to 0xFF6B3FA0, "Mars" to 0xFFB3262B, "Sun" to 0xFFD9772B, "Saturn" to 0xFF2E2F6E)
+
+/** The cube as a solid thing in perspective: six stone faces in the colours of their planets with the letter cut in, gold beams for the twelve edges, the mothers and Tav within. */
+internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSolidCube(parts: List<CubePart>, yaw: Double, pitch: Double, glass: Boolean, sel: String?, accent: Color) {
+    val s = size.minDimension * 0.235f; val cx = size.width / 2; val cy = size.height / 2
+    fun turn(p: Triple<Double, Double, Double>): Triple<Double, Double, Double> { val x = p.first * cos(yaw) + p.third * sin(yaw); val z = -p.first * sin(yaw) + p.third * cos(yaw)
+        return Triple(x, p.second * cos(pitch) - z * sin(pitch), p.second * sin(pitch) + z * cos(pitch)) }
+    fun at(p: Triple<Double, Double, Double>): Offset { val t = turn(p); val k = 5.0 / (5.0 - t.third); return Offset((cx + s * t.first * k).toFloat(), (cy - s * t.second * k).toFloat()) }
+    fun mid(p: CubePart) = Triple((p.a.first + p.b.first) / 2, (p.a.second + p.b.second) / 2, (p.a.third + p.b.third) / 2)
+    val pt = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply { textAlign = android.graphics.Paint.Align.CENTER }
+    fun beam(p: Offset, q: Offset, w: Float, on: Boolean) { val base = if (on) accent else Color(0xFFB8863B); drawLine(Color(0xFF2A1A08), p, q, w * 1.35f, androidx.compose.ui.graphics.StrokeCap.Round); drawLine(base, p, q, w, androidx.compose.ui.graphics.StrokeCap.Round)
+        drawLine(Color(0xFFFFE9B0), p + Offset(-w * .2f, -w * .2f), q + Offset(-w * .2f, -w * .2f), w * .25f, androidx.compose.ui.graphics.StrokeCap.Round) }
+    fun medal(o: Offset, r: Float, glyph: String, on: Boolean) = drawIntoCanvas { cv -> val n = cv.nativeCanvas; pt.shader = android.graphics.RadialGradient(o.x - r * .35f, o.y - r * .4f, r * 1.7f, intArrayOf(0xFFFFEFC0.toInt(), if (on) accent.toArgb() else 0xFFC4923F.toInt(), 0xFF4A2F10.toInt()), null, android.graphics.Shader.TileMode.CLAMP)
+        n.drawCircle(o.x, o.y, r, pt); pt.shader = null; pt.textSize = r * 1.35f; pt.color = 0xFF1C1006.toInt(); n.drawText(glyph, o.x, o.y + r * .45f, pt) }
+    fun face(p: CubePart) { val c = mid(p); val nrm = turn(c); val up = if (kotlin.math.abs(c.second) > .5) Triple(0.0, 0.0, -c.second) else Triple(0.0, 1.0, 0.0)
+        val r = Triple(up.second * c.third - up.third * c.second, up.third * c.first - up.first * c.third, up.first * c.second - up.second * c.first)
+        fun k(i: Int, j: Int) = at(Triple(c.first + r.first * i + up.first * j, c.second + r.second * i + up.second * j, c.third + r.third * i + up.third * j))
+        val q = listOf(k(-1, 1), k(1, 1), k(1, -1), k(-1, -1)); val m = android.graphics.Matrix(); m.setPolyToPoly(floatArrayOf(0f, 0f, 200f, 0f, 200f, 200f, 0f, 200f), 0, q.flatMap { listOf(it.x, it.y) }.toFloatArray(), 0, 4)
+        val light = (.62 + .30 * nrm.second - .22 * nrm.first + .22 * nrm.third).coerceIn(.28, 1.1).toFloat(); val on = p.name == sel; val col = Color(STONE.entries.firstOrNull { it.key in p.attribution }?.value ?: 0xFF6B6B78)
+        fun ch(v: Float, f: Float): Int = (v * 255 * f).toInt().coerceIn(0, 255)
+        fun sh(f: Float, al: Int): Int = android.graphics.Color.argb(al, ch(col.red, f), ch(col.green, f), ch(col.blue, f))
+        val al = if (glass) 70 else 255
+        drawIntoCanvas { cv -> val n = cv.nativeCanvas; n.save(); n.concat(m); pt.style = android.graphics.Paint.Style.FILL
+            pt.shader = android.graphics.LinearGradient(0f, 0f, 200f, 200f, intArrayOf(sh(light * 1.35f, al), sh(light, al), sh(light * .55f, al)), null, android.graphics.Shader.TileMode.CLAMP); n.drawRect(0f, 0f, 200f, 200f, pt); pt.shader = null
+            val rnd = java.util.Random(p.name.hashCode().toLong()); pt.style = android.graphics.Paint.Style.STROKE   // veins of the stone, always the same for a letter
+            repeat(9) { val path = android.graphics.Path(); var x = rnd.nextFloat() * 200; var y = 0f; path.moveTo(x, y); while (y < 200f) { x = (x + rnd.nextFloat() * 44 - 22).coerceIn(0f, 200f); y += 22; path.lineTo(x, y.coerceAtMost(200f)) }
+                pt.strokeWidth = .5f + rnd.nextFloat(); pt.color = if (it % 3 == 0) android.graphics.Color.argb(al / 3, 255, 226, 150) else android.graphics.Color.argb(al / 5, 0, 0, 0); n.drawPath(path, pt) }
+            for ((d, w, cl) in listOf(Triple(14f, 5f, 0xFF3A2409.toInt()), Triple(14f, 3f, 0xFFD8A851.toInt()), Triple(20f, 1f, 0xFFF4DB9A.toInt()))) { pt.strokeWidth = w; pt.color = cl; pt.alpha = if (glass) 150 else 255; n.drawRect(d, d, 200 - d, 200 - d, pt) }
+            pt.style = android.graphics.Paint.Style.FILL; pt.textSize = 118f; for ((d, cl) in listOf(2.6f to 0xFFFFF0C4.toInt(), -2.2f to 0xFF120A04.toInt(), 0f to (if (on) accent.toArgb() else 0xFFE3B75E.toInt()))) { pt.color = cl; n.drawText(p.glyph, 100f + d, 142f + d, pt) }
+            n.restore() } }
+    val (faces, rest) = parts.partition { it.kind != "edge" && it.kind != "interior axis" && kotlin.math.abs(mid(it).first) + kotlin.math.abs(mid(it).second) + kotlin.math.abs(mid(it).third) > .5 }
+    val order = faces.sortedBy { turn(mid(it)).third }; val edges = parts.filter { it.kind == "edge" }.sortedBy { turn(mid(it)).third }; val inner = rest.filter { it.kind != "edge" }
+    fun near(p: CubePart) = faces.any { f -> val c = mid(f); val m = mid(p); val on = c.first * m.first + c.second * m.second + c.third * m.third > .5; val t = turn(c); on && t.third > (t.first * t.first + t.second * t.second + t.third * t.third) / 5.0 }
+    fun seen(f: CubePart): Boolean { val t = turn(mid(f)); return t.third > 1.0 / 5.0 }
+    drawOval(Color.Black.copy(alpha = .45f), Offset(cx - s * 1.5f, cy + s * 1.62f), androidx.compose.ui.geometry.Size(s * 3f, s * .42f))
+    if (glass) { order.filterNot { seen(it) }.forEach { face(it) }; edges.filterNot { near(it) }.forEach { beam(at(it.a), at(it.b), s * .05f, it.name == sel); medal(at(mid(it)), s * .10f, it.glyph, it.name == sel) }
+        inner.filter { it.kind == "interior axis" }.forEach { beam(at(it.a), at(it.b), s * .035f, it.name == sel); val h = Triple(it.a.first * .5, it.a.second * .5, it.a.third * .5); medal(at(h), s * .13f, it.glyph, it.name == sel) }
+        inner.filter { it.kind != "interior axis" }.forEach { medal(at(mid(it)), s * .17f, it.glyph, it.name == sel) } }
+    order.filter { seen(it) }.forEach { face(it) }
+    edges.filter { near(it) }.forEach { beam(at(it.a), at(it.b), s * .07f, it.name == sel) }; edges.filter { near(it) }.forEach { medal(at(mid(it)), s * .13f, it.glyph, it.name == sel) }
 }
