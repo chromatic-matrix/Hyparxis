@@ -1,5 +1,6 @@
 package net.magnum.ui
 
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -119,14 +120,14 @@ fun PortalGallery(title: String, portals: List<Portal>, accent: Color = Gold, mo
 @Composable
 fun PortalDoor(p: Portal, accent: Color, walk: Float, phase: Float, modifier: Modifier = Modifier) {
     val tint = p.tint ?: accent
+    val slab = DoorStones.of(p.title)
     val src = remember { MutableInteractionSource() }
     val pressed by src.collectIsPressedAsState()
     val sc by animateFloatAsState(if (pressed) 0.955f else 1f, spring(dampingRatio = 0.55f, stiffness = 600f), label = "press")
     val flash = remember { Animatable(0f) }
     val scope = rememberCoroutineScope(); val haptic = LocalHapticFeedback.current
     Box(modifier.heightIn(min = 196.dp).scale(sc).clip(LancetShape)
-        .background(Brush.verticalGradient(listOf(tint.blend(Lapis, 0.55f).copy(alpha = 0.95f), Lapis.blend(Obsidian, 0.55f), Obsidian)))
-        .damask(tint, 0.08f, 34f)
+        .then(if (slab == null) Modifier.background(Brush.verticalGradient(listOf(tint.blend(Lapis, 0.55f).copy(alpha = 0.95f), Lapis.blend(Obsidian, 0.55f), Obsidian))).damask(tint, 0.08f, 34f) else Modifier.stoneDoor(slab))
         .clickable(src, null) { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
             scope.launch { flash.snapTo(1f); flash.animateTo(0f, tween(420, easing = FastOutSlowInEasing)) }; p.onClick() }
         .semantics(mergeDescendants = true) { role = Role.Button; contentDescription = p.title }
@@ -299,3 +300,19 @@ fun DrawScope.scaleMedallion(sw: net.magnum.core.TreeOfLife.Swatch, metal: Color
     if (mark.isNotBlank()) { val lum = cols[0].red * 0.3f + cols[0].green * 0.59f + cols[0].blue * 0.11f
         glyph(mark, c, r * 0.95f, markColor ?: if (lum > 0.55f) Obsidian else Color(0xFFF4E7C0), bold = true) }
 }
+
+/** The real stones behind the doorways, loaded once; a door always has the same stone. None when the art skin is off or the page is light. */
+internal object DoorStones {
+    private var kept: List<androidx.compose.ui.graphics.ImageBitmap>? = null
+    @Composable fun of(title: String): androidx.compose.ui.graphics.ImageBitmap? { val ctx = androidx.compose.ui.platform.LocalContext.current; if (!artSkinOn() || LightPage) return null
+        val l = kept ?: listOf("Moon", "Venus", "Jupiter", "Mars").mapNotNull { n -> runCatching { ctx.assets.open("cube/$n.webp").use { android.graphics.BitmapFactory.decodeStream(it) }.asImageBitmap() }.getOrNull() }.also { kept = it }
+        return if (l.isEmpty()) null else l[Math.floorMod(title.hashCode(), l.size)] } }
+
+/** A door cut from a slab: the stone, lit from the upper left, hollowed and darker where the words stand, with a bevelled gold edge. */
+private fun Modifier.stoneDoor(b: androidx.compose.ui.graphics.ImageBitmap): Modifier = drawWithCache {
+    val u = 1.dp.toPx(); val o = lancet(size); val side = maxOf(size.width, size.height).toInt() + 1
+    val light = Brush.linearGradient(listOf(Color.White.copy(alpha = .16f), Color.Transparent, Color.Black.copy(alpha = .35f)), Offset.Zero, Offset(size.width, size.height))
+    val dark = Brush.verticalGradient(0f to Color.Black.copy(alpha = .22f), .34f to Color.Black.copy(alpha = .58f), 1f to Color.Black.copy(alpha = .78f))
+    val gold = Brush.linearGradient(listOf(Color(0xFFFFE9B0), Color(0xFFC4923F), Color(0xFF4A2F10)), Offset.Zero, Offset(size.width, size.height))
+    onDrawBehind { drawImage(b, dstSize = androidx.compose.ui.unit.IntSize(side, side)); drawRect(light); drawRect(dark)
+        drawPath(o, Color.Black.copy(alpha = .75f), style = Stroke(16 * u)); drawPath(o, gold, style = Stroke(10 * u)); drawPath(o, Color(0xFF1C1006), style = Stroke(5 * u)) } }

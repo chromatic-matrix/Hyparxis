@@ -1,5 +1,7 @@
 package net.magnum.ui
 
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.ui.graphics.drawscope.withTransform
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -403,9 +405,11 @@ fun AreaBackdrop(areaKey: String, modifier: Modifier = Modifier) {
     if (on && LightPage && ParchmentGround(modifier)) return
     // a hall made in Flow for this tab, by day or by night, and its film when moving backgrounds are on; only while the tab's backdrop is on Auto
     val ctx = LocalContext.current; val night = remember { java.time.LocalTime.now().hour.let { it < 7 || it >= 18 } }
-    val hall = if (on && ArtSkin.backdropSetting(areaKey) == "auto") paintedIndex()?.let { ix -> FlowArt.find(ix, "hall__$areaKey-${if (night) "night" else "day"}") ?: FlowArt.find(ix, "hall__$areaKey") } else null
+    val temple = if (on && ArtSkin.backdropSetting(areaKey) == "auto") ArtSkin.manifest?.backdrops?.get("temple_$areaKey") else null   // the stone temple hall is the tab's own; a Flow hall when it has none
+    val hall = if (temple == null && on && ArtSkin.backdropSetting(areaKey) == "auto") paintedIndex()?.let { ix -> FlowArt.find(ix, "hall__$areaKey-${if (night) "night" else "day"}") ?: FlowArt.find(ix, "hall__$areaKey") } else null
     val film = remember(areaKey, night, Packs.generation.intValue, hall?.key) { if (hall != null && FlowArt.moving(ctx)) FlowArt.film(ctx, "loop__hall-$areaKey${if (night) "" else "-day"}") else null }
-    val a = hall?.let { ArtAsset(it.key, it.path, it.credit(""), scrim = 0.45f, w = it.w, h = it.h) } ?: if (on) ArtSkin.backdropFor(areaKey) else null
+    val a = hall?.let { ArtAsset(it.key, it.path, it.credit(""), scrim = 0.45f, w = it.w, h = it.h) } ?: temple ?: if (on) ArtSkin.backdropFor(areaKey) else null
+    val tilt = rememberHallTilt(temple != null && !reduceForReading())
     var size by remember { mutableStateOf(IntSize.Zero) }
     val img by rememberArtImage(if (size.width > 0) a?.path else null, size.width, size.height)
     if (a == null) return
@@ -419,7 +423,15 @@ fun AreaBackdrop(areaKey: String, modifier: Modifier = Modifier) {
             val scrim = VoidColor.copy(alpha = (a.scrim + dim).coerceIn(0f, 0.95f))
             val vig = Brush.radialGradient(listOf(Color.Transparent, VoidColor.copy(alpha = 0.55f)), Offset(w / 2f, h / 2f), max(w, h) * 0.75f)
             onDrawBehind {
-                drawImage(bmp, IntOffset(src[0], src[1]), IntSize(src[2], src[3]), IntOffset.Zero, IntSize(w, h), filterQuality = FilterQuality.Medium)
+                val t = tilt?.value
+                if (t == null) drawImage(bmp, IntOffset(src[0], src[1]), IntSize(src[2], src[3]), IntOffset.Zero, IntSize(w, h), filterQuality = FilterQuality.Medium)
+                else for (k in 0..2) {   // three depths of the hall: near walls move most, the far end least, each a smaller oval window into the same picture
+                    val g = 1.07f - k * .012f; val dx = t.x * w * (.034f - k * .013f); val dy = t.y * h * (.017f - k * .0065f); val dw = (w * g).roundToInt(); val dh = (h * g).roundToInt()
+                    val at = IntOffset(((w - dw) / 2f + dx).roundToInt(), ((h - dh) / 2f + dy).roundToInt())
+                    if (k == 0) drawImage(bmp, IntOffset(src[0], src[1]), IntSize(src[2], src[3]), at, IntSize(dw, dh), filterQuality = FilterQuality.Medium)
+                    else drawContext.canvas.let { cv -> val q = if (k == 1) .40f else .24f; val box = androidx.compose.ui.geometry.Rect(w * (.5f - q), h * (.56f - q), w * (.5f + q), h * (.56f + q))
+                        cv.saveLayer(box, androidx.compose.ui.graphics.Paint()); drawImage(bmp, IntOffset(src[0], src[1]), IntSize(src[2], src[3]), at, IntSize(dw, dh), filterQuality = FilterQuality.Medium)
+                        withTransform({ scale(1f, box.height / box.width, box.center) }) { drawRect(Brush.radialGradient(0f to Color.Black, .72f to Color.Black, 1f to Color.Transparent, center = box.center, radius = box.width / 2), Offset(box.left, box.center.y - box.width / 2), androidx.compose.ui.geometry.Size(box.width, box.width), blendMode = androidx.compose.ui.graphics.BlendMode.DstIn) }; cv.restore() } }
                 drawRect(scrim); drawRect(vig)
             }
         })
@@ -523,7 +535,8 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
     val iconKey = if (icon == "") null else (icon ?: ArtSkin.toolIconKey(title))?.takeIf { ArtSkin.piece(it) != null }
     val w = ArtSkin.manifest?.works?.get(imageKey)
     val px = with(LocalDensity.current) { height.roundToPx() }
-    val img by rememberArtImage(w?.tile?.ifBlank { null }, px, px)
+    val slab = DoorStones.of(title)   // the card is a slab of real stone; the old picture stays under a long press
+    val img by rememberArtImage(if (slab == null) w?.tile?.ifBlank { null } else null, px, px)
     val shape = RoundedCornerShape(14.dp)
     Box(modifier.padding(5.dp).fillMaxWidth().heightIn(min = height).clip(shape).background(VoidColor)
         .combinedClickable(onLongClickLabel = "See the picture", onLongClick = { w?.let { SacredView.show(SacredView.of(it)) } }, onClick = onClick).semantics(mergeDescendants = true) { role = Role.Button; contentDescription = title }
@@ -532,6 +545,8 @@ fun ArtTile(imageKey: String, title: String, subtitle: String, onClick: () -> Un
             val edge = Brush.sweepGradient(listOf(StyleBible.GoldSpecular, StyleBible.GoldShadow, StyleBible.GoldLight, StyleBible.GoldBody, StyleBible.GoldSpecular))
             val u = 1.dp.toPx()
             onDrawWithContent {
+                slab?.let { b -> drawImage(b, dstSize = IntSize(maxOf(size.width, size.height).roundToInt() + 1, maxOf(size.width, size.height).roundToInt() + 1)); drawRect(Brush.linearGradient(listOf(Color.White.copy(alpha = .20f), Color.Transparent, Color.Black.copy(alpha = .4f)), Offset.Zero, Offset(size.width, size.height)))
+                    drawRect(Color.Black.copy(alpha = .26f)); drawRoundRect(Color.Black.copy(alpha = .7f), cornerRadius = androidx.compose.ui.geometry.CornerRadius(14.dp.toPx()), style = Stroke(11 * u)) }
                 img?.let { b -> val src = ArtMath.coverRect(b.width, b.height, size.width.roundToInt().coerceAtLeast(1), size.height.roundToInt().coerceAtLeast(1))
                     drawImage(b, IntOffset(src[0], src[1]), IntSize(src[2], src[3]), IntOffset.Zero, IntSize(size.width.roundToInt(), size.height.roundToInt()), filterQuality = FilterQuality.Medium) }
                 drawRect(scrim)
@@ -664,4 +679,20 @@ private fun PaintedInitialImage(c: Char) {
     val a = ArtSkin.piece(ArtSkin.letterKey(c)) ?: return
     val img by rememberArtImage(a.path, 128, 128)
     img?.let { Image(it, null, Modifier.fillMaxSize().padding(end = 3.dp, bottom = 2.dp), contentScale = ContentScale.Fit) }
+}
+
+/** How the phone is held, smoothed, as -1..1 each way, for looking into the temple halls; null (a still picture) when effects are turned down, motion is reduced or there is no sensor. */
+@Composable
+internal fun rememberHallTilt(on: Boolean): State<Offset>? {
+    val ctx = LocalContext.current; val calm = reducedMotion() || net.magnum.core.Settings.effects == "off"; val st = remember { mutableStateOf(Offset.Zero) }
+    val sm = remember { ctx.getSystemService(android.content.Context.SENSOR_SERVICE) as? android.hardware.SensorManager }; val g = remember { sm?.getDefaultSensor(android.hardware.Sensor.TYPE_GRAVITY) ?: sm?.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER) }
+    val live = on && !calm && g != null; val owner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    DisposableEffect(live, owner) { if (!live) return@DisposableEffect onDispose { }
+        var rest: Offset? = null   // the way you usually hold it slowly becomes level, so the hall always comes back to centre
+        val l = object : android.hardware.SensorEventListener { override fun onAccuracyChanged(s: android.hardware.Sensor?, a: Int) {}
+            override fun onSensorChanged(e: android.hardware.SensorEvent) { val now = Offset(e.values[0] / 9.81f, e.values[1] / 9.81f); val r = rest ?: now; rest = r + (now - r) * .012f; val d = (now - r) * 2.6f; val want = Offset(d.x.coerceIn(-1f, 1f), (-d.y).coerceIn(-1f, 1f))
+                val v = st.value + (want - st.value) * .14f; if ((v - st.value).getDistance() > .0016f) st.value = v } }
+        val ob = androidx.lifecycle.LifecycleEventObserver { _, ev -> if (ev == androidx.lifecycle.Lifecycle.Event.ON_RESUME) sm?.registerListener(l, g, android.hardware.SensorManager.SENSOR_DELAY_UI) else if (ev == androidx.lifecycle.Lifecycle.Event.ON_PAUSE) sm?.unregisterListener(l) }
+        owner.lifecycle.addObserver(ob); onDispose { owner.lifecycle.removeObserver(ob); sm?.unregisterListener(l) } }
+    return if (live) st else null
 }

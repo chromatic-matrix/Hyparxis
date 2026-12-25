@@ -1,5 +1,6 @@
 package net.magnum.ui
 
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.foundation.layout.*
@@ -133,13 +134,14 @@ fun FilterChip(selected: Boolean, onClick: () -> Unit, label: @Composable () -> 
 }
 
 /** A carved tile of the bottom bar: a bevelled gold edge round enamel of the area's colour. */
-fun Modifier.carvedTile(colour: Color, selected: Boolean): Modifier = drawWithCache {
+fun Modifier.carvedTile(colour: Color, selected: Boolean, stone: androidx.compose.ui.graphics.ImageBitmap? = null): Modifier = drawWithCache {
     val u = 1.dp.toPx(); val o = Jewel.plaque(Rect(0f, 0f, size.width, size.height), 5 * u); val i = Jewel.plaque(Rect(2.4f * u, 2.4f * u, size.width - 2.4f * u, size.height - 2.4f * u), 4.6f * u)
     val rim = Jewel.gold(Offset.Zero, Offset(size.width, size.height), if (selected) 1f else 0.5f)
     val c = if (selected) colour else lerp(colour, Color.Black, 0.42f)
     val face = Brush.verticalGradient(listOf(lerp(c, Color.White, if (selected) 0.22f else 0.08f), c, lerp(c, Color.Black, 0.55f)))
     val glow = Brush.radialGradient(listOf(StyleBible.GoldSpecular.copy(alpha = if (selected) 0.4f else 0.08f), Color.Transparent), Offset(size.width / 2, size.height * 0.4f), size.width * 0.62f)
-    onDrawBehind { drawPath(o, rim); drawPath(i, face); drawPath(i, glow); drawPath(i, Color.Black.copy(alpha = 0.6f), style = Stroke(1.2f * u))
+    val shade = Brush.verticalGradient(0f to Color.Black.copy(alpha = if (selected) .10f else .42f), .5f to Color.Black.copy(alpha = if (selected) .22f else .52f), 1f to Color.Black.copy(alpha = if (selected) .68f else .80f))   // dark at the foot, where the word stands
+    onDrawBehind { drawPath(o, rim); if (stone == null) drawPath(i, face) else { clipPath(i) { drawImage(stone, dstSize = androidx.compose.ui.unit.IntSize(size.width.toInt() + 1, size.height.toInt() + 1)) }; drawPath(i, shade) }; drawPath(i, glow); drawPath(i, Color.Black.copy(alpha = 0.6f), style = Stroke(1.2f * u))
         drawLine(Color.White.copy(alpha = if (selected) 0.4f else 0.16f), Offset(8 * u, 4 * u), Offset(size.width - 8 * u, 4 * u), u) } }
 
 /** A dark leather plate with gilded edge lines and corner scrolls, for a page's chief figure and title. */

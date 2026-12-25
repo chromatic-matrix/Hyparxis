@@ -1,5 +1,6 @@
 package net.magnum.suite
 
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import android.net.Uri
 import android.os.Bundle
@@ -205,6 +206,8 @@ private val TILE = mapOf(Area.TODAY to androidx.compose.ui.graphics.Color(0xFF6B
 /** The destination bar: five carved enamel tiles, each with its painted or drawn emblems over an engraved guilloche rule, the selected one gilt with a halo. */
 @Composable
 fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
+    val nctx = androidx.compose.ui.platform.LocalContext.current   // five real slabs: carnelian, lapis, amethyst, red jasper, malachite
+    val slabs = remember { if (!net.magnum.ui.ArtSkin.switchedOn) emptyMap() else mapOf(Area.TODAY to "Sun", Area.COSMOS to "Moon", Area.GRIMOIRE to "Jupiter", Area.WORKSHOP to "Mars", Area.ARCHIVE to "Venus").mapValues { (_, n) -> runCatching { nctx.assets.open("cube/$n.webp").use { android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = 2 })!!.asImageBitmap() } }.getOrNull() } }
     Column(Modifier.fillMaxWidth().background(androidx.compose.ui.graphics.Brush.verticalGradient(listOf(net.magnum.ui.Obsidian, Night))).navigationBarsPadding()) {
         net.magnum.ui.GuillocheBand(Gold, height = 6.dp)
         // the Today emblem carries a live ring: how far through the present planetary hour we are, in the hour ruler's colour
@@ -215,7 +218,7 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
             kotlinx.coroutines.delay(60_000) } }
         Row(Modifier.fillMaxWidth().height(70.dp).padding(horizontal = 3.dp, vertical = 3.dp)) {
             Area.entries.forEach { a -> val sel = a == area
-                Column(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 2.dp).carvedTile(TILE.getValue(a), sel).clickable { onSelect(a) }
+                Column(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 2.dp).carvedTile(TILE.getValue(a), sel, slabs[a]).clickable { onSelect(a) }
                     .semantics { contentDescription = a.label; role = androidx.compose.ui.semantics.Role.Tab; selected = sel },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                     Box(contentAlignment = Alignment.Center) {   // art skin: the area's painted emblem (sun over the sea, armillary, book, pentagram, temple)
@@ -224,7 +227,7 @@ fun SacredNavBar(area: Area, onSelect: (Area) -> Unit) {
                             if (a == Area.TODAY) hour?.let { (f, hc) -> androidx.compose.foundation.Canvas(Modifier.size(40.dp)) { val w = 2.dp.toPx()
                                 drawArc(hc, -90f, 360f * f, false, androidx.compose.ui.geometry.Offset(w, w), androidx.compose.ui.geometry.Size(size.width - 2 * w, size.height - 2 * w),
                                     style = androidx.compose.ui.graphics.drawscope.Stroke(w)) } }
-                            net.magnum.ui.PaintedPiece(icon, if (sel) 34.dp else 30.dp, alpha = if (sel) 1f else 0.62f)
+                            net.magnum.ui.PaintedPiece(icon, if (sel) 38.dp else 33.dp, alpha = if (sel) 1f else 0.86f)
                         } else {
                         // art skin: the area's medallion glows faintly behind its drawn emblem
                         net.magnum.ui.Medallion(net.magnum.ui.ArtSkin.manifest?.areaMedallions?.get(a.name.lowercase()) ?: "", 34.dp, alpha = if (sel) 0.5f else 0.22f)

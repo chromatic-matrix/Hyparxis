@@ -108,9 +108,10 @@ fun MagnumTheme(accent: Color = Gold, artArea: String? = null, content: @Composa
         CompositionLocalProvider(LocalCosmos provides cos, androidx.compose.material3.LocalContentColor provides Ink,
             androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(dens.density, dens.fontScale / net.magnum.core.Settings.contextTextScale * net.magnum.core.Settings.textScale)) {
             // art skin (ArtSkin.kt): with [artArea] given and an art backdrop for it, the museum or painted backdrop replaces the star field
-            val art = artArea != null && artSkinOn() && ArtSkin.backdropFor(artArea) != null
-            Box(Modifier.fillMaxSize().background(Night)) {
-                if (art) AreaBackdrop(artArea!!)
+            val within = LocalArtBackdrop.current   // a part of the app shown inside a tab that already stands in its temple hall: let the hall show through
+            val art = !within && artArea != null && artSkinOn() && ArtSkin.backdropFor(artArea) != null
+            Box(Modifier.fillMaxSize().then(if (within) Modifier else Modifier.background(Night))) {
+                if (within) Unit else if (art) AreaBackdrop(artArea!!)
                 else when (field) { "plain" -> Unit; "lattice", "guilloche" -> BackgroundField(field); else -> CosmicBackdrop(cos) }   // Settings -> Look and feel -> Background
                 if (art) CompositionLocalProvider(LocalArtBackdrop provides true, LocalArtArea provides artArea!!) { content() } else content() }
         }

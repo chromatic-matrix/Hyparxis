@@ -320,3 +320,7 @@ UPL13-003 | The book of self creation - Jacobus G Swart (wizardforu | None | NOT
 - SWART, files in /home/claude/lib/Jacobus_G_Swart; text in /tmp/sw (make again with pdftotext). Magical Psalms 1, 2, 3 and Seals and Amulets have records marked complete. Immediate Magic Part 1 (UPL13-004) STARTED: ch. 4 hexagrams only, 12 made in gold. NOT READ: rest of Immediate Magic 1 (425 pages), Immediate Magic Part 2 (526), Sacred Names (525), Self Creation 2021 edition (468). Best object pages: IM1 pdf 270, 315-316, 409-419; IM2 pdf 298-326, 446-515; SN pdf 91-119, 456-521; SC pdf 247-251, 321-322.
 - More hexagrams in IM1 still to cut: Aknav (pdf 253-259), Achatriel (273-275), peace (276), Psalm 83:14 (275), keeping evil in check (282), Psalm 20:10 (283), health (289), memory (293-295), third on 296, love (299-302), guardians.
 - Blank gold medal: work/free/raw *4041b91c.png, centre 780,812 radius 440. tools: living_hexagrams.py, seals1796.py, sunstone.py, engrave.py.
+
+## State at 1.53 (25 Dec 2026)
+- Temple interface shipped; see proj/TEMPLE_ART_PLAN.md. tools/temple_skin.py, hfgen/statue_pack.py. New151Test.templeHalls needs the art skin set on (off by default under Robolectric).
+- NO BOOK READING was done in this round: next round starts with Swart, Immediate Magic Part 1.

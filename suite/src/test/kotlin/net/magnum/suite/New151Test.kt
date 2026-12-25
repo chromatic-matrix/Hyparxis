@@ -28,4 +28,4 @@ class New151Test {
 
     @Test fun secretsAndCube() { screen { SecretsScreen {} }; see("Tuesday"); shot("secrets"); rule.onNodeWithText("Book of Fate").performClick(); rule.waitForIdle(); rule.onNodeWithText("Spin the pointer").performScrollTo().performClick(); see("in our own plain words")
         screen { CubeOfSpaceScreen(Gold) {} }; see("Solid stone"); shot("cube")
-        screen { SunStoneScreen {} }; see("Touch a sign"); shot("sun") } }
+        screen { SunStoneScreen {} }; see("Touch a sign"); shot("sun") }     @Test fun templeHalls() { rule.runOnUiThread { ArtSkin.setOn(rule.activity, true) }; Thread.sleep(3000); rule.runOnUiThread { rule.activity.recreate() }; rule.waitForIdle(); listOf("Cosmos", "Grimoire", "Workshop", "Archive", "Today").forEach { a -> rule.onNodeWithContentDescription(a).performClick(); shot("hall_$a") } } }
