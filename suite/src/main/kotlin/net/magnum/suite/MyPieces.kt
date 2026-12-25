@@ -90,9 +90,22 @@ object MyPieces {
     private fun open(ctx: Context, p: Piece, rel: String): InputStream? = runCatching {
         if (p.origin == Origin.BUILT_IN) ctx.assets.open("$ASSET_DIR/$rel") else File(p.dir, rel).inputStream() }.getOrNull()
 
+    /** The owner prefers sigils in a hairline ("its easier to see everything", 25 Dec 2026): drawn thin unless he chooses them as painted. */
+    fun hair(ctx: Context) = ctx.getSharedPreferences("my_pieces", Context.MODE_PRIVATE).getBoolean("hair", true)
+    fun setHair(ctx: Context, on: Boolean) = ctx.getSharedPreferences("my_pieces", Context.MODE_PRIVATE).edit().putBoolean("hair", on).apply()
+    /** The letters whose path a bare sigil picture is: the statement's own letters; for the nine planetary gaze pictures the consonants of the statement and its binding, each once. All 54 painted sigils were laid over this path and agree with it (25 Dec 2026). */
+    fun pathLetters(p: Piece, rel: String): String = if (p.origin != Origin.BUILT_IN) "" else if (p.kind == "statement sigil" && (rel == p.images.front || rel == p.images.gazing)) p.sigilLetters
+        else if (p.images.gazing.isNotBlank() && rel == p.images.gazing && rel != p.images.front) (p.statement + p.binding).uppercase().filter { it in 'A'..'Z' && it !in "AEIOU" }.toList().distinct().joinToString("") else ""
+    /** The same sigil in a thin line, drawn again from its own letters; null when the picture is not a bare sigil. The painted one is kept. */
+    private fun thin(ctx: Context, p: Piece, rel: String, maxDim: Int): Bitmap? { if (!hair(ctx)) return null
+        val l = pathLetters(p, rel); if (l.length < 2) return null
+        val plan = SigilFigure.plan(SigilFigure.Method.GRID, l, l, null, SigilFigure.Numerals.WESTERN, emptyList(), false) ?: return null
+        return SigilFigure.bitmap(SigilFigure.build(plan, SigilFigure.Style(line = SigilFigure.Line.MEDIUM, enclosure = SigilFigure.Enclosure.CIRCLE, marks = false), ""), maxDim.coerceIn(300, 2048)) }
+
     /** Decodes one of a piece's images no larger than [maxDim] on its long side (full resolution when it is smaller). */
     fun bitmap(ctx: Context, p: Piece, rel: String, maxDim: Int): Bitmap? {
         if (rel.isBlank()) return null
+        thin(ctx, p, rel, maxDim)?.let { return it }
         val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         // Measuring always answers null (that is what inJustDecodeBounds means), so its answer must not be read as "no picture": only a file that will not open is.
         // Until 25 Dec 2026 it was read so, and no picture of this library was ever shown (the owner found it).
@@ -108,6 +121,7 @@ object MyPieces {
         val ext = rel.substringAfterLast('.', "png").lowercase()
         val mime = when (ext) { "jpg", "jpeg" -> "image/jpeg"; "webp" -> "image/webp"; else -> "image/png" }
         val f = File(File(ctx.cacheDir, "figure_exports").apply { mkdirs() }, (p.id + "_" + rel.substringAfterLast('/')).replace(Regex("[^A-Za-z0-9._ -]"), "_"))   // the FileProvider's shared folder
+        thin(ctx, p, rel, 2048)?.let { b -> val g = File(f.parentFile, f.nameWithoutExtension + "_thin.png"); g.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }; return g to "image/png" }
         return open(ctx, p, rel)?.use { i -> f.outputStream().use { i.copyTo(it) }; f to mime }
     }
 

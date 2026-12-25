@@ -44,7 +44,7 @@ object ReadySigils {
     fun letters(statement: String): String = SigilBench.reduce("$statement ${SigilBench.DEFAULT_BINDING}", SigilBench.Rule.VOWELS_AND_REPEATS)
     fun prims(statement: String, planet: String, ground: Boolean): List<SigilFigure.Prim> { val full = "$statement ${SigilBench.DEFAULT_BINDING}"
         val plan = SigilFigure.plan(SigilFigure.Method.GRID, letters(statement), full, null, SigilFigure.Numerals.WESTERN, emptyList(), true) ?: return emptyList()
-        val st = SigilFigure.Style(SigilFigure.Line.MEDIUM, SigilFigure.Terminal.CIRCLE_BAR, if (ground) SigilFigure.Enclosure.BAND else SigilFigure.Enclosure.NONE, if (ground) SigilFigure.Colourway.PLANET else SigilFigure.Colourway.PARCHMENT, planet)
+        val st = SigilFigure.Style(SigilFigure.Line.FINE, SigilFigure.Terminal.CIRCLE_BAR, if (ground) SigilFigure.Enclosure.BAND else SigilFigure.Enclosure.NONE, if (ground) SigilFigure.Colourway.PLANET else SigilFigure.Colourway.PARCHMENT, planet)
         return SigilFigure.build(plan, st, full).let { l -> if (ground) l else l.filter { it !is SigilFigure.Prim.Fill } } }
     /** The figure, [px] square: engraved into [plate] when there is one, else on black with the words round it. */
     fun picture(statement: String, planet: String, plate: Bitmap?, px: Int): Bitmap { if (plate == null) return SigilFigure.bitmap(prims(statement, planet, true), px)

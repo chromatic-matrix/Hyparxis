@@ -83,7 +83,7 @@ private val TIME = DateTimeFormatter.ofPattern("h:mm a")
 @Composable
 fun MyTalismansScreen(back: () -> Unit) {
     val ctx = LocalContext.current
-    var reload by remember { mutableIntStateOf(0) }
+    var reload by remember { mutableIntStateOf(0) }; var hair by remember { mutableStateOf(MyPieces.hair(ctx)) }
     val loaded by produceState<MyPieces.Loaded?>(null, reload) { value = withContext(Dispatchers.IO) { runCatching { MyPieces.loadAll(ctx) }.getOrElse { MyPieces.Loaded(emptyList(), it.message) } } }
     var page by remember { mutableStateOf<MyPieces.Piece?>(null) }
     var gaze by remember { mutableStateOf<GazeSpec?>(null) }
@@ -107,6 +107,7 @@ fun MyTalismansScreen(back: () -> Unit) {
             "Each page shows what you wrote of the piece; the app adds no claim of its own.", Modifier.padding(horizontal = 16.dp, vertical = 4.dp), color = Dim, fontSize = 12.sp) }
         item { FlowRow(Modifier.padding(horizontal = 12.dp)) {
             Button({ bench = true }, Modifier.padding(4.dp)) { Text("Statement sigil bench") }
+            FilterChip(hair, { hair = true; MyPieces.setHair(ctx, true) }, { Text("Large and clear") }, Modifier.padding(4.dp)); FilterChip(!hair, { hair = false; MyPieces.setHair(ctx, false) }, { Text("As painted") }, Modifier.padding(4.dp))
             OutlinedButton({ runCatching { picker.launch(arrayOf("image/*", "application/pdf")) } }, Modifier.padding(4.dp)) { Text("Import from phone") } } }
         if (all.isNotEmpty()) item { HourCard(all) { page = it } }
         if (loaded != null && all.isEmpty()) item { Section("No pieces yet", Gold) {
@@ -138,7 +139,7 @@ fun MyTalismansScreen(back: () -> Unit) {
 @Composable
 private fun rememberPieceImage(p: MyPieces.Piece, rel: String, maxDim: Int): State<ImageBitmap?> {
     val ctx = LocalContext.current
-    return produceState<ImageBitmap?>(null, p.id, p.dir, rel, maxDim) { value = withContext(Dispatchers.IO) { runCatching { MyPieces.bitmap(ctx, p, rel, maxDim)?.asImageBitmap() }.getOrNull() } }
+    return produceState<ImageBitmap?>(null, p.id, p.dir, rel, maxDim, MyPieces.hair(ctx)) { value = withContext(Dispatchers.IO) { runCatching { MyPieces.bitmap(ctx, p, rel, maxDim)?.asImageBitmap() }.getOrNull() } }
 }
 
 @Composable
@@ -414,7 +415,7 @@ private fun StatementSigilBench(onGaze: (GazeSpec) -> Unit, onSaved: () -> Unit,
     var rule by rememberSaveable { mutableStateOf(SigilBench.Rule.VOWELS_AND_REPEATS) }
     var planet by rememberSaveable { mutableStateOf("Jupiter") }
     var numerals by rememberSaveable { mutableStateOf(SigilFigure.Numerals.WESTERN) }
-    var line by rememberSaveable { mutableStateOf(SigilFigure.Line.MEDIUM) }
+    var line by rememberSaveable { mutableStateOf(SigilFigure.Line.FINE) }
     var term by rememberSaveable { mutableStateOf(SigilFigure.Terminal.CIRCLE_BAR) }
     var enc by rememberSaveable { mutableStateOf(SigilFigure.Enclosure.CIRCLE) }
     var colour by rememberSaveable { mutableStateOf(SigilFigure.Colourway.GOLD) }
