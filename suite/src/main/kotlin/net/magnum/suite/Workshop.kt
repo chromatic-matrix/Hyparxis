@@ -108,6 +108,8 @@ val WORKSHOP_TOOLS = listOf(
     Tool("river", "The river of astrology", "When each technique first appears and who is said to have passed it on, from Campion's history; every borrowing marked attested, judged, disputed or rejected", 6, "≈"),
     Tool("temperament", "Temperament", "The four humours counted from your chart or this hour in eight steps, after Avelar and Ribeiro, every testimony listed", 5, "♁"),
     Tool("nakshatra", "Nakshatras", "The Moon's lunar mansion of India at your birth or now, under four ayanamsas side by side, and the Vimshottari periods, from Dreyer's tables", 3, "☽"),
+    Tool("sunstone", "The Sun Stone", "The Aztec Calendar Stone ring by ring: twenty day signs, the Suns before this one in their rival tellings, the five directions, from Alexander", 1, "☼"),
+    Tool("vedicday", "The day by Raman's tests", "Tarabala against your birth star, panchaka and Rahu Kala for today, each shown with its sum; a possible expression, never a forecast", 2, "☽"),
     Tool("horary", "Horary desk", "Ask one question; the chart of that moment is cast and the books' rules for weighing it are laid out, each with its page. It weighs, it does not decide", 7, "?"),
     Tool("seals", "Your seal", "Medallions, scarabs and rings you painted, cut out to sit on any page; choose one to wear beside every title", 7, "◉"),
     Tool("myths", "Stories and gods", "The myths of your books told one by one, the gods behind today's planet, and the gods your chart puts first, each with its rule", 7, "☽"),
@@ -176,16 +178,19 @@ val ALL_TOOLS: List<Tool> get() = WORKSHOP_TOOLS + PRACTICE_TOOLS
 /* Owner, 24 Dec 2026: "Yes option 5". Five halls by what one wants to do; the painted tiles, ornament and pictures are as before. */
 val WORKSHOP_GROUPS = listOf(
     "Make" to listOf("claudedoes", "seals", "forge", "makes", "talisman", "mytalismans", "squares", "amulets", "psalmamulet", "plate", "circle", "telesmatic", "readysigils", "hypersigils", "runebuilder", "audio", "spellbook", "herbal"),
-    "Time" to listOf("weave", "findhour", "strength", "temperament", "nakshatra", "daytables", "namesofhour", "astrotools", "armillary", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Time" to listOf("weave", "findhour", "vedicday", "daytables", "namesofhour", "seven", "timeline", "abramelin18", "habits", "counter"),
+    "Chart" to listOf("strength", "temperament", "nakshatra", "stars", "horary", "astrotools", "armillary"),
     "Call" to listOf("powers", "angels", "genii", "brand49", "heptarchia", "angelic", "portae", "regna", "godform", "temple", "recite", "praesidium", "florilegium"),
-    "Study" to listOf("myths", "river", "stars", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
-    "Divine" to listOf("oracle", "horary", "geomancy", "scrying", "visions", "shadow"))
+    "Study" to listOf("myths", "river", "sunstone", "folk", "mined", "kemet", "arssacra", "geolab", "sacarch", "cube", "graph", "palace", "visualpalaces", "practice", "treasury", "longgallery", "gallery", "living"),
+    "Divine" to listOf("oracle", "geomancy", "scrying", "visions", "shadow"))
 
 @Composable
 fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
     var tool by WorkshopState.tool
     val back = { tool = null }
+    val actx = androidx.compose.ui.platform.LocalContext.current
     tool?.let { id ->
+        LaunchedEffect(id) { WorkshopKept.opened(actx, id) }
         BackHandler { tool = null }
         CompositionLocalProvider(LocalToolPicture provides id) {   // the tool's painted tile heads its screen (TopBar; art skin only)
         when (id) {
@@ -225,6 +230,8 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
             "weave" -> WeaveScreen(back)
             "horary" -> HoraryScreen(back)
             "river" -> RiverScreen(back)
+            "sunstone" -> SunStoneScreen(back)
+            "vedicday" -> VedicDayScreen(back)
             "nakshatra" -> NakshatraScreen(back)
             "temperament" -> TemperamentScreen(back)
             "seals" -> SealScreen(back)
@@ -267,17 +274,24 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
         }
         return
     }
-    var find by rememberSaveable { mutableStateOf("") }
+    var find by rememberSaveable { mutableStateOf("") }; var pinning by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) { WorkshopKept.load(actx) }
     LazyColumn(Modifier.fillMaxSize(), state = net.magnum.ui.rememberKeptListState()) {
         item { HallHero("Workshop", "Make, trace, sound and consecrate. Every tool keeps its sources.", 7) }
         item { androidx.compose.material3.OutlinedTextField(find, { find = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp), label = { Text("Find a tool") }, singleLine = true) }
         val f = find.trim().lowercase()
+        if (f.isEmpty()) { val pins = WorkshopKept.pins.value.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.id == id } }; val rec = WorkshopKept.recent.value.filter { it !in WorkshopKept.pins.value }.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.id == id } }.take(4)
+            item(key = "kept") { Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) { androidx.compose.material3.FilterChip(pinning, { pinning = !pinning }, { Text(if (pinning) "Pinning: tap tools, then tap here" else "★ Pin tools to the top") })
+                if (pinning) Text("  Tap a tool to pin or unpin it", color = Soft, fontSize = 12.sp) } }
+            listOf("Pinned" to pins, "Lately opened" to rec).filter { it.second.isNotEmpty() }.forEach { (name, tools) ->
+                item(key = "k:$name") { Text(name.uppercase(), color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
+                tools.chunked(2).forEach { row -> item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) { row.forEach { t -> EmblemTile((if (t.id in WorkshopKept.pins.value) "★ " else "") + t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { if (pinning) WorkshopKept.togglePin(actx, t.id) else tool = t.id } }; if (row.size == 1) Spacer(Modifier.weight(1f)) } } } } }
         (if (f.isEmpty()) WORKSHOP_GROUPS.map { (name, ids) -> name to ids.mapNotNull { id -> ALL_TOOLS.firstOrNull { it.id == id } } } + listOf("More" to ALL_TOOLS.filter { t -> WORKSHOP_GROUPS.none { t.id in it.second } })
          else listOf("Found" to ALL_TOOLS.filter { it.title.lowercase().contains(f) || it.line.lowercase().contains(f) })).filter { it.second.isNotEmpty() }.forEach { (name, tools) ->
             item(key = "g:$name") { Text(name.uppercase(), color = Gold, fontSize = 12.sp, letterSpacing = 3.sp, fontFamily = TitleFont, modifier = Modifier.padding(start = 16.dp, top = 10.dp)) }
             tools.chunked(2).forEach { row ->
                 item { Row(Modifier.fillMaxWidth().padding(horizontal = 7.dp)) {
-                    row.forEach { t -> EmblemTile(t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { tool = t.id } }
+                    row.forEach { t -> EmblemTile((if (t.id in WorkshopKept.pins.value) "★ " else "") + t.title, t.line, t.n, t.mark, Modifier.weight(1f), id = t.id) { if (pinning) WorkshopKept.togglePin(actx, t.id) else tool = t.id } }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
                 } }
             }
@@ -291,4 +305,14 @@ fun WorkshopScreen(act: ComponentActivity, refresh: () -> Unit) {
         } }
         item { Spacer(Modifier.height(24.dp)) }
     }
+}
+
+
+/** The owner's pinned tools and the ones opened lately, kept on the phone (owner: "find anything + favourites + recents"; "make sure the app is organized"). */
+object WorkshopKept {
+    val pins = mutableStateOf(listOf<String>()); val recent = mutableStateOf(listOf<String>()); private var loaded = false
+    private fun sp(ctx: android.content.Context) = ctx.getSharedPreferences("workshop_kept", android.content.Context.MODE_PRIVATE)
+    fun load(ctx: android.content.Context) { if (loaded) return; loaded = true; pins.value = (sp(ctx).getString("pins", "") ?: "").split(",").filter { it.isNotBlank() }; recent.value = (sp(ctx).getString("recent", "") ?: "").split(",").filter { it.isNotBlank() } }
+    fun opened(ctx: android.content.Context, id: String) { load(ctx); recent.value = (listOf(id) + recent.value.filter { it != id }).take(8); sp(ctx).edit().putString("recent", recent.value.joinToString(",")).apply() }
+    fun togglePin(ctx: android.content.Context, id: String) { load(ctx); pins.value = if (id in pins.value) pins.value - id else pins.value + id; sp(ctx).edit().putString("pins", pins.value.joinToString(",")).apply() }
 }

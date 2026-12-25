@@ -37,8 +37,8 @@ class New121Test {
     private fun see(text: String, ms: Long = 60000) = rule.waitUntil(ms) { rule.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().isNotEmpty() }
     private val now = ZonedDateTime.of(2026, 12, 23, 20, 0, 0, 0, ZoneId.of("UTC"))
 
-    @Test fun oracle() { screen { OracleScreen {} }; see("Deck of All Keys"); rule.onNodeWithText("Draw").performClick(); see("Tap a card"); shot("oracle")
-        rule.onNodeWithText("Cards of the sky now").performClick(); see("The Sun now"); shot("oracle_sky")
+    @Test fun oracle() { screen { OracleScreen {} }; see("Deck of All Keys"); rule.onNodeWithText("Draw").performClick(); rule.waitForIdle(); rule.onNode(hasScrollAction() and hasAnyDescendant(hasText("Draw"))).performScrollToNode(hasText("Tap a card", substring = true)); shot("oracle")
+        rule.onNode(hasScrollAction() and hasAnyDescendant(hasText("Draw"))).performScrollToNode(hasText("Cards of the sky now")); rule.onNodeWithText("Cards of the sky now").performClick(); rule.waitForIdle(); rule.onNode(hasScrollAction() and hasAnyDescendant(hasText("Draw"))).performScrollToNode(hasText("The Sun now", substring = true)); shot("oracle_sky")
         val d = Oracle.load(rule.activity); screen { Row(Modifier.horizontalScroll(rememberScrollState())) { listOf("keys-01", "keys-76", "keys-81", "keys-90", "names-37", "faces-13", "mansions-05", "tree-19", "figures-01", "stones-08", "runes-01").forEach { OracleFace(d.card(it)!!, 150.dp, Modifier.padding(3.dp)) } } }; shot("oracle_faces") }
     @Test fun riteDesigner() { Natal.set(ZonedDateTime.of(1990, 6, 15, 8, 30, 0, 0, ZoneId.of("UTC")), "Test place", 40.0, -74.0)   // an invented chart
         val p = RiteForge.plan(rule.activity, AstroEngine(), "steady work and honest wealth for my household", true, "Jupiter", listOf(RiteForge.Method.CANDLE, RiteForge.Method.CORD, RiteForge.Method.PRAYER), now)

@@ -1,3 +1,15 @@
+## State at 1.44 (25 Dec 2026 UTC)
+
+Rulings: four ayanamsas stay side by side (he wants to study them); Behari's caste labels shown; a computed verdict is "a potential expression not a guarantee"; Sun Stone, sub-periods, Vedic election checker "All"; new cards: pick the best, not all; keep the app organized.
+Built: SunStoneScreen (tools/gen_sunstone.py -> sunstone.json: 20 day signs from Alexander's key pdf 176, 7 tellings of the world ages, 5 directions; English only where the book prints it; wheel is the app's diagram, the four earlier Suns' corners NOT from the record);
+VedicDayScreen + core/VedicDay.kt (Raman pdf 126-127: tarabala, panchaka, Rahu Kala as printed for 6 a.m. sunrise; tested on his printed examples AND reckoned from the sky for Bangalore 17 Sep 1933: tithi 13 dark, star 9, Virgo rising);
+bhukti and antara in the Nakshatra screen (Nakshatra.parts/bhuktis/monthsDays; tests: Venus-Sun 12m, Jupiter-Rahu 28m24d, Kethu-Kethu 4m27d); ayanamsa explainer; caste/sex/temperament/kind/direction rows.
+Workshop: new group "Chart" (strength, temperament, nakshatra, stars, horary, astrotools, armillary); pins and "lately opened" (WorkshopKept).
+Deck: 141 new cards from Drive folder 1nuEKBBLEjQyq1gLTfTW9lb82Np89q3SM examined (treasury/cards2/chosen.json, added.json): 108 new cards c0783-c0890 + 5 alternates on existing cards; 12 held for him (lettering faults), 6 left out, 10 not chosen/also good. Meanings batch 9 written (69 books, 29 mixed, 10 general). Deck 890 cards, pack 340 MB.
+Read: Dalley, Myths from Mesopotamia (M24MYT-268, OCR; 47 myth entries, 57 beings); Davies, British Druids (M24MYT-294; 28 myths, 98 poems restated, 66 beings; conjecture badge via each entry's 'basis', gen_myths.bcj).
+Not built: Raman's lists of days for undertakings (pdf 124-125; star names need mapping), his yogas/verdicts as "possible expression" readings, transit board; Dalley seven-gates descent; Davies poem reader; Hugging Face replications (not tried).
+Card title questions for him: planetary-hour cards c0816-c0822 number the hours in weekday order; acacia wand/altar vs Abramelin's almond; Gabriel epithet; Hunab Ku = Galactic Centre is modern.
+
 ## State at 1.43 (25 Dec 2026 UTC)
 
 Built: the river of astrology (RiverScreen, core/Provenance.kt, tools/gen_provenance.py from Campion M24AST-250: 87 moments, 53 borrowing claims each with its standing);

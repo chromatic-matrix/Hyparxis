@@ -357,3 +357,12 @@ Owner (verbatim): "You said there is 2 misprints please fix them / For zodiac I 
 - Ambiguous angel names (verbatim): "Research the names more i have given you numerous books on angels, there are variations in the names just research them, show the variations?"
 - Drive (verbatim): "are they all backed up to my google drive? Can you organize and compile everything into a single folder on my google drive and just update that folder every time as we develop? Just trying to consolidate everything having everything in numerous different folders makes it difficult to keep track of everything and keep everything organized". Standing: one Drive folder holds everything the builder can put there, updated every round, with an index of every file he should have.
 - Builder's defaults pending his word (25 Dec): Behari's caste labels for the nakshatras are not shown; Raman's verdicts on death, widowhood and morals are lore only; no ayanamsa is chosen for him (four shown side by side).
+
+## 24/25 Dec 2026, after 1.43
+
+- Ayanamsa: "I guess side by side because I dont know anything about ayanamsa so I need to study the differences". Four stay side by side; the app should teach the differences.
+- Behari's caste labels for the nakshatras: "Yes they can show them". Shown as that book's traditional classification.
+- Raman's verdicts (death, widowhood, morals), verbatim: "If they are something that can be calculated then they can be in the readings but should be treated as a potential expression not a guarantee". Standing wording for any computed verdict of this kind: one possible expression the book names, never a prediction.
+- Sun Stone, sub-periods, Vedic election checker: "All".
+- More oracle cards in Drive folder 1nuEKBBLEjQyq1gLTfTW9lb82Np89q3SM (verbatim): "there are duplicates dont automatically take all of them select the best ones".
+- Standing (verbatim): "Please make sure the app is organized always seek improvements and upgrades and optimizations to the entire UI, UX, Backend, Frontend, everything".

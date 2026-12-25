@@ -53,3 +53,28 @@ class NakshatraTest {
         assertTrue(d.krishnamurti(2026) > d.krishnamurti(2010) && d.krishnamurti(2026) - d.krishnamurti(2010) < 0.25)
     }
 }
+
+class VedicDayTest {
+    private val d = Nakshatra.parse(java.io.File("build-assets/nakshatra.json").readText())
+    /** Raman's printed examples (pdf 31, 126) and one cell of Dreyer's table 9.4 (pdf 251). */
+    @Test fun booksExamples() {
+        assertEquals(4, VedicDay.taraRemainder(5, 26))                      // birth Mrigasira, day Uttarabhadra: count 22, remainder 4, Kshema
+        assertEquals(2, VedicDay.panchakaRemainder(13, 1, 9, 6))            // 17-9-1933 at sunrise: 29, remainder 2, fire
+        val t = VedicDay.parse(java.io.File("build-assets/vedic_day.json").readText()); assertEquals("Kshema", t.tara.getValue(4).first); assertTrue(t.panchaka.getValue(2).second.contains("fire")); assertEquals(7, t.rahu.size)
+        assertEquals(12 to 0, d.monthsDays("Venus", "Sun")); assertEquals(28 to 24, d.monthsDays("Jupiter", "Rahu")); assertEquals(4 to 27, d.monthsDays("Kethu", "Kethu"))
+    }
+    /** The same example reckoned from the sky: sunrise at Bangalore, 17 September 1933, should give tithi 13 of the dark half, star 9, Virgo rising, a Sunday. */
+    @Test fun ramanSunriseFromTheSky() {
+        val eng = AstroEngine(Place("Bangalore", 12.97, 77.59, java.time.ZoneId.of("Asia/Kolkata"))); val day = java.time.LocalDate.of(1933, 9, 17); val z = eng.sunEvent(day, true); val tm = eng.time(z); val ay = d.raman(1933)
+        val sun = eng.longitude("Sun", tm); val moon = eng.longitude("Moon", tm); val (ti, dark) = VedicDay.tithi(sun, moon)
+        assertEquals(13, ti); assertTrue(dark); assertEquals(9, VedicDay.star(moon - ay)); assertEquals(java.time.DayOfWeek.SUNDAY, day.dayOfWeek)
+        assertEquals(6, ((d.sidereal(Angles.ascMc(eng, z).first, ay)) / 30).toInt() + 1)
+    }
+    @Test fun subPeriodsFillThePeriod() {
+        val birth = java.time.LocalDate.of(1960, 1, 30); val p = d.periods(d.sidereal(342.0 + 14 / 60.0, d.krishnamurti(1960)), birth)
+        val b = d.bhuktis(p[1], birth); assertEquals(9, b.size); assertEquals("Jupiter", b[0].lord); assertEquals(p[1].start, b[0].start); assertEquals(p[1].end, b.last().end)
+        (1 until 9).forEach { assertEquals(b[it - 1].end, b[it].start) }
+        val first = d.bhuktis(p[0], birth); assertEquals(birth, first[0].start); assertEquals(p[0].end, first.last().end); assertTrue(first.size < 9)
+    }
+    @Test fun sunStone() { val o = org.json.JSONObject(java.io.File("build-assets/sunstone.json").readText()); assertEquals(20, o.getJSONArray("signs").length()); assertEquals("Cipactli", o.getJSONArray("signs").getJSONObject(0).getString("name")); assertTrue(o.getJSONArray("ages").length() >= 5) }
+}
